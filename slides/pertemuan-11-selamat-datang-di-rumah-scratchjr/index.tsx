@@ -1,141 +1,49 @@
-import { Fragment, useEffect, useState, type CSSProperties, type ReactNode } from 'react';
-import type { DesignSystem, Page, SlideMeta, SlideTransition } from '@open-slide/core';
-import { useIsActivePage, useSlidePageNumber } from '@open-slide/core';
-import { BikoMascot } from '../../components/BikoMascot';
-import { JuniorIcon, type JuniorIconName } from '../../components/JuniorIcons';
+import { Fragment, useState, type CSSProperties, type ReactNode } from 'react';
+import type { Page, SlideMeta } from '@open-slide/core';
+import { useIsActivePage } from '@open-slide/core';
+import {
+  CleanCanvas,
+  CoverSlide,
+  StandardSlide,
+  SlideHeading,
+  Highlight,
+  InlineHighlight,
+  WhiteBox,
+  BulletList,
+  BikoCorner,
+  CLEAN_DESIGN,
+  CLEAN_TRANSITION,
+  CPJ,
+  abs,
+} from '../../components/CleanSlideKit';
 
-// ============================================================================
-// Webfont Loading & Scoped Keyframe Styles (loaded once in <head>)
-// ============================================================================
+export const design = CLEAN_DESIGN;
+export const transition = CLEAN_TRANSITION;
+
 const SLIDE_ID = 'pertemuan-11-selamat-datang-di-rumah-scratchjr';
-const FONT_HREF =
-  'https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap';
-const FONT_LINK_ID = `osd-webfont-${SLIDE_ID}`;
 const STYLE_ID = `osd-styles-${SLIDE_ID}`;
 
-const SCOPED_CSS = `
-@keyframes cpj11-float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-9px); }
-}
-@keyframes cpj11-hop {
-  0%, 100% { transform: translateY(0px) scale(1); }
-  45% { transform: translateY(-13px) scale(1.04); }
-}
-@keyframes cpj11-twinkle {
-  0%, 100% { opacity: 0.92; transform: scale(1) rotate(0deg); }
-  50% { opacity: 0.45; transform: scale(0.84) rotate(12deg); }
-}
-@keyframes cpj11-confetti {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(10px) rotate(18deg); }
-}
+const ANIM_CSS = `
 @keyframes cpj11-shake {
   0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-7px) rotate(-3deg); }
-  75% { transform: translateX(7px) rotate(3deg); }
+  25% { transform: translateX(-7px) rotate(-2deg); }
+  75% { transform: translateX(7px) rotate(2deg); }
 }
 @keyframes cpj11-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.7); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.65); }
   50% { box-shadow: 0 0 0 12px rgba(251, 191, 36, 0); }
-}
-.cpj11-card-btn {
-  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms ease;
-  cursor: pointer;
-}
-.cpj11-card-btn:hover {
-  transform: translateY(-4px);
-}
-.cpj11-card-btn:active {
-  transform: translateY(2px);
 }
 `;
 
 if (typeof document !== 'undefined') {
-  let link = document.getElementById(FONT_LINK_ID) as HTMLLinkElement | null;
-  if (!link) {
-    link = document.createElement('link');
-    link.id = FONT_LINK_ID;
-    link.rel = 'stylesheet';
-    document.head.appendChild(link);
-  }
-  if (link.href !== FONT_HREF) link.href = FONT_HREF;
-
   let style = document.getElementById(STYLE_ID);
   if (!style) {
     style = document.createElement('style');
     style.id = STYLE_ID;
     document.head.appendChild(style);
   }
-  if (style.textContent !== SCOPED_CSS) style.textContent = SCOPED_CSS;
+  if (style.textContent !== ANIM_CSS) style.textContent = ANIM_CSS;
 }
-
-// ============================================================================
-// Design System & Official CODEPOLITAN Junior Palette
-// ============================================================================
-export const design: DesignSystem = {
-  palette: {
-    bg: '#FFFBF0',
-    text: '#1E1E2C',
-    accent: '#10B981',
-  },
-  fonts: {
-    display: '"Fredoka", "Plus Jakarta Sans", system-ui, sans-serif',
-    body: '"Plus Jakarta Sans", system-ui, sans-serif',
-  },
-  typeScale: {
-    hero: 88,
-    body: 28,
-  },
-  radius: 24,
-};
-
-const CREAM = '#FFFBF0';
-const SAND_GRID = '#F4ECDC';
-const WHITE = '#FFFFFF';
-const CHARCOAL = '#1E1E2C';
-const MUTED = '#525266';
-const TEAL = '#10B981';
-const TEAL_SOFT = '#ECFDF5';
-const CORAL = '#F45B49';
-const CORAL_SOFT = '#FEF2F2';
-const SUNNY = '#FBBF24';
-const SUNNY_SOFT = '#FEF9C3';
-const STABILO = '#FEF08A';
-const LAVENDER = '#A78BFA';
-const LAVENDER_SOFT = '#F3EEFF';
-const SKY = '#60A5FA';
-const SKY_SOFT = '#EFF6FF';
-const ORANGE = '#FB923C';
-
-const X0 = 100;
-const W = 1720;
-
-const EASE_OUT = 'cubic-bezier(0, 0, 0.2, 1)';
-const EASE_IN = 'cubic-bezier(0.4, 0, 1, 1)';
-const HOLD: Keyframe[] = [{ opacity: 1 }, { opacity: 1 }];
-
-export const transition: SlideTransition = {
-  duration: 240,
-  exit: { duration: 240, easing: EASE_IN, keyframes: HOLD },
-  enter: {
-    duration: 240,
-    easing: EASE_OUT,
-    keyframes: [
-      { opacity: 0, transform: 'translateY(8px)' },
-      { opacity: 1, transform: 'translateY(0)' },
-    ],
-  },
-};
-
-const abs = (left: number, top: number, width?: number, height?: number): CSSProperties => ({
-  position: 'absolute',
-  left,
-  top,
-  width,
-  height,
-  boxSizing: 'border-box',
-});
 
 const row: CSSProperties = { display: 'flex', alignItems: 'center' };
 const centerCol: CSSProperties = {
@@ -146,344 +54,100 @@ const centerCol: CSSProperties = {
 };
 
 // ============================================================================
-// Shared Chrome, Background Grid & Micro-Decorations
+// Crisp Inline ScratchJr Illustrations & UI Icons
 // ============================================================================
-const JuniorFrame = ({
-  badge,
-  accentDot = SKY,
-  children,
-}: {
-  badge: string;
-  accentDot?: string;
-  children: ReactNode;
-}) => {
-  const { current, total } = useSlidePageNumber();
-  const live = useIsActivePage();
 
-  return (
-    <div
-      data-osd-interactive="true"
-      style={{
-        position: 'relative',
-        width: '100%',
-        height: '100%',
-        backgroundColor: CREAM,
-        backgroundImage: `linear-gradient(to right, ${SAND_GRID} 1.5px, transparent 1.5px), linear-gradient(to bottom, ${SAND_GRID} 1.5px, transparent 1.5px)`,
-        backgroundSize: '48px 48px',
-        color: CHARCOAL,
-        fontFamily: 'var(--osd-font-body)',
-        overflow: 'hidden',
-        WebkitFontSmoothing: 'antialiased',
-      }}
-    >
-      <div
-        aria-hidden
-        style={{
-          ...abs(46, 200),
-          fontFamily: 'var(--osd-font-display)',
-          fontSize: 40,
-          fontWeight: 700,
-          color: LAVENDER,
-          opacity: 0.25,
-          transform: 'rotate(-10deg)',
-          pointerEvents: 'none',
-        }}
-      >
-        {'{ }'}
-      </div>
-      <div
-        aria-hidden
-        style={{
-          ...abs(1816, 170),
-          fontFamily: 'var(--osd-font-display)',
-          fontSize: 38,
-          fontWeight: 700,
-          color: SKY,
-          opacity: 0.26,
-          transform: 'rotate(12deg)',
-          pointerEvents: 'none',
-        }}
-      >
-        {'</>'}
-      </div>
-      <div
-        aria-hidden
-        style={{
-          ...abs(42, 870),
-          fontFamily: 'var(--osd-font-display)',
-          fontSize: 36,
-          fontWeight: 700,
-          color: TEAL,
-          opacity: 0.24,
-          transform: 'rotate(-8deg)',
-          pointerEvents: 'none',
-        }}
-      >
-        {'( )'}
-      </div>
-      <div
-        aria-hidden
-        style={{
-          ...abs(1826, 860),
-          fontFamily: 'var(--osd-font-display)',
-          fontSize: 38,
-          fontWeight: 700,
-          color: CORAL,
-          opacity: 0.25,
-          transform: 'rotate(9deg)',
-          pointerEvents: 'none',
-        }}
-      >
-        {'##'}
-      </div>
-
-      <svg
-        aria-hidden
-        width={42}
-        height={42}
-        viewBox="0 0 40 40"
-        style={{
-          ...abs(1750, 74),
-          pointerEvents: 'none',
-          animation: live ? 'cpj11-twinkle 2.8s ease-in-out infinite' : undefined,
-        }}
-      >
-        <path
-          d="M20 2 L24.5 15.5 L38 20 L24.5 24.5 L20 38 L15.5 24.5 L2 20 L15.5 15.5 Z"
-          fill={SUNNY}
-          stroke={CHARCOAL}
-          strokeWidth={2.2}
-          strokeLinejoin="round"
-        />
-      </svg>
-
-      {/* Top Left Header Pill Badge */}
-      <div
-        style={{
-          ...abs(X0, 56),
-          ...row,
-          gap: 12,
-          padding: '12px 26px',
-          borderRadius: 999,
-          background: WHITE,
-          border: `2.5px solid ${CHARCOAL}`,
-          boxShadow: `0 5px 0 ${CHARCOAL}`,
-          fontSize: 20,
-          fontWeight: 800,
-          letterSpacing: '0.04em',
-          textTransform: 'uppercase',
-          zIndex: 5,
-        }}
-      >
-        <span
-          style={{
-            width: 14,
-            height: 14,
-            borderRadius: 99,
-            background: accentDot,
-            border: `2px solid ${CHARCOAL}`,
-            display: 'inline-block',
-          }}
-        />
-        <span>{badge}</span>
-      </div>
-
-      {/* Top Right Slide Number Pill */}
-      <div
-        style={{
-          ...abs(1680, 56),
-          ...row,
-          gap: 10,
-          padding: '12px 22px',
-          borderRadius: 999,
-          background: WHITE,
-          border: `2.5px solid ${CHARCOAL}`,
-          boxShadow: `0 4px 0 ${CHARCOAL}`,
-          fontSize: 20,
-          fontWeight: 800,
-          fontFamily: 'var(--osd-font-display)',
-          zIndex: 5,
-        }}
-      >
-        <span style={{ color: TEAL }}>{String(current).padStart(2, '0')}</span>
-        <span style={{ color: '#A1A1B5' }}>/</span>
-        <span>{String(total).padStart(2, '0')}</span>
-      </div>
-
-      {children}
-
-      {/* Subtle Bottom Program Strip */}
-      <div
-        style={{
-          ...abs(X0, 1020, W, 34),
-          ...row,
-          justifyContent: 'space-between',
-          fontSize: 18,
-          fontWeight: 700,
-          color: '#7A7689',
-        }}
-      >
-        <span style={{ ...row, gap: 10 }}>
-          <span
-            style={{
-              width: 10,
-              height: 10,
-              borderRadius: 3,
-              background: SKY,
-              border: `1.5px solid ${CHARCOAL}`,
-              display: 'inline-block',
-            }}
-          />
-          <span>CODEPOLITAN Junior • Level 1: Code Explorer</span>
-        </span>
-        <span>Pertemuan 11 • Selamat Datang di Rumah ScratchJr!</span>
-      </div>
-    </div>
-  );
-};
-
-const Highlight = ({
-  children,
-  color = STABILO,
-}: {
-  children: ReactNode;
-  color?: string;
-}) => (
-  <span
-    style={{
-      background: color,
-      padding: '2px 18px 6px',
-      borderRadius: 16,
-      boxDecorationBreak: 'clone',
-      WebkitBoxDecorationBreak: 'clone',
-      display: 'inline-block',
-    }}
-  >
-    {children}
-  </span>
+const IconHouse = ({ size = 28 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 32 32" fill="none">
+    <path d="M5 15 L16 5 L27 15 V27 H5 Z" fill={CPJ.sunnyLight} stroke={CPJ.charcoal} strokeWidth={2.4} strokeLinejoin="round" />
+    <path d="M3 16 L16 4 L29 16" stroke={CPJ.coral} strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" />
+    <rect x="13" y="18" width="6" height="9" rx="1.5" fill={CPJ.sky} stroke={CPJ.charcoal} strokeWidth={2} />
+  </svg>
 );
 
-const SlideTitle = ({
-  children,
-  top = 136,
-  size = 56,
-  maxWidth = 1520,
-  align = 'left',
-}: {
-  children: ReactNode;
-  top?: number;
-  size?: number;
-  maxWidth?: number;
-  align?: 'left' | 'center';
-}) => (
-  <h2
-    style={{
-      ...abs(align === 'center' ? (1920 - maxWidth) / 2 : X0, top, maxWidth),
-      margin: 0,
-      fontFamily: 'var(--osd-font-display)',
-      fontSize: size,
-      fontWeight: 700,
-      lineHeight: 1.16,
-      letterSpacing: '-0.015em',
-      color: CHARCOAL,
-      textAlign: align,
-    }}
-  >
-    {children}
-  </h2>
+const IconLandscape = ({ size = 28 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 32 32" fill="none">
+    <rect x="3" y="5" width="26" height="22" rx="4" fill={CPJ.skyLight} stroke={CPJ.charcoal} strokeWidth={2.4} />
+    <circle cx="22" cy="11" r="3.2" fill={CPJ.sunny} stroke={CPJ.charcoal} strokeWidth={1.8} />
+    <path d="M4 24 L12 14 L18 20 L22 16 L28 24 V26 H4 Z" fill={CPJ.teal} stroke={CPJ.charcoal} strokeWidth={2} strokeLinejoin="round" />
+  </svg>
 );
 
-const MacWindowCard = ({
-  left,
-  top,
-  width,
-  height,
-  titleBarColor = WHITE,
-  headerLabel,
-  children,
-  padding = 36,
-}: {
-  left: number;
-  top: number;
-  width: number;
-  height: number;
-  titleBarColor?: string;
-  headerLabel?: string;
-  children: ReactNode;
-  padding?: number;
-}) => (
-  <div
-    style={{
-      ...abs(left, top, width, height),
-      background: WHITE,
-      borderRadius: 28,
-      border: `3px solid ${CHARCOAL}`,
-      boxShadow: `0 8px 0 ${CHARCOAL}`,
-      display: 'flex',
-      flexDirection: 'column',
-      overflow: 'hidden',
-    }}
-  >
-    <div
-      style={{
-        height: 54,
-        background: titleBarColor,
-        borderBottom: `2.5px solid ${CHARCOAL}`,
-        padding: '0 24px',
-        ...row,
-        justifyContent: 'space-between',
-        flexShrink: 0,
-      }}
-    >
-      <div style={{ ...row, gap: 10 }}>
-        <span
-          style={{
-            width: 16,
-            height: 16,
-            borderRadius: 99,
-            background: CORAL,
-            border: `2px solid ${CHARCOAL}`,
-          }}
-        />
-        <span
-          style={{
-            width: 16,
-            height: 16,
-            borderRadius: 99,
-            background: SUNNY,
-            border: `2px solid ${CHARCOAL}`,
-          }}
-        />
-        <span
-          style={{
-            width: 16,
-            height: 16,
-            borderRadius: 99,
-            background: TEAL,
-            border: `2px solid ${CHARCOAL}`,
-          }}
-        />
-      </div>
-      {headerLabel && (
-        <span
-          style={{
-            fontFamily: 'var(--osd-font-display)',
-            fontSize: 19,
-            fontWeight: 700,
-            color: MUTED,
-          }}
-        >
-          {headerLabel}
-        </span>
-      )}
-    </div>
-    <div style={{ flex: 1, padding, position: 'relative' }}>{children}</div>
-  </div>
+const IconAbc = ({ size = 26 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 32 32" fill="none">
+    <text x="16" y="22" textAnchor="middle" fill={CPJ.charcoal} fontSize="13" fontWeight="800" fontFamily="sans-serif">
+      ABC
+    </text>
+  </svg>
 );
 
-// ============================================================================
-// Reusable Pertemuan 11 Visual Components (Kucing Tic, Taman, ScratchJr UI)
-// ============================================================================
+const IconFlag = ({ size = 24, color = CPJ.teal }: { size?: number; color?: string }) => (
+  <svg width={size} height={size} viewBox="0 0 28 28" fill="none">
+    <path d="M7 4 V24" stroke={CPJ.charcoal} strokeWidth={2.6} strokeLinecap="round" />
+    <path d="M8 5 H22 L19 10 L22 15 H8 Z" fill={color} stroke={CPJ.charcoal} strokeWidth={2.2} strokeLinejoin="round" />
+  </svg>
+);
+
+const IconPlusCircle = ({ size = 36 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 40 40" fill="none">
+    <circle cx="20" cy="20" r="16" fill={CPJ.skyLight} stroke={CPJ.charcoal} strokeWidth={2.8} />
+    <path d="M20 12 V28 M12 20 H28" stroke={CPJ.charcoal} strokeWidth={3.6} strokeLinecap="round" />
+  </svg>
+);
+
+const IconCheck = ({ size = 28 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 32 32" fill="none">
+    <circle cx="16" cy="16" r="13" fill={CPJ.teal} stroke={CPJ.charcoal} strokeWidth={2.4} />
+    <path d="M10 16.5 L14.2 20.5 L22.5 12" stroke={CPJ.white} strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+const IconArrowRight = ({ size = 28, color = CPJ.charcoal }: { size?: number; color?: string }) => (
+  <svg width={size} height={size} viewBox="0 0 28 28" fill="none">
+    <path d="M5 14 H21 M15 8 L22 14 L15 20" stroke={color} strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+const IconArrowUp = ({ size = 28, color = CPJ.white }: { size?: number; color?: string }) => (
+  <svg width={size} height={size} viewBox="0 0 28 28" fill="none">
+    <path d="M14 23 V6 M8 12 L14 5 L20 12" stroke={color} strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+const IconStop = ({ size = 24 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 28 28" fill="none">
+    <rect x="7" y="7" width="14" height="14" rx="3" fill={CPJ.white} stroke={CPJ.charcoal} strokeWidth={2.2} />
+  </svg>
+);
+
+const IconSmile = ({ size = 26 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 28 28" fill="none">
+    <circle cx="14" cy="14" r="10" fill={CPJ.sunnyBright} stroke={CPJ.charcoal} strokeWidth={2.2} />
+    <circle cx="10.8" cy="12" r="1.5" fill={CPJ.charcoal} />
+    <circle cx="17.2" cy="12" r="1.5" fill={CPJ.charcoal} />
+    <path d="M10 16.5 Q14 20 18 16.5" stroke={CPJ.charcoal} strokeWidth={2.2} strokeLinecap="round" />
+  </svg>
+);
+
+const IconPlay = ({ size = 22 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+    <path d="M7 5 L19 12 L7 19 Z" fill={CPJ.white} stroke={CPJ.charcoal} strokeWidth={2} strokeLinejoin="round" />
+  </svg>
+);
+
+const BunnyMiniSvg = ({ size = 54 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 64 64" fill="none">
+    <ellipse cx="24" cy="18" rx="6" ry="14" fill={CPJ.white} stroke={CPJ.charcoal} strokeWidth={2.8} />
+    <ellipse cx="40" cy="18" rx="6" ry="14" fill={CPJ.white} stroke={CPJ.charcoal} strokeWidth={2.8} />
+    <ellipse cx="24" cy="18" rx="2.5" ry="9" fill={CPJ.pinkLight} />
+    <ellipse cx="40" cy="18" rx="2.5" ry="9" fill={CPJ.pinkLight} />
+    <circle cx="32" cy="38" r="17" fill={CPJ.white} stroke={CPJ.charcoal} strokeWidth={3} />
+    <circle cx="26" cy="36" r="2.6" fill={CPJ.charcoal} />
+    <circle cx="38" cy="36" r="2.6" fill={CPJ.charcoal} />
+    <ellipse cx="32" cy="41" rx="3" ry="2" fill={CPJ.coralLight} />
+    <path d="M27 45 Q32 49 37 45" stroke={CPJ.charcoal} strokeWidth={2.4} strokeLinecap="round" />
+  </svg>
+);
 
 /** Official Kucing Tic character illustration (chunky cartoon style) */
 const TicCatSvg = ({
@@ -496,70 +160,58 @@ const TicCatSvg = ({
   style?: CSSProperties;
 }) => (
   <svg width={size} height={size} viewBox="0 0 140 140" fill="none" style={style}>
-    {/* Ground Shadow */}
     <ellipse cx="70" cy="126" rx="34" ry="7" fill="rgba(30,30,44,0.14)" />
-    {/* Tail */}
     <path
       d="M96 98 C118 96, 126 76, 114 66 C106 60, 100 68, 104 75 C106 80, 100 88, 92 88"
-      fill={ORANGE}
-      stroke={CHARCOAL}
+      fill={CPJ.orange}
+      stroke={CPJ.charcoal}
       strokeWidth={4}
       strokeLinecap="round"
       strokeLinejoin="round"
     />
-    {/* Feet */}
-    <ellipse cx="56" cy="118" rx="11" ry="7" fill={SUNNY} stroke={CHARCOAL} strokeWidth={3.6} />
-    <ellipse cx="84" cy="118" rx="11" ry="7" fill={SUNNY} stroke={CHARCOAL} strokeWidth={3.6} />
-    {/* Body */}
-    <ellipse cx="70" cy="95" rx="27" ry="24" fill={ORANGE} stroke={CHARCOAL} strokeWidth={4} />
-    <ellipse cx="70" cy="97" rx="16" ry="15" fill={SUNNY_SOFT} />
-    {/* Left & Right Arms */}
+    <ellipse cx="56" cy="118" rx="11" ry="7" fill={CPJ.sunny} stroke={CPJ.charcoal} strokeWidth={3.6} />
+    <ellipse cx="84" cy="118" rx="11" ry="7" fill={CPJ.sunny} stroke={CPJ.charcoal} strokeWidth={3.6} />
+    <ellipse cx="70" cy="95" rx="27" ry="24" fill={CPJ.orange} stroke={CPJ.charcoal} strokeWidth={4} />
+    <ellipse cx="70" cy="97" rx="16" ry="15" fill="#FEF9C3" />
     <path
       d={waving ? 'M44 82 C26 74, 22 58, 30 52 C37 47, 45 58, 46 72' : 'M45 86 C32 90, 32 104, 42 104 C48 104, 50 96, 48 88'}
-      fill={ORANGE}
-      stroke={CHARCOAL}
+      fill={CPJ.orange}
+      stroke={CPJ.charcoal}
       strokeWidth={3.8}
       strokeLinecap="round"
       strokeLinejoin="round"
     />
     <path
       d="M94 86 C107 90, 107 104, 97 104 C91 104, 89 96, 91 88"
-      fill={ORANGE}
-      stroke={CHARCOAL}
+      fill={CPJ.orange}
+      stroke={CPJ.charcoal}
       strokeWidth={3.8}
       strokeLinecap="round"
       strokeLinejoin="round"
     />
-    {/* Cat Ears */}
-    <path d="M38 50 L36 18 L60 36 Z" fill={ORANGE} stroke={CHARCOAL} strokeWidth={4} strokeLinejoin="round" />
+    <path d="M38 50 L36 18 L60 36 Z" fill={CPJ.orange} stroke={CPJ.charcoal} strokeWidth={4} strokeLinejoin="round" />
     <path d="M42 44 L41 25 L54 36 Z" fill="#FDBA74" />
-    <path d="M102 50 L104 18 L80 36 Z" fill={ORANGE} stroke={CHARCOAL} strokeWidth={4} strokeLinejoin="round" />
+    <path d="M102 50 L104 18 L80 36 Z" fill={CPJ.orange} stroke={CPJ.charcoal} strokeWidth={4} strokeLinejoin="round" />
     <path d="M98 44 L99 25 L86 36 Z" fill="#FDBA74" />
-    {/* Head */}
-    <ellipse cx="70" cy="57" rx="34" ry="29" fill={ORANGE} stroke={CHARCOAL} strokeWidth={4} />
-    {/* Forehead Stripes */}
+    <ellipse cx="70" cy="57" rx="34" ry="29" fill={CPJ.orange} stroke={CPJ.charcoal} strokeWidth={4} />
     <path d="M64 31 V39 M70 29 V41 M76 31 V39" stroke="#C2410C" strokeWidth={3.5} strokeLinecap="round" />
-    {/* Cheek Patch */}
-    <ellipse cx="70" cy="66" rx="22" ry="15" fill={WHITE} />
-    {/* Eyes */}
-    <circle cx="57" cy="53" r="5" fill={CHARCOAL} />
-    <circle cx="83" cy="53" r="5" fill={CHARCOAL} />
-    <circle cx="58.5" cy="51.2" r="1.8" fill={WHITE} />
-    <circle cx="84.5" cy="51.2" r="1.8" fill={WHITE} />
-    {/* Nose & Smile */}
-    <polygon points="66,60 74,60 70,65" fill={CORAL} />
-    <path d="M62 67 Q70 74 78 67" stroke={CHARCOAL} strokeWidth={3.2} strokeLinecap="round" fill="none" />
-    {/* Whiskers */}
+    <ellipse cx="70" cy="66" rx="22" ry="15" fill={CPJ.white} />
+    <circle cx="57" cy="53" r="5" fill={CPJ.charcoal} />
+    <circle cx="83" cy="53" r="5" fill={CPJ.charcoal} />
+    <circle cx="58.5" cy="51.2" r="1.8" fill={CPJ.white} />
+    <circle cx="84.5" cy="51.2" r="1.8" fill={CPJ.white} />
+    <polygon points="66,60 74,60 70,65" fill={CPJ.coral} />
+    <path d="M62 67 Q70 74 78 67" stroke={CPJ.charcoal} strokeWidth={3.2} strokeLinecap="round" fill="none" />
     <path
       d="M42 58 L28 55 M42 64 L27 66 M98 58 L112 55 M98 64 L113 66"
-      stroke={CHARCOAL}
+      stroke={CPJ.charcoal}
       strokeWidth={2.8}
       strokeLinecap="round"
     />
   </svg>
 );
 
-/** Playground Scenery Backdrop used on Stage (Sky, Sun, Trees, Slide & Grass) */
+/** Playground Scenery Backdrop used on Stage */
 const PlaygroundBackdropSvg = ({
   width = 420,
   height = 240,
@@ -568,95 +220,87 @@ const PlaygroundBackdropSvg = ({
   height?: number | string;
 }) => (
   <svg width={width} height={height} viewBox="0 0 420 240" preserveAspectRatio="none" fill="none" style={{ display: 'block' }}>
-    {/* Sky */}
     <rect x="0" y="0" width="420" height="240" fill="#BAE6FD" />
-    {/* Sun */}
-    <circle cx="358" cy="48" r="24" fill={SUNNY} stroke={CHARCOAL} strokeWidth={3} />
-    {/* Clouds */}
-    <path d="M48 56 C40 56, 38 44, 46 40 C48 30, 62 28, 69 34 C77 30, 88 36, 86 45 C92 48, 90 56, 82 56 Z" fill={WHITE} stroke={CHARCOAL} strokeWidth={2.5} />
-    <path d="M188 44 C182 44, 180 35, 187 32 C189 24, 200 23, 206 28 C213 24, 222 29, 220 36 C225 38, 223 44, 217 44 Z" fill={WHITE} stroke={CHARCOAL} strokeWidth={2.2} />
-    {/* Green Hills & Grass */}
-    <path d="M0 156 Q110 128 220 152 Q320 174 420 144 V240 H0 Z" fill="#4ADE80" stroke={CHARCOAL} strokeWidth={3} />
+    <circle cx="358" cy="48" r="24" fill={CPJ.sunny} stroke={CPJ.charcoal} strokeWidth={3} />
+    <path d="M48 56 C40 56, 38 44, 46 40 C48 30, 62 28, 69 34 C77 30, 88 36, 86 45 C92 48, 90 56, 82 56 Z" fill={CPJ.white} stroke={CPJ.charcoal} strokeWidth={2.5} />
+    <path d="M188 44 C182 44, 180 35, 187 32 C189 24, 200 23, 206 28 C213 24, 222 29, 220 36 C225 38, 223 44, 217 44 Z" fill={CPJ.white} stroke={CPJ.charcoal} strokeWidth={2.2} />
+    <path d="M0 156 Q110 128 220 152 Q320 174 420 144 V240 H0 Z" fill="#4ADE80" stroke={CPJ.charcoal} strokeWidth={3} />
     <path d="M0 178 Q160 162 420 178 V240 H0 Z" fill="#22C55E" />
-    {/* Tree on Left */}
-    <rect x="46" y="106" width="16" height="58" rx="4" fill="#B45309" stroke={CHARCOAL} strokeWidth={3} />
-    <circle cx="54" cy="92" r="28" fill={TEAL} stroke={CHARCOAL} strokeWidth={3} />
-    <circle cx="38" cy="100" r="18" fill={TEAL} stroke={CHARCOAL} strokeWidth={3} />
-    <circle cx="70" cy="100" r="18" fill={TEAL} stroke={CHARCOAL} strokeWidth={3} />
-    {/* Cute Slide on Right */}
-    <rect x="308" y="96" width="8" height="66" rx="3" fill={SKY} stroke={CHARCOAL} strokeWidth={2.6} />
-    <path d="M294 98 H326" stroke={CHARCOAL} strokeWidth={4} strokeLinecap="round" />
-    <path d="M324 98 C346 98, 356 144, 388 152" stroke={CORAL} strokeWidth={11} strokeLinecap="round" />
-    <path d="M324 98 C346 98, 356 144, 388 152" stroke={CHARCOAL} strokeWidth={3} strokeLinecap="round" />
-    {/* Little Flowers */}
-    <circle cx="136" cy="196" r="5" fill={SUNNY} stroke={CHARCOAL} strokeWidth={2} />
-    <circle cx="248" cy="206" r="5" fill={CORAL} stroke={CHARCOAL} strokeWidth={2} />
+    <rect x="46" y="106" width="16" height="58" rx="4" fill="#B45309" stroke={CPJ.charcoal} strokeWidth={3} />
+    <circle cx="54" cy="92" r="28" fill={CPJ.teal} stroke={CPJ.charcoal} strokeWidth={3} />
+    <circle cx="38" cy="100" r="18" fill={CPJ.teal} stroke={CPJ.charcoal} strokeWidth={3} />
+    <circle cx="70" cy="100" r="18" fill={CPJ.teal} stroke={CPJ.charcoal} strokeWidth={3} />
+    <rect x="308" y="96" width="8" height="66" rx="3" fill={CPJ.sky} stroke={CPJ.charcoal} strokeWidth={2.6} />
+    <path d="M294 98 H326" stroke={CPJ.charcoal} strokeWidth={4} strokeLinecap="round" />
+    <path d="M324 98 C346 98, 356 144, 388 152" stroke={CPJ.coral} strokeWidth={11} strokeLinecap="round" />
+    <path d="M324 98 C346 98, 356 144, 388 152" stroke={CPJ.charcoal} strokeWidth={3} strokeLinecap="round" />
+    <circle cx="136" cy="196" r="5" fill={CPJ.sunny} stroke={CPJ.charcoal} strokeWidth={2} />
+    <circle cx="248" cy="206" r="5" fill={CPJ.coral} stroke={CPJ.charcoal} strokeWidth={2} />
   </svg>
 );
 
-/** Crisp ScratchJr Jigsaw Block Mini Pill */
-const ScratchBlockSvg = ({
+type BlockKind = 'flag' | 'right' | 'up' | 'happy' | 'stop';
+
+const ScratchBlockPill = ({
   color,
-  icon,
+  kind,
   label,
-  width = 112,
-  height = 56,
-  onClick,
+  width = 104,
+  height = 52,
 }: {
   color: string;
-  icon: JuniorIconName;
+  kind: BlockKind;
   label?: string;
   width?: number;
   height?: number;
-  onClick?: () => void;
 }) => (
-  <button
-    type="button"
-    onClick={onClick}
-    className={onClick ? 'cpj11-card-btn' : undefined}
+  <div
     style={{
       width,
       height,
       borderRadius: 14,
       background: color,
-      border: `3px solid ${CHARCOAL}`,
-      boxShadow: `0 4px 0 ${CHARCOAL}`,
+      border: `2.5px solid ${CPJ.charcoal}`,
       padding: '0 10px',
       ...row,
       justifyContent: 'center',
       gap: 6,
-      color: color === SUNNY ? CHARCOAL : WHITE,
+      color: color === CPJ.sunny ? CPJ.charcoal : CPJ.white,
       fontFamily: 'var(--osd-font-display)',
-      fontSize: 18,
+      fontSize: 20,
       fontWeight: 700,
-      cursor: onClick ? 'pointer' : 'default',
+      flexShrink: 0,
     }}
   >
-    <JuniorIcon name={icon} size={26} />
+    {kind === 'flag' && <IconFlag size={24} color={CPJ.teal} />}
+    {kind === 'right' && <IconArrowRight size={24} color={CPJ.white} />}
+    {kind === 'up' && <IconArrowUp size={24} color={CPJ.white} />}
+    {kind === 'happy' && <IconSmile size={24} />}
+    {kind === 'stop' && <IconStop size={22} />}
     {label && <span>{label}</span>}
-  </button>
+  </div>
 );
 
-/** Interactive ScratchJr Tablet Workspace Mockup */
+/** Clean ScratchJr Workspace Mockup inside WhiteBox */
 const ScratchJrWorkspace = ({
   spotlight = 'none',
   hasPlayground = false,
   catCenter = false,
   catWaving = false,
-  showExtraCat = false,
+  showExtraBunny = false,
   snappedCount = 2,
   onLandscapeClick,
   onStageClick,
   onPlusClick,
   onPaletteClick,
-  width = 860,
-  height = 560,
+  width = 980,
+  height = 610,
 }: {
-  spotlight?: 'none' | 'stage' | 'character' | 'landscape-btn' | 'palette' | 'all';
+  spotlight?: 'none' | 'stage' | 'character' | 'landscape-btn' | 'palette';
   hasPlayground?: boolean;
   catCenter?: boolean;
   catWaving?: boolean;
-  showExtraCat?: boolean;
+  showExtraBunny?: boolean;
   snappedCount?: number;
   onLandscapeClick?: () => void;
   onStageClick?: () => void;
@@ -668,23 +312,22 @@ const ScratchJrWorkspace = ({
   const ring = (match: boolean): CSSProperties =>
     match
       ? {
-          outline: `5px solid ${SUNNY}`,
+          outline: `5px solid ${CPJ.sunny}`,
           outlineOffset: 3,
           animation: 'cpj11-pulse 1.8s infinite',
         }
       : {};
 
-  const categoryDots = [SUNNY, SKY, LAVENDER, TEAL, ORANGE, CORAL];
+  const categoryDots = [CPJ.sunny, CPJ.sky, CPJ.lavender, CPJ.teal, CPJ.orange, CPJ.coral];
 
   return (
     <div
       style={{
         width,
         height,
-        borderRadius: 26,
-        background: '#E2E8F0',
-        border: `3.5px solid ${CHARCOAL}`,
-        boxShadow: `0 8px 0 ${CHARCOAL}`,
+        borderRadius: 24,
+        background: '#EEF2F6',
+        border: `3px solid ${CPJ.charcoal}`,
         padding: 14,
         display: 'flex',
         flexDirection: 'column',
@@ -698,7 +341,7 @@ const ScratchJrWorkspace = ({
           height: 52,
           borderRadius: 14,
           background: '#F8FAFC',
-          border: `2.5px solid ${CHARCOAL}`,
+          border: `2px solid ${CPJ.charcoal}`,
           padding: '0 14px',
           ...row,
           justifyContent: 'space-between',
@@ -711,75 +354,88 @@ const ScratchJrWorkspace = ({
               width: 38,
               height: 38,
               borderRadius: 10,
-              background: SUNNY_SOFT,
-              border: `2px solid ${CHARCOAL}`,
+              background: '#FEF9C3',
+              border: `2px solid ${CPJ.charcoal}`,
               ...centerCol,
             }}
           >
-            <JuniorIcon name="house" size={24} />
+            <IconHouse size={24} />
           </div>
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 18, fontWeight: 700, color: CHARCOAL }}>
+          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 19, fontWeight: 700, color: CPJ.charcoal }}>
             ScratchJr
           </span>
         </div>
 
-        {/* Center Stage Buttons */}
-        <div style={{ ...row, gap: 12 }}>
-          <button
-            type="button"
-            onClick={onLandscapeClick}
-            className={onLandscapeClick ? 'cpj11-card-btn' : undefined}
-            title="Tombol Latar Pemandangan"
+        <div style={{ ...row, gap: 10 }}>
+          {onLandscapeClick ? (
+            <button
+              type="button"
+              onClick={onLandscapeClick}
+              className="cpj-card-btn"
+              title="Tombol Latar Pemandangan"
+              style={{
+                width: 46,
+                height: 40,
+                borderRadius: 12,
+                background: spotlight === 'landscape-btn' ? '#ECFDF5' : CPJ.white,
+                border: `2.5px solid ${spotlight === 'landscape-btn' ? CPJ.teal : CPJ.charcoal}`,
+                ...centerCol,
+                padding: 0,
+                ...ring(spotlight === 'landscape-btn'),
+              }}
+            >
+              <IconLandscape size={28} />
+            </button>
+          ) : (
+            <div
+              style={{
+                width: 46,
+                height: 40,
+                borderRadius: 12,
+                background: spotlight === 'landscape-btn' ? '#ECFDF5' : CPJ.white,
+                border: `2.5px solid ${spotlight === 'landscape-btn' ? CPJ.teal : CPJ.charcoal}`,
+                ...centerCol,
+                ...ring(spotlight === 'landscape-btn'),
+              }}
+            >
+              <IconLandscape size={28} />
+            </div>
+          )}
+          <div
             style={{
               width: 44,
               height: 40,
               borderRadius: 12,
-              background: spotlight === 'landscape-btn' ? TEAL_SOFT : WHITE,
-              border: `2.5px solid ${spotlight === 'landscape-btn' ? TEAL : CHARCOAL}`,
-              ...centerCol,
-              padding: 0,
-              ...ring(spotlight === 'landscape-btn'),
-              cursor: onLandscapeClick ? 'pointer' : 'default',
-            }}
-          >
-            <JuniorIcon name="landscape" size={28} />
-          </button>
-          <div
-            style={{
-              width: 42,
-              height: 40,
-              borderRadius: 12,
-              background: WHITE,
-              border: `2px solid ${CHARCOAL}`,
+              background: CPJ.white,
+              border: `2px solid ${CPJ.charcoal}`,
               ...centerCol,
             }}
           >
-            <JuniorIcon name="abc" size={26} />
+            <IconAbc size={26} />
           </div>
           <div
             style={{
-              width: 42,
+              width: 44,
               height: 40,
               borderRadius: 12,
-              background: TEAL_SOFT,
-              border: `2px solid ${CHARCOAL}`,
+              background: '#ECFDF5',
+              border: `2px solid ${CPJ.charcoal}`,
               ...centerCol,
             }}
           >
-            <JuniorIcon name="flag" size={24} />
+            <IconFlag size={24} />
           </div>
         </div>
       </div>
 
-      {/* Middle Section: Character Sidebar + Center Stage */}
+      {/* Middle Section: Character Sidebar + Stage */}
       <div style={{ flex: 1, display: 'flex', gap: 12, minHeight: 0 }}>
-        {/* Left Character List */}
         <div
           style={{
-            width: 118,
+            width: 126,
             borderRadius: 18,
-            background: WHITE,
-            border: `2.5px solid ${CHARCOAL}`,
+            background: CPJ.white,
+            border: `2.5px solid ${CPJ.charcoal}`,
             padding: 10,
             display: 'flex',
             flexDirection: 'column',
@@ -791,545 +447,500 @@ const ScratchJrWorkspace = ({
           <div
             style={{
               width: '100%',
-              height: 82,
+              height: 86,
               borderRadius: 14,
-              background: SUNNY_SOFT,
-              border: `2.5px solid ${CHARCOAL}`,
+              background: '#FEF9C3',
+              border: `2px solid ${CPJ.charcoal}`,
               ...centerCol,
             }}
           >
             <TicCatSvg size={64} />
           </div>
-          {showExtraCat && (
+          {showExtraBunny && (
             <div
               style={{
                 width: '100%',
-                height: 62,
+                height: 68,
                 borderRadius: 14,
-                background: SKY_SOFT,
-                border: `2px solid ${CHARCOAL}`,
+                background: '#EFF6FF',
+                border: `2px solid ${CPJ.charcoal}`,
                 ...centerCol,
               }}
             >
-              <JuniorIcon name="bunny" size={42} />
+              <BunnyMiniSvg size={46} />
             </div>
           )}
-          <button
-            type="button"
-            onClick={onPlusClick}
-            className={onPlusClick ? 'cpj11-card-btn' : undefined}
-            style={{
-              width: 66,
-              height: 66,
-              borderRadius: 99,
-              background: SKY_SOFT,
-              border: `2.5px dashed ${CHARCOAL}`,
-              ...centerCol,
-              cursor: onPlusClick ? 'pointer' : 'default',
-            }}
-          >
-            <JuniorIcon name="plus-circle" size={40} />
-          </button>
-        </div>
-
-        {/* Center Main Stage */}
-        <div
-          onClick={onStageClick}
-          style={{
-            flex: 1,
-            borderRadius: 20,
-            background: WHITE,
-            border: `3.5px solid ${spotlight === 'stage' ? SUNNY : CHARCOAL}`,
-            position: 'relative',
-            overflow: 'hidden',
-            cursor: onStageClick ? 'pointer' : 'default',
-            ...ring(spotlight === 'stage'),
-          }}
-        >
-          {hasPlayground ? (
-            <PlaygroundBackdropSvg width="100%" height="100%" />
+          {onPlusClick ? (
+            <button
+              type="button"
+              onClick={onPlusClick}
+              className="cpj-card-btn"
+              style={{
+                width: 68,
+                height: 68,
+                borderRadius: 99,
+                background: '#EFF6FF',
+                border: `2.5px dashed ${CPJ.charcoal}`,
+                ...centerCol,
+              }}
+            >
+              <IconPlusCircle size={40} />
+            </button>
           ) : (
             <div
               style={{
-                position: 'absolute',
-                inset: 0,
-                backgroundImage:
-                  'radial-gradient(#CBD5E1 1.5px, transparent 1.5px)',
-                backgroundSize: '24px 24px',
-                opacity: 0.55,
+                width: 68,
+                height: 68,
+                borderRadius: 99,
+                background: '#EFF6FF',
+                border: `2.5px dashed ${CPJ.charcoal}`,
+                ...centerCol,
               }}
-            />
-          )}
-
-          {/* Stage Corner Label */}
-          <div
-            style={{
-              position: 'absolute',
-              top: 10,
-              left: 12,
-              padding: '4px 12px',
-              borderRadius: 99,
-              background: 'rgba(255,255,255,0.9)',
-              border: `2px solid ${CHARCOAL}`,
-              fontFamily: 'var(--osd-font-display)',
-              fontSize: 15,
-              fontWeight: 700,
-              zIndex: 2,
-            }}
-          >
-            Panggung (Stage)
-          </div>
-
-          {/* Kucing Tic on Stage */}
-          <div
-            style={{
-              position: 'absolute',
-              left: catCenter ? '50%' : '26%',
-              top: catCenter ? '62%' : '56%',
-              transform: 'translate(-50%, -50%)',
-              transition: 'left 360ms cubic-bezier(0.22, 1, 0.36, 1), top 360ms cubic-bezier(0.22, 1, 0.36, 1)',
-              zIndex: 2,
-            }}
-          >
-            <TicCatSvg size={130} waving={catWaving} />
-          </div>
-
-          {showExtraCat && (
-            <div style={{ position: 'absolute', right: '18%', bottom: '18%', zIndex: 2 }}>
-              <JuniorIcon name="bunny" size={74} />
+            >
+              <IconPlusCircle size={40} />
             </div>
           )}
         </div>
+
+        {/* Center Main Stage */}
+        {onStageClick ? (
+          <button
+            type="button"
+            onClick={onStageClick}
+            className="cpj-card-btn"
+            style={{
+              flex: 1,
+              borderRadius: 20,
+              background: CPJ.white,
+              border: `3px solid ${spotlight === 'stage' ? CPJ.sunny : CPJ.charcoal}`,
+              position: 'relative',
+              overflow: 'hidden',
+              padding: 0,
+              textAlign: 'left',
+              ...ring(spotlight === 'stage'),
+            }}
+          >
+            {hasPlayground ? (
+              <PlaygroundBackdropSvg width="100%" height="100%" />
+            ) : (
+              <div
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  backgroundImage: 'radial-gradient(#CBD5E1 1.5px, transparent 1.5px)',
+                  backgroundSize: '24px 24px',
+                  opacity: 0.6,
+                }}
+              />
+            )}
+            <div
+              style={{
+                position: 'absolute',
+                top: 12,
+                left: 14,
+                padding: '5px 14px',
+                borderRadius: 99,
+                background: 'rgba(255,255,255,0.92)',
+                border: `2px solid ${CPJ.charcoal}`,
+                fontFamily: 'var(--osd-font-display)',
+                fontSize: 16,
+                fontWeight: 700,
+                color: CPJ.charcoal,
+                zIndex: 2,
+              }}
+            >
+              Panggung (Stage)
+            </div>
+            <div
+              style={{
+                position: 'absolute',
+                left: catCenter ? '50%' : '30%',
+                top: catCenter ? '62%' : '58%',
+                transform: 'translate(-50%, -50%)',
+                transition: 'left 360ms cubic-bezier(0.22, 1, 0.36, 1), top 360ms cubic-bezier(0.22, 1, 0.36, 1)',
+                zIndex: 2,
+              }}
+            >
+              <TicCatSvg size={138} waving={catWaving} />
+            </div>
+            {showExtraBunny && (
+              <div style={{ position: 'absolute', right: '18%', bottom: '18%', zIndex: 2 }}>
+                <BunnyMiniSvg size={76} />
+              </div>
+            )}
+          </button>
+        ) : (
+          <div
+            style={{
+              flex: 1,
+              borderRadius: 20,
+              background: CPJ.white,
+              border: `3px solid ${spotlight === 'stage' ? CPJ.sunny : CPJ.charcoal}`,
+              position: 'relative',
+              overflow: 'hidden',
+              ...ring(spotlight === 'stage'),
+            }}
+          >
+            {hasPlayground ? (
+              <PlaygroundBackdropSvg width="100%" height="100%" />
+            ) : (
+              <div
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  backgroundImage: 'radial-gradient(#CBD5E1 1.5px, transparent 1.5px)',
+                  backgroundSize: '24px 24px',
+                  opacity: 0.6,
+                }}
+              />
+            )}
+            <div
+              style={{
+                position: 'absolute',
+                top: 12,
+                left: 14,
+                padding: '5px 14px',
+                borderRadius: 99,
+                background: 'rgba(255,255,255,0.92)',
+                border: `2px solid ${CPJ.charcoal}`,
+                fontFamily: 'var(--osd-font-display)',
+                fontSize: 16,
+                fontWeight: 700,
+                color: CPJ.charcoal,
+                zIndex: 2,
+              }}
+            >
+              Panggung (Stage)
+            </div>
+            <div
+              style={{
+                position: 'absolute',
+                left: catCenter ? '50%' : '30%',
+                top: catCenter ? '62%' : '58%',
+                transform: 'translate(-50%, -50%)',
+                transition: 'left 360ms cubic-bezier(0.22, 1, 0.36, 1), top 360ms cubic-bezier(0.22, 1, 0.36, 1)',
+                zIndex: 2,
+              }}
+            >
+              <TicCatSvg size={138} waving={catWaving} />
+            </div>
+            {showExtraBunny && (
+              <div style={{ position: 'absolute', right: '18%', bottom: '18%', zIndex: 2 }}>
+                <BunnyMiniSvg size={76} />
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Bottom: Palet Blok + Area Kode */}
-      <div
-        onClick={onPaletteClick}
-        style={{
-          height: 170,
-          borderRadius: 18,
-          background: WHITE,
-          border: `3px solid ${spotlight === 'palette' ? LAVENDER : CHARCOAL}`,
-          padding: '10px 14px',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 10,
-          cursor: onPaletteClick ? 'pointer' : 'default',
-          ...ring(spotlight === 'palette'),
-        }}
-      >
-        {/* Palette Category Tabs + Blocks */}
-        <div style={{ ...row, gap: 12, justifyContent: 'space-between' }}>
-          <div style={{ ...row, gap: 7 }}>
-            {categoryDots.map((c, idx) => (
-              <span
-                key={idx}
-                style={{
-                  width: 24,
-                  height: 24,
-                  borderRadius: 99,
-                  background: c,
-                  border: `2px solid ${CHARCOAL}`,
-                }}
-              />
-            ))}
-          </div>
-          <div style={{ ...row, gap: 10 }}>
-            <ScratchBlockSvg color={SUNNY} icon="flag" width={78} height={44} />
-            <ScratchBlockSvg color={SKY} icon="arrow-right" width={78} height={44} />
-            <ScratchBlockSvg color={SKY} icon="arrow-up" width={78} height={44} />
-            <ScratchBlockSvg color={LAVENDER} icon="happy" width={78} height={44} />
-            <ScratchBlockSvg color={CORAL} icon="stop" width={78} height={44} />
-          </div>
-        </div>
-
-        {/* White Area Kode */}
-        <div
+      {onPaletteClick ? (
+        <button
+          type="button"
+          onClick={onPaletteClick}
+          className="cpj-card-btn"
           style={{
-            flex: 1,
-            borderRadius: 14,
-            background: '#F8FAFC',
-            border: `2px dashed #94A3B8`,
-            padding: '0 14px',
-            ...row,
-            justifyContent: 'space-between',
+            height: 174,
+            borderRadius: 18,
+            background: CPJ.white,
+            border: `3px solid ${spotlight === 'palette' ? CPJ.lavender : CPJ.charcoal}`,
+            padding: '10px 14px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 10,
+            textAlign: 'left',
+            ...ring(spotlight === 'palette'),
           }}
         >
-          <div style={{ ...row, gap: 8 }}>
-            <ScratchBlockSvg color={SUNNY} icon="flag" width={82} height={46} />
-            <ScratchBlockSvg color={SKY} icon="arrow-right" label="2" width={92} height={46} />
-            {snappedCount >= 3 && (
-              <ScratchBlockSvg color={SKY} icon="arrow-up" label="1" width={92} height={46} />
-            )}
+          <div style={{ width: '100%', ...row, gap: 12, justifyContent: 'space-between' }}>
+            <div style={{ ...row, gap: 7 }}>
+              {categoryDots.map((c, idx) => (
+                <span
+                  key={idx}
+                  style={{
+                    width: 24,
+                    height: 24,
+                    borderRadius: 99,
+                    background: c,
+                    border: `2px solid ${CPJ.charcoal}`,
+                  }}
+                />
+              ))}
+            </div>
+            <div style={{ ...row, gap: 10 }}>
+              <ScratchBlockPill color={CPJ.sunny} kind="flag" width={78} height={44} />
+              <ScratchBlockPill color={CPJ.sky} kind="right" width={78} height={44} />
+              <ScratchBlockPill color={CPJ.sky} kind="up" width={78} height={44} />
+              <ScratchBlockPill color={CPJ.lavender} kind="happy" width={78} height={44} />
+              <ScratchBlockPill color={CPJ.coral} kind="stop" width={78} height={44} />
+            </div>
           </div>
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 16, fontWeight: 700, color: MUTED }}>
-            Area Kode
-          </span>
+          <div
+            style={{
+              width: '100%',
+              flex: 1,
+              borderRadius: 14,
+              background: '#F8FAFC',
+              border: '2px dashed #94A3B8',
+              padding: '0 14px',
+              ...row,
+              justifyContent: 'space-between',
+              boxSizing: 'border-box',
+            }}
+          >
+            <div style={{ ...row, gap: 8 }}>
+              <ScratchBlockPill color={CPJ.sunny} kind="flag" width={82} height={46} />
+              <ScratchBlockPill color={CPJ.sky} kind="right" label="2" width={92} height={46} />
+              {snappedCount >= 3 && <ScratchBlockPill color={CPJ.sky} kind="up" label="1" width={92} height={46} />}
+            </div>
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 17, fontWeight: 700, color: CPJ.muted }}>
+              Area Kode
+            </span>
+          </div>
+        </button>
+      ) : (
+        <div
+          style={{
+            height: 174,
+            borderRadius: 18,
+            background: CPJ.white,
+            border: `3px solid ${spotlight === 'palette' ? CPJ.lavender : CPJ.charcoal}`,
+            padding: '10px 14px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 10,
+            ...ring(spotlight === 'palette'),
+          }}
+        >
+          <div style={{ ...row, gap: 12, justifyContent: 'space-between' }}>
+            <div style={{ ...row, gap: 7 }}>
+              {categoryDots.map((c, idx) => (
+                <span
+                  key={idx}
+                  style={{
+                    width: 24,
+                    height: 24,
+                    borderRadius: 99,
+                    background: c,
+                    border: `2px solid ${CPJ.charcoal}`,
+                  }}
+                />
+              ))}
+            </div>
+            <div style={{ ...row, gap: 10 }}>
+              <ScratchBlockPill color={CPJ.sunny} kind="flag" width={78} height={44} />
+              <ScratchBlockPill color={CPJ.sky} kind="right" width={78} height={44} />
+              <ScratchBlockPill color={CPJ.sky} kind="up" width={78} height={44} />
+              <ScratchBlockPill color={CPJ.lavender} kind="happy" width={78} height={44} />
+              <ScratchBlockPill color={CPJ.coral} kind="stop" width={78} height={44} />
+            </div>
+          </div>
+          <div
+            style={{
+              flex: 1,
+              borderRadius: 14,
+              background: '#F8FAFC',
+              border: '2px dashed #94A3B8',
+              padding: '0 14px',
+              ...row,
+              justifyContent: 'space-between',
+            }}
+          >
+            <div style={{ ...row, gap: 8 }}>
+              <ScratchBlockPill color={CPJ.sunny} kind="flag" width={82} height={46} />
+              <ScratchBlockPill color={CPJ.sky} kind="right" label="2" width={92} height={46} />
+              {snappedCount >= 3 && <ScratchBlockPill color={CPJ.sky} kind="up" label="1" width={92} height={46} />}
+            </div>
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 17, fontWeight: 700, color: CPJ.muted }}>
+              Area Kode
+            </span>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 };
 
 // ============================================================================
-// SLIDE 01 — Sampul Pertemuan (Cozy House Frame + Laptop ScratchJr + Biko)
+// SLIDE 01 — Sampul Pertemuan
 // ============================================================================
-const Slide01Cover: Page = () => {
-  const live = useIsActivePage();
-
-  return (
-    <JuniorFrame badge="CODEPOLITAN JUNIOR • PERTEMUAN 11" accentDot={SKY}>
-      {/* Left Hero Column */}
-      <div style={{ ...abs(X0, 210, 880, 700), display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-        <div
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 10,
-            alignSelf: 'flex-start',
-            padding: '10px 22px',
-            borderRadius: 999,
-            background: SKY_SOFT,
-            border: `2.5px solid ${CHARCOAL}`,
-            fontSize: 22,
-            fontWeight: 800,
-            color: '#1E40AF',
-            marginBottom: 24,
-          }}
-        >
-          <JuniorIcon name="house" size={22} />
-          <span>LEVEL 1: CODE EXPLORER (USIA 5–7 TAHUN)</span>
-        </div>
-
-        <h1
-          style={{
-            margin: 0,
-            fontFamily: 'var(--osd-font-display)',
-            fontSize: 78,
-            fontWeight: 700,
-            lineHeight: 1.08,
-            letterSpacing: '-0.02em',
-            color: CHARCOAL,
-          }}
-        >
-          Selamat Datang di
-          <br />
-          <Highlight>Rumah ScratchJr!</Highlight>
-        </h1>
-
-        <p
-          style={{
-            margin: '28px 0 36px',
-            fontSize: 32,
-            fontWeight: 700,
-            lineHeight: 1.38,
-            color: MUTED,
-            maxWidth: 790,
-          }}
-        >
-          Tur Panggung Kucing Tic &amp; Taman Bermain
-        </p>
-
-        {/* Quick Pill Highlights */}
-        <div style={{ ...row, gap: 18 }}>
-          <div
-            style={{
-              ...row,
-              gap: 12,
-              padding: '15px 26px',
-              borderRadius: 20,
-              background: TEAL,
-              color: WHITE,
-              border: `3px solid ${CHARCOAL}`,
-              boxShadow: `0 6px 0 ${CHARCOAL}`,
-              fontFamily: 'var(--osd-font-display)',
-              fontSize: 26,
-              fontWeight: 700,
-            }}
-          >
-            <JuniorIcon name="cat" size={28} />
-            <span>Kucing Tic!</span>
+const Slide01Cover: Page = () => (
+  <CoverSlide
+    title={
+      <>
+        Selamat Datang di
+        <br />
+        <Highlight color={CPJ.sunnyBright}>Rumah ScratchJr!</Highlight>
+      </>
+    }
+    subtitle="Tur Panggung Kucing Tic & Taman Bermain"
+    previews={[
+      {
+        label: 'Kucing Tic',
+        borderColor: CPJ.orange,
+        visual: <TicCatSvg size={94} waving />,
+      },
+      {
+        label: 'Taman',
+        borderColor: CPJ.teal,
+        visual: (
+          <div style={{ width: '100%', height: '100%', borderRadius: 12, overflow: 'hidden' }}>
+            <PlaygroundBackdropSvg width={146} height={100} />
           </div>
-          <div
-            style={{
-              ...row,
-              gap: 12,
-              padding: '15px 26px',
-              borderRadius: 20,
-              background: WHITE,
-              color: CHARCOAL,
-              border: `3px solid ${CHARCOAL}`,
-              boxShadow: `0 6px 0 ${CHARCOAL}`,
-              fontFamily: 'var(--osd-font-display)',
-              fontSize: 26,
-              fontWeight: 700,
-            }}
-          >
-            <JuniorIcon name="tree" size={28} />
-            <span>Taman Bermain</span>
+        ),
+      },
+      {
+        label: 'Blok Kode',
+        borderColor: CPJ.sky,
+        visual: (
+          <div style={{ ...row, gap: 6 }}>
+            <ScratchBlockPill color={CPJ.sunny} kind="flag" width={58} height={44} />
+            <ScratchBlockPill color={CPJ.sky} kind="right" width={58} height={44} />
           </div>
+        ),
+      },
+    ]}
+    heroVisual={
+      <div
+        style={{
+          width: 520,
+          height: 520,
+          borderRadius: 32,
+          border: `3.5px solid ${CPJ.charcoal}`,
+          overflow: 'hidden',
+          position: 'relative',
+          background: '#BAE6FD',
+        }}
+      >
+        <PlaygroundBackdropSvg width="100%" height="100%" />
+        <div style={{ position: 'absolute', left: '50%', top: '62%', transform: 'translate(-50%, -50%)' }}>
+          <TicCatSvg size={260} waving />
         </div>
       </div>
-
-      {/* Right Showcase: Cozy House Arch Frame (distinct from round covers) + Laptop ScratchJr + Biko */}
-      <div style={{ ...abs(980, 140, 845, 820), ...centerCol }}>
-        {/* Pitched Roof House Backdrop (SVG Frame) */}
-        <svg
-          width={760}
-          height={760}
-          viewBox="0 0 760 760"
-          fill="none"
-          style={{ position: 'absolute', inset: 0, margin: 'auto', pointerEvents: 'none' }}
-        >
-          {/* House Shadow */}
-          <path
-            d="M84 275 L394 44 L704 275 V696 C704 720, 684 740, 660 740 H128 C104 740, 84 720, 84 696 Z"
-            fill={SKY}
-            transform="translate(14 14)"
-          />
-          {/* Main House Wall */}
-          <path
-            d="M84 275 L394 44 L704 275 V696 C704 720, 684 740, 660 740 H128 C104 740, 84 720, 84 696 Z"
-            fill="#EFF6FF"
-            stroke={CHARCOAL}
-            strokeWidth={5}
-            strokeLinejoin="round"
-          />
-          {/* Colorful Roof Trim */}
-          <path
-            d="M52 288 L394 34 L736 288"
-            stroke={CORAL}
-            strokeWidth={28}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M52 288 L394 34 L736 288"
-            stroke={CHARCOAL}
-            strokeWidth={5}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-
-        {/* Mini ScratchJr Laptop Window Inside the House */}
-        <div
-          style={{
-            position: 'absolute',
-            left: 112,
-            top: 230,
-            width: 450,
-            height: 300,
-            borderRadius: 24,
-            background: WHITE,
-            border: `3.5px solid ${CHARCOAL}`,
-            boxShadow: `0 8px 0 ${CHARCOAL}`,
-            padding: 12,
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 8,
-            zIndex: 2,
-          }}
-        >
-          <div style={{ ...row, justifyContent: 'space-between', padding: '0 6px' }}>
-            <span style={{ ...row, gap: 6, fontFamily: 'var(--osd-font-display)', fontSize: 18, fontWeight: 700 }}>
-              <JuniorIcon name="house" size={20} />
-              <span>ScratchJr — Taman Bermain</span>
-            </span>
-            <JuniorIcon name="landscape" size={22} />
-          </div>
-          <div
-            style={{
-              flex: 1,
-              borderRadius: 16,
-              border: `2.5px solid ${CHARCOAL}`,
-              position: 'relative',
-              overflow: 'hidden',
-            }}
-          >
-            <PlaygroundBackdropSvg width="100%" height="100%" />
-            <div style={{ position: 'absolute', left: '48%', top: '62%', transform: 'translate(-50%, -50%)' }}>
-              <TicCatSvg size={120} waving />
-            </div>
-          </div>
-        </div>
-
-        {/* Laptop Keyboard Base */}
-        <div
-          style={{
-            position: 'absolute',
-            left: 88,
-            top: 530,
-            width: 498,
-            height: 24,
-            borderRadius: '0 0 18px 18px',
-            background: '#CBD5E1',
-            border: `3.5px solid ${CHARCOAL}`,
-            zIndex: 2,
-          }}
-        />
-
-        {/* Cheerful Biko Pointing at the ScratchJr Screen */}
-        <BikoMascot
-          pose="point-left"
-          width={315}
-          badgeIcon={<JuniorIcon name="cat" size={24} />}
-          speechBubble="Yuk Masuk!"
-          style={{ position: 'absolute', right: 32, bottom: 56, zIndex: 4 }}
-        />
-
-        {/* Floating ScratchJr Block Pill */}
-        <div
-          style={{
-            position: 'absolute',
-            left: 112,
-            bottom: 84,
-            padding: '10px 18px',
-            borderRadius: 20,
-            background: SUNNY_SOFT,
-            border: `3px solid ${CHARCOAL}`,
-            boxShadow: `0 5px 0 ${CHARCOAL}`,
-            ...row,
-            gap: 10,
-            zIndex: 5,
-            animation: live ? 'cpj11-float 2.8s ease-in-out infinite' : undefined,
-          }}
-        >
-          <JuniorIcon name="palette" size={26} />
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 21, fontWeight: 700 }}>
-            4 Bagian Seru!
-          </span>
-        </div>
-      </div>
-    </JuniorFrame>
-  );
-};
+    }
+    mascot="wave"
+  />
+);
 
 // ============================================================================
-// SLIDE 02 — Misi Hari Ini (2 Kartu Misi Besar dalam Bingkai macOS Window)
+// SLIDE 02 — Misi Hari Ini
 // ============================================================================
 const Slide02Misi: Page = () => {
   const [selected, setSelected] = useState<number>(0);
 
   return (
-    <JuniorFrame badge="MISI HARI INI" accentDot={TEAL}>
-      <SlideTitle>
-        Apa <Highlight>Misi Kita</Highlight> Hari Ini?
-      </SlideTitle>
-
-      <MacWindowCard left={X0} top={235} width={1320} height={700} headerLabel="misi-pertemuan-11.app" padding={36}>
-        <div style={{ height: '100%', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32 }}>
-          {/* Card 1: 4 Bagian Rumah ScratchJr */}
+    <StandardSlide
+      theme="skyMint"
+      title={
+        <>
+          Apa <Highlight color={CPJ.skyLight}>Misi Kita</Highlight> Hari Ini?
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32 }}>
           <button
             type="button"
-            className="cpj11-card-btn"
+            className="cpj-card-btn"
             onClick={() => setSelected(0)}
             style={{
               borderRadius: 28,
-              background: SKY_SOFT,
-              border: `3.5px solid ${CHARCOAL}`,
-              boxShadow: selected === 0 ? `0 0 0 6px ${SUNNY}, 0 8px 0 ${CHARCOAL}` : `0 8px 0 ${SKY}`,
-              padding: '32px 26px',
+              background: '#EFF6FF',
+              border: `3.5px solid ${selected === 0 ? CPJ.sky : CPJ.charcoal}`,
+              boxShadow: selected === 0 ? `0 0 0 6px ${CPJ.sunny}` : CPJ.softShadow,
+              padding: '32px 24px',
               ...centerCol,
               justifyContent: 'space-between',
               textAlign: 'center',
             }}
           >
-            <div
+            <span
               style={{
-                padding: '6px 20px',
+                padding: '6px 22px',
                 borderRadius: 99,
-                background: SKY,
-                color: WHITE,
-                border: `2.5px solid ${CHARCOAL}`,
+                background: CPJ.sky,
+                color: CPJ.white,
                 fontFamily: 'var(--osd-font-display)',
-                fontSize: 22,
+                fontSize: 24,
                 fontWeight: 700,
               }}
             >
               MISI 1
-            </div>
-
-            {/* Colorful 4-Part House Map Illustration */}
-            <svg width={270} height={240} viewBox="0 0 270 240" fill="none">
-              <path d="M26 105 L135 22 L244 105 V218 H26 Z" fill={WHITE} stroke={CHARCOAL} strokeWidth={5} strokeLinejoin="round" />
-              <path d="M16 112 L135 16 L254 112" stroke={CORAL} strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M16 112 L135 16 L254 112" stroke={CHARCOAL} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
-              {/* 4 colorful quadrants */}
-              <rect x="44" y="110" width="84" height="44" rx="10" fill={SUNNY} stroke={CHARCOAL} strokeWidth={3.5} />
-              <rect x="142" y="110" width="84" height="44" rx="10" fill={SKY} stroke={CHARCOAL} strokeWidth={3.5} />
-              <rect x="44" y="164" width="84" height="44" rx="10" fill={TEAL} stroke={CHARCOAL} strokeWidth={3.5} />
-              <rect x="142" y="164" width="84" height="44" rx="10" fill={LAVENDER} stroke={CHARCOAL} strokeWidth={3.5} />
+            </span>
+            <svg width={260} height={230} viewBox="0 0 270 240" fill="none">
+              <path d="M26 105 L135 22 L244 105 V218 H26 Z" fill={CPJ.white} stroke={CPJ.charcoal} strokeWidth={5} strokeLinejoin="round" />
+              <path d="M16 112 L135 16 L254 112" stroke={CPJ.coral} strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M16 112 L135 16 L254 112" stroke={CPJ.charcoal} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
+              <rect x="44" y="110" width="84" height="44" rx="10" fill={CPJ.sunny} stroke={CPJ.charcoal} strokeWidth={3.5} />
+              <rect x="142" y="110" width="84" height="44" rx="10" fill={CPJ.sky} stroke={CPJ.charcoal} strokeWidth={3.5} />
+              <rect x="44" y="164" width="84" height="44" rx="10" fill={CPJ.teal} stroke={CPJ.charcoal} strokeWidth={3.5} />
+              <rect x="142" y="164" width="84" height="44" rx="10" fill={CPJ.lavender} stroke={CPJ.charcoal} strokeWidth={3.5} />
             </svg>
-
-            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 34, fontWeight: 700, lineHeight: 1.28 }}>
-              Kenali <Highlight color={WHITE}>4 Bagian</Highlight> Rumah ScratchJr
+            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700, color: CPJ.charcoal }}>
+              Kenali 4 Bagian Rumah
             </div>
           </button>
 
-          {/* Card 2: Ajak Kucing Tic ke Taman Bermain */}
           <button
             type="button"
-            className="cpj11-card-btn"
+            className="cpj-card-btn"
             onClick={() => setSelected(1)}
             style={{
               borderRadius: 28,
-              background: TEAL_SOFT,
-              border: `3.5px solid ${CHARCOAL}`,
-              boxShadow: selected === 1 ? `0 0 0 6px ${SUNNY}, 0 8px 0 ${CHARCOAL}` : `0 8px 0 ${TEAL}`,
-              padding: '32px 26px',
+              background: '#ECFDF5',
+              border: `3.5px solid ${selected === 1 ? CPJ.teal : CPJ.charcoal}`,
+              boxShadow: selected === 1 ? `0 0 0 6px ${CPJ.sunny}` : CPJ.softShadow,
+              padding: '32px 24px',
               ...centerCol,
               justifyContent: 'space-between',
               textAlign: 'center',
             }}
           >
-            <div
+            <span
               style={{
-                padding: '6px 20px',
+                padding: '6px 22px',
                 borderRadius: 99,
-                background: TEAL,
-                color: WHITE,
-                border: `2.5px solid ${CHARCOAL}`,
+                background: CPJ.teal,
+                color: CPJ.white,
                 fontFamily: 'var(--osd-font-display)',
-                fontSize: 22,
+                fontSize: 24,
                 fontWeight: 700,
               }}
             >
               MISI 2
-            </div>
-
+            </span>
             <div
               style={{
-                width: 270,
+                width: 280,
                 height: 220,
                 borderRadius: 22,
-                border: `3.5px solid ${CHARCOAL}`,
+                border: `3.5px solid ${CPJ.charcoal}`,
                 position: 'relative',
                 overflow: 'hidden',
               }}
             >
               <PlaygroundBackdropSvg width="100%" height="100%" />
               <div style={{ position: 'absolute', left: '50%', top: '64%', transform: 'translate(-50%, -50%)' }}>
-                <TicCatSvg size={115} waving />
+                <TicCatSvg size={120} waving />
               </div>
             </div>
-
-            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 34, fontWeight: 700, lineHeight: 1.28 }}>
-              Ajak <Highlight color={SUNNY_SOFT}>Kucing Tic</Highlight> ke Taman Bermain!
+            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700, color: CPJ.charcoal }}>
+              Ajak Kucing ke Taman!
             </div>
           </button>
         </div>
-      </MacWindowCard>
-
-      {/* Biko Pointing toward Mission Cards */}
-      <BikoMascot
-        pose="point-left"
-        width={355}
-        badgeIcon={<JuniorIcon name="house" size={24} />}
-        speechBubble={selected === 0 ? 'Tur 4 Bagian!' : 'Ke Taman Yuk!'}
-        style={{ ...abs(1470, 390) }}
-      />
-    </JuniorFrame>
+      }
+      descTitle="Misi Hari Ini:"
+      bullets={[
+        <>
+          Kenali <InlineHighlight color={CPJ.skyLight}>4 bagian</InlineHighlight> ScratchJr
+        </>,
+        <>
+          Pasang <InlineHighlight color={CPJ.tealLight}>latar taman</InlineHighlight>
+        </>,
+      ]}
+      mascot="point-left"
+      mascotAlt="Biko menunjuk misi hari ini"
+    />
   );
 };
 
@@ -1340,93 +951,54 @@ const Slide03Panggung: Page = () => {
   const [catWaving, setCatWaving] = useState(true);
 
   return (
-    <JuniorFrame badge="TUR SCRATCHJR #1" accentDot={SUNNY}>
-      <SlideTitle>
-        Ini Namanya <Highlight>Panggung</Highlight> (Stage)
-      </SlideTitle>
-
-      {/* Left: ScratchJr Workspace with Yellow Highlight around Stage */}
-      <div style={{ ...abs(X0, 235) }}>
-        <ScratchJrWorkspace
-          spotlight="stage"
-          catWaving={catWaving}
-          onStageClick={() => setCatWaving((v) => !v)}
-          width={930}
-          height={600}
-        />
-        <div
-          style={{
-            marginTop: 18,
-            padding: '12px 24px',
-            borderRadius: 18,
-            background: SUNNY_SOFT,
-            border: `2.5px solid ${CHARCOAL}`,
-            ...row,
-            justifyContent: 'center',
-            gap: 10,
-            fontFamily: 'var(--osd-font-display)',
-            fontSize: 22,
-            fontWeight: 700,
-          }}
-        >
-          <JuniorIcon name="tap" size={24} />
-          <span>Klik Panggung untuk melihat Kucing Tic menyapa!</span>
-        </div>
-      </div>
-
-      {/* Right: Short Explanation Card + Biko Pointing */}
-      <MacWindowCard left={1080} top={235} width={740} height={365} headerLabel="bagian-1-panggung.app" padding={32}>
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-around', gap: 18 }}>
-          <div
+    <StandardSlide
+      theme="sunnySky"
+      title={
+        <>
+          Ini Namanya <Highlight color={CPJ.sunnyBright}>Panggung</Highlight>
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'center', gap: 18 }}>
+          <ScratchJrWorkspace
+            spotlight="stage"
+            catWaving={catWaving}
+            onStageClick={() => setCatWaving((v) => !v)}
+            width={1010}
+            height={630}
+          />
+          <button
+            type="button"
+            className="cpj-card-btn"
+            onClick={() => setCatWaving((v) => !v)}
             style={{
-              padding: '22px 26px',
-              borderRadius: 22,
-              background: SUNNY_SOFT,
-              border: `3px solid ${CHARCOAL}`,
-              ...row,
-              gap: 18,
+              padding: '14px 30px',
+              borderRadius: 18,
+              background: CPJ.sunnyBright,
+              color: CPJ.charcoal,
+              border: `2.5px solid ${CPJ.charcoal}`,
+              boxShadow: `0 4px 0 ${CPJ.charcoal}`,
               fontFamily: 'var(--osd-font-display)',
-              fontSize: 31,
+              fontSize: 24,
               fontWeight: 700,
-              lineHeight: 1.3,
             }}
           >
-            <JuniorIcon name="stage" size={44} />
-            <span>
-              Layar utama tempat <strong>Karakter Tampil</strong>
-            </span>
-          </div>
-
-          <div
-            style={{
-              padding: '22px 26px',
-              borderRadius: 22,
-              background: SKY_SOFT,
-              border: `3px solid ${CHARCOAL}`,
-              ...row,
-              gap: 18,
-              fontFamily: 'var(--osd-font-display)',
-              fontSize: 31,
-              fontWeight: 700,
-              lineHeight: 1.3,
-            }}
-          >
-            <JuniorIcon name="star-glow" size={44} />
-            <span>
-              Seperti <strong>Panggung Pertunjukan</strong> seru!
-            </span>
-          </div>
+            {catWaving ? 'Kucing Tic Menyapa! Klik Lagi' : 'Klik Panggung untuk Menyapa!'}
+          </button>
         </div>
-      </MacWindowCard>
-
-      <BikoMascot
-        pose="point-left"
-        width={300}
-        badgeIcon={<JuniorIcon name="stage" size={24} />}
-        speechBubble="Lihat Kotak Kuning!"
-        style={{ ...abs(1330, 620) }}
-      />
-    </JuniorFrame>
+      }
+      descTitle="Panggung (Stage)"
+      bullets={[
+        <>
+          Kotak besar di <InlineHighlight>tengah</InlineHighlight>
+        </>,
+        <>
+          Tempat <InlineHighlight color={CPJ.skyLight}>karakter</InlineHighlight> tampil
+        </>,
+      ]}
+      mascot="point-left"
+      mascotAlt="Biko menunjuk panggung ScratchJr"
+    />
   );
 };
 
@@ -1437,185 +1009,132 @@ const Slide04Karakter: Page = () => {
   const [addedFriend, setAddedFriend] = useState(false);
 
   return (
-    <JuniorFrame badge="TUR SCRATCHJR #2" accentDot={ORANGE}>
-      <SlideTitle>
-        Kenalan Sama <Highlight>Kucing Tic!</Highlight>
-      </SlideTitle>
-
-      {/* Left: Explanation Card + Interactive Plus Demo */}
-      <MacWindowCard left={X0} top={245} width={780} height={675} headerLabel="bagian-2-karakter.app" padding={34}>
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
-            <div
-              style={{
-                padding: '24px 26px',
-                borderRadius: 22,
-                background: SUNNY_SOFT,
-                border: `3px solid ${CHARCOAL}`,
-                ...row,
-                gap: 18,
-                fontFamily: 'var(--osd-font-display)',
-                fontSize: 32,
-                fontWeight: 700,
-              }}
-            >
-              <JuniorIcon name="cat" size={44} />
-              <span>
-                <strong>Teman Bermain</strong> baru kita di ScratchJr
-              </span>
-            </div>
-
-            <div
-              style={{
-                padding: '24px 26px',
-                borderRadius: 22,
-                background: SKY_SOFT,
-                border: `3px solid ${CHARCOAL}`,
-                ...row,
-                gap: 18,
-                fontFamily: 'var(--osd-font-display)',
-                fontSize: 32,
-                fontWeight: 700,
-              }}
-            >
-              <JuniorIcon name="plus-circle" size={44} />
-              <span>
-                Klik tanda <strong>Plus</strong> untuk tambah teman!
-              </span>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            className="cpj11-card-btn"
-            onClick={() => setAddedFriend((v) => !v)}
-            style={{
-              padding: '20px 28px',
-              borderRadius: 22,
-              background: addedFriend ? TEAL : SKY,
-              color: WHITE,
-              border: `3.5px solid ${CHARCOAL}`,
-              boxShadow: `0 7px 0 ${CHARCOAL}`,
-              fontFamily: 'var(--osd-font-display)',
-              fontSize: 28,
-              fontWeight: 700,
-              ...row,
-              justifyContent: 'center',
-              gap: 12,
-            }}
-          >
-            <JuniorIcon name={addedFriend ? 'check' : 'plus-circle'} size={32} />
-            <span>{addedFriend ? 'Teman Baru Ditambahkan!' : 'Coba Klik Tombol Plus (+)'}</span>
-          </button>
-        </div>
-      </MacWindowCard>
-
-      {/* Right: Character Panel Highlight + Big Kucing Tic & Biko Waving */}
-      <div style={{ ...abs(930, 245, 890, 675), ...row, justifyContent: 'space-between', alignItems: 'flex-end' }}>
-        {/* Zoomed Character List Sidebar */}
-        <div
-          style={{
-            width: 250,
-            height: 620,
-            borderRadius: 28,
-            background: WHITE,
-            border: `4px solid ${CHARCOAL}`,
-            boxShadow: `0 8px 0 ${SKY}`,
-            padding: 22,
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-          }}
-        >
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 23, fontWeight: 700, color: MUTED }}>
-            Daftar Karakter
-          </span>
+    <StandardSlide
+      theme="mintSky"
+      title={
+        <>
+          Kenalan Sama <Highlight color={CPJ.tealLight}>Kucing Tic!</Highlight>
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 28 }}>
+          {/* Left Character Panel */}
           <div
             style={{
-              width: 170,
-              height: 150,
-              borderRadius: 22,
-              background: SUNNY_SOFT,
-              border: `3px solid ${CHARCOAL}`,
-              ...centerCol,
+              width: 300,
+              height: '100%',
+              borderRadius: 26,
+              background: '#F8FAFC',
+              border: `3px solid ${CPJ.charcoal}`,
+              padding: 22,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'space-between',
             }}
           >
-            <TicCatSvg size={115} waving />
-            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 20, fontWeight: 700 }}>Kucing Tic</span>
-          </div>
-
-          {addedFriend && (
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 25, fontWeight: 700, color: CPJ.muted }}>
+              Daftar Karakter
+            </span>
             <div
               style={{
-                width: 170,
-                height: 110,
-                borderRadius: 20,
-                background: TEAL_SOFT,
-                border: `3px solid ${CHARCOAL}`,
+                width: 190,
+                height: 165,
+                borderRadius: 22,
+                background: '#FEF9C3',
+                border: `3px solid ${CPJ.charcoal}`,
                 ...centerCol,
               }}
             >
-              <JuniorIcon name="bunny" size={62} />
+              <TicCatSvg size={118} waving />
+              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>Kucing Tic</span>
             </div>
-          )}
 
-          <button
-            type="button"
-            onClick={() => setAddedFriend((v) => !v)}
-            className="cpj11-card-btn"
-            style={{
-              width: 130,
-              height: 130,
-              borderRadius: 99,
-              background: SKY_SOFT,
-              border: `4px solid ${CHARCOAL}`,
-              boxShadow: `0 6px 0 ${CHARCOAL}`,
-              ...centerCol,
-            }}
-          >
-            <JuniorIcon name="plus-circle" size={76} />
-          </button>
-        </div>
+            {addedFriend && (
+              <div
+                style={{
+                  width: 190,
+                  height: 120,
+                  borderRadius: 20,
+                  background: '#ECFDF5',
+                  border: `3px solid ${CPJ.teal}`,
+                  ...centerCol,
+                }}
+              >
+                <BunnyMiniSvg size={72} />
+                <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 19, fontWeight: 700 }}>Kelinci Baru</span>
+              </div>
+            )}
 
-        {/* Big Kucing Tic & Biko Waving Side by Side */}
-        <div
-          style={{
-            width: 600,
-            height: 620,
-            borderRadius: 32,
-            background: SUNNY_SOFT,
-            border: `4px solid ${CHARCOAL}`,
-            boxShadow: `0 8px 0 ${CHARCOAL}`,
-            position: 'relative',
-            ...centerCol,
-            justifyContent: 'flex-end',
-            paddingBottom: 28,
-          }}
-        >
+            <button
+              type="button"
+              onClick={() => setAddedFriend((v) => !v)}
+              className="cpj-card-btn"
+              style={{
+                padding: '14px 24px',
+                borderRadius: 20,
+                background: addedFriend ? CPJ.teal : CPJ.sky,
+                color: CPJ.white,
+                border: `3px solid ${CPJ.charcoal}`,
+                boxShadow: `0 4px 0 ${CPJ.charcoal}`,
+                fontFamily: 'var(--osd-font-display)',
+                fontSize: 22,
+                fontWeight: 700,
+                ...row,
+                gap: 10,
+              }}
+            >
+              <IconPlusCircle size={32} />
+              <span>{addedFriend ? 'Hapus Teman' : 'Tambah Teman'}</span>
+            </button>
+          </div>
+
+          {/* Right Big Kucing Tic Showcase */}
           <div
             style={{
-              position: 'absolute',
-              top: 24,
-              padding: '10px 24px',
-              borderRadius: 99,
-              background: WHITE,
-              border: `3px solid ${CHARCOAL}`,
-              fontFamily: 'var(--osd-font-display)',
-              fontSize: 26,
-              fontWeight: 700,
+              flex: 1,
+              height: '100%',
+              borderRadius: 28,
+              background: '#FEF9C3',
+              border: `3px solid ${CPJ.charcoal}`,
+              ...centerCol,
+              gap: 20,
+              padding: 24,
             }}
           >
-            Halo! Aku Kucing Tic!
-          </div>
-
-          <div style={{ ...row, alignItems: 'flex-end', gap: 10 }}>
-            <TicCatSvg size={265} waving />
-            <BikoMascot pose="wave" width={250} />
+            <div
+              style={{
+                padding: '10px 28px',
+                borderRadius: 99,
+                background: CPJ.white,
+                border: `2.5px solid ${CPJ.charcoal}`,
+                fontFamily: 'var(--osd-font-display)',
+                fontSize: 28,
+                fontWeight: 700,
+              }}
+            >
+              Halo! Aku Kucing Tic!
+            </div>
+            <div style={{ ...row, gap: 16, alignItems: 'flex-end' }}>
+              <TicCatSvg size={310} waving />
+              {addedFriend && <BunnyMiniSvg size={160} />}
+            </div>
           </div>
         </div>
-      </div>
-    </JuniorFrame>
+      }
+      descTitle="Karakter Utama"
+      bullets={[
+        <>
+          Namanya <InlineHighlight color={CPJ.orangeLight}>Kucing Tic</InlineHighlight>
+        </>,
+        <>
+          Klik tanda <InlineHighlight color={CPJ.skyLight}>Plus (+)</InlineHighlight>
+        </>,
+        <>Tambah teman baru</>,
+      ]}
+      mascot="wave"
+      mascotAlt="Biko menyapa bersama Kucing Tic"
+    />
   );
 };
 
@@ -1626,129 +1145,72 @@ const Slide05LatarTaman: Page = () => {
   const [hasPlayground, setHasPlayground] = useState(true);
 
   return (
-    <JuniorFrame badge="TUR SCRATCHJR #3" accentDot={TEAL}>
-      <SlideTitle>
-        Ganti <Highlight>Latar Taman</Highlight> Bermain!
-      </SlideTitle>
-
-      {/* Left: ScratchJr Screen with Highlighted Landscape Button */}
-      <div style={{ ...abs(X0, 235) }}>
-        <ScratchJrWorkspace
-          spotlight="landscape-btn"
-          hasPlayground={hasPlayground}
-          onLandscapeClick={() => setHasPlayground((v) => !v)}
-          width={950}
-          height={600}
-        />
-
-        {/* Green Highlight Arrow pointing up-right to Landscape Button */}
-        <div
-          style={{
-            marginTop: 18,
-            padding: '12px 24px',
-            borderRadius: 18,
-            background: TEAL_SOFT,
-            border: `2.5px solid ${CHARCOAL}`,
-            ...row,
-            justifyContent: 'space-between',
-            fontFamily: 'var(--osd-font-display)',
-            fontSize: 22,
-            fontWeight: 700,
-          }}
-        >
-          <span style={{ ...row, gap: 10 }}>
-            <JuniorIcon name="landscape" size={28} />
-            <span>Status Panggung: {hasPlayground ? 'Taman Bermain Indah!' : 'Panggung Putih Polos'}</span>
-          </span>
-          <button
-            type="button"
-            className="cpj11-card-btn"
-            onClick={() => setHasPlayground((v) => !v)}
-            style={{
-              padding: '8px 20px',
-              borderRadius: 14,
-              background: TEAL,
-              color: WHITE,
-              border: `2.5px solid ${CHARCOAL}`,
-              fontFamily: 'var(--osd-font-display)',
-              fontSize: 20,
-              fontWeight: 700,
-            }}
-          >
-            {hasPlayground ? 'Lihat Polos' : 'Pasang Taman!'}
-          </button>
-        </div>
-      </div>
-
-      {/* Right: Short Explanation Card */}
-      <MacWindowCard left={1100} top={235} width={720} height={665} headerLabel="bagian-3-latar.app" padding={34}>
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
+    <StandardSlide
+      theme="lavenderPeach"
+      title={
+        <>
+          Ganti <Highlight color={CPJ.lavenderLight}>Latar Taman</Highlight> Bermain!
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'center', gap: 18 }}>
+          <ScratchJrWorkspace
+            spotlight="landscape-btn"
+            hasPlayground={hasPlayground}
+            onLandscapeClick={() => setHasPlayground((v) => !v)}
+            width={1010}
+            height={630}
+          />
+          <div style={{ width: 1010, ...row, justifyContent: 'space-between', gap: 16 }}>
             <div
               style={{
-                padding: '24px 26px',
-                borderRadius: 22,
-                background: SKY_SOFT,
-                border: `3px solid ${CHARCOAL}`,
-                ...row,
-                gap: 18,
+                padding: '12px 24px',
+                borderRadius: 16,
+                background: '#ECFDF5',
+                border: `2.5px solid ${CPJ.charcoal}`,
                 fontFamily: 'var(--osd-font-display)',
-                fontSize: 31,
+                fontSize: 23,
+                fontWeight: 700,
+                ...row,
+                gap: 10,
+              }}
+            >
+              <IconLandscape size={28} />
+              <span>{hasPlayground ? 'Latar Taman Aktif!' : 'Panggung Putih Polos'}</span>
+            </div>
+            <button
+              type="button"
+              className="cpj-card-btn"
+              onClick={() => setHasPlayground((v) => !v)}
+              style={{
+                padding: '12px 28px',
+                borderRadius: 16,
+                background: CPJ.teal,
+                color: CPJ.white,
+                border: `2.5px solid ${CPJ.charcoal}`,
+                boxShadow: `0 4px 0 ${CPJ.charcoal}`,
+                fontFamily: 'var(--osd-font-display)',
+                fontSize: 23,
                 fontWeight: 700,
               }}
             >
-              <JuniorIcon name="landscape" size={44} />
-              <span>
-                Klik tombol <strong>Gambar Gunung</strong> di atas
-              </span>
-            </div>
-
-            <div
-              style={{
-                padding: '24px 26px',
-                borderRadius: 22,
-                background: TEAL_SOFT,
-                border: `3px solid ${CHARCOAL}`,
-                ...row,
-                gap: 18,
-                fontFamily: 'var(--osd-font-display)',
-                fontSize: 31,
-                fontWeight: 700,
-              }}
-            >
-              <JuniorIcon name="tree" size={44} />
-              <span>
-                Panggung putih berubah jadi <strong>Taman Indah!</strong>
-              </span>
-            </div>
-          </div>
-
-          <div
-            style={{
-              padding: '20px 26px',
-              borderRadius: 24,
-              background: SUNNY_SOFT,
-              border: `3px solid ${CHARCOAL}`,
-              ...row,
-              justifyContent: 'center',
-              gap: 18,
-            }}
-          >
-            <div style={{ ...centerCol, gap: 6 }}>
-              <div style={{ width: 96, height: 64, borderRadius: 12, background: WHITE, border: `2.5px solid ${CHARCOAL}` }} />
-              <span style={{ fontSize: 18, fontWeight: 800 }}>Polos</span>
-            </div>
-            <JuniorIcon name="arrow-right" size={38} />
-            <div style={{ ...centerCol, gap: 6 }}>
-              <div style={{ width: 96, height: 64, borderRadius: 12, border: `2.5px solid ${CHARCOAL}`, overflow: 'hidden' }}>
-                <PlaygroundBackdropSvg width={96} height={64} />
-              </div>
-              <span style={{ fontSize: 18, fontWeight: 800 }}>Taman!</span>
-            </div>
+              {hasPlayground ? 'Lihat Polos' : 'Pasang Taman!'}
+            </button>
           </div>
         </div>
-      </MacWindowCard>
-    </JuniorFrame>
+      }
+      descTitle="Latar Pemandangan"
+      bullets={[
+        <>
+          Klik ikon <InlineHighlight color={CPJ.skyLight}>Gunung</InlineHighlight>
+        </>,
+        <>
+          Pilih <InlineHighlight color={CPJ.tealLight}>Taman Bermain</InlineHighlight>
+        </>,
+      ]}
+      mascot="point-left"
+      mascotAlt="Biko menunjuk tombol latar"
+    />
   );
 };
 
@@ -1759,108 +1221,55 @@ const Slide06PaletBlok: Page = () => {
   const [snappedCount, setSnappedCount] = useState(2);
 
   return (
-    <JuniorFrame badge="TUR SCRATCHJR #4" accentDot={LAVENDER}>
-      <SlideTitle>
-        <Highlight>Palet Blok</Highlight> &amp; <Highlight color={SKY_SOFT}>Area Kode</Highlight>
-      </SlideTitle>
-
-      {/* Left: Bottom ScratchJr Workspace Spotlight */}
-      <div style={{ ...abs(X0, 235) }}>
-        <ScratchJrWorkspace
-          spotlight="palette"
-          hasPlayground
-          snappedCount={snappedCount}
-          onPaletteClick={() => setSnappedCount((n) => (n >= 3 ? 2 : 3))}
-          width={950}
-          height={600}
-        />
-        <div
-          style={{
-            marginTop: 18,
-            padding: '12px 24px',
-            borderRadius: 18,
-            background: LAVENDER_SOFT,
-            border: `2.5px solid ${CHARCOAL}`,
-            ...row,
-            justifyContent: 'center',
-            gap: 10,
-            fontFamily: 'var(--osd-font-display)',
-            fontSize: 22,
-            fontWeight: 700,
-          }}
-        >
-          <JuniorIcon name="tap" size={24} />
-          <span>Klik bagian Palet Bawah untuk tambah blok ke Area Kode!</span>
-        </div>
-      </div>
-
-      {/* Right Card: Explanations */}
-      <MacWindowCard left={1100} top={235} width={720} height={665} headerLabel="bagian-4-blok-kode.app" padding={34}>
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
-            <div
-              style={{
-                padding: '24px 26px',
-                borderRadius: 22,
-                background: SUNNY_SOFT,
-                border: `3px solid ${CHARCOAL}`,
-                ...row,
-                gap: 18,
-                fontFamily: 'var(--osd-font-display)',
-                fontSize: 30,
-                fontWeight: 700,
-              }}
-            >
-              <JuniorIcon name="palette" size={44} />
-              <span>
-                <strong>Palet Blok:</strong> Rak balok perintah warna-warni
-              </span>
-            </div>
-
-            <div
-              style={{
-                padding: '24px 26px',
-                borderRadius: 22,
-                background: LAVENDER_SOFT,
-                border: `3px solid ${CHARCOAL}`,
-                ...row,
-                gap: 18,
-                fontFamily: 'var(--osd-font-display)',
-                fontSize: 30,
-                fontWeight: 700,
-              }}
-            >
-              <JuniorIcon name="puzzle" size={44} />
-              <span>
-                <strong>Area Kode:</strong> Tempat menyusun balok di bawah!
-              </span>
-            </div>
-          </div>
-
-          {/* Mini Block Row Preview */}
-          <div
+    <StandardSlide
+      theme="roseSunny"
+      title={
+        <>
+          <Highlight color={CPJ.pinkLight}>Palet Blok</Highlight> &amp; Area Kode
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'center', gap: 18 }}>
+          <ScratchJrWorkspace
+            spotlight="palette"
+            hasPlayground
+            snappedCount={snappedCount}
+            onPaletteClick={() => setSnappedCount((n) => (n >= 3 ? 2 : 3))}
+            width={1010}
+            height={630}
+          />
+          <button
+            type="button"
+            className="cpj-card-btn"
+            onClick={() => setSnappedCount((n) => (n >= 3 ? 2 : 3))}
             style={{
-              padding: '22px 24px',
-              borderRadius: 24,
-              background: '#F8FAFC',
-              border: `3px solid ${CHARCOAL}`,
-              ...centerCol,
-              gap: 14,
+              padding: '12px 30px',
+              borderRadius: 18,
+              background: CPJ.lavender,
+              color: CPJ.white,
+              border: `2.5px solid ${CPJ.charcoal}`,
+              boxShadow: `0 4px 0 ${CPJ.charcoal}`,
+              fontFamily: 'var(--osd-font-display)',
+              fontSize: 23,
+              fontWeight: 700,
             }}
           >
-            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, color: MUTED }}>
-              Susunan Balok Warna-warni:
-            </div>
-            <div style={{ ...row, gap: 12 }}>
-              <ScratchBlockSvg color={SUNNY} icon="flag" width={100} height={54} />
-              <ScratchBlockSvg color={SKY} icon="arrow-right" label="2" width={110} height={54} />
-              <ScratchBlockSvg color={LAVENDER} icon="happy" width={100} height={54} />
-              <ScratchBlockSvg color={CORAL} icon="stop" width={100} height={54} />
-            </div>
-          </div>
+            {snappedCount >= 3 ? 'Kurangi Blok di Area Kode' : 'Tambah Blok ke Area Kode!'}
+          </button>
         </div>
-      </MacWindowCard>
-    </JuniorFrame>
+      }
+      descTitle="Rak & Area Kode"
+      bullets={[
+        <>
+          <InlineHighlight color={CPJ.sunnyBright}>Palet Blok</InlineHighlight>: rak warna
+        </>,
+        <>
+          <InlineHighlight color={CPJ.lavenderLight}>Area Kode</InlineHighlight>: tempat susun
+        </>,
+      ]}
+      mascot="point-left"
+      mascotAlt="Biko menunjuk palet blok"
+    />
   );
 };
 
@@ -1872,196 +1281,188 @@ const Slide07AyoTebak: Page = () => {
   const [shakeKey, setShakeKey] = useState(0);
 
   return (
-    <JuniorFrame badge="AYO TEBAK!" accentDot={CORAL}>
-      <SlideTitle align="center" top={128} size={58}>
-        Tombol Mana untuk <Highlight>Ganti Latar Taman?</Highlight>
-      </SlideTitle>
+    <StandardSlide
+      theme="mintRose"
+      title={
+        <>
+          Tombol Mana untuk <Highlight color={CPJ.tealLight}>Ganti Latar?</Highlight>
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 24 }}>
+          <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32 }}>
+            <button
+              type="button"
+              className="cpj-card-btn"
+              onClick={() => setChoice('A')}
+              style={{
+                borderRadius: 30,
+                background: choice === 'A' ? '#ECFDF5' : '#F8FAFC',
+                border: `4px solid ${choice === 'A' ? CPJ.teal : CPJ.charcoal}`,
+                boxShadow: choice === 'A' ? `0 0 0 6px ${CPJ.teal}` : `0 6px 0 ${CPJ.charcoal}`,
+                padding: 28,
+                ...centerCol,
+                justifyContent: 'space-between',
+              }}
+            >
+              <span
+                style={{
+                  padding: '8px 24px',
+                  borderRadius: 99,
+                  background: '#ECFDF5',
+                  border: `2px solid ${CPJ.charcoal}`,
+                  fontFamily: 'var(--osd-font-display)',
+                  fontSize: 24,
+                  fontWeight: 700,
+                }}
+              >
+                PILIHAN A
+              </span>
+              <div
+                style={{
+                  width: 190,
+                  height: 170,
+                  borderRadius: 28,
+                  background: '#EFF6FF',
+                  border: `3.5px solid ${CPJ.charcoal}`,
+                  ...centerCol,
+                }}
+              >
+                <IconLandscape size={126} />
+              </div>
+              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 34, fontWeight: 700, color: CPJ.charcoal }}>
+                Tombol Latar
+              </span>
+            </button>
 
-      {/* Left Choice Card A: Tombol Latar (CORRECT) */}
-      <button
-        type="button"
-        className="cpj11-card-btn"
-        onClick={() => setChoice('A')}
-        style={{
-          ...abs(160, 260, 620, 470),
-          borderRadius: 34,
-          background: choice === 'A' ? TEAL_SOFT : WHITE,
-          border: `4px solid ${choice === 'A' ? TEAL : CHARCOAL}`,
-          boxShadow: choice === 'A' ? `0 0 0 7px ${TEAL}, 0 10px 0 ${CHARCOAL}` : `0 10px 0 ${CHARCOAL}`,
-          padding: 36,
-          ...centerCol,
-          justifyContent: 'space-between',
-        }}
-      >
-        <div
-          style={{
-            padding: '8px 24px',
-            borderRadius: 99,
-            background: TEAL_SOFT,
-            border: `2.5px solid ${CHARCOAL}`,
-            fontFamily: 'var(--osd-font-display)',
-            fontSize: 24,
-            fontWeight: 700,
-          }}
-        >
-          PILIHAN A
+            <button
+              key={shakeKey}
+              type="button"
+              className="cpj-card-btn"
+              onClick={() => {
+                setChoice('B');
+                setShakeKey((k) => k + 1);
+              }}
+              style={{
+                borderRadius: 30,
+                background: choice === 'B' ? '#FEF2F2' : '#F8FAFC',
+                border: `4px solid ${choice === 'B' ? CPJ.coral : CPJ.charcoal}`,
+                boxShadow: `0 6px 0 ${CPJ.charcoal}`,
+                padding: 28,
+                ...centerCol,
+                justifyContent: 'space-between',
+                animation: choice === 'B' ? 'cpj11-shake 380ms ease' : undefined,
+              }}
+            >
+              <span
+                style={{
+                  padding: '8px 24px',
+                  borderRadius: 99,
+                  background: '#EFF6FF',
+                  border: `2px solid ${CPJ.charcoal}`,
+                  fontFamily: 'var(--osd-font-display)',
+                  fontSize: 24,
+                  fontWeight: 700,
+                }}
+              >
+                PILIHAN B
+              </span>
+              <div
+                style={{
+                  width: 190,
+                  height: 170,
+                  borderRadius: 28,
+                  background: '#FEF9C3',
+                  border: `3.5px solid ${CPJ.charcoal}`,
+                  ...centerCol,
+                }}
+              >
+                <IconPlusCircle size={120} />
+              </div>
+              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 34, fontWeight: 700, color: CPJ.charcoal }}>
+                Tambah Karakter
+              </span>
+            </button>
+          </div>
+
+          <div
+            style={{
+              padding: '18px 26px',
+              borderRadius: 22,
+              background: choice === 'A' ? '#ECFDF5' : choice === 'B' ? '#FEF2F2' : '#FEF9C3',
+              border: `3px solid ${CPJ.charcoal}`,
+              ...row,
+              justifyContent: 'center',
+              gap: 14,
+              fontFamily: 'var(--osd-font-display)',
+              fontSize: 26,
+              fontWeight: 700,
+              color: CPJ.charcoal,
+            }}
+          >
+            {choice === 'A' && <IconCheck size={32} />}
+            <span>
+              {choice === 'A'
+                ? 'Betul! Ikon Gunung dipakai untuk Ganti Latar Taman!'
+                : choice === 'B'
+                  ? 'Ups, Plus (+) untuk Tambah Karakter. Coba pilih A!'
+                  : 'Klik Pilihan A atau Pilihan B untuk menebak!'}
+            </span>
+          </div>
         </div>
-
-        {/* Large ScratchJr Landscape Button Illustration */}
-        <div
-          style={{
-            width: 210,
-            height: 190,
-            borderRadius: 34,
-            background: SKY_SOFT,
-            border: `4px solid ${CHARCOAL}`,
-            boxShadow: `0 7px 0 ${CHARCOAL}`,
-            ...centerCol,
-          }}
-        >
-          <JuniorIcon name="landscape" size={140} />
-        </div>
-
-        <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 38, fontWeight: 700 }}>
-          Tombol Latar
-        </div>
-      </button>
-
-      {/* Right Choice Card B: Tambah Karakter (INCORRECT) */}
-      <button
-        key={shakeKey}
-        type="button"
-        className="cpj11-card-btn"
-        onClick={() => {
-          setChoice('B');
-          setShakeKey((k) => k + 1);
-        }}
-        style={{
-          ...abs(1140, 260, 620, 470),
-          borderRadius: 34,
-          background: choice === 'B' ? CORAL_SOFT : WHITE,
-          border: `4px solid ${choice === 'B' ? CORAL : CHARCOAL}`,
-          boxShadow: `0 10px 0 ${CHARCOAL}`,
-          padding: 36,
-          ...centerCol,
-          justifyContent: 'space-between',
-          animation: choice === 'B' ? 'cpj11-shake 380ms ease' : undefined,
-        }}
-      >
-        <div
-          style={{
-            padding: '8px 24px',
-            borderRadius: 99,
-            background: SKY_SOFT,
-            border: `2.5px solid ${CHARCOAL}`,
-            fontFamily: 'var(--osd-font-display)',
-            fontSize: 24,
-            fontWeight: 700,
-          }}
-        >
-          PILIHAN B
-        </div>
-
-        <div
-          style={{
-            width: 210,
-            height: 190,
-            borderRadius: 34,
-            background: SUNNY_SOFT,
-            border: `4px solid ${CHARCOAL}`,
-            boxShadow: `0 7px 0 ${CHARCOAL}`,
-            ...centerCol,
-          }}
-        >
-          <JuniorIcon name="plus-circle" size={132} />
-        </div>
-
-        <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 38, fontWeight: 700 }}>
-          Tambah Karakter
-        </div>
-      </button>
-
-      {/* Center Bottom Biko holding ? */}
-      <BikoMascot
-        pose="question"
-        width={255}
-        speechBubble={choice === 'A' ? 'Betul Sekali!' : choice === 'B' ? 'Coba Lagi Yuk!' : undefined}
-        style={{ ...abs(832, 470) }}
-      />
-
-      {/* Bottom Prompt Banner */}
-      <div
-        style={{
-          ...abs(360, 845, 1200, 90),
-          borderRadius: 24,
-          background: choice === 'A' ? TEAL_SOFT : choice === 'B' ? CORAL_SOFT : SUNNY_SOFT,
-          border: `3.5px solid ${CHARCOAL}`,
-          boxShadow: `0 6px 0 ${CHARCOAL}`,
-          ...row,
-          justifyContent: 'center',
-          gap: 14,
-          fontFamily: 'var(--osd-font-display)',
-          fontSize: 31,
-          fontWeight: 700,
-        }}
-      >
-        <JuniorIcon name={choice === 'A' ? 'check' : choice === 'B' ? 'warning' : 'point-right'} size={34} />
-        <span>
-          {choice === 'A'
-            ? 'Hebat! Gambar Gunung & Matahari dipakai untuk Ganti Latar Taman!'
-            : choice === 'B'
-              ? 'Ups, tanda Plus (+) untuk Tambah Karakter. Coba pilih tombol lainnya!'
-              : 'Tunjuk tombol yang benar di layarmu ya!'}
-        </span>
-      </div>
-    </JuniorFrame>
+      }
+      descTitle="Ayo Tebak!"
+      bullets={[
+        <>
+          Pilih tombol <InlineHighlight color={CPJ.tealLight}>A atau B</InlineHighlight>
+        </>,
+        <>Cari ikon gunung</>,
+      ]}
+      mascot={choice === 'A' ? 'thumbs-up' : 'thinking'}
+      mascotAlt="Biko mengajak menebak tombol"
+    />
   );
 };
 
 // ============================================================================
-// SLIDE 08 — Jurus Jitu: Cara Pasang Latar Taman (3 Kartu Langkah Berurutan)
+// SLIDE 08 — Jurus Jitu: Cara Pasang Latar Taman
 // ============================================================================
 const Slide08CaraPasang: Page = () => {
   const [stepIdx, setStepIdx] = useState<0 | 1 | 2>(2);
 
-  const steps: Array<{
-    num: string;
-    color: string;
-    soft: string;
-    icon: JuniorIconName;
-    label: string;
-  }> = [
-    { num: '1', color: SKY, soft: SKY_SOFT, icon: 'landscape', label: 'Klik ikon Pemandangan di atas' },
-    { num: '2', color: SUNNY, soft: SUNNY_SOFT, icon: 'tree', label: 'Pilih gambar Taman Bermain' },
-    { num: '3', color: TEAL, soft: TEAL_SOFT, icon: 'check', label: 'Tekan tanda Centang di pojok!' },
+  const steps = [
+    { num: '1', color: CPJ.sky, soft: '#EFF6FF', label: 'Klik ikon Gunung' },
+    { num: '2', color: CPJ.sunny, soft: '#FEF9C3', label: 'Pilih Taman Bermain' },
+    { num: '3', color: CPJ.teal, soft: '#ECFDF5', label: 'Tekan Centang!' },
   ];
 
   return (
-    <JuniorFrame badge="JURUS SCRATCHJR" accentDot={TEAL}>
-      <SlideTitle>
-        Cara Pasang <Highlight>Latar Taman!</Highlight>
-      </SlideTitle>
-
-      <MacWindowCard left={X0} top={235} width={1720} height={700} headerLabel="jurus-ganti-latar.app" padding={34}>
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 22 }}>
-          {/* 3 Sequential Step Cards */}
-          <div style={{ ...row, justifyContent: 'space-between', gap: 18 }}>
+    <StandardSlide
+      theme="skySunny"
+      title={
+        <>
+          Cara Pasang <Highlight color={CPJ.sunnyBright}>Latar Taman!</Highlight>
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 24 }}>
+          <div style={{ ...row, justifyContent: 'space-between', gap: 14 }}>
             {steps.map((s, idx) => {
               const active = stepIdx === idx;
               return (
                 <Fragment key={s.num}>
                   <button
                     type="button"
-                    className="cpj11-card-btn"
+                    className="cpj-card-btn"
                     onClick={() => setStepIdx(idx as 0 | 1 | 2)}
                     style={{
                       flex: 1,
-                      height: 195,
-                      borderRadius: 26,
+                      height: 170,
+                      borderRadius: 24,
                       background: s.soft,
-                      border: `3.5px solid ${CHARCOAL}`,
-                      boxShadow: active ? `0 0 0 6px ${SUNNY}, 0 8px 0 ${CHARCOAL}` : `0 8px 0 ${s.color}`,
-                      padding: '20px 24px',
+                      border: `3.5px solid ${CPJ.charcoal}`,
+                      boxShadow: active ? `0 0 0 6px ${CPJ.sunny}, 0 6px 0 ${CPJ.charcoal}` : `0 5px 0 ${CPJ.charcoal}`,
+                      padding: '18px 20px',
                       display: 'flex',
                       flexDirection: 'column',
                       justifyContent: 'space-between',
@@ -2069,142 +1470,123 @@ const Slide08CaraPasang: Page = () => {
                       textAlign: 'left',
                     }}
                   >
-                    <div style={{ width: '100%', ...row, justifyContent: 'space-between' }}>
-                      <span
-                        style={{
-                          padding: '5px 16px',
-                          borderRadius: 99,
-                          background: s.color,
-                          color: s.color === SUNNY ? CHARCOAL : WHITE,
-                          border: `2.5px solid ${CHARCOAL}`,
-                          fontFamily: 'var(--osd-font-display)',
-                          fontSize: 20,
-                          fontWeight: 700,
-                        }}
-                      >
-                        Langkah {s.num}
-                      </span>
-                      <JuniorIcon name={s.icon} size={42} />
-                    </div>
-                    <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700, lineHeight: 1.24 }}>
+                    <span
+                      style={{
+                        padding: '4px 16px',
+                        borderRadius: 99,
+                        background: s.color,
+                        color: s.color === CPJ.sunny ? CPJ.charcoal : CPJ.white,
+                        border: `2px solid ${CPJ.charcoal}`,
+                        fontFamily: 'var(--osd-font-display)',
+                        fontSize: 20,
+                        fontWeight: 700,
+                      }}
+                    >
+                      Langkah {s.num}
+                    </span>
+                    <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 27, fontWeight: 700, color: CPJ.charcoal }}>
                       {s.label}
                     </div>
                   </button>
-                  {idx < 2 && <JuniorIcon name="arrow-right" size={34} />}
+                  {idx < 2 && <IconArrowRight size={28} />}
                 </Fragment>
               );
             })}
           </div>
 
-          {/* Live 3-Stage ScratchJr Preview Strip */}
+          {/* 3-Stage Preview */}
           <div
             style={{
               flex: 1,
               borderRadius: 24,
               background: '#F8FAFC',
-              border: `3px solid ${CHARCOAL}`,
-              padding: '22px 30px',
+              border: `3px solid ${CPJ.charcoal}`,
+              padding: 24,
               display: 'grid',
               gridTemplateColumns: '1fr 1fr 1fr',
-              gap: 24,
+              gap: 20,
             }}
           >
-            {/* Preview 1 */}
             <div
               style={{
                 borderRadius: 20,
-                background: WHITE,
-                border: `3px solid ${stepIdx === 0 ? SKY : CHARCOAL}`,
-                padding: 16,
+                background: CPJ.white,
+                border: `3.5px solid ${stepIdx === 0 ? CPJ.sky : '#CBD5E1'}`,
+                padding: 18,
                 ...centerCol,
-                gap: 12,
+                gap: 16,
               }}
             >
-              <div style={{ width: '100%', ...row, justifyContent: 'center', gap: 10 }}>
-                <div
-                  style={{
-                    padding: 8,
-                    borderRadius: 14,
-                    background: SKY_SOFT,
-                    border: `3px solid ${SKY}`,
-                  }}
-                >
-                  <JuniorIcon name="landscape" size={44} />
-                </div>
-                <JuniorIcon name="tap" size={38} />
+              <div style={{ padding: 16, borderRadius: 20, background: '#EFF6FF', border: `3px solid ${CPJ.sky}` }}>
+                <IconLandscape size={82} />
               </div>
-              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 21, fontWeight: 700 }}>
-                1. Buka Menu Latar
-              </span>
+              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>1. Buka Latar</span>
             </div>
 
-            {/* Preview 2 */}
             <div
               style={{
                 borderRadius: 20,
-                background: WHITE,
-                border: `3px solid ${stepIdx === 1 ? SUNNY : CHARCOAL}`,
-                padding: 16,
+                background: CPJ.white,
+                border: `3.5px solid ${stepIdx === 1 ? CPJ.sunny : '#CBD5E1'}`,
+                padding: 18,
                 ...centerCol,
-                gap: 12,
+                gap: 16,
               }}
             >
-              <div style={{ ...row, gap: 12 }}>
-                <div style={{ width: 92, height: 64, borderRadius: 12, border: `2px solid ${CHARCOAL}`, background: '#E2E8F0' }} />
-                <div
-                  style={{
-                    width: 112,
-                    height: 74,
-                    borderRadius: 14,
-                    border: `4px solid ${SUNNY}`,
-                    overflow: 'hidden',
-                  }}
-                >
-                  <PlaygroundBackdropSvg width={112} height={74} />
-                </div>
+              <div style={{ width: 200, height: 120, borderRadius: 16, border: `4px solid ${CPJ.sunny}`, overflow: 'hidden' }}>
+                <PlaygroundBackdropSvg width={200} height={120} />
               </div>
-              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 21, fontWeight: 700 }}>
-                2. Ketuk Taman Bermain
-              </span>
+              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>2. Ketuk Taman</span>
             </div>
 
-            {/* Preview 3 */}
             <div
               style={{
                 borderRadius: 20,
-                background: WHITE,
-                border: `3px solid ${stepIdx === 2 ? TEAL : CHARCOAL}`,
-                padding: 16,
+                background: CPJ.white,
+                border: `3.5px solid ${stepIdx === 2 ? CPJ.teal : '#CBD5E1'}`,
+                padding: 18,
                 ...centerCol,
-                gap: 12,
+                gap: 16,
               }}
             >
               <div
                 style={{
-                  width: 210,
-                  height: 92,
+                  width: 220,
+                  height: 120,
                   borderRadius: 16,
-                  border: `3px solid ${CHARCOAL}`,
+                  border: `3px solid ${CPJ.charcoal}`,
                   position: 'relative',
                   overflow: 'hidden',
                 }}
               >
-                <PlaygroundBackdropSvg width={210} height={92} />
+                <PlaygroundBackdropSvg width={220} height={120} />
                 <div style={{ position: 'absolute', left: '42%', top: '62%', transform: 'translate(-50%, -50%)' }}>
-                  <TicCatSvg size={64} waving />
+                  <TicCatSvg size={72} waving />
                 </div>
                 <div style={{ position: 'absolute', top: 6, right: 6 }}>
-                  <JuniorIcon name="check" size={32} />
+                  <IconCheck size={30} />
                 </div>
               </div>
-              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 21, fontWeight: 700 }}>
-                3. Latar Taman Muncul!
-              </span>
+              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>3. Taman Muncul!</span>
             </div>
           </div>
         </div>
-      </MacWindowCard>
-    </JuniorFrame>
+      }
+      descTitle="3 Jurus Pasang:"
+      bullets={[
+        <>
+          1. Klik <InlineHighlight color={CPJ.skyLight}>ikon gunung</InlineHighlight>
+        </>,
+        <>
+          2. Pilih <InlineHighlight>Taman</InlineHighlight>
+        </>,
+        <>
+          3. Tekan <InlineHighlight color={CPJ.tealLight}>Centang</InlineHighlight>
+        </>,
+      ]}
+      mascot="point-left"
+      mascotAlt="Biko menunjuk langkah pasang latar"
+    />
   );
 };
 
@@ -2214,242 +1596,195 @@ const Slide08CaraPasang: Page = () => {
 const Slide09MisiPraktik: Page = () => {
   const [missionStep, setMissionStep] = useState<1 | 2 | 3>(3);
 
-  const blocks: Array<{
-    num: 1 | 2 | 3;
-    color: string;
-    soft: string;
-    icon: JuniorIconName;
-    label: string;
-  }> = [
-    { num: 1, color: SKY, soft: SKY_SOFT, icon: 'house', label: 'Buka Proyek Baru (+) di ScratchJr' },
-    { num: 2, color: SUNNY, soft: SUNNY_SOFT, icon: 'tree', label: 'Ganti latar menjadi Taman Bermain' },
-    { num: 3, color: TEAL, soft: TEAL_SOFT, icon: 'cat', label: 'Geser Kucing Tic ke tengah rumput!' },
+  const steps: Array<{ num: 1 | 2 | 3; color: string; soft: string; label: string }> = [
+    { num: 1, color: CPJ.sky, soft: '#EFF6FF', label: 'Buka Proyek (+)' },
+    { num: 2, color: CPJ.sunny, soft: '#FEF9C3', label: 'Pilih Taman' },
+    { num: 3, color: CPJ.teal, soft: '#ECFDF5', label: 'Geser Kucing Tic' },
   ];
 
   return (
-    <JuniorFrame badge="AYO MAIN & PRAKTIK!" accentDot={TEAL}>
-      <SlideTitle top={120}>
-        Misi <Highlight>Taman Bermain Kucing Tic!</Highlight>
-      </SlideTitle>
+    <StandardSlide
+      theme="mintSky"
+      title={
+        <>
+          Misi <Highlight color={CPJ.tealLight}>Taman Kucing Tic!</Highlight>
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'center', gap: 14 }}>
+          <div style={{ width: '100%', ...row, justifyContent: 'space-between', gap: 12 }}>
+            {steps.map((b, idx) => {
+              const active = missionStep === b.num;
+              return (
+                <Fragment key={b.num}>
+                  <button
+                    type="button"
+                    className="cpj-card-btn"
+                    onClick={() => setMissionStep(b.num)}
+                    style={{
+                      flex: 1,
+                      height: 76,
+                      borderRadius: 18,
+                      background: b.soft,
+                      border: `3px solid ${CPJ.charcoal}`,
+                      boxShadow: active ? `0 0 0 5px ${CPJ.sunny}, 0 4px 0 ${CPJ.charcoal}` : `0 4px 0 ${CPJ.charcoal}`,
+                      padding: '0 16px',
+                      ...row,
+                      gap: 12,
+                      textAlign: 'left',
+                    }}
+                  >
+                    <span
+                      style={{
+                        width: 40,
+                        height: 40,
+                        borderRadius: 12,
+                        background: b.color,
+                        color: b.color === CPJ.sunny ? CPJ.charcoal : CPJ.white,
+                        border: `2px solid ${CPJ.charcoal}`,
+                        fontFamily: 'var(--osd-font-display)',
+                        fontSize: 22,
+                        fontWeight: 700,
+                        ...centerCol,
+                        flexShrink: 0,
+                      }}
+                    >
+                      {b.num}
+                    </span>
+                    <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, color: CPJ.charcoal }}>
+                      {b.label}
+                    </span>
+                  </button>
+                  {idx < 2 && <IconArrowRight size={24} />}
+                </Fragment>
+              );
+            })}
+          </div>
 
-      {/* Top 3 Horizontal ScratchJr Step Blocks */}
-      <div style={{ ...abs(X0, 206, W, 94), ...row, justifyContent: 'space-between', gap: 18 }}>
-        {blocks.map((b, idx) => {
-          const active = missionStep === b.num;
-          return (
-            <Fragment key={b.num}>
-              <button
-                type="button"
-                className="cpj11-card-btn"
-                onClick={() => setMissionStep(b.num)}
-                style={{
-                  flex: 1,
-                  height: 90,
-                  borderRadius: 22,
-                  background: b.soft,
-                  border: `3px solid ${CHARCOAL}`,
-                  boxShadow: active ? `0 0 0 5px ${SUNNY}, 0 6px 0 ${CHARCOAL}` : `0 6px 0 ${b.color}`,
-                  padding: '0 20px',
-                  ...row,
-                  gap: 14,
-                  textAlign: 'left',
-                }}
-              >
-                <span
-                  style={{
-                    width: 46,
-                    height: 46,
-                    borderRadius: 14,
-                    background: b.color,
-                    color: b.color === SUNNY ? CHARCOAL : WHITE,
-                    border: `2.5px solid ${CHARCOAL}`,
-                    fontFamily: 'var(--osd-font-display)',
-                    fontSize: 26,
-                    fontWeight: 700,
-                    ...centerCol,
-                    flexShrink: 0,
-                  }}
-                >
-                  {b.num}
-                </span>
-                <JuniorIcon name={b.icon} size={32} />
-                <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, lineHeight: 1.2 }}>
-                  {b.label}
-                </span>
-              </button>
-              {idx < 2 && <JuniorIcon name="arrow-right" size={30} />}
-            </Fragment>
-          );
-        })}
-      </div>
-
-      {/* Bottom Interactive ScratchJr Preview + Biko Cheering */}
-      <MacWindowCard left={X0} top={322} width={1290} height={635} headerLabel="praktik-taman-kucing-tic.app" padding={28}>
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'center' }}>
           <ScratchJrWorkspace
             spotlight={missionStep === 1 ? 'none' : missionStep === 2 ? 'landscape-btn' : 'stage'}
             hasPlayground={missionStep >= 2}
             catCenter={missionStep === 3}
             catWaving={missionStep === 3}
-            width={1180}
-            height={500}
+            width={1010}
+            height={540}
           />
-          <div style={{ ...row, gap: 16 }}>
-            <button
-              type="button"
-              className="cpj11-card-btn"
-              onClick={() => setMissionStep((s) => (s === 3 ? 1 : ((s + 1) as 1 | 2 | 3)))}
-              style={{
-                padding: '10px 26px',
-                borderRadius: 16,
-                background: TEAL,
-                color: WHITE,
-                border: `2.5px solid ${CHARCOAL}`,
-                boxShadow: `0 4px 0 ${CHARCOAL}`,
-                fontFamily: 'var(--osd-font-display)',
-                fontSize: 22,
-                fontWeight: 700,
-                ...row,
-                gap: 8,
-              }}
-            >
-              <JuniorIcon name="play" size={24} />
-              <span>Simulasikan Langkah {missionStep}/3</span>
-            </button>
-          </div>
-        </div>
-      </MacWindowCard>
 
-      <BikoMascot
-        pose="thumbs-up"
-        width={355}
-        badgeIcon={<JuniorIcon name="cat" size={24} />}
-        speechBubble="Kamu Pasti Bisa!"
-        style={{ ...abs(1455, 420) }}
-      />
-    </JuniorFrame>
+          <button
+            type="button"
+            className="cpj-card-btn"
+            onClick={() => setMissionStep((s) => (s === 3 ? 1 : ((s + 1) as 1 | 2 | 3)))}
+            style={{
+              padding: '12px 28px',
+              borderRadius: 16,
+              background: CPJ.teal,
+              color: CPJ.white,
+              border: `2.5px solid ${CPJ.charcoal}`,
+              boxShadow: `0 4px 0 ${CPJ.charcoal}`,
+              fontFamily: 'var(--osd-font-display)',
+              fontSize: 23,
+              fontWeight: 700,
+              ...row,
+              gap: 10,
+            }}
+          >
+            <IconPlay size={22} />
+            <span>Simulasikan Langkah {missionStep}/3</span>
+          </button>
+        </div>
+      }
+      descTitle="Langkah Praktik:"
+      bullets={[
+        <>
+          1. Buka <InlineHighlight color={CPJ.skyLight}>proyek baru</InlineHighlight>
+        </>,
+        <>
+          2. Ganti <InlineHighlight>latar taman</InlineHighlight>
+        </>,
+        <>
+          3. Geser <InlineHighlight color={CPJ.tealLight}>Kucing Tic</InlineHighlight>
+        </>,
+      ]}
+      mascot="thumbs-up"
+      mascotAlt="Biko memberi jempol semangat"
+    />
   );
 };
 
 // ============================================================================
-// SLIDE 10 — Lencana Juara Pertemuan 11 (Celebration Center Card)
+// SLIDE 10 — Lencana Juara Pertemuan 11
 // ============================================================================
 const Slide10Lencana: Page = () => {
   const live = useIsActivePage();
 
-  const confetti = [
-    { left: 150, top: 230, color: SUNNY, rot: '18deg', size: 22 },
-    { left: 260, top: 760, color: SKY, rot: '-24deg', size: 24 },
-    { left: 1650, top: 220, color: CORAL, rot: '-15deg', size: 22 },
-    { left: 1520, top: 820, color: LAVENDER, rot: '28deg', size: 24 },
-    { left: 1380, top: 270, color: TEAL, rot: '14deg', size: 20 },
-    { left: 1730, top: 520, color: SUNNY, rot: '-12deg', size: 22 },
-  ];
-
   return (
-    <JuniorFrame badge="MISI SELESAI!" accentDot={SUNNY}>
-      {confetti.map((c, idx) => (
-        <div
-          key={idx}
-          aria-hidden
-          style={{
-            ...abs(c.left, c.top, c.size, c.size),
-            borderRadius: 6,
-            background: c.color,
-            border: `2.5px solid ${CHARCOAL}`,
-            transform: `rotate(${c.rot})`,
-            animation: live ? `cpj11-confetti ${2.4 + idx * 0.3}s ease-in-out infinite` : undefined,
-          }}
-        />
-      ))}
-
-      <SlideTitle align="center" top={124} size={58}>
-        <span style={{ ...row, justifyContent: 'center', gap: 14 }}>
-          <span>Hore! Kamu Kenal</span>
-          <Highlight>Rumah ScratchJr!</Highlight>
-          <JuniorIcon name="party" size={52} />
-        </span>
-      </SlideTitle>
-
-      {/* Center Celebration Card */}
-      <MacWindowCard left={190} top={240} width={1140} height={685} headerLabel="lencana-penjelajah-11.app" padding={34}>
+    <StandardSlide
+      theme="celebrate"
+      title={
+        <>
+          Hore! Kamu Kenal <Highlight color={CPJ.sunnyBright}>Rumah ScratchJr!</Highlight>
+        </>
+      }
+      visual={
         <div
           style={{
+            width: '100%',
             height: '100%',
             ...centerCol,
-            justifyContent: 'space-between',
+            justifyContent: 'space-around',
             textAlign: 'center',
           }}
         >
-          {/* Large Gold Medal featuring Colorful Block House & Kucing Tic Face */}
-          <div style={{ animation: live ? 'cpj11-float 3s ease-in-out infinite' : undefined }}>
-            <svg width={260} height={260} viewBox="0 0 260 260" fill="none">
-              <path d="M84 14 L112 96 H148 L176 14 Z" fill={CORAL} stroke={CHARCOAL} strokeWidth={5} strokeLinejoin="round" />
-              <path d="M104 14 L130 90 L156 14" fill={SKY} stroke={CHARCOAL} strokeWidth={4} strokeLinejoin="round" />
-              <circle cx="130" cy="150" r="92" fill={SUNNY} stroke={CHARCOAL} strokeWidth={6} />
-              <circle cx="130" cy="150" r="74" fill="#FEF3C7" stroke={CHARCOAL} strokeWidth={4} />
-              {/* Mini Colorful Block House + Kucing Tic inside Medal */}
-              <path d="M88 148 L130 108 L172 148 V192 H88 Z" fill={WHITE} stroke={CHARCOAL} strokeWidth={4} strokeLinejoin="round" />
-              <path d="M80 152 L130 104 L180 152" stroke={TEAL} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
-              {/* Cat Ears & Face Badge */}
-              <path d="M108 146 L106 128 L122 140 Z" fill={ORANGE} stroke={CHARCOAL} strokeWidth={3} strokeLinejoin="round" />
-              <path d="M152 146 L154 128 L138 140 Z" fill={ORANGE} stroke={CHARCOAL} strokeWidth={3} strokeLinejoin="round" />
-              <circle cx="130" cy="160" r="22" fill={ORANGE} stroke={CHARCOAL} strokeWidth={3.5} />
-              <circle cx="122" cy="157" r="3" fill={CHARCOAL} />
-              <circle cx="138" cy="157" r="3" fill={CHARCOAL} />
-              <path d="M123 166 Q130 172 137 166" stroke={CHARCOAL} strokeWidth={3} strokeLinecap="round" />
-            </svg>
+          <div style={{ ...row, gap: 36, alignItems: 'center' }}>
+            <div style={{ animation: live ? 'cpj-hop 2.4s ease-in-out infinite' : undefined }}>
+              <svg width={270} height={270} viewBox="0 0 260 260" fill="none">
+                <path d="M84 14 L112 96 H148 L176 14 Z" fill={CPJ.coral} stroke={CPJ.charcoal} strokeWidth={5} strokeLinejoin="round" />
+                <path d="M104 14 L130 90 L156 14" fill={CPJ.sky} stroke={CPJ.charcoal} strokeWidth={4} strokeLinejoin="round" />
+                <circle cx="130" cy="150" r="92" fill={CPJ.sunny} stroke={CPJ.charcoal} strokeWidth={6} />
+                <circle cx="130" cy="150" r="74" fill="#FEF3C7" stroke={CPJ.charcoal} strokeWidth={4} />
+                <path d="M88 148 L130 108 L172 148 V192 H88 Z" fill={CPJ.white} stroke={CPJ.charcoal} strokeWidth={4} strokeLinejoin="round" />
+                <path d="M80 152 L130 104 L180 152" stroke={CPJ.teal} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M108 146 L106 128 L122 140 Z" fill={CPJ.orange} stroke={CPJ.charcoal} strokeWidth={3} strokeLinejoin="round" />
+                <path d="M152 146 L154 128 L138 140 Z" fill={CPJ.orange} stroke={CPJ.charcoal} strokeWidth={3} strokeLinejoin="round" />
+                <circle cx="130" cy="160" r="22" fill={CPJ.orange} stroke={CPJ.charcoal} strokeWidth={3.5} />
+                <circle cx="122" cy="157" r="3" fill={CPJ.charcoal} />
+                <circle cx="138" cy="157" r="3" fill={CPJ.charcoal} />
+                <path d="M123 166 Q130 172 137 166" stroke={CPJ.charcoal} strokeWidth={3} strokeLinecap="round" />
+              </svg>
+            </div>
+            <TicCatSvg size={220} waving />
           </div>
 
           <div
             style={{
-              padding: '14px 36px',
+              padding: '16px 38px',
               borderRadius: 99,
-              background: SUNNY,
-              border: `3.5px solid ${CHARCOAL}`,
-              boxShadow: `0 6px 0 ${CHARCOAL}`,
+              background: CPJ.sunnyBright,
+              border: `3.5px solid ${CPJ.charcoal}`,
+              boxShadow: CPJ.softShadow,
               fontFamily: 'var(--osd-font-display)',
               fontSize: 34,
               fontWeight: 700,
-              ...row,
-              gap: 12,
+              color: CPJ.charcoal,
             }}
           >
-            <JuniorIcon name="medal" size={34} />
-            <span>Lencana Penjelajah Rumah ScratchJr</span>
-          </div>
-
-          <div
-            style={{
-              fontFamily: 'var(--osd-font-display)',
-              fontSize: 30,
-              fontWeight: 700,
-              lineHeight: 1.38,
-              maxWidth: 920,
-              color: CHARCOAL,
-            }}
-          >
-            Kamu sudah kenal{' '}
-            <Highlight color="#D1FAE5">Panggung, Kucing Tic, Latar Taman, &amp; Palet Blok!</Highlight>
+            Lencana Penjelajah Rumah ScratchJr
           </div>
         </div>
-      </MacWindowCard>
-
-      {/* Jumping Biko + Kucing Tic Celebrating Together */}
-      <div style={{ ...abs(1360, 415, 480, 500), ...centerCol }}>
-        <div style={{ ...row, alignItems: 'flex-end', gap: 4 }}>
-          <BikoMascot
-            pose="jump"
-            width={295}
-            badgeIcon={<JuniorIcon name="house" size={22} />}
-            speechBubble="Keren Sekali!"
-          />
-          <div style={{ animation: live ? 'cpj11-hop 1.9s ease-in-out infinite' : undefined, marginBottom: 14 }}>
-            <TicCatSvg size={185} waving />
-          </div>
-        </div>
-      </div>
-    </JuniorFrame>
+      }
+      descTitle="Kamu Hebat!"
+      bullets={[
+        <>
+          Kenal <InlineHighlight color={CPJ.skyLight}>Panggung</InlineHighlight> &amp; Tic
+        </>,
+        <>
+          Bisa pasang <InlineHighlight color={CPJ.tealLight}>latar taman</InlineHighlight>
+        </>,
+        <>Siap belajar lagi!</>,
+      ]}
+      mascot="jump"
+      mascotAlt="Biko melompat gembira"
+    />
   );
 };
 

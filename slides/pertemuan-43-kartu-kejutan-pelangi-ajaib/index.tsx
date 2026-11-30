@@ -1,73 +1,57 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
-import type { DesignSystem, Page, SlideMeta, SlideTransition } from '@open-slide/core';
-import { useIsActivePage, useSlidePageNumber } from '@open-slide/core';
-import { BikoMascot } from '../../components/BikoMascot';
-import { JuniorIcon, type JuniorIconName } from '../../components/JuniorIcons';
+import { useEffect, useState, type ReactNode } from 'react';
+import type { Page, SlideMeta } from '@open-slide/core';
+import { useIsActivePage } from '@open-slide/core';
+import {
+  CleanCanvas,
+  CoverSlide,
+  StandardSlide,
+  SlideHeading,
+  Highlight,
+  InlineHighlight,
+  WhiteBox,
+  BulletList,
+  BikoCorner,
+  CLEAN_DESIGN,
+  CLEAN_TRANSITION,
+  CPJ,
+  abs,
+} from '../../components/CleanSlideKit';
 
 // ============================================================================
-// Webfont Loading & Scoped Keyframe Styles (loaded once in <head>)
+// Scoped Stage Keyframes (animations only; fonts & .cpj-card-btn in CleanSlideKit)
 // ============================================================================
-const SLIDE_ID = 'pertemuan-43-kartu-kejutan-pelangi-ajaib';
-const FONT_HREF =
-  'https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap';
-const FONT_LINK_ID = `osd-webfont-${SLIDE_ID}`;
-const STYLE_ID = `osd-styles-${SLIDE_ID}`;
-
-const SCOPED_CSS = `
-@keyframes cpj43-float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-9px); }
-}
-@keyframes cpj43-hop {
-  0%, 100% { transform: translateY(0px) scale(1); }
-  45% { transform: translateY(-15px) scale(1.05); }
-}
-@keyframes cpj43-twinkle {
-  0%, 100% { opacity: 0.92; transform: scale(1) rotate(0deg); }
-  50% { opacity: 0.45; transform: scale(0.84) rotate(12deg); }
-}
+const EXTRA_STYLE_ID = 'osd-styles-p43-extra';
+const EXTRA_CSS = `
 @keyframes cpj43-rainbow {
   0% { filter: hue-rotate(0deg); }
   100% { filter: hue-rotate(360deg); }
 }
-@keyframes cpj43-confetti {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(10px) rotate(18deg); }
+@keyframes cpj43-hop {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-10px) scale(1.03); }
+}
+@keyframes cpj43-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
 }
 @keyframes cpj43-shake {
   0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-7px) rotate(-3deg); }
-  75% { transform: translateX(7px) rotate(3deg); }
-}
-.cpj43-card-btn {
-  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms ease;
-  cursor: pointer;
-}
-.cpj43-card-btn:hover {
-  transform: translateY(-4px);
-}
-.cpj43-card-btn:active {
-  transform: translateY(2px);
+  25% { transform: translateX(-6px) rotate(-2deg); }
+  75% { transform: translateX(6px) rotate(2deg); }
 }
 `;
 
-if (typeof document !== 'undefined') {
-  let link = document.getElementById(FONT_LINK_ID) as HTMLLinkElement | null;
-  if (!link) {
-    link = document.createElement('link');
-    link.id = FONT_LINK_ID;
-    link.rel = 'stylesheet';
-    document.head.appendChild(link);
-  }
-  if (link.href !== FONT_HREF) link.href = FONT_HREF;
-
-  let style = document.getElementById(STYLE_ID);
-  if (!style) {
-    style = document.createElement('style');
-    style.id = STYLE_ID;
-    document.head.appendChild(style);
-  }
-  if (style.textContent !== SCOPED_CSS) style.textContent = SCOPED_CSS;
+function useExtraStyles() {
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    let style = document.getElementById(EXTRA_STYLE_ID);
+    if (!style) {
+      style = document.createElement('style');
+      style.id = EXTRA_STYLE_ID;
+      document.head.appendChild(style);
+    }
+    if (style.textContent !== EXTRA_CSS) style.textContent = EXTRA_CSS;
+  }, []);
 }
 
 /** Playful magic chime or gentle buzzer via Web Audio API */
@@ -122,420 +106,78 @@ function playMagicSound(kind: 'magic' | 'boing' | 'reset') {
   }
 }
 
-// ============================================================================
-// Design System & Official CODEPOLITAN Junior Palette
-// ============================================================================
-export const design: DesignSystem = {
-  palette: {
-    bg: '#FFFBF0',
-    text: '#1E1E2C',
-    accent: '#4D97FF',
-  },
-  fonts: {
-    display: '"Fredoka", "Plus Jakarta Sans", system-ui, sans-serif',
-    body: '"Plus Jakarta Sans", system-ui, sans-serif',
-  },
-  typeScale: {
-    hero: 88,
-    body: 28,
-  },
-  radius: 24,
-};
+export const design = CLEAN_DESIGN;
+export const transition = CLEAN_TRANSITION;
 
-const CREAM = '#FFFBF0';
-const SAND_GRID = '#F4ECDC';
-const WHITE = '#FFFFFF';
-const CHARCOAL = '#1E1E2C';
-const MUTED = '#525266';
-const TEAL = '#10B981';
-const TEAL_SOFT = '#ECFDF5';
-const CORAL = '#F45B49';
-const CORAL_SOFT = '#FEF2F2';
-const SUNNY = '#FBBF24';
-const SUNNY_SOFT = '#FEF9C3';
-const STABILO = '#FEF08A';
-const LAVENDER = '#A78BFA';
-const LAVENDER_SOFT = '#F5F3FF';
-const SKY = '#60A5FA';
-const SKY_SOFT = '#EFF6FF';
 const SCRATCH_BLUE = '#4D97FF';
 const SCRATCH_LOOKS = '#9966FF';
 const SCRATCH_EVENT = '#FFBF00';
 
-const X0 = 100;
-const W = 1720;
-
-const EASE_OUT = 'cubic-bezier(0, 0, 0.2, 1)';
-const EASE_IN = 'cubic-bezier(0.4, 0, 1, 1)';
-const HOLD: Keyframe[] = [{ opacity: 1 }, { opacity: 1 }];
-
-export const transition: SlideTransition = {
-  duration: 240,
-  exit: { duration: 240, easing: EASE_IN, keyframes: HOLD },
-  enter: {
-    duration: 240,
-    easing: EASE_OUT,
-    keyframes: [
-      { opacity: 0, transform: 'translateY(8px)' },
-      { opacity: 1, transform: 'translateY(0)' },
-    ],
-  },
-};
-
-const abs = (left: number, top: number, width?: number, height?: number): CSSProperties => ({
-  position: 'absolute',
-  left,
-  top,
-  width,
-  height,
-  boxSizing: 'border-box',
-});
-
-const row: CSSProperties = { display: 'flex', alignItems: 'center' };
-const centerCol: CSSProperties = {
-  display: 'flex',
-  flexDirection: 'column',
-  alignItems: 'center',
-  justifyContent: 'center',
-};
+// Keep unused imports referenced cleanly if needed by type checks
+void CleanCanvas;
+void SlideHeading;
+void WhiteBox;
+void BulletList;
+void BikoCorner;
+void abs;
 
 // ============================================================================
-// Shared Chrome, Background Grid & Micro-Decorations
+// Clean Inline SVG Visuals (Pure SVG, Zero Unicode Emojis)
 // ============================================================================
-const JuniorFrame = ({
-  badge,
-  accentDot = SCRATCH_LOOKS,
-  children,
-}: {
-  badge: string;
-  accentDot?: string;
-  children: ReactNode;
-}) => {
-  const { current, total } = useSlidePageNumber();
-  const live = useIsActivePage();
-
-  return (
-    <div
-      style={{
-        position: 'relative',
-        width: '100%',
-        height: '100%',
-        backgroundColor: CREAM,
-        backgroundImage: `linear-gradient(to right, ${SAND_GRID} 1.5px, transparent 1.5px), linear-gradient(to bottom, ${SAND_GRID} 1.5px, transparent 1.5px)`,
-        backgroundSize: '48px 48px',
-        color: CHARCOAL,
-        fontFamily: 'var(--osd-font-body)',
-        overflow: 'hidden',
-        WebkitFontSmoothing: 'antialiased',
-      }}
-    >
-      <div
-        aria-hidden
-        style={{
-          ...abs(46, 200),
-          fontFamily: 'var(--osd-font-display)',
-          fontSize: 40,
-          fontWeight: 700,
-          color: LAVENDER,
-          opacity: 0.25,
-          transform: 'rotate(-10deg)',
-          pointerEvents: 'none',
-        }}
-      >
-        {'{ }'}
-      </div>
-      <div
-        aria-hidden
-        style={{
-          ...abs(1816, 170),
-          fontFamily: 'var(--osd-font-display)',
-          fontSize: 38,
-          fontWeight: 700,
-          color: SKY,
-          opacity: 0.26,
-          transform: 'rotate(12deg)',
-          pointerEvents: 'none',
-        }}
-      >
-        {'</>'}
-      </div>
-      <div
-        aria-hidden
-        style={{
-          ...abs(42, 870),
-          fontFamily: 'var(--osd-font-display)',
-          fontSize: 36,
-          fontWeight: 700,
-          color: TEAL,
-          opacity: 0.24,
-          transform: 'rotate(-8deg)',
-          pointerEvents: 'none',
-        }}
-      >
-        {'( )'}
-      </div>
-      <div
-        aria-hidden
-        style={{
-          ...abs(1826, 860),
-          fontFamily: 'var(--osd-font-display)',
-          fontSize: 38,
-          fontWeight: 700,
-          color: CORAL,
-          opacity: 0.25,
-          transform: 'rotate(9deg)',
-          pointerEvents: 'none',
-        }}
-      >
-        {'##'}
-      </div>
-
-      <svg
-        aria-hidden
-        width={42}
-        height={42}
-        viewBox="0 0 40 40"
-        style={{
-          ...abs(1750, 74),
-          pointerEvents: 'none',
-          animation: live ? 'cpj43-twinkle 2.8s ease-in-out infinite' : undefined,
-        }}
-      >
-        <path
-          d="M20 2 L24.5 15.5 L38 20 L24.5 24.5 L20 38 L15.5 24.5 L2 20 L15.5 15.5 Z"
-          fill={SUNNY}
-          stroke={CHARCOAL}
-          strokeWidth={2.2}
-          strokeLinejoin="round"
-        />
-      </svg>
-
-      {/* Top Left Header Pill Badge */}
-      <div
-        style={{
-          ...abs(X0, 56),
-          ...row,
-          gap: 12,
-          padding: '12px 26px',
-          borderRadius: 999,
-          background: WHITE,
-          border: `2.5px solid ${CHARCOAL}`,
-          boxShadow: `0 5px 0 ${CHARCOAL}`,
-          fontSize: 20,
-          fontWeight: 800,
-          letterSpacing: '0.04em',
-          textTransform: 'uppercase',
-          zIndex: 5,
-        }}
-      >
-        <span
-          style={{
-            width: 14,
-            height: 14,
-            borderRadius: 99,
-            background: accentDot,
-            border: `2px solid ${CHARCOAL}`,
-            display: 'inline-block',
-          }}
-        />
-        <span>{badge}</span>
-      </div>
-
-      {/* Top Right Slide Number Pill */}
-      <div
-        style={{
-          ...abs(1680, 56),
-          ...row,
-          gap: 10,
-          padding: '12px 22px',
-          borderRadius: 999,
-          background: WHITE,
-          border: `2.5px solid ${CHARCOAL}`,
-          boxShadow: `0 4px 0 ${CHARCOAL}`,
-          fontSize: 20,
-          fontWeight: 800,
-          fontFamily: 'var(--osd-font-display)',
-          zIndex: 5,
-        }}
-      >
-        <span style={{ color: TEAL }}>{String(current).padStart(2, '0')}</span>
-        <span style={{ color: '#A1A1B5' }}>/</span>
-        <span>{String(total).padStart(2, '0')}</span>
-      </div>
-
-      {children}
-
-      {/* Subtle Bottom Program Strip */}
-      <div
-        style={{
-          ...abs(X0, 1020, W, 34),
-          ...row,
-          justifyContent: 'space-between',
-          fontSize: 18,
-          fontWeight: 700,
-          color: '#7A7689',
-        }}
-      >
-        <span style={{ ...row, gap: 10 }}>
-          <span
-            style={{
-              width: 10,
-              height: 10,
-              borderRadius: 3,
-              background: SCRATCH_BLUE,
-              border: `1.5px solid ${CHARCOAL}`,
-              display: 'inline-block',
-            }}
-          />
-          <span>CODEPOLITAN Junior • Level 1: Code Explorer</span>
-        </span>
-        <span>Pertemuan 43 • Kartu Kejutan Pelangi Ajaib!</span>
-      </div>
-    </div>
-  );
-};
-
-const Highlight = ({
-  children,
-  color = STABILO,
-}: {
-  children: ReactNode;
-  color?: string;
-}) => (
-  <span
-    style={{
-      background: color,
-      padding: '2px 18px 6px',
-      borderRadius: 16,
-      boxDecorationBreak: 'clone',
-      WebkitBoxDecorationBreak: 'clone',
-      display: 'inline-block',
-    }}
-  >
-    {children}
-  </span>
+const FlagSvg = ({ size = 22 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 28 28" fill="none">
+    <line x1="6" y1="4" x2="6" y2="24" stroke={CPJ.charcoal} strokeWidth={2.8} strokeLinecap="round" />
+    <path d="M7 5 C13 3, 17 8, 23 6 L23 16 C17 18, 13 13, 7 15 Z" fill="#10B981" stroke={CPJ.charcoal} strokeWidth={2.2} strokeLinejoin="round" />
+  </svg>
 );
 
-const SlideTitle = ({
-  children,
-  top = 136,
-  size = 56,
-  maxWidth = 1520,
-  align = 'left',
-}: {
-  children: ReactNode;
-  top?: number;
-  size?: number;
-  maxWidth?: number;
-  align?: 'left' | 'center';
-}) => (
-  <h2
-    style={{
-      ...abs(align === 'center' ? (1920 - maxWidth) / 2 : X0, top, maxWidth),
-      margin: 0,
-      fontFamily: 'var(--osd-font-display)',
-      fontSize: size,
-      fontWeight: 700,
-      lineHeight: 1.16,
-      letterSpacing: '-0.015em',
-      color: CHARCOAL,
-      textAlign: align,
-    }}
-  >
-    {children}
-  </h2>
+const CheckSvg = ({ size = 28 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 32 32" fill="none">
+    <circle cx="16" cy="16" r="14" fill={CPJ.teal} />
+    <path d="M9.5 16.5 L14 21 L22.5 11.5" stroke={CPJ.white} strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
 );
 
-const MacWindowCard = ({
-  left,
-  top,
-  width,
-  height,
-  titleBarColor = WHITE,
-  headerLabel,
-  children,
-  padding = 36,
-}: {
-  left: number;
-  top: number;
-  width: number;
-  height: number;
-  titleBarColor?: string;
-  headerLabel?: string;
-  children: ReactNode;
-  padding?: number;
-}) => (
-  <div
-    style={{
-      ...abs(left, top, width, height),
-      background: WHITE,
-      borderRadius: 28,
-      border: `3px solid ${CHARCOAL}`,
-      boxShadow: `0 8px 0 ${CHARCOAL}`,
-      display: 'flex',
-      flexDirection: 'column',
-      overflow: 'hidden',
-    }}
-  >
-    <div
-      style={{
-        height: 54,
-        background: titleBarColor,
-        borderBottom: `2.5px solid ${CHARCOAL}`,
-        padding: '0 24px',
-        ...row,
-        justifyContent: 'space-between',
-        flexShrink: 0,
-      }}
-    >
-      <div style={{ ...row, gap: 10 }}>
-        <span style={{ width: 16, height: 16, borderRadius: 99, background: CORAL, border: `2px solid ${CHARCOAL}` }} />
-        <span style={{ width: 16, height: 16, borderRadius: 99, background: SUNNY, border: `2px solid ${CHARCOAL}` }} />
-        <span style={{ width: 16, height: 16, borderRadius: 99, background: TEAL, border: `2px solid ${CHARCOAL}` }} />
-      </div>
-      {headerLabel && (
-        <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 19, fontWeight: 700, color: MUTED }}>
-          {headerLabel}
-        </span>
-      )}
-    </div>
-    <div style={{ flex: 1, padding, position: 'relative' }}>{children}</div>
-  </div>
+const CrossSvg = ({ size = 28 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 32 32" fill="none">
+    <circle cx="16" cy="16" r="14" fill={CPJ.coral} />
+    <path d="M11 11 L21 21 M21 11 L11 21" stroke={CPJ.white} strokeWidth={3.5} strokeLinecap="round" />
+  </svg>
 );
 
-const BulletRow = ({
-  icon,
-  bgColor = SKY_SOFT,
-  children,
-  fontSize = 30,
-}: {
-  icon: JuniorIconName;
-  bgColor?: string;
-  children: ReactNode;
-  fontSize?: number;
-}) => (
-  <div style={{ ...row, gap: 20, alignItems: 'center' }}>
-    <div
-      style={{
-        width: 64,
-        height: 64,
-        borderRadius: 20,
-        background: bgColor,
-        border: `2.8px solid ${CHARCOAL}`,
-        boxShadow: `0 4px 0 ${CHARCOAL}`,
-        ...centerCol,
-        flexShrink: 0,
-      }}
-    >
-      <JuniorIcon name={icon} size={34} />
-    </div>
-    <div style={{ fontSize, fontWeight: 700, lineHeight: 1.32, color: CHARCOAL }}>{children}</div>
-  </div>
+const PaintbrushSvg = ({ size = 80 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 100 100" fill="none">
+    <path d="M16 74 C12 84, 24 88, 34 80 C40 75, 42 66, 34 62 C26 58, 19 66, 16 74 Z" fill={SCRATCH_LOOKS} stroke={CPJ.charcoal} strokeWidth={3.5} />
+    <path d="M35 61 L76 20 C80 16, 86 22, 82 26 L41 67 Z" fill={CPJ.sunny} stroke={CPJ.charcoal} strokeWidth={3.5} strokeLinejoin="round" />
+    <circle cx="26" cy="30" r="10" fill={CPJ.coral} stroke={CPJ.charcoal} strokeWidth={2.8} />
+    <circle cx="48" cy="20" r="8" fill={CPJ.sky} stroke={CPJ.charcoal} strokeWidth={2.8} />
+    <circle cx="78" cy="56" r="9" fill={CPJ.teal} stroke={CPJ.charcoal} strokeWidth={2.8} />
+  </svg>
 );
 
-// ============================================================================
-// Reusable Pertemuan 43 Visuals (Rainbow Scratch Cat, Effect Variants, Blocks)
-// ============================================================================
+const BalloonSvg = ({ size = 110, color = '#EC4899' }: { size?: number; color?: string }) => (
+  <svg width={size} height={size} viewBox="0 0 110 120" fill="none">
+    <path d="M55 86 Q48 100 58 114" stroke={CPJ.charcoal} strokeWidth={3.2} strokeLinecap="round" fill="none" />
+    <polygon points="55,78 48,88 62,88" fill={color} stroke={CPJ.charcoal} strokeWidth={2.8} strokeLinejoin="round" />
+    <ellipse cx="55" cy="44" rx="30" ry="36" fill={color} stroke={CPJ.charcoal} strokeWidth={3.8} />
+    <ellipse cx="43" cy="30" rx="7" ry="12" transform="rotate(-20 43 30)" fill={CPJ.white} fillOpacity={0.55} />
+  </svg>
+);
+
+const StarSvg = ({ size = 110, color = CPJ.sunnyBright }: { size?: number; color?: string }) => (
+  <svg width={size} height={size} viewBox="0 0 110 110" fill="none">
+    <path
+      d="M55 10 L67 38 L98 41 L74 62 L81 92 L55 76 L29 92 L36 62 L12 41 L43 38 Z"
+      fill={color}
+      stroke={CPJ.charcoal}
+      strokeWidth={3.8}
+      strokeLinejoin="round"
+    />
+    <circle cx="46" cy="50" r="3.2" fill={CPJ.charcoal} />
+    <circle cx="64" cy="50" r="3.2" fill={CPJ.charcoal} />
+    <path d="M48 61 Q55 67 62 61" stroke={CPJ.charcoal} strokeWidth={2.8} strokeLinecap="round" fill="none" />
+  </svg>
+);
 
 const ScratchCatSvg = ({
   size = 115,
@@ -554,30 +196,35 @@ const ScratchCatSvg = ({
     viewBox="0 0 140 140"
     fill="none"
     style={{
-      transform: effect === 'whirl' ? 'skewX(-12deg) rotate(-14deg)' : effect === 'fisheye' ? 'scale(1.18, 0.94)' : undefined,
+      transform:
+        effect === 'whirl'
+          ? 'skewX(-12deg) rotate(-14deg)'
+          : effect === 'fisheye'
+            ? 'scale(1.18, 0.94)'
+            : undefined,
       transition: 'transform 220ms ease',
     }}
   >
     <ellipse cx="70" cy="128" rx="34" ry="7" fill="rgba(30,30,44,0.14)" />
-    <path d="M40 100 C20 96, 14 78, 25 69 C32 63, 38 71, 35 78 C33 83, 38 90, 46 90" fill={furColor} stroke={CHARCOAL} strokeWidth={3.8} strokeLinecap="round" />
-    <ellipse cx="56" cy="120" rx="11" ry="7" fill={furColor} stroke={CHARCOAL} strokeWidth={3.6} />
-    <ellipse cx="84" cy="120" rx="11" ry="7" fill={furColor} stroke={CHARCOAL} strokeWidth={3.6} />
-    <ellipse cx="70" cy="96" rx={effect === 'fisheye' ? 32 : 25} ry="23" fill={furColor} stroke={CHARCOAL} strokeWidth={3.8} />
-    <ellipse cx="70" cy="98" rx="14" ry="14" fill={WHITE} />
-    <path d="M46 86 C35 90, 35 103, 45 103" fill={furColor} stroke={CHARCOAL} strokeWidth={3.6} strokeLinecap="round" />
-    <path d={waving ? 'M94 82 C112 72, 114 54, 105 50 C98 46, 92 58, 92 72' : 'M94 86 C105 90, 105 103, 95 103'} fill={furColor} stroke={CHARCOAL} strokeWidth={3.6} strokeLinecap="round" />
-    <path d="M36 52 L34 16 L60 35 Z" fill={furColor} stroke={CHARCOAL} strokeWidth={3.8} strokeLinejoin="round" />
-    <path d="M104 52 L106 16 L80 35 Z" fill={furColor} stroke={CHARCOAL} strokeWidth={3.8} strokeLinejoin="round" />
-    <ellipse cx="70" cy="56" rx={effect === 'fisheye' ? 46 : 38} ry={effect === 'fisheye' ? 34 : 29} fill={furColor} stroke={CHARCOAL} strokeWidth={3.8} />
-    <ellipse cx="70" cy="65" rx="25" ry="16" fill={WHITE} />
-    <ellipse cx="56" cy="50" rx={effect === 'fisheye' ? 11 : 7} ry={effect === 'fisheye' ? 13 : 9} fill={WHITE} stroke={CHARCOAL} strokeWidth={2.6} />
-    <ellipse cx="84" cy="50" rx={effect === 'fisheye' ? 11 : 7} ry={effect === 'fisheye' ? 13 : 9} fill={WHITE} stroke={CHARCOAL} strokeWidth={2.6} />
-    <circle cx="58" cy="50" r="3.6" fill={CHARCOAL} />
-    <circle cx="82" cy="50" r="3.6" fill={CHARCOAL} />
-    <polygon points="66,58 74,58 70,63" fill={CHARCOAL} />
-    <path d="M62 67 Q70 74 78 67" stroke={CHARCOAL} strokeWidth={3} strokeLinecap="round" fill="none" />
+    <path d="M40 100 C20 96, 14 78, 25 69 C32 63, 38 71, 35 78 C33 83, 38 90, 46 90" fill={furColor} stroke={CPJ.charcoal} strokeWidth={3.8} strokeLinecap="round" />
+    <ellipse cx="56" cy="120" rx="11" ry="7" fill={furColor} stroke={CPJ.charcoal} strokeWidth={3.6} />
+    <ellipse cx="84" cy="120" rx="11" ry="7" fill={furColor} stroke={CPJ.charcoal} strokeWidth={3.6} />
+    <ellipse cx="70" cy="96" rx={effect === 'fisheye' ? 32 : 25} ry="23" fill={furColor} stroke={CPJ.charcoal} strokeWidth={3.8} />
+    <ellipse cx="70" cy="98" rx="14" ry="14" fill={CPJ.white} />
+    <path d="M46 86 C35 90, 35 103, 45 103" fill={furColor} stroke={CPJ.charcoal} strokeWidth={3.6} strokeLinecap="round" />
+    <path d={waving ? 'M94 82 C112 72, 114 54, 105 50 C98 46, 92 58, 92 72' : 'M94 86 C105 90, 105 103, 95 103'} fill={furColor} stroke={CPJ.charcoal} strokeWidth={3.6} strokeLinecap="round" />
+    <path d="M36 52 L34 16 L60 35 Z" fill={furColor} stroke={CPJ.charcoal} strokeWidth={3.8} strokeLinejoin="round" />
+    <path d="M104 52 L106 16 L80 35 Z" fill={furColor} stroke={CPJ.charcoal} strokeWidth={3.8} strokeLinejoin="round" />
+    <ellipse cx="70" cy="56" rx={effect === 'fisheye' ? 46 : 38} ry={effect === 'fisheye' ? 34 : 29} fill={furColor} stroke={CPJ.charcoal} strokeWidth={3.8} />
+    <ellipse cx="70" cy="65" rx="25" ry="16" fill={CPJ.white} />
+    <ellipse cx="56" cy="50" rx={effect === 'fisheye' ? 11 : 7} ry={effect === 'fisheye' ? 13 : 9} fill={CPJ.white} stroke={CPJ.charcoal} strokeWidth={2.6} />
+    <ellipse cx="84" cy="50" rx={effect === 'fisheye' ? 11 : 7} ry={effect === 'fisheye' ? 13 : 9} fill={CPJ.white} stroke={CPJ.charcoal} strokeWidth={2.6} />
+    <circle cx="58" cy="50" r="3.6" fill={CPJ.charcoal} />
+    <circle cx="82" cy="50" r="3.6" fill={CPJ.charcoal} />
+    <polygon points="66,58 74,58 70,63" fill={CPJ.charcoal} />
+    <path d="M62 67 Q70 74 78 67" stroke={CPJ.charcoal} strokeWidth={3} strokeLinecap="round" fill="none" />
     {effect === 'pixelate' && (
-      <g opacity={0.42} stroke={WHITE} strokeWidth={2}>
+      <g opacity={0.45} stroke={CPJ.white} strokeWidth={2.5}>
         <line x1="25" y1="36" x2="115" y2="36" />
         <line x1="25" y1="54" x2="115" y2="54" />
         <line x1="25" y1="72" x2="115" y2="72" />
@@ -601,11 +248,11 @@ const Scratch3HatBlock = ({ scale = 1, kind = 'sprite' }: { scale?: number; kind
       padding: `0 ${Math.round(18 * scale)}px`,
       borderRadius: `${Math.round(28 * scale)}px ${Math.round(28 * scale)}px ${Math.round(10 * scale)}px ${Math.round(10 * scale)}px`,
       background: SCRATCH_EVENT,
-      border: `2.8px solid ${CHARCOAL}`,
+      border: `2.5px solid ${CPJ.charcoal}`,
       fontFamily: 'var(--osd-font-display)',
       fontSize: Math.round(18 * scale),
       fontWeight: 700,
-      color: CHARCOAL,
+      color: CPJ.charcoal,
       whiteSpace: 'nowrap',
     }}
   >
@@ -614,7 +261,7 @@ const Scratch3HatBlock = ({ scale = 1, kind = 'sprite' }: { scale?: number; kind
     ) : (
       <>
         <span>when</span>
-        <JuniorIcon name="flag" size={Math.round(22 * scale)} />
+        <FlagSvg size={Math.round(22 * scale)} />
         <span>clicked</span>
       </>
     )}
@@ -631,11 +278,11 @@ const Scratch3LooksBlock = ({ scale = 1, children }: { scale?: number; children:
       padding: `0 ${Math.round(18 * scale)}px`,
       borderRadius: Math.round(12 * scale),
       background: SCRATCH_LOOKS,
-      border: `2.8px solid ${CHARCOAL}`,
+      border: `2.5px solid ${CPJ.charcoal}`,
       fontFamily: 'var(--osd-font-display)',
       fontSize: Math.round(18 * scale),
       fontWeight: 700,
-      color: WHITE,
+      color: CPJ.white,
       whiteSpace: 'nowrap',
     }}
   >
@@ -653,11 +300,11 @@ const Scratch3BlueBlock = ({ scale = 1, children }: { scale?: number; children: 
       padding: `0 ${Math.round(18 * scale)}px`,
       borderRadius: Math.round(12 * scale),
       background: SCRATCH_BLUE,
-      border: `2.8px solid ${CHARCOAL}`,
+      border: `2.5px solid ${CPJ.charcoal}`,
       fontFamily: 'var(--osd-font-display)',
       fontSize: Math.round(18 * scale),
       fontWeight: 700,
-      color: WHITE,
+      color: CPJ.white,
       whiteSpace: 'nowrap',
     }}
   >
@@ -666,13 +313,13 @@ const Scratch3BlueBlock = ({ scale = 1, children }: { scale?: number; children: 
 );
 
 const RainbowPill = ({ children }: { children: string }) => (
-  <span style={{ padding: '2px 11px', borderRadius: 99, background: '#774DCB', border: `2px solid ${WHITE}`, color: WHITE }}>
+  <span style={{ padding: '2px 11px', borderRadius: 99, background: '#774DCB', border: `2px solid ${CPJ.white}`, color: CPJ.white }}>
     {children}
   </span>
 );
 
 const NumPill = ({ val }: { val: number | string }) => (
-  <span style={{ padding: '2px 11px', borderRadius: 99, background: WHITE, border: `2px solid ${CHARCOAL}`, color: CHARCOAL }}>
+  <span style={{ padding: '2px 11px', borderRadius: 99, background: CPJ.white, border: `2px solid ${CPJ.charcoal}`, color: CPJ.charcoal }}>
     {val}
   </span>
 );
@@ -681,296 +328,213 @@ const NumPill = ({ val }: { val: number | string }) => (
 // SLIDE 01 — Cover
 // ============================================================================
 const Slide01Cover: Page = () => {
+  useExtraStyles();
   const live = useIsActivePage();
 
   return (
-    <JuniorFrame badge="CODEPOLITAN JUNIOR • PERTEMUAN 43" accentDot={SCRATCH_LOOKS}>
-      {/* Left Hero Copy */}
-      <div style={{ ...abs(X0, 225, 860) }}>
-        <div
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 10,
-            padding: '8px 20px',
-            borderRadius: 99,
-            background: LAVENDER_SOFT,
-            border: `2.5px solid ${CHARCOAL}`,
-            fontFamily: 'var(--osd-font-display)',
-            fontSize: 22,
-            fontWeight: 700,
-            marginBottom: 22,
-          }}
-        >
-          <JuniorIcon name="rainbow" size={26} />
-          <span>Sulap Visual Interaktif di Scratch 3.0</span>
-        </div>
-
-        <h1
-          style={{
-            margin: 0,
-            fontFamily: 'var(--osd-font-display)',
-            fontSize: 88,
-            fontWeight: 700,
-            lineHeight: 1.05,
-            letterSpacing: '-0.02em',
-          }}
-        >
-          <Highlight>Kartu Kejutan</Highlight>
+    <CoverSlide
+      title={
+        <>
+          Kartu Kejutan
           <br />
-          Pelangi Ajaib!
-        </h1>
-
-        <p
-          style={{
-            margin: '30px 0 0',
-            fontSize: 31,
-            fontWeight: 700,
-            lineHeight: 1.4,
-            color: MUTED,
-            maxWidth: 790,
-          }}
-        >
-          Sulap <strong style={{ color: CHARCOAL }}>Efek Warna, Ukuran &amp; Grafis</strong>{' '}
-          Interaktif di Scratch 3.0!
-        </p>
-
-        <div style={{ ...row, gap: 16, marginTop: 34 }}>
-          <div style={{ padding: '12px 24px', borderRadius: 18, background: LAVENDER_SOFT, border: `2.5px solid ${CHARCOAL}`, boxShadow: `0 4px 0 ${CHARCOAL}`, ...row, gap: 10, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
-            <JuniorIcon name="paintbrush" size={24} />
-            <span>color effect</span>
-          </div>
-          <div style={{ padding: '12px 24px', borderRadius: 18, background: SUNNY_SOFT, border: `2.5px solid ${CHARCOAL}`, boxShadow: `0 4px 0 ${CHARCOAL}`, ...row, gap: 10, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
-            <JuniorIcon name="grow" size={24} />
-            <span>change size</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Right Visual: Biko Rainbow Artist + Rainbow Scratch Cat Party Stage */}
-      <MacWindowCard
-        left={1010}
-        top={185}
-        width={810}
-        height={690}
-        titleBarColor={LAVENDER_SOFT}
-        headerLabel="Scratch 3.0 • Kartu Kejutan Pelangi"
-        padding={26}
-      >
+          <Highlight color={CPJ.sunnyBright}>Pelangi Ajaib!</Highlight>
+        </>
+      }
+      subtitle="Sulap Warna & Ukuran di Scratch 3.0"
+      previews={[
+        {
+          label: 'Warna',
+          borderColor: CPJ.lavender,
+          visual: <PaintbrushSvg size={82} />,
+        },
+        {
+          label: 'Ukuran',
+          borderColor: CPJ.sunny,
+          visual: <ScratchCatSvg size={88} furColor="#38BDF8" waving />,
+        },
+        {
+          label: 'Kejutan',
+          borderColor: CPJ.teal,
+          visual: <StarSvg size={82} />,
+        },
+      ]}
+      heroVisual={
         <div
           style={{
+            width: '100%',
             height: '100%',
-            borderRadius: 20,
-            border: `3px solid ${CHARCOAL}`,
+            borderRadius: 28,
             background: 'linear-gradient(135deg, #FEF9C3 0%, #FCE7F3 48%, #DBEAFE 100%)',
-            position: 'relative',
-            overflow: 'hidden',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'space-around',
+            padding: 28,
           }}
         >
-          <div style={{ ...abs(42, 30), animation: live ? 'cpj43-confetti 2.4s ease-in-out infinite' : undefined }}>
-            <JuniorIcon name="balloon" size={62} />
-          </div>
-          <div style={{ ...abs(630, 34), animation: live ? 'cpj43-twinkle 2.2s ease-in-out infinite' : undefined }}>
-            <JuniorIcon name="star-glow" size={58} />
-          </div>
-          <div style={{ ...abs(560, 400), animation: live ? 'cpj43-confetti 2.8s ease-in-out infinite' : undefined }}>
-            <JuniorIcon name="party" size={58} />
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-around', width: '100%' }}>
+            <div style={{ animation: live ? 'cpj43-float 2.6s ease-in-out infinite' : undefined }}>
+              <BalloonSvg size={115} color="#EC4899" />
+            </div>
+            <div style={{ animation: live ? 'cpj43-float 3s ease-in-out infinite' : undefined }}>
+              <StarSvg size={110} />
+            </div>
           </div>
 
-          {/* Rainbow hue-cycling Scratch Cat */}
           <div
             style={{
-              ...abs(345, 115),
               animation: live ? 'cpj43-rainbow 4.5s linear infinite, cpj43-hop 2.4s ease-in-out infinite' : undefined,
             }}
           >
-            <ScratchCatSvg size={220} furColor="#A78BFA" waving />
+            <ScratchCatSvg size={240} furColor="#A78BFA" waving />
           </div>
 
-          <div style={{ ...abs(18, 240), animation: live ? 'cpj43-float 3s ease-in-out infinite' : undefined }}>
-            <BikoMascot
-              pose="thumbs-up"
-              width={245}
-              badgeIcon={<JuniorIcon name="paintbrush" size={20} />}
-              speechBubble="Abrakadabra!"
-            />
-          </div>
-
-          <div style={{ ...abs(34, 485) }}>
-            <Scratch3LooksBlock scale={0.9}>
-              <span>change</span>
-              <RainbowPill>color</RainbowPill>
-              <span>effect by</span>
-              <NumPill val={25} />
-            </Scratch3LooksBlock>
-          </div>
+          <Scratch3LooksBlock scale={1.12}>
+            <span>change</span>
+            <RainbowPill>color</RainbowPill>
+            <span>effect by</span>
+            <NumPill val={25} />
+          </Scratch3LooksBlock>
         </div>
-      </MacWindowCard>
-    </JuniorFrame>
+      }
+      mascot="wave"
+    />
   );
 };
 
 // ============================================================================
-// SLIDE 02 — Misi Hari Ini (2 Kartu Misi)
+// SLIDE 02 — Misi Hari Ini
 // ============================================================================
 const Slide02Misi: Page = () => {
-  const live = useIsActivePage();
+  useExtraStyles();
 
   return (
-    <JuniorFrame badge="MISI HARI INI" accentDot={SUNNY}>
-      <SlideTitle>
-        Apa Misi Sulap Kita <Highlight>Hari Ini?</Highlight>
-      </SlideTitle>
-
-      {/* Biko Left Anchor */}
-      <div style={{ ...abs(95, 295, 360, 620), ...centerCol }}>
-        <div style={{ animation: live ? 'cpj43-hop 2.6s ease-in-out infinite' : undefined }}>
-          <BikoMascot
-            pose="point-left"
-            width={320}
-            badgeIcon={<JuniorIcon name="rainbow" size={22} />}
-            speechBubble="Siap menyulap!"
-          />
-        </div>
-      </div>
-
-      {/* macOS Window with 2 Cards */}
-      <MacWindowCard
-        left={480}
-        top={240}
-        width={1340}
-        height={700}
-        titleBarColor={LAVENDER_SOFT}
-        headerLabel="Misi Pertemuan 43"
-        padding={42}
-      >
-        <div style={{ display: 'flex', gap: 36, height: '100%' }}>
-          {/* Card 1: Purple Magic Color & Size */}
+    <StandardSlide
+      theme="skyMint"
+      title={
+        <>
+          Apa <Highlight color={CPJ.skyLight}>Misi Sulap</Highlight> Hari Ini?
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32 }}>
           <div
             style={{
-              flex: 1,
-              borderRadius: 24,
-              background: LAVENDER_SOFT,
-              border: `3.5px solid ${CHARCOAL}`,
-              boxShadow: `0 7px 0 ${CHARCOAL}`,
-              padding: '32px 28px',
+              borderRadius: 28,
+              background: '#F5F3FF',
+              border: `3px solid ${CPJ.lavenderLight}`,
+              boxShadow: CPJ.softShadow,
+              padding: 32,
               display: 'flex',
               flexDirection: 'column',
-              justifyContent: 'space-between',
               alignItems: 'center',
+              justifyContent: 'space-between',
               textAlign: 'center',
             }}
           >
-            <div style={{ padding: '8px 22px', borderRadius: 99, background: SCRATCH_LOOKS, color: WHITE, border: `2.5px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
-              MISI 1
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18 }}>
-              <JuniorIcon name="paintbrush" size={76} />
-              <Scratch3LooksBlock scale={0.9}>
-                <span>change</span>
-                <RainbowPill>color</RainbowPill>
-                <span>effect</span>
-              </Scratch3LooksBlock>
-            </div>
-
-            <div style={{ fontSize: 31, fontWeight: 800, lineHeight: 1.32, color: CHARCOAL }}>
-              Kenali Blok Ungu <span style={{ color: '#6D28D9' }}>Sulap Warna &amp; Ukuran</span>
-            </div>
+            <span style={{ padding: '8px 24px', borderRadius: 99, background: SCRATCH_LOOKS, color: CPJ.white, fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700 }}>
+              1. Blok Ungu
+            </span>
+            <PaintbrushSvg size={150} />
+            <Scratch3LooksBlock scale={0.95}>
+              <span>change</span>
+              <RainbowPill>color</RainbowPill>
+              <span>effect</span>
+            </Scratch3LooksBlock>
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700 }}>
+              Sulap Warna &amp; Ukuran
+            </span>
           </div>
 
-          {/* Card 2: Interactive Rainbow Card */}
           <div
             style={{
-              flex: 1,
-              borderRadius: 24,
-              background: SUNNY_SOFT,
-              border: `3.5px solid ${CHARCOAL}`,
-              boxShadow: `0 7px 0 ${CHARCOAL}`,
-              padding: '32px 28px',
+              borderRadius: 28,
+              background: '#FEF9C3',
+              border: `3px solid ${CPJ.sunnyLight}`,
+              boxShadow: CPJ.softShadow,
+              padding: 32,
               display: 'flex',
               flexDirection: 'column',
-              justifyContent: 'space-between',
               alignItems: 'center',
+              justifyContent: 'space-between',
               textAlign: 'center',
             }}
           >
-            <div style={{ padding: '8px 22px', borderRadius: 99, background: SUNNY, color: CHARCOAL, border: `2.5px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
-              MISI 2
+            <span style={{ padding: '8px 24px', borderRadius: 99, background: CPJ.sunny, color: CPJ.charcoal, fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700 }}>
+              2. Kartu Pelangi
+            </span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+              <BalloonSvg size={95} color="#38BDF8" />
+              <ScratchCatSvg size={150} furColor="#38BDF8" waving />
+              <StarSvg size={92} />
             </div>
-
-            <div style={{ ...row, gap: 16 }}>
-              <JuniorIcon name="balloon" size={74} />
-              <ScratchCatSvg size={125} furColor="#38BDF8" waving />
-              <JuniorIcon name="star-glow" size={72} />
-            </div>
-
-            <div style={{ fontSize: 31, fontWeight: 800, lineHeight: 1.32, color: CHARCOAL }}>
-              Bikin <span style={{ color: '#B45309' }}>Kartu Kejutan Pelangi</span> Interaktif!
-            </div>
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700 }}>
+              Kartu Kejutan Interaktif
+            </span>
           </div>
         </div>
-      </MacWindowCard>
-    </JuniorFrame>
+      }
+      descTitle="Misi Hari Ini:"
+      bullets={[
+        <>Kenali <InlineHighlight color={CPJ.lavenderLight}>blok ungu</InlineHighlight> warna</>,
+        <>Ubah <InlineHighlight color={CPJ.sunnyBright}>ukuran</InlineHighlight> karakter</>,
+        <>Buat kartu pelangi</>,
+      ]}
+    />
   );
 };
 
 // ============================================================================
-// SLIDE 03 — Blok Ungu Baru #1: Sulap Warna Pelangi (color effect)
+// SLIDE 03 — Blok Ungu #1: Sulap Warna Pelangi
 // ============================================================================
 const Slide03SulapWarna: Page = () => {
+  useExtraStyles();
   const RAINBOW_CAT_COLORS = ['#FF8C1A', '#60A5FA', '#A78BFA', '#10B981', '#EC4899'];
   const [colorIdx, setColorIdx] = useState(1);
 
-  return (
-    <JuniorFrame badge="BLOK UNGU • LOOKS" accentDot={SCRATCH_LOOKS}>
-      <SlideTitle>
-        Blok Ungu <Highlight color="#EDE9FE">Sulap Warna!</Highlight>
-      </SlideTitle>
+  const cycleColor = () => {
+    playMagicSound('magic');
+    setColorIdx((i) => (i + 1) % RAINBOW_CAT_COLORS.length);
+  };
 
-      {/* Left Interactive Color Demo */}
-      <MacWindowCard
-        left={X0}
-        top={245}
-        width={820}
-        height={680}
-        titleBarColor={LAVENDER_SOFT}
-        headerLabel="Klik Kucing / Blok untuk Sulap Warna!"
-        padding={32}
-      >
-        <div style={{ height: '100%', ...centerCol, justifyContent: 'space-between' }}>
+  return (
+    <StandardSlide
+      theme="sunnySky"
+      title={
+        <>
+          Blok Ungu <Highlight color={CPJ.lavenderLight}>Sulap Warna!</Highlight>
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between', gap: 24 }}>
           <button
             type="button"
-            onClick={() => {
-              playMagicSound('magic');
-              setColorIdx((i) => (i + 1) % RAINBOW_CAT_COLORS.length);
-            }}
-            className="cpj43-card-btn"
+            className="cpj-card-btn"
+            onClick={cycleColor}
             style={{
               width: '100%',
-              height: 330,
-              borderRadius: 24,
+              flex: 1,
+              borderRadius: 28,
               background: 'linear-gradient(135deg, #F5F3FF 0%, #EFF6FF 100%)',
-              border: `3px solid ${CHARCOAL}`,
-              ...row,
+              border: `3px solid ${CPJ.lavender}`,
+              boxShadow: CPJ.softShadow,
+              display: 'flex',
+              alignItems: 'center',
               justifyContent: 'center',
-              gap: 32,
+              gap: 44,
             }}
           >
-            <ScratchCatSvg size={220} furColor={RAINBOW_CAT_COLORS[colorIdx]} waving />
-            <JuniorIcon name="rainbow" size={88} />
+            <ScratchCatSvg size={280} furColor={RAINBOW_CAT_COLORS[colorIdx]} waving />
+            <PaintbrushSvg size={135} />
           </button>
 
           <button
             type="button"
-            onClick={() => {
-              playMagicSound('magic');
-              setColorIdx((i) => (i + 1) % RAINBOW_CAT_COLORS.length);
-            }}
-            className="cpj43-card-btn"
+            className="cpj-card-btn"
+            onClick={cycleColor}
             style={{ background: 'transparent', border: 'none', padding: 0 }}
           >
-            <Scratch3LooksBlock scale={1.32}>
+            <Scratch3LooksBlock scale={1.38}>
               <span>change</span>
               <RainbowPill>color</RainbowPill>
               <span>effect by</span>
@@ -978,231 +542,174 @@ const Slide03SulapWarna: Page = () => {
             </Scratch3LooksBlock>
           </button>
         </div>
-      </MacWindowCard>
-
-      {/* Right Spotlight Explanation */}
-      <MacWindowCard
-        left={960}
-        top={245}
-        width={860}
-        height={680}
-        titleBarColor={WHITE}
-        headerLabel="Cara Pakai Sulap Warna"
-        padding={42}
-      >
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 38 }}>
-            <BulletRow icon="rainbow" bgColor={LAVENDER_SOFT} fontSize={32}>
-              Pilih blok ungu <code>change [color] effect by (25)</code>
-            </BulletRow>
-            <BulletRow icon="sparkle" bgColor={SUNNY_SOFT} fontSize={32}>
-              Setiap kali dijalankan, warna karakter <strong>Berubah Jadi Pelangi!</strong>
-            </BulletRow>
-          </div>
-
-          <div style={{ padding: '20px 26px', borderRadius: 20, background: LAVENDER_SOFT, border: `3px solid ${CHARCOAL}`, ...row, gap: 16, fontSize: 26, fontWeight: 800 }}>
-            <JuniorIcon name="paintbrush" size={34} />
-            <span>Semakin sering diklik, warnanya berganti dari oranye, biru, ungu, hingga hijau!</span>
-          </div>
-        </div>
-      </MacWindowCard>
-    </JuniorFrame>
+      }
+      descTitle="Sulap Warna Pelangi"
+      bullets={[
+        <>Pakai <InlineHighlight color={CPJ.lavenderLight}>color effect</InlineHighlight></>,
+        <>Klik untuk ganti warna</>,
+        <>Warna berubah <InlineHighlight>pelangi</InlineHighlight></>,
+      ]}
+      mascot="thumbs-up"
+    />
   );
 };
 
 // ============================================================================
-// SLIDE 04 — Blok Ungu Baru #2: Sulap Ukuran (change size by)
+// SLIDE 04 — Blok Ungu #2: Ubah Ukuran (change size by)
 // ============================================================================
 const Slide04UbahUkuran: Page = () => {
+  useExtraStyles();
   const [catScale, setCatScale] = useState<'normal' | 'big' | 'small'>('normal');
 
   return (
-    <JuniorFrame badge="BLOK UNGU • UKURAN AJAIB" accentDot={SCRATCH_LOOKS}>
-      <SlideTitle>
-        Blok Ungu <Highlight color="#EDE9FE">Ubah Ukuran!</Highlight>
-      </SlideTitle>
+    <StandardSlide
+      theme="mintSky"
+      title={
+        <>
+          Blok Ungu <Highlight color={CPJ.tealLight}>Ubah Ukuran!</Highlight>
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 24 }}>
+          <div
+            style={{
+              flex: 1,
+              borderRadius: 28,
+              background: 'linear-gradient(135deg, #ECFDF5 0%, #EFF6FF 100%)',
+              border: `3px solid ${CPJ.tealLight}`,
+              display: 'flex',
+              alignItems: 'flex-end',
+              justifyContent: 'space-around',
+              padding: '28px 36px',
+            }}
+          >
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
+              <span style={{ padding: '6px 20px', borderRadius: 99, background: CPJ.teal, color: CPJ.white, fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700 }}>
+                +10 Membesar
+              </span>
+              <ScratchCatSvg size={catScale === 'big' ? 290 : 240} furColor="#FF8C1A" waving />
+            </div>
 
-      {/* Left Spotlight Card */}
-      <MacWindowCard
-        left={X0}
-        top={245}
-        width={860}
-        height={680}
-        titleBarColor={WHITE}
-        headerLabel="Besar vs Kecil"
-        padding={40}
-      >
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 34 }}>
-            <BulletRow icon="grow" bgColor={TEAL_SOFT} fontSize={31}>
-              <code>change size by (10)</code> -&gt; Karakter jadi <strong>Membesar!</strong>
-            </BulletRow>
-            <BulletRow icon="shrink" bgColor={CORAL_SOFT} fontSize={31}>
-              <code>change size by (-10)</code> -&gt; Karakter jadi <strong>Mengecil!</strong>
-            </BulletRow>
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
+              <span style={{ padding: '6px 20px', borderRadius: 99, background: CPJ.coral, color: CPJ.white, fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700 }}>
+                -10 Mengecil
+              </span>
+              <ScratchCatSvg size={catScale === 'small' ? 105 : 135} furColor="#FF8C1A" />
+            </div>
           </div>
 
-          <div style={{ display: 'flex', gap: 18 }}>
+          <div style={{ display: 'flex', gap: 24 }}>
             <button
               type="button"
+              className="cpj-card-btn"
               onClick={() => {
                 playMagicSound('magic');
                 setCatScale('big');
               }}
-              className="cpj43-card-btn"
               style={{
                 flex: 1,
-                padding: '16px 20px',
-                borderRadius: 20,
-                background: catScale === 'big' ? TEAL_SOFT : WHITE,
-                border: `3px solid ${TEAL}`,
-                boxShadow: `0 5px 0 ${CHARCOAL}`,
-                ...centerCol,
-                gap: 8,
+                padding: '18px 20px',
+                borderRadius: 22,
+                background: catScale === 'big' ? '#ECFDF5' : CPJ.white,
+                border: `3px solid ${CPJ.teal}`,
+                boxShadow: CPJ.softShadow,
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: 10,
               }}
             >
-              <Scratch3LooksBlock scale={0.88}>
+              <Scratch3LooksBlock scale={0.95}>
                 <span>change size by</span>
                 <NumPill val={10} />
               </Scratch3LooksBlock>
-              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, color: '#047857' }}>
-                Klik: Jadi Besar (+10)
+              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 23, fontWeight: 700, color: '#047857' }}>
+                Klik Jadi Besar
               </span>
             </button>
 
             <button
               type="button"
+              className="cpj-card-btn"
               onClick={() => {
                 playMagicSound('reset');
                 setCatScale('small');
               }}
-              className="cpj43-card-btn"
               style={{
                 flex: 1,
-                padding: '16px 20px',
-                borderRadius: 20,
-                background: catScale === 'small' ? CORAL_SOFT : WHITE,
-                border: `3px solid ${CORAL}`,
-                boxShadow: `0 5px 0 ${CHARCOAL}`,
-                ...centerCol,
-                gap: 8,
+                padding: '18px 20px',
+                borderRadius: 22,
+                background: catScale === 'small' ? '#FEF2F2' : CPJ.white,
+                border: `3px solid ${CPJ.coral}`,
+                boxShadow: CPJ.softShadow,
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: 10,
               }}
             >
-              <Scratch3LooksBlock scale={0.88}>
+              <Scratch3LooksBlock scale={0.95}>
                 <span>change size by</span>
                 <NumPill val={-10} />
               </Scratch3LooksBlock>
-              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, color: '#B91C1C' }}>
-                Klik: Jadi Kecil (-10)
+              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 23, fontWeight: 700, color: '#B91C1C' }}>
+                Klik Jadi Kecil
               </span>
             </button>
           </div>
         </div>
-      </MacWindowCard>
-
-      {/* Right Comparison Showcase */}
-      <MacWindowCard
-        left={1000}
-        top={245}
-        width={820}
-        height={680}
-        titleBarColor={LAVENDER_SOFT}
-        headerLabel="Perbandingan Ukuran"
-        padding={32}
-      >
-        <div style={{ height: '100%', ...centerCol, justifyContent: 'space-between' }}>
-          <div style={{ ...row, gap: 40, alignItems: 'flex-end', height: 340 }}>
-            <div style={{ ...centerCol, gap: 8 }}>
-              <div style={{ padding: '6px 18px', borderRadius: 99, background: TEAL, color: WHITE, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
-                +10 Membesar
-              </div>
-              <ScratchCatSvg size={catScale === 'big' ? 235 : 205} furColor="#FF8C1A" waving />
-            </div>
-
-            <div style={{ ...centerCol, gap: 8 }}>
-              <div style={{ padding: '6px 18px', borderRadius: 99, background: CORAL, color: WHITE, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
-                -10 Mengecil
-              </div>
-              <ScratchCatSvg size={catScale === 'small' ? 92 : 112} furColor="#FF8C1A" />
-            </div>
-          </div>
-
-          <BikoMascot
-            pose="thumbs-up"
-            width={195}
-            speechBubble={catScale === 'big' ? 'Raksasa!' : catScale === 'small' ? 'Mungil!' : 'Klik tombol kiri!'}
-          />
-        </div>
-      </MacWindowCard>
-    </JuniorFrame>
+      }
+      descTitle="Besar dan Kecil"
+      bullets={[
+        <>Angka <InlineHighlight color={CPJ.tealLight}>10</InlineHighlight> jadi besar</>,
+        <>Angka <InlineHighlight color={CPJ.coralLight}>-10</InlineHighlight> jadi kecil</>,
+        <>Klik tombol untuk tes</>,
+      ]}
+    />
   );
 };
 
 // ============================================================================
-// SLIDE 05 — Efek Grafis Seru Lainnya (whirl, fisheye, pixelate)
+// SLIDE 05 — Efek Grafis Lucu (whirl, fisheye, pixelate)
 // ============================================================================
 const Slide05EfekGrafis: Page = () => {
-  const [activeEffect, setActiveEffect] = useState<'none' | 'whirl' | 'fisheye' | 'pixelate'>('whirl');
+  useExtraStyles();
+  const [activeEffect, setActiveEffect] = useState<'whirl' | 'fisheye' | 'pixelate'>('whirl');
+
+  const cards = [
+    { key: 'whirl' as const, title: 'whirl', bg: '#EFF6FF', border: CPJ.sky, desc: 'Berputar pusaran' },
+    { key: 'fisheye' as const, title: 'fisheye', bg: '#ECFDF5', border: CPJ.teal, desc: 'Gembung balon' },
+    { key: 'pixelate' as const, title: 'pixelate', bg: '#FEF2F2', border: CPJ.coral, desc: 'Kotak retro' },
+  ];
 
   return (
-    <JuniorFrame badge="EFEK GRAFIS LUCU" accentDot={SCRATCH_LOOKS}>
-      <SlideTitle>
-        Coba <Highlight color="#EDE9FE">Efek Grafis</Highlight> Unik Lainnya!
-      </SlideTitle>
-
-      <MacWindowCard
-        left={X0}
-        top={235}
-        width={1720}
-        height={720}
-        titleBarColor={LAVENDER_SOFT}
-        headerLabel="Klik Kartu untuk Lihat Ekspresi Lucu Kucing Scratch!"
-        padding={36}
-      >
-        <div style={{ display: 'flex', gap: 32, height: '100%' }}>
-          {[
-            {
-              key: 'whirl' as const,
-              title: 'whirl',
-              bg: SKY_SOFT,
-              border: SKY,
-              icon: 'repeat' as JuniorIconName,
-              desc: 'Karakter Berputar Pusaran lucu!',
-            },
-            {
-              key: 'fisheye' as const,
-              title: 'fisheye',
-              bg: TEAL_SOFT,
-              border: TEAL,
-              icon: 'balloon' as JuniorIconName,
-              desc: 'Karakter Menggembung seperti balon!',
-            },
-            {
-              key: 'pixelate' as const,
-              title: 'pixelate',
-              bg: CORAL_SOFT,
-              border: CORAL,
-              icon: 'grid' as JuniorIconName,
-              desc: 'Karakter jadi Kotak-Kotak Retro!',
-            },
-          ].map((card) => {
+    <StandardSlide
+      theme="lavenderPeach"
+      title={
+        <>
+          Coba <Highlight color={CPJ.lavenderLight}>Efek Grafis</Highlight> Lucu!
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'flex', gap: 24 }}>
+          {cards.map((card) => {
             const active = activeEffect === card.key;
             return (
               <button
                 key={card.key}
                 type="button"
+                className="cpj-card-btn"
                 onClick={() => {
                   playMagicSound('magic');
                   setActiveEffect(card.key);
                 }}
-                className="cpj43-card-btn"
                 style={{
                   flex: 1,
-                  borderRadius: 26,
+                  borderRadius: 28,
                   background: card.bg,
-                  border: `4px solid ${active ? CHARCOAL : card.border}`,
-                  boxShadow: active ? `0 10px 0 ${CHARCOAL}` : `0 6px 0 ${CHARCOAL}`,
-                  padding: '28px 24px',
+                  border: `4px solid ${active ? CPJ.charcoal : card.border}`,
+                  boxShadow: active ? `0 0 0 4px ${CPJ.charcoal}` : CPJ.softShadow,
+                  padding: '28px 18px',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
@@ -1210,24 +717,25 @@ const Slide05EfekGrafis: Page = () => {
                   textAlign: 'center',
                 }}
               >
-                <div style={{ ...row, gap: 12 }}>
-                  <JuniorIcon name={card.icon} size={38} />
-                  <span style={{ padding: '6px 20px', borderRadius: 99, background: SCRATCH_LOOKS, color: WHITE, border: `2.5px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700 }}>
-                    {card.title}
-                  </span>
-                </div>
-
-                <ScratchCatSvg size={215} effect={card.key} furColor="#FF8C1A" />
-
-                <div style={{ padding: '12px 18px', borderRadius: 16, background: WHITE, border: `2.5px solid ${CHARCOAL}`, fontSize: 26, fontWeight: 800, lineHeight: 1.3 }}>
+                <span style={{ padding: '8px 24px', borderRadius: 99, background: SCRATCH_LOOKS, color: CPJ.white, fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700 }}>
+                  {card.title}
+                </span>
+                <ScratchCatSvg size={220} effect={card.key} furColor="#FF8C1A" />
+                <span style={{ padding: '10px 18px', borderRadius: 16, background: CPJ.white, border: `2px solid ${card.border}`, fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700, color: CPJ.charcoal }}>
                   {card.desc}
-                </div>
+                </span>
               </button>
             );
           })}
         </div>
-      </MacWindowCard>
-    </JuniorFrame>
+      }
+      descTitle="Efek Grafis Unik"
+      bullets={[
+        <><InlineHighlight color={CPJ.skyLight}>whirl</InlineHighlight> berputar pusaran</>,
+        <><InlineHighlight color={CPJ.tealLight}>fisheye</InlineHighlight> menggembung lucu</>,
+        <><InlineHighlight color={CPJ.coralLight}>pixelate</InlineHighlight> kotak retro</>,
+      ]}
+    />
   );
 };
 
@@ -1235,198 +743,203 @@ const Slide05EfekGrafis: Page = () => {
 // SLIDE 06 — Permainan Cepat: Pilih Blok Sulap Warna!
 // ============================================================================
 const Slide06AyoTebak: Page = () => {
+  useExtraStyles();
   const [picked, setPicked] = useState<'A' | 'B' | null>(null);
-  const live = useIsActivePage();
 
   return (
-    <JuniorFrame badge="AYO TEBAK!" accentDot={SUNNY}>
-      <SlideTitle size={50} maxWidth={1680}>
-        Blok Mana yang Membuat Kucing Berubah Warna Menjadi <Highlight>Pelangi?</Highlight>
-      </SlideTitle>
+    <StandardSlide
+      theme="roseSunny"
+      title={
+        <>
+          Mana Blok <Highlight color={CPJ.pinkLight}>Sulap Warna</Highlight> Pelangi?
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28 }}>
+          <button
+            type="button"
+            className="cpj-card-btn"
+            onClick={() => {
+              playMagicSound('magic');
+              setPicked('A');
+            }}
+            style={{
+              borderRadius: 28,
+              background: picked === 'A' ? '#ECFDF5' : '#F8FAFC',
+              border: `4px solid ${picked === 'A' ? CPJ.teal : CPJ.charcoal}`,
+              boxShadow: picked === 'A' ? `0 0 0 4px ${CPJ.teal}` : CPJ.softShadow,
+              padding: 28,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              textAlign: 'center',
+            }}
+          >
+            <span style={{ width: 64, height: 64, borderRadius: 20, background: CPJ.sunny, border: `3px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 34, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              A
+            </span>
 
-      {/* Card A — Correct: change [color] effect */}
-      <button
-        type="button"
-        onClick={() => {
-          playMagicSound('magic');
-          setPicked('A');
-        }}
-        className="cpj43-card-btn"
-        style={{
-          ...abs(X0, 250, 820, 490),
-          borderRadius: 30,
-          background: picked === 'A' ? TEAL_SOFT : WHITE,
-          border: `4px solid ${picked === 'A' ? TEAL : CHARCOAL}`,
-          boxShadow: `0 10px 0 ${CHARCOAL}`,
-          padding: 36,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          textAlign: 'center',
-        }}
-      >
-        <div style={{ ...row, gap: 14 }}>
-          <span style={{ width: 52, height: 52, borderRadius: 16, background: SUNNY, border: `3px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700, ...centerCol }}>
-            A
-          </span>
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700 }}>
-            Ubah Efek Warna (Color Effect)
-          </span>
-        </div>
+            <PaintbrushSvg size={120} />
 
-        <div style={{ ...row, gap: 18 }}>
-          <JuniorIcon name="paintbrush" size={64} />
-          <Scratch3LooksBlock scale={1.16}>
-            <span>change</span>
-            <RainbowPill>color</RainbowPill>
-            <span>effect by</span>
-            <NumPill val={25} />
-          </Scratch3LooksBlock>
-        </div>
+            <Scratch3LooksBlock scale={1.0}>
+              <span>change</span>
+              <RainbowPill>color</RainbowPill>
+              <span>effect by</span>
+              <NumPill val={25} />
+            </Scratch3LooksBlock>
 
-        <div style={{ minHeight: 54, ...row }}>
-          {picked === 'A' ? (
-            <div style={{ padding: '10px 24px', borderRadius: 99, background: TEAL, color: WHITE, border: `2.5px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700, ...row, gap: 10 }}>
-              <JuniorIcon name="check" size={26} />
-              <span>Benar! Blok ungu ini menyulap warna pelangi!</span>
+            <div style={{ minHeight: 46, display: 'flex', alignItems: 'center', gap: 10 }}>
+              {picked === 'A' ? (
+                <>
+                  <CheckSvg size={32} />
+                  <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 25, fontWeight: 700, color: '#047857' }}>
+                    Benar!
+                  </span>
+                </>
+              ) : (
+                <span style={{ fontSize: 22, fontWeight: 700, color: CPJ.muted }}>Klik untuk cek</span>
+              )}
             </div>
-          ) : (
-            <span style={{ fontSize: 23, fontWeight: 700, color: MUTED }}>Klik kartu ini untuk cek!</span>
-          )}
-        </div>
-      </button>
+          </button>
 
-      {/* Card B — Wrong: move (10) steps */}
-      <button
-        type="button"
-        onClick={() => {
-          playMagicSound('boing');
-          setPicked('B');
-        }}
-        className="cpj43-card-btn"
-        style={{
-          ...abs(1000, 250, 820, 490),
-          borderRadius: 30,
-          background: picked === 'B' ? CORAL_SOFT : WHITE,
-          border: `4px solid ${picked === 'B' ? CORAL : CHARCOAL}`,
-          boxShadow: `0 10px 0 ${CHARCOAL}`,
-          padding: 36,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          textAlign: 'center',
-          animation: picked === 'B' ? 'cpj43-shake 320ms ease' : undefined,
-        }}
-      >
-        <div style={{ ...row, gap: 14 }}>
-          <span style={{ width: 52, height: 52, borderRadius: 16, background: SKY, color: WHITE, border: `3px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700, ...centerCol }}>
-            B
-          </span>
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700 }}>
-            Gerak Maju (Move)
-          </span>
-        </div>
+          <button
+            type="button"
+            className="cpj-card-btn"
+            onClick={() => {
+              playMagicSound('boing');
+              setPicked('B');
+            }}
+            style={{
+              borderRadius: 28,
+              background: picked === 'B' ? '#FEF2F2' : '#F8FAFC',
+              border: `4px solid ${picked === 'B' ? CPJ.coral : CPJ.charcoal}`,
+              boxShadow: picked === 'B' ? `0 0 0 4px ${CPJ.coral}` : CPJ.softShadow,
+              padding: 28,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              textAlign: 'center',
+              animation: picked === 'B' ? 'cpj43-shake 320ms ease' : undefined,
+            }}
+          >
+            <span style={{ width: 64, height: 64, borderRadius: 20, background: CPJ.sky, color: CPJ.white, border: `3px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 34, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              B
+            </span>
 
-        <div style={{ ...row, gap: 18 }}>
-          <JuniorIcon name="footprints" size={64} />
-          <Scratch3BlueBlock scale={1.32}>
-            <span>move (10) steps</span>
-          </Scratch3BlueBlock>
-        </div>
+            <ScratchCatSvg size={135} furColor="#FF8C1A" />
 
-        <div style={{ minHeight: 54, ...row }}>
-          {picked === 'B' ? (
-            <div style={{ padding: '10px 24px', borderRadius: 99, background: CORAL, color: WHITE, border: `2.5px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700, ...row, gap: 10 }}>
-              <JuniorIcon name="cross" size={26} />
-              <span>Bukan! move (10) steps hanya bikin kucing berjalan!</span>
+            <Scratch3BlueBlock scale={1.15}>
+              <span>move (10) steps</span>
+            </Scratch3BlueBlock>
+
+            <div style={{ minHeight: 46, display: 'flex', alignItems: 'center', gap: 10 }}>
+              {picked === 'B' ? (
+                <>
+                  <CrossSvg size={32} />
+                  <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 25, fontWeight: 700, color: '#B91C1C' }}>
+                    Untuk berjalan!
+                  </span>
+                </>
+              ) : (
+                <span style={{ fontSize: 22, fontWeight: 700, color: CPJ.muted }}>Klik untuk cek</span>
+              )}
             </div>
-          ) : (
-            <span style={{ fontSize: 23, fontWeight: 700, color: MUTED }}>Klik kartu ini untuk cek!</span>
-          )}
+          </button>
         </div>
-      </button>
-
-      {/* Bottom Biko Prompt Bar */}
-      <div
-        style={{
-          ...abs(X0, 775, W, 200),
-          borderRadius: 28,
-          background: SUNNY_SOFT,
-          border: `3.5px solid ${CHARCOAL}`,
-          boxShadow: `0 8px 0 ${CHARCOAL}`,
-          padding: '0 44px',
-          ...row,
-          justifyContent: 'center',
-          gap: 36,
-        }}
-      >
-        <div style={{ animation: live ? 'cpj43-float 2.6s ease-in-out infinite' : undefined }}>
-          <BikoMascot pose="thinking" width={165} badgeIcon={<JuniorIcon name="question" size={22} />} />
-        </div>
-        <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 36, fontWeight: 700, color: CHARCOAL }}>
-          {picked === 'A'
-            ? 'Tepat sekali! Blok ungu change [color] effect bikin warna berubah pelangi!'
-            : picked === 'B'
-              ? 'Ups! move (10) steps untuk berjalan. Cari blok Ungu berkuas pelangi ya!'
-              : 'Tunjuk blok yang benar di layarmu ya!'}
-        </div>
-      </div>
-    </JuniorFrame>
+      }
+      descTitle={picked === 'A' ? 'Tepat Sekali!' : picked === 'B' ? 'Coba Lagi Ya!' : 'Ayo Tebak!'}
+      bullets={
+        picked === 'A'
+          ? [
+              <>Blok ungu <InlineHighlight color={CPJ.tealLight}>color effect</InlineHighlight></>,
+              <>Menyulap warna pelangi</>,
+            ]
+          : picked === 'B'
+            ? [
+                <>move hanya berjalan</>,
+                <>Cari <InlineHighlight color={CPJ.lavenderLight}>blok ungu</InlineHighlight></>,
+              ]
+            : [
+                <>Pilih kartu A atau B</>,
+                <>Cari blok sulap warna</>,
+              ]
+      }
+      mascot={picked === 'A' ? 'thumbs-up' : 'thinking'}
+    />
   );
 };
 
 // ============================================================================
-// SLIDE 07 — Resep Kartu Kejutan Interaktif (when this sprite clicked)
+// SLIDE 07 — Resep Kartu Kejutan Interaktif
 // ============================================================================
 const Slide07ResepKartu: Page = () => {
-  return (
-    <JuniorFrame badge="RESEP KARTU KEJUTAN" accentDot={SUNNY}>
-      <SlideTitle>
-        Sulap Saat <Highlight>Karakter Diklik!</Highlight>
-      </SlideTitle>
+  useExtraStyles();
 
-      {/* Left Code Stacks */}
-      <MacWindowCard
-        left={X0}
-        top={245}
-        width={760}
-        height={680}
-        titleBarColor={LAVENDER_SOFT}
-        headerLabel="2 Tumpukan Kode Ajaib"
-        padding={34}
-      >
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-around' }}>
-          <div>
-            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, color: '#B45309', marginBottom: 8 }}>
-              Saat Karakter Diklik:
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
-              <Scratch3HatBlock kind="sprite" scale={1.06} />
-              <Scratch3LooksBlock scale={1.06}>
+  return (
+    <StandardSlide
+      theme="mintRose"
+      title={
+        <>
+          Sulap Saat <Highlight color={CPJ.sunnyBright}>Karakter Diklik!</Highlight>
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28 }}>
+          <div
+            style={{
+              borderRadius: 28,
+              background: '#FEF9C3',
+              border: `3px solid ${CPJ.sunnyLight}`,
+              padding: 32,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'flex-start',
+              justifyContent: 'center',
+              gap: 18,
+            }}
+          >
+            <span style={{ padding: '6px 18px', borderRadius: 99, background: CPJ.sunny, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
+              1. Saat Diklik
+            </span>
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 6 }}>
+              <Scratch3HatBlock kind="sprite" scale={1.08} />
+              <Scratch3LooksBlock scale={1.08}>
                 <span>change</span>
                 <RainbowPill>color</RainbowPill>
                 <span>effect by</span>
                 <NumPill val={25} />
               </Scratch3LooksBlock>
-              <Scratch3LooksBlock scale={1.06}>
+              <Scratch3LooksBlock scale={1.08}>
                 <span>change size by</span>
                 <NumPill val={10} />
               </Scratch3LooksBlock>
             </div>
           </div>
 
-          <div style={{ borderTop: `2.5px dashed #CBD5E1`, paddingTop: 20 }}>
-            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, color: '#047857', marginBottom: 8 }}>
-              Reset Rapi Saat Bendera Hijau:
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
-              <Scratch3HatBlock kind="flag" scale={1.06} />
-              <Scratch3LooksBlock scale={1.06}>
+          <div
+            style={{
+              borderRadius: 28,
+              background: '#ECFDF5',
+              border: `3px solid ${CPJ.tealLight}`,
+              padding: 32,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'flex-start',
+              justifyContent: 'center',
+              gap: 18,
+            }}
+          >
+            <span style={{ padding: '6px 18px', borderRadius: 99, background: CPJ.teal, color: CPJ.white, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
+              2. Reset Rapi
+            </span>
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 6 }}>
+              <Scratch3HatBlock kind="flag" scale={1.08} />
+              <Scratch3LooksBlock scale={1.08}>
                 <span>clear graphic effects</span>
               </Scratch3LooksBlock>
-              <Scratch3LooksBlock scale={1.06}>
+              <Scratch3LooksBlock scale={1.08}>
                 <span>set size to</span>
                 <NumPill val="100" />
                 <span>%</span>
@@ -1434,156 +947,96 @@ const Slide07ResepKartu: Page = () => {
             </div>
           </div>
         </div>
-      </MacWindowCard>
-
-      {/* Right 3 Step Cards */}
-      <div style={{ ...abs(900, 245, 920, 680), display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-        {[
-          {
-            num: '1. Klik Karakter',
-            bg: SUNNY_SOFT,
-            border: SUNNY,
-            icon: 'tap' as JuniorIconName,
-            text: (
-              <>
-                <code>when this sprite clicked</code> (Saat Sprite ini diklik)
-              </>
-            ),
-          },
-          {
-            num: '2. Beri Kejutan',
-            bg: LAVENDER_SOFT,
-            border: LAVENDER,
-            icon: 'rainbow' as JuniorIconName,
-            text: (
-              <>
-                <code>change [color] effect by (25)</code> -&gt; <code>change size by (10)</code>
-              </>
-            ),
-          },
-          {
-            num: '3. Kembali Normal',
-            bg: TEAL_SOFT,
-            border: TEAL,
-            icon: 'flag' as JuniorIconName,
-            text: (
-              <>
-                <code>when Bendera clicked</code> -&gt; <code>clear graphic effects</code> &amp; <code>set size to (100)%</code>
-              </>
-            ),
-          },
-        ].map((step) => (
-          <div
-            key={step.num}
-            style={{
-              height: 205,
-              borderRadius: 26,
-              background: step.bg,
-              border: `3.5px solid ${CHARCOAL}`,
-              boxShadow: `0 7px 0 ${CHARCOAL}`,
-              padding: '22px 28px',
-              ...row,
-              gap: 24,
-            }}
-          >
-            <div style={{ width: 82, height: 82, borderRadius: 22, background: WHITE, border: `3px solid ${step.border}`, ...centerCol, flexShrink: 0 }}>
-              <JuniorIcon name={step.icon} size={46} />
-            </div>
-            <div>
-              <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700, color: CHARCOAL }}>
-                {step.num}
-              </div>
-              <div style={{ fontSize: 25, fontWeight: 700, color: MUTED, marginTop: 6, lineHeight: 1.32 }}>
-                {step.text}
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </JuniorFrame>
+      }
+      descTitle="Resep Kartu Kejutan"
+      bullets={[
+        <>Mulai <InlineHighlight>when sprite clicked</InlineHighlight></>,
+        <>Ubah warna &amp; ukuran</>,
+        <>Reset pakai <InlineHighlight color={CPJ.tealLight}>bendera hijau</InlineHighlight></>,
+      ]}
+    />
   );
 };
 
 // ============================================================================
-// SLIDE 08 — Tips Jagoan Sulap Grafis Scratch 3.0 (BOLEH vs JANGAN)
+// SLIDE 08 — Tips Pesulap Coder (BOLEH vs JANGAN)
 // ============================================================================
 const Slide08TipsSulap: Page = () => {
-  return (
-    <JuniorFrame badge="TIPS PESULAP CODER" accentDot={TEAL}>
-      <SlideTitle>
-        Rahasia Kartu Kejutanmu <Highlight>Keren &amp; Rapi!</Highlight>
-      </SlideTitle>
+  useExtraStyles();
 
-      {/* Kolom Kiri — BOLEH */}
-      <MacWindowCard
-        left={X0}
-        top={235}
-        width={835}
-        height={720}
-        titleBarColor={TEAL_SOFT}
-        headerLabel="BOLEH & KEREN"
-        padding={34}
-      >
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-          <div style={{ ...row, gap: 14 }}>
-            <div style={{ padding: '10px 26px', borderRadius: 99, background: TEAL, color: WHITE, border: `3px solid ${CHARCOAL}`, boxShadow: `0 4px 0 ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700, ...row, gap: 10 }}>
-              <JuniorIcon name="check" size={28} />
+  return (
+    <StandardSlide
+      theme="skySunny"
+      title={
+        <>
+          Rahasia Kartu <Highlight color={CPJ.tealLight}>Keren &amp; Rapi!</Highlight>
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28 }}>
+          <div
+            style={{
+              borderRadius: 28,
+              background: '#ECFDF5',
+              border: `4px solid ${CPJ.tealLight}`,
+              padding: 28,
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              textAlign: 'center',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 24px', borderRadius: 99, background: CPJ.teal, color: CPJ.white, fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700 }}>
+              <CheckSvg size={28} />
               <span>BOLEH</span>
             </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16 }}>
+              <BalloonSvg size={95} color="#EC4899" />
+              <ScratchCatSvg size={160} furColor="#A78BFA" waving />
+              <StarSvg size={95} />
+            </div>
+
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700, color: '#047857' }}>
+              Reset dengan clear graphic effects
+            </span>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 26 }}>
-            <BulletRow icon="flag" bgColor={TEAL_SOFT} fontSize={28}>
-              Pasang <code>clear graphic effects</code> di bawah <code>when Bendera clicked</code> agar rapi lagi
-            </BulletRow>
-            <BulletRow icon="balloon" bgColor={SUNNY_SOFT} fontSize={28}>
-              Tambahkan Sprite <strong>Balon, Bintang, atau Hadiah</strong> yang bisa diklik
-            </BulletRow>
-          </div>
-
-          <div style={{ height: 245, borderRadius: 22, background: 'linear-gradient(135deg, #FEF9C3 0%, #DCFCE7 100%)', border: `3.5px solid ${TEAL}`, ...row, justifyContent: 'space-around', alignItems: 'center', padding: '0 24px' }}>
-            <JuniorIcon name="balloon" size={76} />
-            <ScratchCatSvg size={135} furColor="#A78BFA" waving />
-            <JuniorIcon name="star-glow" size={74} />
-            <JuniorIcon name="check" size={58} />
-          </div>
-        </div>
-      </MacWindowCard>
-
-      {/* Kolom Kanan — JANGAN */}
-      <MacWindowCard
-        left={985}
-        top={235}
-        width={835}
-        height={720}
-        titleBarColor={CORAL_SOFT}
-        headerLabel="JANGAN DILAKUKAN"
-        padding={34}
-      >
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-          <div style={{ ...row, gap: 14 }}>
-            <div style={{ padding: '10px 26px', borderRadius: 99, background: CORAL, color: WHITE, border: `3px solid ${CHARCOAL}`, boxShadow: `0 4px 0 ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700, ...row, gap: 10 }}>
-              <JuniorIcon name="cross" size={28} />
+          <div
+            style={{
+              borderRadius: 28,
+              background: '#FEF2F2',
+              border: `4px solid ${CPJ.coralLight}`,
+              padding: 28,
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              textAlign: 'center',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 24px', borderRadius: 99, background: CPJ.coral, color: CPJ.white, fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700 }}>
+              <CrossSvg size={28} />
               <span>JANGAN</span>
             </div>
-          </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 26 }}>
-            <BulletRow icon="grow" bgColor={CORAL_SOFT} fontSize={28}>
-              Menekan <code>change size by (50)</code> terus-terusan sampai layar penuh sesak
-            </BulletRow>
-            <BulletRow icon="see-no-evil" bgColor={SUNNY_SOFT} fontSize={28}>
-              Lupa memasang pemicu <code>when this sprite clicked</code>
-            </BulletRow>
-          </div>
+            <ScratchCatSvg size={235} furColor="#FF8C1A" />
 
-          <div style={{ height: 245, borderRadius: 22, background: CORAL_SOFT, border: `3.5px solid ${CORAL}`, ...row, justifyContent: 'space-around', alignItems: 'center', padding: '0 24px', overflow: 'hidden' }}>
-            <ScratchCatSvg size={240} furColor="#FF8C1A" />
-            <JuniorIcon name="cross" size={64} />
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700, color: '#B91C1C' }}>
+              Membesar terus hingga penuh
+            </span>
           </div>
         </div>
-      </MacWindowCard>
-    </JuniorFrame>
+      }
+      descTitle="Tips Pesulap:"
+      bullets={[
+        <><InlineHighlight color={CPJ.tealLight}>BOLEH</InlineHighlight> reset bendera hijau</>,
+        <><InlineHighlight color={CPJ.tealLight}>BOLEH</InlineHighlight> tambah balon</>,
+        <><InlineHighlight color="#FECACA">JANGAN</InlineHighlight> terlalu besar</>,
+      ]}
+      mascot="thumbs-up"
+    />
   );
 };
 
@@ -1591,7 +1044,7 @@ const Slide08TipsSulap: Page = () => {
 // SLIDE 09 — Misi Praktik: Buat Kartu Kejutan Pelangi Ajaib!
 // ============================================================================
 const Slide09MisiPraktik: Page = () => {
-  const live = useIsActivePage();
+  useExtraStyles();
   const HUES = [0, 65, 130, 195, 260, 310];
   const [catState, setCatState] = useState({ hueIdx: 0, scale: 1 });
   const [balloonState, setBalloonState] = useState({ hueIdx: 1, scale: 1 });
@@ -1600,11 +1053,11 @@ const Slide09MisiPraktik: Page = () => {
   const clickSprite = (which: 'cat' | 'balloon' | 'star') => {
     playMagicSound('magic');
     if (which === 'cat') {
-      setCatState((s) => ({ hueIdx: (s.hueIdx + 1) % HUES.length, scale: Math.min(1.42, s.scale + 0.1) }));
+      setCatState((s) => ({ hueIdx: (s.hueIdx + 1) % HUES.length, scale: Math.min(1.38, s.scale + 0.1) }));
     } else if (which === 'balloon') {
-      setBalloonState((s) => ({ hueIdx: (s.hueIdx + 1) % HUES.length, scale: Math.min(1.42, s.scale + 0.1) }));
+      setBalloonState((s) => ({ hueIdx: (s.hueIdx + 1) % HUES.length, scale: Math.min(1.38, s.scale + 0.1) }));
     } else {
-      setStarState((s) => ({ hueIdx: (s.hueIdx + 1) % HUES.length, scale: Math.min(1.42, s.scale + 0.1) }));
+      setStarState((s) => ({ hueIdx: (s.hueIdx + 1) % HUES.length, scale: Math.min(1.38, s.scale + 0.1) }));
     }
   };
 
@@ -1616,164 +1069,32 @@ const Slide09MisiPraktik: Page = () => {
   };
 
   return (
-    <JuniorFrame badge="AYO BUAT & MAIN!" accentDot={SCRATCH_LOOKS}>
-      <SlideTitle>
-        Misi <Highlight>Kartu Kejutan Pelangi Ajaib!</Highlight>
-      </SlideTitle>
-
-      {/* Top 3 Horizontal Mission Steps */}
-      <div style={{ ...abs(X0, 224, W, 152), display: 'flex', gap: 24 }}>
-        {[
-          {
-            num: '1',
-            bg: SKY_SOFT,
-            badgeBg: SKY,
-            badgeText: WHITE,
-            icon: 'party' as JuniorIconName,
-            text: (
-              <>
-                Pasang latar <strong>Pesta / Bintang</strong>, <strong>Kucing Scratch</strong>, &amp; Sprite <strong>Hadiah / Balon</strong>
-              </>
-            ),
-          },
-          {
-            num: '2',
-            bg: SUNNY_SOFT,
-            badgeBg: SUNNY,
-            badgeText: CHARCOAL,
-            icon: 'paintbrush' as JuniorIconName,
-            text: (
-              <>
-                Rangkai <strong>when this sprite clicked</strong> + <strong>change color effect</strong> &amp; <strong>change size</strong>
-              </>
-            ),
-          },
-          {
-            num: '3',
-            bg: TEAL_SOFT,
-            badgeBg: TEAL,
-            badgeText: WHITE,
-            icon: 'tap' as JuniorIconName,
-            text: (
-              <>
-                <strong>Klik Semua Karakter</strong> di panggung &amp; lihat kejutan pelanginya!
-              </>
-            ),
-          },
-        ].map((item) => (
-          <div
-            key={item.num}
-            style={{
-              flex: 1,
-              borderRadius: 22,
-              background: item.bg,
-              border: `3.5px solid ${CHARCOAL}`,
-              boxShadow: `0 6px 0 ${CHARCOAL}`,
-              padding: '16px 22px',
-              ...row,
-              gap: 16,
-            }}
-          >
-            <div style={{ width: 56, height: 56, borderRadius: 18, background: item.badgeBg, color: item.badgeText, border: `3px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700, ...centerCol, flexShrink: 0 }}>
-              {item.num}
-            </div>
-            <div style={{ fontSize: 22, fontWeight: 800, lineHeight: 1.24 }}>
-              <JuniorIcon name={item.icon} size={26} style={{ marginRight: 8 }} />
-              {item.text}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Playable Interactive Surprise Card Simulator */}
-      <div
-        style={{
-          ...abs(X0, 400, 1280, 565),
-          borderRadius: 24,
-          border: `3.5px solid ${CHARCOAL}`,
-          boxShadow: `0 10px 0 ${CHARCOAL}`,
-          background: WHITE,
-          overflow: 'hidden',
-          display: 'flex',
-          flexDirection: 'column',
-        }}
-      >
-        {/* Scratch 3.0 Header */}
-        <div
-          style={{
-            height: 46,
-            background: SCRATCH_BLUE,
-            borderBottom: `2.5px solid ${CHARCOAL}`,
-            padding: '0 18px',
-            ...row,
-            justifyContent: 'space-between',
-            color: WHITE,
-            fontFamily: 'var(--osd-font-display)',
-            fontSize: 18,
-            fontWeight: 700,
-          }}
-        >
-          <span>SCRATCH 3.0 • Kartu Kejutan Pelangi</span>
-          <button
-            type="button"
-            onClick={resetAll}
-            className="cpj43-card-btn"
-            style={{ padding: '4px 14px', borderRadius: 99, background: WHITE, color: CHARCOAL, border: `2px solid ${CHARCOAL}`, ...row, gap: 6, fontSize: 15, fontWeight: 700 }}
-          >
-            <JuniorIcon name="flag" size={18} />
-            <span>Reset Normal</span>
-          </button>
-        </div>
-
-        {/* Interactive Stage + Code Split */}
-        <div style={{ flex: 1, display: 'flex' }}>
-          <div style={{ width: 455, padding: 20, borderRight: `2.5px solid ${CHARCOAL}`, background: '#FFFFFF', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 16 }}>
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
-              <Scratch3HatBlock kind="sprite" scale={0.88} />
-              <Scratch3LooksBlock scale={0.88}>
-                <span>change</span>
-                <RainbowPill>color</RainbowPill>
-                <span>effect by</span>
-                <NumPill val={25} />
-              </Scratch3LooksBlock>
-              <Scratch3LooksBlock scale={0.88}>
-                <span>change size by</span>
-                <NumPill val={10} />
-              </Scratch3LooksBlock>
-            </div>
-            <div style={{ borderTop: `2px dashed #CBD5E1`, paddingTop: 14, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
-              <Scratch3HatBlock kind="flag" scale={0.88} />
-              <Scratch3LooksBlock scale={0.88}>
-                <span>clear graphic effects</span>
-              </Scratch3LooksBlock>
-              <Scratch3LooksBlock scale={0.88}>
-                <span>set size to</span>
-                <NumPill val={100} />
-                <span>%</span>
-              </Scratch3LooksBlock>
-            </div>
-          </div>
-
-          {/* Clickable Party Stage */}
+    <StandardSlide
+      theme="skyMint"
+      title={
+        <>
+          Misi <Highlight>Kartu Pelangi Ajaib!</Highlight>
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', gap: 20 }}>
           <div
             style={{
               flex: 1,
+              borderRadius: 28,
+              border: `3px solid ${CPJ.skyLight}`,
               background: 'linear-gradient(135deg, #FEF9C3 0%, #FCE7F3 48%, #DBEAFE 100%)',
-              position: 'relative',
-              ...row,
-              justifyContent: 'space-around',
+              display: 'flex',
               alignItems: 'center',
-              padding: 20,
+              justifyContent: 'space-around',
+              padding: 24,
             }}
           >
-            <div style={{ position: 'absolute', top: 14, left: '50%', transform: 'translateX(-50%)', padding: '5px 18px', borderRadius: 99, background: WHITE, border: `2px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 17, fontWeight: 700 }}>
-              Klik Balon, Kucing, atau Bintang untuk Sulap Pelangi!
-            </div>
-
             <button
               type="button"
+              className="cpj-card-btn"
               onClick={() => clickSprite('balloon')}
-              className="cpj43-card-btn"
+              aria-label="Klik balon pelangi"
               style={{
                 background: 'transparent',
                 border: 'none',
@@ -1782,13 +1103,14 @@ const Slide09MisiPraktik: Page = () => {
                 transition: 'transform 180ms ease, filter 180ms ease',
               }}
             >
-              <JuniorIcon name="balloon" size={140} />
+              <BalloonSvg size={155} color="#EC4899" />
             </button>
 
             <button
               type="button"
+              className="cpj-card-btn"
               onClick={() => clickSprite('cat')}
-              className="cpj43-card-btn"
+              aria-label="Klik kucing Scratch pelangi"
               style={{
                 background: 'transparent',
                 border: 'none',
@@ -1797,13 +1119,14 @@ const Slide09MisiPraktik: Page = () => {
                 transition: 'transform 180ms ease, filter 180ms ease',
               }}
             >
-              <ScratchCatSvg size={185} waving />
+              <ScratchCatSvg size={215} waving />
             </button>
 
             <button
               type="button"
+              className="cpj-card-btn"
               onClick={() => clickSprite('star')}
-              className="cpj43-card-btn"
+              aria-label="Klik bintang pelangi"
               style={{
                 background: 'transparent',
                 border: 'none',
@@ -1812,143 +1135,124 @@ const Slide09MisiPraktik: Page = () => {
                 transition: 'transform 180ms ease, filter 180ms ease',
               }}
             >
-              <JuniorIcon name="star-glow" size={135} />
+              <StarSvg size={150} />
+            </button>
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
+            <Scratch3LooksBlock scale={0.95}>
+              <span>when clicked: color +25 &amp; size +10</span>
+            </Scratch3LooksBlock>
+
+            <button
+              type="button"
+              className="cpj-card-btn"
+              onClick={resetAll}
+              style={{
+                padding: '14px 28px',
+                borderRadius: 20,
+                background: CPJ.teal,
+                color: CPJ.white,
+                border: `3px solid ${CPJ.charcoal}`,
+                fontFamily: 'var(--osd-font-display)',
+                fontSize: 24,
+                fontWeight: 700,
+                display: 'flex',
+                alignItems: 'center',
+                gap: 10,
+              }}
+            >
+              <FlagSvg size={24} />
+              <span>Reset Normal</span>
             </button>
           </div>
         </div>
-      </div>
-
-      {/* Cheering Biko & Reset Button */}
-      <div style={{ ...abs(1405, 420, 435, 530), ...centerCol, gap: 14 }}>
-        <div style={{ animation: live ? 'cpj43-hop 2.4s ease-in-out infinite' : undefined }}>
-          <BikoMascot
-            pose="thumbs-up"
-            width={325}
-            badgeIcon={<JuniorIcon name="rainbow" size={24} />}
-            speechBubble="Pelangi ajaib!"
-          />
-        </div>
-        <button
-          type="button"
-          onClick={resetAll}
-          className="cpj43-card-btn"
-          style={{
-            padding: '14px 26px',
-            borderRadius: 20,
-            background: TEAL,
-            color: WHITE,
-            border: `3.5px solid ${CHARCOAL}`,
-            boxShadow: `0 6px 0 ${CHARCOAL}`,
-            fontFamily: 'var(--osd-font-display)',
-            fontSize: 22,
-            fontWeight: 700,
-            ...row,
-            gap: 10,
-          }}
-        >
-          <JuniorIcon name="flag" size={24} />
-          <span>Rapikan Seperti Semula</span>
-        </button>
-      </div>
-    </JuniorFrame>
+      }
+      descTitle="3 Langkah Mudah:"
+      bullets={[
+        <>1. Pasang <InlineHighlight color={CPJ.skyLight}>latar &amp; sprite</InlineHighlight></>,
+        <>2. Rangkai <InlineHighlight>blok sulap</InlineHighlight></>,
+        <>3. Klik lalu <InlineHighlight color={CPJ.tealLight}>reset</InlineHighlight></>,
+      ]}
+      mascot="thumbs-up"
+    />
   );
 };
 
 // ============================================================================
-// SLIDE 10 — Lencana Juara Pertemuan 43 (Celebration Center Card)
+// SLIDE 10 — Lencana Juara Pertemuan 43
 // ============================================================================
 const Slide10Lencana: Page = () => {
+  useExtraStyles();
   const live = useIsActivePage();
 
   return (
-    <JuniorFrame badge="MISI SELESAI!" accentDot={SUNNY}>
-      <div aria-hidden style={{ ...abs(165, 225), animation: live ? 'cpj43-confetti 2.4s ease-in-out infinite' : undefined }}>
-        <JuniorIcon name="party" size={48} />
-      </div>
-      <div aria-hidden style={{ ...abs(1700, 210), animation: live ? 'cpj43-confetti 2.8s ease-in-out infinite' : undefined }}>
-        <JuniorIcon name="rainbow" size={50} />
-      </div>
+    <StandardSlide
+      theme="celebrate"
+      title={
+        <>
+          Hore! Kamu <Highlight color={CPJ.sunnyBright}>Pesulap Visual!</Highlight>
+        </>
+      }
+      visual={
+        <div
+          style={{
+            width: '100%',
+            height: '100%',
+            borderRadius: 28,
+            background: 'linear-gradient(135deg, #FEF9C3 0%, #EDE9FE 52%, #DCFCE7 100%)',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'space-around',
+            padding: 32,
+            textAlign: 'center',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 44 }}>
+            <div style={{ animation: live ? 'cpj43-float 2.6s ease-in-out infinite' : undefined }}>
+              <svg width={240} height={240} viewBox="0 0 210 210">
+                <path d="M72 128 L52 195 L82 180 L96 198 L106 135 Z" fill={SCRATCH_LOOKS} stroke={CPJ.charcoal} strokeWidth={4} strokeLinejoin="round" />
+                <path d="M138 128 L158 195 L128 180 L114 198 L104 135 Z" fill={CPJ.teal} stroke={CPJ.charcoal} strokeWidth={4} strokeLinejoin="round" />
+                <circle cx="105" cy="96" r="72" fill={CPJ.sunny} stroke={CPJ.charcoal} strokeWidth={5} />
+                <circle cx="105" cy="96" r="56" fill="#FEF9C3" stroke={CPJ.charcoal} strokeWidth={3.2} />
+                <path d="M62 114 A43 43 0 0 1 148 114" fill="none" stroke={CPJ.coral} strokeWidth={8} strokeLinecap="round" />
+                <path d="M70 114 A35 35 0 0 1 140 114" fill="none" stroke={CPJ.sky} strokeWidth={8} strokeLinecap="round" />
+                <path d="M78 114 A27 27 0 0 1 132 114" fill="none" stroke={CPJ.teal} strokeWidth={8} strokeLinecap="round" />
+                <polygon points="105,60 110,72 123,74 114,83 116,96 105,90 94,96 96,83 87,74 100,72" fill={SCRATCH_LOOKS} stroke={CPJ.white} strokeWidth={2.5} />
+              </svg>
+            </div>
 
-      <SlideTitle top={135} size={58} align="center" maxWidth={1540}>
-        Hore! Kamu Pesulap Visual <Highlight>Scratch 3.0 Hebat!</Highlight>
-      </SlideTitle>
-
-      {/* Center Celebration Window */}
-      <MacWindowCard
-        left={260}
-        top={260}
-        width={1060}
-        height={690}
-        titleBarColor={SUNNY_SOFT}
-        headerLabel="Penghargaan Pertemuan 43"
-        padding={36}
-      >
-        <div style={{ height: '100%', ...centerCol, gap: 22, textAlign: 'center' }}>
-          {/* Golden Rainbow Brush & Wand Medal */}
-          <div style={{ animation: live ? 'cpj43-float 2.6s ease-in-out infinite' : undefined }}>
-            <svg width={215} height={215} viewBox="0 0 210 210">
-              <path d="M72 128 L52 195 L82 180 L96 198 L106 135 Z" fill={SCRATCH_LOOKS} stroke={CHARCOAL} strokeWidth={4} strokeLinejoin="round" />
-              <path d="M138 128 L158 195 L128 180 L114 198 L104 135 Z" fill={TEAL} stroke={CHARCOAL} strokeWidth={4} strokeLinejoin="round" />
-              <circle cx="105" cy="96" r="72" fill={SUNNY} stroke={CHARCOAL} strokeWidth={5} />
-              <circle cx="105" cy="96" r="56" fill={SUNNY_SOFT} stroke={CHARCOAL} strokeWidth={3.2} />
-              {/* Rainbow Arc */}
-              <path d="M62 114 A43 43 0 0 1 148 114" fill="none" stroke={CORAL} strokeWidth={8} strokeLinecap="round" />
-              <path d="M70 114 A35 35 0 0 1 140 114" fill="none" stroke={SKY} strokeWidth={8} strokeLinecap="round" />
-              <path d="M78 114 A27 27 0 0 1 132 114" fill="none" stroke={TEAL} strokeWidth={8} strokeLinecap="round" />
-              {/* Star Wand */}
-              <polygon points="105,60 110,72 123,74 114,83 116,96 105,90 94,96 96,83 87,74 100,72" fill={SCRATCH_LOOKS} stroke={WHITE} strokeWidth={2.5} />
-            </svg>
+            <div style={{ animation: live ? 'cpj43-rainbow 5s linear infinite, cpj43-hop 2s ease-in-out infinite' : undefined }}>
+              <ScratchCatSvg size={220} furColor="#A78BFA" waving />
+            </div>
           </div>
 
           <div
             style={{
-              padding: '14px 36px',
+              padding: '16px 36px',
               borderRadius: 99,
-              background: SUNNY,
-              border: `3.5px solid ${CHARCOAL}`,
-              boxShadow: `0 6px 0 ${CHARCOAL}`,
+              background: CPJ.sunny,
+              border: `3px solid ${CPJ.charcoal}`,
               fontFamily: 'var(--osd-font-display)',
-              fontSize: 33,
+              fontSize: 32,
               fontWeight: 700,
-              ...row,
-              gap: 12,
+              color: CPJ.charcoal,
             }}
           >
-            <JuniorIcon name="medal" size={34} />
-            <span>Lencana Master Sulap Warna &amp; Efek Grafis</span>
-          </div>
-
-          <div
-            style={{
-              fontFamily: 'var(--osd-font-display)',
-              fontSize: 30,
-              fontWeight: 700,
-              lineHeight: 1.38,
-              maxWidth: 920,
-              color: CHARCOAL,
-            }}
-          >
-            Kamu sudah jago memakai{' '}
-            <Highlight color="#EDE9FE">color effect, change size, &amp; graphic effects!</Highlight>
+            Lencana Master Sulap Warna &amp; Efek Grafis
           </div>
         </div>
-      </MacWindowCard>
-
-      {/* Jumping Biko & Rainbow Scratch Cat Celebrating */}
-      <div style={{ ...abs(1360, 415, 480, 500), ...centerCol }}>
-        <div style={{ ...row, alignItems: 'flex-end', gap: 4 }}>
-          <BikoMascot
-            pose="jump"
-            width={295}
-            badgeIcon={<JuniorIcon name="paintbrush" size={22} />}
-            speechBubble="Kejutan Pelangi!"
-          />
-          <div style={{ animation: live ? 'cpj43-hop 1.9s ease-in-out infinite, cpj43-rainbow 5s linear infinite' : undefined, marginBottom: 14 }}>
-            <ScratchCatSvg size={185} furColor="#A78BFA" waving />
-          </div>
-        </div>
-      </div>
-    </JuniorFrame>
+      }
+      descTitle="Kamu Hebat!"
+      bullets={[
+        <>Jago <InlineHighlight color={CPJ.lavenderLight}>color effect</InlineHighlight></>,
+        <>Jago <InlineHighlight color={CPJ.tealLight}>change size</InlineHighlight></>,
+        <>Siap belajar lagi!</>,
+      ]}
+      mascot="jump"
+      mascotAlt="Biko melompat gembira"
+    />
   );
 };
 

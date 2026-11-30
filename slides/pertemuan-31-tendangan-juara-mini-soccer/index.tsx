@@ -1,17 +1,30 @@
-import { useState, type CSSProperties, type ReactNode } from 'react';
-import type { DesignSystem, Page, SlideMeta, SlideTransition } from '@open-slide/core';
-import { useIsActivePage, useSlidePageNumber } from '@open-slide/core';
-import { BikoMascot } from '../../components/BikoMascot';
-import { JuniorIcon, type JuniorIconName } from '../../components/JuniorIcons';
+import { useState, type CSSProperties } from 'react';
+import type { Page, SlideMeta } from '@slides/core';
+import {
+  CleanCanvas,
+  CoverSlide,
+  StandardSlide,
+  SlideHeading,
+  Highlight,
+  InlineHighlight,
+  WhiteBox,
+  BulletList,
+  BikoCorner,
+  CLEAN_DESIGN,
+  CLEAN_TRANSITION,
+  CPJ,
+  abs,
+} from '../../components/CleanSlideKit';
 
-// ============================================================================
-// Webfont Loading & Scoped Keyframe Styles (loaded once in <head>)
-// ============================================================================
-const SLIDE_ID = 'pertemuan-31-tendangan-juara-mini-soccer';
-const FONT_HREF =
-  'https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap';
-const FONT_LINK_ID = `osd-webfont-${SLIDE_ID}`;
-const STYLE_ID = `osd-styles-${SLIDE_ID}`;
+// Keep complete kit imports available
+void CleanCanvas;
+void SlideHeading;
+void WhiteBox;
+void BulletList;
+void BikoCorner;
+void abs;
+
+const STYLE_ID = 'cpj-p31-soccer-css';
 
 const SCOPED_CSS = `
 @keyframes cpj31-float {
@@ -21,14 +34,6 @@ const SCOPED_CSS = `
 @keyframes cpj31-hop {
   0%, 100% { transform: translateY(0px) scale(1); }
   45% { transform: translateY(-16px) scale(1.06); }
-}
-@keyframes cpj31-twinkle {
-  0%, 100% { opacity: 0.92; transform: scale(1) rotate(0deg); }
-  50% { opacity: 0.45; transform: scale(0.84) rotate(12deg); }
-}
-@keyframes cpj31-confetti {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(10px) rotate(18deg); }
 }
 @keyframes cpj31-shake {
   0%, 100% { transform: translateX(0); }
@@ -40,28 +45,9 @@ const SCOPED_CSS = `
   60% { transform: scale(1.16) rotate(4deg); opacity: 1; }
   100% { transform: scale(1) rotate(0deg); opacity: 1; }
 }
-.cpj31-card-btn {
-  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms ease;
-  cursor: pointer;
-}
-.cpj31-card-btn:hover {
-  transform: translateY(-4px);
-}
-.cpj31-card-btn:active {
-  transform: translateY(2px);
-}
 `;
 
 if (typeof document !== 'undefined') {
-  let link = document.getElementById(FONT_LINK_ID) as HTMLLinkElement | null;
-  if (!link) {
-    link = document.createElement('link');
-    link.id = FONT_LINK_ID;
-    link.rel = 'stylesheet';
-    document.head.appendChild(link);
-  }
-  if (link.href !== FONT_HREF) link.href = FONT_HREF;
-
   let style = document.getElementById(STYLE_ID);
   if (!style) {
     style = document.createElement('style');
@@ -71,7 +57,7 @@ if (typeof document !== 'undefined') {
   if (style.textContent !== SCOPED_CSS) style.textContent = SCOPED_CSS;
 }
 
-/** Playful stadium fanfare chime when scoring a goal */
+/** Playful stadium fanfare chime when kicking or scoring a goal */
 function playGoalFanfare(goal = false) {
   if (typeof window === 'undefined') return;
   try {
@@ -103,72 +89,23 @@ function playGoalFanfare(goal = false) {
   }
 }
 
-// ============================================================================
-// Design System & Official CODEPOLITAN Junior Palette
-// ============================================================================
-export const design: DesignSystem = {
-  palette: {
-    bg: '#FFFBF0',
-    text: '#1E1E2C',
-    accent: '#10B981',
-  },
-  fonts: {
-    display: '"Fredoka", "Plus Jakarta Sans", system-ui, sans-serif',
-    body: '"Plus Jakarta Sans", system-ui, sans-serif',
-  },
-  typeScale: {
-    hero: 88,
-    body: 28,
-  },
-  radius: 24,
-};
+export const design = CLEAN_DESIGN;
+export const transition = CLEAN_TRANSITION;
 
-const CREAM = '#FFFBF0';
-const SAND_GRID = '#F4ECDC';
-const WHITE = '#FFFFFF';
-const CHARCOAL = '#1E1E2C';
-const MUTED = '#525266';
-const TEAL = '#10B981';
-const TEAL_SOFT = '#ECFDF5';
-const CORAL = '#F45B49';
-const CORAL_SOFT = '#FEF2F2';
-const SUNNY = '#FBBF24';
-const SUNNY_SOFT = '#FEF9C3';
-const STABILO = '#FEF08A';
-const LAVENDER = '#A78BFA';
-const LAVENDER_SOFT = '#F3EEFF';
-const SKY = '#60A5FA';
-const SKY_SOFT = '#EFF6FF';
-const ORANGE = '#FB923C';
-
-const X0 = 100;
-const W = 1720;
-
-const EASE_OUT = 'cubic-bezier(0, 0, 0.2, 1)';
-const EASE_IN = 'cubic-bezier(0.4, 0, 1, 1)';
-const HOLD: Keyframe[] = [{ opacity: 1 }, { opacity: 1 }];
-
-export const transition: SlideTransition = {
-  duration: 240,
-  exit: { duration: 240, easing: EASE_IN, keyframes: HOLD },
-  enter: {
-    duration: 240,
-    easing: EASE_OUT,
-    keyframes: [
-      { opacity: 0, transform: 'translateY(8px)' },
-      { opacity: 1, transform: 'translateY(0)' },
-    ],
-  },
-};
-
-const abs = (left: number, top: number, width?: number, height?: number): CSSProperties => ({
-  position: 'absolute',
-  left,
-  top,
-  width,
-  height,
-  boxSizing: 'border-box',
-});
+const WHITE = CPJ.white;
+const CHARCOAL = CPJ.charcoal;
+const MUTED = CPJ.muted;
+const TEAL = CPJ.teal;
+const TEAL_SOFT = CPJ.tealLight;
+const CORAL = CPJ.coral;
+const CORAL_SOFT = CPJ.coralLight;
+const SUNNY = CPJ.sunnyBright;
+const SUNNY_SOFT = CPJ.sunnyLight;
+const LAVENDER = CPJ.lavender;
+const LAVENDER_SOFT = CPJ.lavenderLight;
+const SKY = CPJ.sky;
+const SKY_SOFT = CPJ.skyLight;
+const ORANGE = CPJ.orange;
 
 const row: CSSProperties = { display: 'flex', alignItems: 'center' };
 const centerCol: CSSProperties = {
@@ -179,374 +116,97 @@ const centerCol: CSSProperties = {
 };
 
 // ============================================================================
-// Shared Chrome, Background Grid & Micro-Decorations
+// Inline Micro-Icons (Custom SVGs)
 // ============================================================================
-const JuniorFrame = ({
-  badge,
-  accentDot = TEAL,
-  children,
-}: {
-  badge: string;
-  accentDot?: string;
-  children: ReactNode;
-}) => {
-  const { current, total } = useSlidePageNumber();
-  const live = useIsActivePage();
-
-  return (
-    <div
-      style={{
-        position: 'relative',
-        width: '100%',
-        height: '100%',
-        backgroundColor: CREAM,
-        backgroundImage: `linear-gradient(to right, ${SAND_GRID} 1.5px, transparent 1.5px), linear-gradient(to bottom, ${SAND_GRID} 1.5px, transparent 1.5px)`,
-        backgroundSize: '48px 48px',
-        color: CHARCOAL,
-        fontFamily: 'var(--osd-font-body)',
-        overflow: 'hidden',
-        WebkitFontSmoothing: 'antialiased',
-      }}
-    >
-      <div
-        aria-hidden
-        style={{
-          ...abs(46, 200),
-          fontFamily: 'var(--osd-font-display)',
-          fontSize: 40,
-          fontWeight: 700,
-          color: LAVENDER,
-          opacity: 0.25,
-          transform: 'rotate(-10deg)',
-          pointerEvents: 'none',
-        }}
-      >
-        {'{ }'}
-      </div>
-      <div
-        aria-hidden
-        style={{
-          ...abs(1816, 170),
-          fontFamily: 'var(--osd-font-display)',
-          fontSize: 38,
-          fontWeight: 700,
-          color: SKY,
-          opacity: 0.26,
-          transform: 'rotate(12deg)',
-          pointerEvents: 'none',
-        }}
-      >
-        {'</>'}
-      </div>
-      <div
-        aria-hidden
-        style={{
-          ...abs(42, 870),
-          fontFamily: 'var(--osd-font-display)',
-          fontSize: 36,
-          fontWeight: 700,
-          color: TEAL,
-          opacity: 0.24,
-          transform: 'rotate(-8deg)',
-          pointerEvents: 'none',
-        }}
-      >
-        {'( )'}
-      </div>
-      <div
-        aria-hidden
-        style={{
-          ...abs(1826, 860),
-          fontFamily: 'var(--osd-font-display)',
-          fontSize: 38,
-          fontWeight: 700,
-          color: CORAL,
-          opacity: 0.25,
-          transform: 'rotate(9deg)',
-          pointerEvents: 'none',
-        }}
-      >
-        {'##'}
-      </div>
-
-      <svg
-        aria-hidden
-        width={42}
-        height={42}
-        viewBox="0 0 40 40"
-        style={{
-          ...abs(1750, 74),
-          pointerEvents: 'none',
-          animation: live ? 'cpj31-twinkle 2.8s ease-in-out infinite' : undefined,
-        }}
-      >
-        <path
-          d="M20 2 L24.5 15.5 L38 20 L24.5 24.5 L20 38 L15.5 24.5 L2 20 L15.5 15.5 Z"
-          fill={SUNNY}
-          stroke={CHARCOAL}
-          strokeWidth={2.2}
-          strokeLinejoin="round"
-        />
-      </svg>
-
-      {/* Top Left Header Pill Badge */}
-      <div
-        style={{
-          ...abs(X0, 56),
-          ...row,
-          gap: 12,
-          padding: '12px 26px',
-          borderRadius: 999,
-          background: WHITE,
-          border: `2.5px solid ${CHARCOAL}`,
-          boxShadow: `0 5px 0 ${CHARCOAL}`,
-          fontSize: 20,
-          fontWeight: 800,
-          letterSpacing: '0.04em',
-          textTransform: 'uppercase',
-          zIndex: 5,
-        }}
-      >
-        <span
-          style={{
-            width: 14,
-            height: 14,
-            borderRadius: 99,
-            background: accentDot,
-            border: `2px solid ${CHARCOAL}`,
-            display: 'inline-block',
-          }}
-        />
-        <span>{badge}</span>
-      </div>
-
-      {/* Top Right Slide Number Pill */}
-      <div
-        style={{
-          ...abs(1680, 56),
-          ...row,
-          gap: 10,
-          padding: '12px 22px',
-          borderRadius: 999,
-          background: WHITE,
-          border: `2.5px solid ${CHARCOAL}`,
-          boxShadow: `0 4px 0 ${CHARCOAL}`,
-          fontSize: 20,
-          fontWeight: 800,
-          fontFamily: 'var(--osd-font-display)',
-          zIndex: 5,
-        }}
-      >
-        <span style={{ color: TEAL }}>{String(current).padStart(2, '0')}</span>
-        <span style={{ color: '#A1A1B5' }}>/</span>
-        <span>{String(total).padStart(2, '0')}</span>
-      </div>
-
-      {children}
-
-      {/* Subtle Bottom Program Strip */}
-      <div
-        style={{
-          ...abs(X0, 1020, W, 34),
-          ...row,
-          justifyContent: 'space-between',
-          fontSize: 18,
-          fontWeight: 700,
-          color: '#7A7689',
-        }}
-      >
-        <span style={{ ...row, gap: 10 }}>
-          <span
-            style={{
-              width: 10,
-              height: 10,
-              borderRadius: 3,
-              background: TEAL,
-              border: `1.5px solid ${CHARCOAL}`,
-              display: 'inline-block',
-            }}
-          />
-          <span>CODEPOLITAN Junior • Level 1: Code Explorer</span>
-        </span>
-        <span>Pertemuan 31 • Tendangan Juara Mini Soccer!</span>
-      </div>
-    </div>
-  );
-};
-
-const Highlight = ({
-  children,
-  color = STABILO,
-}: {
-  children: ReactNode;
-  color?: string;
-}) => (
-  <span
-    style={{
-      background: color,
-      padding: '2px 18px 6px',
-      borderRadius: 16,
-      boxDecorationBreak: 'clone',
-      WebkitBoxDecorationBreak: 'clone',
-      display: 'inline-block',
-    }}
-  >
-    {children}
-  </span>
+const ArrowRightSvg = ({ size = 34, color = CHARCOAL }: { size?: number; color?: string }) => (
+  <svg width={size} height={size} viewBox="0 0 36 36" fill="none">
+    <path d="M7 18 H27 M20 10 L28 18 L20 26" stroke={color} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
 );
 
-const SlideTitle = ({
-  children,
-  top = 136,
-  size = 56,
-  maxWidth = 1520,
-  align = 'left',
-}: {
-  children: ReactNode;
-  top?: number;
-  size?: number;
-  maxWidth?: number;
-  align?: 'left' | 'center';
-}) => (
-  <h2
-    style={{
-      ...abs(align === 'center' ? (1920 - maxWidth) / 2 : X0, top, maxWidth),
-      margin: 0,
-      fontFamily: 'var(--osd-font-display)',
-      fontSize: size,
-      fontWeight: 700,
-      lineHeight: 1.16,
-      letterSpacing: '-0.015em',
-      color: CHARCOAL,
-      textAlign: align,
-    }}
-  >
-    {children}
-  </h2>
+const CheckSvg = ({ size = 28, color = TEAL }: { size?: number; color?: string }) => (
+  <svg width={size} height={size} viewBox="0 0 36 36" fill="none">
+    <circle cx="18" cy="18" r="15" fill={color} stroke={CHARCOAL} strokeWidth={2.5} />
+    <path d="M11 18.5 L16 23.5 L25 13.5" stroke={WHITE} strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
 );
 
-const MacWindowCard = ({
-  left,
-  top,
-  width,
-  height,
-  titleBarColor = WHITE,
-  headerLabel,
-  children,
-  padding = 36,
-}: {
-  left: number;
-  top: number;
-  width: number;
-  height: number;
-  titleBarColor?: string;
-  headerLabel?: string;
-  children: ReactNode;
-  padding?: number;
-}) => (
-  <div
-    style={{
-      ...abs(left, top, width, height),
-      background: WHITE,
-      borderRadius: 28,
-      border: `3px solid ${CHARCOAL}`,
-      boxShadow: `0 8px 0 ${CHARCOAL}`,
-      display: 'flex',
-      flexDirection: 'column',
-      overflow: 'hidden',
-    }}
-  >
-    <div
-      style={{
-        height: 54,
-        background: titleBarColor,
-        borderBottom: `2.5px solid ${CHARCOAL}`,
-        padding: '0 24px',
-        ...row,
-        justifyContent: 'space-between',
-        flexShrink: 0,
-      }}
-    >
-      <div style={{ ...row, gap: 10 }}>
-        <span
-          style={{
-            width: 16,
-            height: 16,
-            borderRadius: 99,
-            background: CORAL,
-            border: `2px solid ${CHARCOAL}`,
-          }}
-        />
-        <span
-          style={{
-            width: 16,
-            height: 16,
-            borderRadius: 99,
-            background: SUNNY,
-            border: `2px solid ${CHARCOAL}`,
-          }}
-        />
-        <span
-          style={{
-            width: 16,
-            height: 16,
-            borderRadius: 99,
-            background: TEAL,
-            border: `2px solid ${CHARCOAL}`,
-          }}
-        />
-      </div>
-      {headerLabel && (
-        <span
-          style={{
-            fontFamily: 'var(--osd-font-display)',
-            fontSize: 19,
-            fontWeight: 700,
-            color: MUTED,
-          }}
-        >
-          {headerLabel}
-        </span>
-      )}
-    </div>
-    <div style={{ flex: 1, padding, position: 'relative' }}>{children}</div>
-  </div>
+const CrossSvg = ({ size = 28, color = CORAL }: { size?: number; color?: string }) => (
+  <svg width={size} height={size} viewBox="0 0 36 36" fill="none">
+    <circle cx="18" cy="18" r="15" fill={color} stroke={CHARCOAL} strokeWidth={2.5} />
+    <path d="M12.5 12.5 L23.5 23.5 M23.5 12.5 L12.5 23.5" stroke={WHITE} strokeWidth={3.5} strokeLinecap="round" />
+  </svg>
 );
 
-const BulletRow = ({
-  icon,
-  bgColor = TEAL_SOFT,
-  children,
-  fontSize = 31,
-}: {
-  icon: JuniorIconName;
-  bgColor?: string;
-  children: ReactNode;
-  fontSize?: number;
-}) => (
-  <div style={{ ...row, gap: 20, alignItems: 'center' }}>
-    <div
-      style={{
-        width: 64,
-        height: 64,
-        borderRadius: 20,
-        background: bgColor,
-        border: `2.8px solid ${CHARCOAL}`,
-        boxShadow: `0 4px 0 ${CHARCOAL}`,
-        ...centerCol,
-        flexShrink: 0,
-      }}
-    >
-      <JuniorIcon name={icon} size={34} />
-    </div>
-    <div style={{ fontSize, fontWeight: 700, lineHeight: 1.32, color: CHARCOAL }}>{children}</div>
-  </div>
+const QuestionSvg = ({ size = 40 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 44 44" fill="none">
+    <path
+      d="M15 16 C15 11, 29 11, 29 17 C29 21, 22 22, 22 27"
+      stroke={CHARCOAL}
+      strokeWidth={4.5}
+      strokeLinecap="round"
+    />
+    <circle cx="22" cy="34" r="3" fill={CHARCOAL} />
+  </svg>
+);
+
+const MiniHouseSvg = ({ size = 20 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+    <path d="M4 11 L12 4 L20 11 V20 H14 V14 H10 V20 H4 Z" fill={WHITE} stroke={CHARCOAL} strokeWidth={2} strokeLinejoin="round" />
+  </svg>
+);
+
+const MiniFullscreenSvg = ({ size = 20 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+    <path d="M4 9 V4 H9 M15 4 H20 V9 M20 15 V20 H15 M9 20 H4 V15" stroke={CHARCOAL} strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+const MiniGridSvg = ({ size = 20 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+    <rect x="4" y="4" width="16" height="16" rx="3" stroke={CHARCOAL} strokeWidth={2} />
+    <line x1="12" y1="4" x2="12" y2="20" stroke={CHARCOAL} strokeWidth={1.8} />
+    <line x1="4" y1="12" x2="20" y2="12" stroke={CHARCOAL} strokeWidth={1.8} />
+  </svg>
+);
+
+const MiniLandscapeSvg = ({ size = 20 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+    <rect x="3" y="4" width="18" height="16" rx="3" fill={SKY_SOFT} stroke={CHARCOAL} strokeWidth={2} />
+    <path d="M4 17 L10 11 L15 15 L18 12 L20 17 Z" fill={TEAL} />
+  </svg>
+);
+
+const MiniAbcSvg = ({ size = 20 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+    <text x="3" y="16" fontSize="11" fontWeight="800" fill={CHARCOAL}>Ab</text>
+  </svg>
+);
+
+const MiniResetSvg = ({ size = 20 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+    <path d="M6 12 A6 6 0 1 1 8.5 17" stroke={CHARCOAL} strokeWidth={2.3} strokeLinecap="round" />
+    <path d="M6 8 V12.5 H10.5" stroke={CHARCOAL} strokeWidth={2.3} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+const MiniFlagSvg = ({ size = 20 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+    <line x1="6" y1="4" x2="6" y2="20" stroke={CHARCOAL} strokeWidth={2.4} strokeLinecap="round" />
+    <path d="M6 5 C11 3, 15 7, 19 5 V13 C15 15, 11 11, 6 13 Z" fill={TEAL} stroke={CHARCOAL} strokeWidth={1.8} strokeLinejoin="round" />
+  </svg>
+);
+
+const MiniPlusCircleSvg = ({ size = 24 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 28 28" fill="none">
+    <circle cx="14" cy="14" r="11" fill={SKY_SOFT} stroke={CHARCOAL} strokeWidth={2.2} />
+    <path d="M14 9 V19 M9 14 H19" stroke={CHARCOAL} strokeWidth={2.4} strokeLinecap="round" />
+  </svg>
 );
 
 // ============================================================================
 // Reusable Pertemuan 31 Visuals (Soccer Field, Ball, Goal, Star, Tic, Blocks)
 // ============================================================================
-
 const SoccerBallSvg = ({ size = 62 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 80 80" fill="none">
     <ellipse cx="40" cy="72" rx="22" ry="5" fill="rgba(30,30,44,0.16)" />
@@ -589,12 +249,10 @@ const SoccerFieldBackdropSvg = () => (
     <rect x="0" y="0" width="520" height="122" fill="#DBEAFE" />
     <circle cx="448" cy="40" r="22" fill={SUNNY} stroke={CHARCOAL} strokeWidth={2.8} />
     <path d="M58 50 C58 40, 74 36, 82 44 C90 34, 110 38, 110 50 Z" fill={WHITE} stroke={CHARCOAL} strokeWidth={2.4} />
-    {/* Green Soccer Pitch Stripes */}
     <rect x="0" y="122" width="520" height="138" fill="#4ADE80" stroke={CHARCOAL} strokeWidth={2.8} />
     <rect x="85" y="122" width="85" height="138" fill="#22C55E" fillOpacity={0.38} />
     <rect x="260" y="122" width="85" height="138" fill="#22C55E" fillOpacity={0.38} />
     <rect x="435" y="122" width="85" height="138" fill="#22C55E" fillOpacity={0.38} />
-    {/* Pitch white chalk line */}
     <line x1="20" y1="145" x2="500" y2="145" stroke={WHITE} strokeWidth={3} opacity={0.85} />
     <circle cx="260" cy="195" r="34" stroke={WHITE} strokeWidth={3} opacity={0.8} />
   </svg>
@@ -847,15 +505,15 @@ const ScratchJrBlock = ({
   );
 };
 
-/** Authentic ScratchJr Tablet Interface for Playable Mini Soccer Game */
+/** Authentic ScratchJr Workspace for Playable Mini Soccer Game */
 const AuthenticScratchJrSoccerUI = ({
   kickPhase,
   selectedChar = 'cat',
   onSelectChar,
   onKickBall,
   onReset,
-  width = 880,
-  height = 540,
+  width = '100%',
+  height = '100%',
 }: {
   kickPhase: 'ready' | 'kicking' | 'goal';
   selectedChar?: 'cat' | 'ball' | 'goal' | 'star';
@@ -873,10 +531,9 @@ const AuthenticScratchJrSoccerUI = ({
       style={{
         width,
         height,
-        borderRadius: 24,
+        borderRadius: 22,
         background: '#CBD5E1',
-        border: `3.5px solid ${CHARCOAL}`,
-        boxShadow: `0 8px 0 ${CHARCOAL}`,
+        border: `3px solid ${CHARCOAL}`,
         padding: 12,
         display: 'flex',
         flexDirection: 'column',
@@ -887,7 +544,7 @@ const AuthenticScratchJrSoccerUI = ({
       {/* Top Toolbar */}
       <div
         style={{
-          height: 48,
+          height: 46,
           borderRadius: 14,
           background: '#DBEAFE',
           border: `2.5px solid ${CHARCOAL}`,
@@ -898,48 +555,48 @@ const AuthenticScratchJrSoccerUI = ({
         }}
       >
         <div style={{ ...row, gap: 8 }}>
-          <div style={{ width: 38, height: 34, borderRadius: 10, background: '#93C5FD', border: `2px solid ${CHARCOAL}`, ...centerCol }}>
-            <JuniorIcon name="house" size={22} />
+          <div style={{ width: 34, height: 32, borderRadius: 9, background: '#93C5FD', border: `2px solid ${CHARCOAL}`, ...centerCol }}>
+            <MiniHouseSvg size={18} />
           </div>
           <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 16, fontWeight: 700, color: '#1E3A8A' }}>
             ScratchJr
           </span>
         </div>
 
-        <div style={{ ...row, gap: 7 }}>
-          <div style={{ width: 38, height: 36, borderRadius: 10, background: SUNNY_SOFT, border: `2.5px solid ${SUNNY}`, ...centerCol }}>
-            <JuniorIcon name="fullscreen" size={22} />
+        <div style={{ ...row, gap: 6 }}>
+          <div style={{ width: 34, height: 32, borderRadius: 9, background: SUNNY_SOFT, border: `2px solid ${SUNNY}`, ...centerCol }}>
+            <MiniFullscreenSvg size={18} />
           </div>
-          <div style={{ width: 38, height: 36, borderRadius: 10, background: WHITE, border: `2px solid ${CHARCOAL}`, ...centerCol }}>
-            <JuniorIcon name="grid" size={22} />
+          <div style={{ width: 34, height: 32, borderRadius: 9, background: WHITE, border: `2px solid ${CHARCOAL}`, ...centerCol }}>
+            <MiniGridSvg size={18} />
           </div>
-          <div style={{ width: 38, height: 36, borderRadius: 10, background: WHITE, border: `2px solid ${CHARCOAL}`, ...centerCol }}>
-            <JuniorIcon name="landscape" size={22} />
+          <div style={{ width: 34, height: 32, borderRadius: 9, background: WHITE, border: `2px solid ${CHARCOAL}`, ...centerCol }}>
+            <MiniLandscapeSvg size={18} />
           </div>
-          <div style={{ width: 38, height: 36, borderRadius: 10, background: WHITE, border: `2px solid ${CHARCOAL}`, ...centerCol }}>
-            <JuniorIcon name="abc" size={22} />
+          <div style={{ width: 34, height: 32, borderRadius: 9, background: WHITE, border: `2px solid ${CHARCOAL}`, ...centerCol }}>
+            <MiniAbcSvg size={18} />
           </div>
           <button
             type="button"
             onClick={onReset}
-            className="cpj31-card-btn"
+            className="cpj-card-btn"
             title="Reset Game"
-            style={{ width: 38, height: 36, borderRadius: 10, background: WHITE, border: `2px solid ${CHARCOAL}`, ...centerCol, padding: 0 }}
+            style={{ width: 36, height: 32, borderRadius: 9, background: WHITE, border: `2px solid ${CHARCOAL}`, boxShadow: CPJ.softShadow, ...centerCol, padding: 0 }}
           >
-            <JuniorIcon name="reset" size={22} />
+            <MiniResetSvg size={18} />
           </button>
           <button
             type="button"
             onClick={onReset}
-            className="cpj31-card-btn"
+            className="cpj-card-btn"
             title="Bendera Hijau"
-            style={{ width: 46, height: 36, borderRadius: 10, background: TEAL_SOFT, border: `2px solid ${TEAL}`, ...centerCol, padding: 0 }}
+            style={{ width: 42, height: 32, borderRadius: 9, background: TEAL_SOFT, border: `2px solid ${TEAL}`, boxShadow: CPJ.softShadow, ...centerCol, padding: 0 }}
           >
-            <JuniorIcon name="flag" size={24} />
+            <MiniFlagSvg size={18} />
           </button>
         </div>
 
-        <div style={{ padding: '4px 12px', borderRadius: 10, background: kickPhase === 'goal' ? SUNNY : WHITE, border: `2px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 13, fontWeight: 700 }}>
+        <div style={{ padding: '4px 12px', borderRadius: 10, background: kickPhase === 'goal' ? SUNNY : WHITE, border: `2px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 14, fontWeight: 700 }}>
           {kickPhase === 'goal' ? 'GOOOL!' : 'Klik Kucing Tic!'}
         </div>
       </div>
@@ -947,24 +604,25 @@ const AuthenticScratchJrSoccerUI = ({
       {/* Middle 3-Column Row */}
       <div style={{ flex: 1, display: 'flex', gap: 10, minHeight: 0 }}>
         {/* Left 4 Characters Sidebar */}
-        <div style={{ width: 92, borderRadius: 16, background: '#E2E8F0', border: `2.5px solid ${CHARCOAL}`, padding: 6, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
+        <div style={{ width: 92, borderRadius: 16, background: '#E2E8F0', border: `2.5px solid ${CHARCOAL}`, padding: 6, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-around', gap: 6 }}>
           {[
-            { id: 'cat' as const, node: <TicCatSvg size={36} /> },
-            { id: 'ball' as const, node: <SoccerBallSvg size={32} /> },
-            { id: 'goal' as const, node: <SoccerGoalSvg width={34} height={38} /> },
-            { id: 'star' as const, node: <ScoreStarSvg size={34} /> },
+            { id: 'cat' as const, node: <TicCatSvg size={38} /> },
+            { id: 'ball' as const, node: <SoccerBallSvg size={34} /> },
+            { id: 'goal' as const, node: <SoccerGoalSvg width={36} height={40} /> },
+            { id: 'star' as const, node: <ScoreStarSvg size={36} /> },
           ].map((c) => (
             <button
               key={c.id}
               type="button"
               onClick={() => onSelectChar?.(c.id)}
-              className="cpj31-card-btn"
+              className="cpj-card-btn"
               style={{
                 width: '100%',
-                height: 44,
-                borderRadius: 11,
+                height: 54,
+                borderRadius: 12,
                 background: WHITE,
                 border: `${selectedChar === c.id ? 3 : 2}px solid ${selectedChar === c.id ? SUNNY : CHARCOAL}`,
+                boxShadow: CPJ.softShadow,
                 ...centerCol,
                 padding: 0,
               }}
@@ -989,14 +647,14 @@ const AuthenticScratchJrSoccerUI = ({
               zIndex: 3,
             }}
           >
-            <ScoreStarSvg size={54} active={kickPhase === 'goal'} />
+            <ScoreStarSvg size={58} active={kickPhase === 'goal'} />
           </div>
 
           {/* Clickable Kucing Tic */}
           <button
             type="button"
             onClick={onKickBall}
-            className="cpj31-card-btn"
+            className="cpj-card-btn"
             title="Klik untuk Menendang!"
             style={{
               position: 'absolute',
@@ -1010,7 +668,7 @@ const AuthenticScratchJrSoccerUI = ({
               zIndex: 4,
             }}
           >
-            <TicCatSvg size={104} waving={kickPhase === 'goal'} />
+            <TicCatSvg size={112} waving={kickPhase === 'goal'} />
           </button>
 
           {/* Soccer Ball */}
@@ -1023,42 +681,40 @@ const AuthenticScratchJrSoccerUI = ({
               zIndex: 4,
             }}
           >
-            <SoccerBallSvg size={50} />
+            <SoccerBallSvg size={52} />
           </div>
 
           {/* Soccer Goal Net */}
           <div style={{ position: 'absolute', right: '6%', bottom: '10%', zIndex: 3 }}>
-            <SoccerGoalSvg width={80} height={102} />
+            <SoccerGoalSvg width={86} height={110} />
           </div>
 
           {/* GOOOL! Burst */}
           {kickPhase === 'goal' && (
             <div style={{ position: 'absolute', left: '42%', top: '16%', zIndex: 5 }}>
-              <GoalBurstBadge size={90} />
+              <GoalBurstBadge size={96} />
             </div>
           )}
         </div>
 
         {/* Right Page Thumbnail */}
-        <div style={{ width: 90, borderRadius: 16, background: WHITE, border: `2.5px solid ${CHARCOAL}`, padding: 8, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
-          <div style={{ width: '100%', height: 58, borderRadius: 12, border: `2.5px solid ${SUNNY}`, overflow: 'hidden', position: 'relative' }}>
+        <div style={{ width: 92, borderRadius: 16, background: WHITE, border: `2.5px solid ${CHARCOAL}`, padding: 8, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
+          <div style={{ width: '100%', height: 60, borderRadius: 12, border: `2.5px solid ${SUNNY}`, overflow: 'hidden', position: 'relative' }}>
             <SoccerFieldBackdropSvg />
             <span style={{ position: 'absolute', right: 3, top: 3, width: 20, height: 20, borderRadius: 99, background: SUNNY, border: `2px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 12, fontWeight: 700, ...centerCol }}>
               1
             </span>
           </div>
-          <JuniorIcon name="plus-circle" size={26} />
+          <MiniPlusCircleSvg size={26} />
         </div>
       </div>
 
       {/* Bottom Coding Area */}
       <div
         style={{
-          height: 132,
+          height: 136,
           borderRadius: 16,
           background: WHITE,
-          backgroundImage: 'radial-gradient(#CBD5E1 1.4px, transparent 1.4px)',
-          backgroundSize: '18px 18px',
           border: `2.5px solid ${CHARCOAL}`,
           display: 'flex',
           flexDirection: 'column',
@@ -1067,49 +723,59 @@ const AuthenticScratchJrSoccerUI = ({
         }}
       >
         <div style={{ height: 34, background: '#E0F2FE', borderBottom: `2px solid ${CHARCOAL}`, padding: '0 12px', ...row, justifyContent: 'space-between' }}>
-          <div style={{ ...row, gap: 8 }}>
-            {(['dot-yellow', 'dot-blue', 'dot-purple', 'dot-green', 'dot-orange', 'dot-red'] as JuniorIconName[]).map((d) => (
-              <JuniorIcon key={d} name={d} size={20} />
+          <div style={{ ...row, gap: 7 }}>
+            {[SUNNY, SKY, LAVENDER, TEAL, ORANGE, CORAL].map((c, idx) => (
+              <span
+                key={idx}
+                style={{
+                  width: 16,
+                  height: 16,
+                  borderRadius: 99,
+                  background: c,
+                  border: `2px solid ${CHARCOAL}`,
+                  display: 'inline-block',
+                }}
+              />
             ))}
           </div>
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 13, fontWeight: 700, color: MUTED }}>
+          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 14, fontWeight: 700, color: MUTED }}>
             {selectedChar === 'cat'
-              ? 'Kode Kucing Tic: Tendang & Selebrasi'
+              ? 'Kode Kucing Tic: Tendang dan Selebrasi'
               : selectedChar === 'ball'
                 ? 'Kode Bola: Melesat ke Gawang!'
                 : selectedChar === 'goal'
                   ? 'Kode Gawang: Suara Gol + Kirim Amplop Kuning'
-                  : 'Kode Bintang Skor: Sembunyi -> Muncul & Membesar!'}
+                  : 'Kode Bintang Skor: Sembunyi lalu Muncul dan Membesar!'}
           </span>
         </div>
 
         <div style={{ flex: 1, padding: '6px 12px', ...row, justifyContent: 'center', alignItems: 'flex-start', overflow: 'hidden' }}>
           {selectedChar === 'cat' && (
             <div style={{ ...row, alignItems: 'flex-start' }}>
-              <ScratchJrBlock kind="start-tap" scale={0.62} />
-              <div style={{ marginLeft: -8 }}><ScratchJrBlock kind="move-right" num={2} scale={0.62} /></div>
-              <div style={{ marginLeft: -8 }}><ScratchJrBlock kind="move-left" num={2} scale={0.62} /></div>
+              <ScratchJrBlock kind="start-tap" scale={0.64} />
+              <div style={{ marginLeft: -8 }}><ScratchJrBlock kind="move-right" num={2} scale={0.64} /></div>
+              <div style={{ marginLeft: -8 }}><ScratchJrBlock kind="move-left" num={2} scale={0.64} /></div>
             </div>
           )}
           {selectedChar === 'ball' && (
             <div style={{ ...row, alignItems: 'flex-start' }}>
-              <ScratchJrBlock kind="start-bump" scale={0.62} />
-              <div style={{ marginLeft: -8 }}><ScratchJrBlock kind="speed-fast" scale={0.62} /></div>
-              <div style={{ marginLeft: -8 }}><ScratchJrBlock kind="move-right" num={6} scale={0.62} /></div>
+              <ScratchJrBlock kind="start-bump" scale={0.64} />
+              <div style={{ marginLeft: -8 }}><ScratchJrBlock kind="speed-fast" scale={0.64} /></div>
+              <div style={{ marginLeft: -8 }}><ScratchJrBlock kind="move-right" num={6} scale={0.64} /></div>
             </div>
           )}
           {selectedChar === 'goal' && (
             <div style={{ ...row, alignItems: 'flex-start' }}>
-              <ScratchJrBlock kind="start-bump" scale={0.62} />
-              <div style={{ marginLeft: -8 }}><ScratchJrBlock kind="sound-goal" scale={0.62} /></div>
-              <div style={{ marginLeft: -8 }}><ScratchJrBlock kind="send-yellow" scale={0.62} /></div>
+              <ScratchJrBlock kind="start-bump" scale={0.64} />
+              <div style={{ marginLeft: -8 }}><ScratchJrBlock kind="sound-goal" scale={0.64} /></div>
+              <div style={{ marginLeft: -8 }}><ScratchJrBlock kind="send-yellow" scale={0.64} /></div>
             </div>
           )}
           {selectedChar === 'star' && (
             <div style={{ ...row, alignItems: 'flex-start' }}>
-              <ScratchJrBlock kind="recv-yellow" scale={0.62} />
-              <div style={{ marginLeft: -8 }}><ScratchJrBlock kind="show" scale={0.62} /></div>
-              <div style={{ marginLeft: -8 }}><ScratchJrBlock kind="grow" scale={0.62} /></div>
+              <ScratchJrBlock kind="recv-yellow" scale={0.64} />
+              <div style={{ marginLeft: -8 }}><ScratchJrBlock kind="show" scale={0.64} /></div>
+              <div style={{ marginLeft: -8 }}><ScratchJrBlock kind="grow" scale={0.64} /></div>
             </div>
           )}
         </div>
@@ -1119,10 +785,9 @@ const AuthenticScratchJrSoccerUI = ({
 };
 
 // ============================================================================
-// SLIDE 01 — Sampul Pertemuan (Cover)
+// SLIDE 01 — Sampul Pertemuan (CoverSlide)
 // ============================================================================
 const Slide01Cover: Page = () => {
-  const live = useIsActivePage();
   const [kickPhase, setKickPhase] = useState<'ready' | 'kicking' | 'goal'>('ready');
 
   const handleKick = () => {
@@ -1135,811 +800,586 @@ const Slide01Cover: Page = () => {
   };
 
   return (
-    <JuniorFrame badge="CODEPOLITAN JUNIOR • PERTEMUAN 31" accentDot={TEAL}>
-      {/* Left Hero Column */}
-      <div style={{ ...abs(X0, 210, 860, 700), display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-        <div
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 10,
-            alignSelf: 'flex-start',
-            padding: '10px 22px',
-            borderRadius: 999,
-            background: TEAL_SOFT,
-            border: `2.5px solid ${CHARCOAL}`,
-            fontSize: 22,
-            fontWeight: 800,
-            color: '#047857',
-            marginBottom: 24,
-          }}
-        >
-          <JuniorIcon name="soccer-ball" size={24} />
-          <span>LEVEL 1: CODE EXPLORER (USIA 5–7 TAHUN)</span>
-        </div>
-
-        <h1
-          style={{
-            margin: 0,
-            fontFamily: 'var(--osd-font-display)',
-            fontSize: 74,
-            fontWeight: 700,
-            lineHeight: 1.08,
-            letterSpacing: '-0.02em',
-            color: CHARCOAL,
-          }}
-        >
+    <CoverSlide
+      title={
+        <>
           <Highlight>Tendangan Juara</Highlight>
           <br />
           Mini Soccer!
-        </h1>
-
-        <p
-          style={{
-            margin: '28px 0 36px',
-            fontSize: 31,
-            fontWeight: 700,
-            lineHeight: 1.38,
-            color: MUTED,
-            maxWidth: 790,
-          }}
-        >
-          Merancang Game Sepak Bola, Selebrasi Gol &amp; Bintang Skor
-        </p>
-
-        {/* Quick Pill Highlights */}
-        <div style={{ ...row, gap: 18 }}>
-          <div
-            style={{
-              ...row,
-              gap: 12,
-              padding: '15px 26px',
-              borderRadius: 20,
-              background: TEAL,
-              color: WHITE,
-              border: `3px solid ${CHARCOAL}`,
-              boxShadow: `0 6px 0 ${CHARCOAL}`,
-              fontFamily: 'var(--osd-font-display)',
-              fontSize: 26,
-              fontWeight: 700,
-            }}
-          >
-            <JuniorIcon name="soccer-ball" size={28} />
-            <span>Tendang &amp; Gol!</span>
+        </>
+      }
+      subtitle="Bikin game sepak bola seru lengkap dengan selebrasi gol dan bintang skor!"
+      previews={[
+        {
+          label: 'Tendang Bola',
+          borderColor: TEAL,
+          visual: <SoccerBallSvg size={54} />,
+        },
+        {
+          label: 'Wasit Gawang',
+          borderColor: SKY,
+          visual: <SoccerGoalSvg width={50} height={64} />,
+        },
+        {
+          label: 'Bintang Skor',
+          borderColor: SUNNY,
+          visual: <ScoreStarSvg size={58} active />,
+        },
+      ]}
+      heroVisual={
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div style={{ flex: 1, minHeight: 0 }}>
+            <AuthenticScratchJrSoccerUI
+              kickPhase={kickPhase}
+              onKickBall={handleKick}
+              onReset={() => setKickPhase('ready')}
+              width="100%"
+              height="100%"
+            />
           </div>
-          <div
-            style={{
-              ...row,
-              gap: 12,
-              padding: '15px 26px',
-              borderRadius: 20,
-              background: SUNNY,
-              color: CHARCOAL,
-              border: `3px solid ${CHARCOAL}`,
-              boxShadow: `0 6px 0 ${CHARCOAL}`,
-              fontFamily: 'var(--osd-font-display)',
-              fontSize: 26,
-              fontWeight: 700,
-            }}
-          >
-            <JuniorIcon name="star-glow" size={28} />
-            <span>Bintang Skor!</span>
+          <div style={{ ...row, justifyContent: 'center', gap: 12, flexShrink: 0 }}>
+            <button
+              type="button"
+              onClick={handleKick}
+              className="cpj-card-btn"
+              style={{
+                padding: '10px 24px',
+                borderRadius: 16,
+                background: TEAL,
+                color: WHITE,
+                border: `2.5px solid ${CHARCOAL}`,
+                boxShadow: CPJ.softShadow,
+                fontFamily: 'var(--osd-font-display)',
+                fontSize: 22,
+                fontWeight: 700,
+              }}
+            >
+              {kickPhase === 'goal' ? 'Tendang Lagi!' : 'Klik Kucing Tic!'}
+            </button>
           </div>
         </div>
-      </div>
-
-      {/* Right Showcase: Playable Authentic ScratchJr Mini Soccer UI + Biko */}
-      <div style={{ ...abs(955, 145, 875, 810), ...centerCol }}>
-        <div
-          style={{
-            position: 'absolute',
-            width: 720,
-            height: 690,
-            borderRadius: '200px 56px 200px 56px',
-            background: 'linear-gradient(155deg, #ECFDF5 0%, #FEF9C3 55%, #EFF6FF 100%)',
-            border: `4.5px solid ${CHARCOAL}`,
-            boxShadow: `14px 14px 0 ${TEAL}`,
-            overflow: 'hidden',
-          }}
-        />
-
-        <div style={{ position: 'absolute', right: 10, top: 140, zIndex: 2 }}>
-          <AuthenticScratchJrSoccerUI
-            kickPhase={kickPhase}
-            onKickBall={handleKick}
-            onReset={() => setKickPhase('ready')}
-            width={590}
-            height={425}
-          />
-        </div>
-
-        <div
-          style={{
-            position: 'absolute',
-            left: -18,
-            bottom: 30,
-            zIndex: 3,
-            animation: live ? 'cpj31-float 3.2s ease-in-out infinite' : undefined,
-          }}
-        >
-          <BikoMascot
-            pose="thumbs-up"
-            width={325}
-            badgeIcon={<JuniorIcon name="soccer-ball" size={24} />}
-            speechBubble={kickPhase === 'goal' ? 'GOOOL!' : 'Klik Kucing Tic!'}
-          />
-        </div>
-      </div>
-    </JuniorFrame>
+      }
+      mascot="wave"
+    />
   );
 };
 
 // ============================================================================
 // SLIDE 02 — Misi Hari Ini (2 Kartu Misi Besar)
 // ============================================================================
-const Slide02Misi: Page = () => {
-  const live = useIsActivePage();
-
-  return (
-    <JuniorFrame badge="MISI HARI INI" accentDot={TEAL}>
-      <SlideTitle>
-        Apa Misi Kita <Highlight>Hari Ini?</Highlight>
-      </SlideTitle>
-
-      <MacWindowCard
-        left={X0}
-        top={235}
-        width={1265}
-        height={720}
-        titleBarColor={CREAM}
-        headerLabel="Misi Game Mini Soccer • Pertemuan 31"
-        padding={36}
-      >
-        <div style={{ display: 'flex', gap: 32, height: '100%' }}>
-          {/* Kartu 1 (Hijau) */}
-          <div
-            style={{
-              flex: 1,
-              borderRadius: 24,
-              background: TEAL_SOFT,
-              border: `3.5px solid ${CHARCOAL}`,
-              boxShadow: `0 8px 0 ${TEAL}`,
-              padding: '32px 28px',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              textAlign: 'center',
-            }}
-          >
-            <div style={{ padding: '8px 22px', borderRadius: 99, background: TEAL, color: WHITE, border: `2.5px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
-              MISI 1
-            </div>
-
-            <div style={{ width: 270, height: 195, borderRadius: 28, background: WHITE, border: `3px solid ${CHARCOAL}`, boxShadow: `0 6px 0 ${CHARCOAL}`, ...row, justifyContent: 'center', gap: 10 }}>
-              <SoccerBallSvg size={64} />
-              <JuniorIcon name="arrow-right" size={38} />
-              <SoccerGoalSvg width={78} height={96} />
-            </div>
-
-            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 33, fontWeight: 700, lineHeight: 1.24 }}>
-              Bikin Game <span style={{ color: '#047857' }}>Mini Soccer</span> &amp; <span style={{ color: '#047857' }}>Selebrasi Gol</span>
-            </div>
+const Slide02Misi: Page = () => (
+  <StandardSlide
+    theme="skyMint"
+    title={
+      <>
+        Apa Misi Kita <InlineHighlight>Hari Ini?</InlineHighlight>
+      </>
+    }
+    visual={
+      <div style={{ width: '100%', height: '100%', display: 'flex', gap: 28 }}>
+        <div
+          style={{
+            flex: 1,
+            borderRadius: 24,
+            background: TEAL_SOFT,
+            border: `3px solid ${CHARCOAL}`,
+            padding: '28px 24px',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            textAlign: 'center',
+          }}
+        >
+          <div style={{ padding: '8px 22px', borderRadius: 99, background: TEAL, color: WHITE, border: `2.5px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
+            MISI 1
           </div>
-
-          {/* Kartu 2 (Kuning) */}
-          <div
-            style={{
-              flex: 1,
-              borderRadius: 24,
-              background: SUNNY_SOFT,
-              border: `3.5px solid ${CHARCOAL}`,
-              boxShadow: `0 8px 0 ${SUNNY}`,
-              padding: '32px 28px',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              textAlign: 'center',
-            }}
-          >
-            <div style={{ padding: '8px 22px', borderRadius: 99, background: SUNNY, color: CHARCOAL, border: `2.5px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
-              MISI 2
-            </div>
-
-            <div style={{ width: 270, height: 195, borderRadius: 28, background: WHITE, border: `3px solid ${CHARCOAL}`, boxShadow: `0 6px 0 ${CHARCOAL}`, ...row, justifyContent: 'center', gap: 8 }}>
-              <ScoreStarSvg size={64} />
-              <ScoreStarSvg size={78} />
-              <ScoreStarSvg size={64} />
-            </div>
-
-            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 33, fontWeight: 700, lineHeight: 1.24 }}>
-              Munculkan <span style={{ color: '#B45309' }}>Bintang Skor</span> Saat Gol!
-            </div>
+          <div style={{ width: 280, height: 220, borderRadius: 24, background: WHITE, border: `2.5px solid ${CHARCOAL}`, ...row, justifyContent: 'center', gap: 12 }}>
+            <SoccerBallSvg size={64} />
+            <ArrowRightSvg size={38} />
+            <SoccerGoalSvg width={78} height={96} />
+          </div>
+          <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700, lineHeight: 1.24, color: CHARCOAL }}>
+            Game Mini Soccer &amp; Selebrasi Gol
           </div>
         </div>
-      </MacWindowCard>
 
-      <div
-        style={{
-          ...abs(1400, 315, 430, 620),
-          ...centerCol,
-          animation: live ? 'cpj31-float 3.2s ease-in-out infinite' : undefined,
-        }}
-      >
-        <BikoMascot
-          pose="point-left"
-          width={395}
-          badgeIcon={<JuniorIcon name="soccer-ball" size={24} />}
-          speechBubble="Ayo cetak gol!"
-        />
+        <div
+          style={{
+            flex: 1,
+            borderRadius: 24,
+            background: SUNNY_SOFT,
+            border: `3px solid ${CHARCOAL}`,
+            padding: '28px 24px',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            textAlign: 'center',
+          }}
+        >
+          <div style={{ padding: '8px 22px', borderRadius: 99, background: SUNNY, color: CHARCOAL, border: `2.5px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
+            MISI 2
+          </div>
+          <div style={{ width: 280, height: 220, borderRadius: 24, background: WHITE, border: `2.5px solid ${CHARCOAL}`, ...row, justifyContent: 'center', gap: 8 }}>
+            <ScoreStarSvg size={64} />
+            <ScoreStarSvg size={82} />
+            <ScoreStarSvg size={64} />
+          </div>
+          <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700, lineHeight: 1.24, color: CHARCOAL }}>
+            Munculkan Bintang Skor Saat Gol
+          </div>
+        </div>
       </div>
-    </JuniorFrame>
-  );
-};
+    }
+    descTitle="Dua Misi Seru"
+    bullets={[
+      'Bikin game sepak bola mini',
+      'Tambah selebrasi dan bintang skor',
+    ]}
+    mascot="point-left"
+  />
+);
 
 // ============================================================================
 // SLIDE 03 — Langkah #1: Siapkan Lapangan & 4 Karakter!
 // ============================================================================
-const Slide03SiapkanLapangan: Page = () => {
-  return (
-    <JuniorFrame badge="PERSIAPAN PERTANDINGAN" accentDot={TEAL}>
-      <SlideTitle>
-        Siapkan <Highlight>Lapangan</Highlight> &amp; <Highlight color="#D1FAE5">4 Karakter!</Highlight>
-      </SlideTitle>
-
-      {/* Left Spotlight Card: Authentic ScratchJr Soccer Stage */}
-      <div style={{ ...abs(X0, 235, 860, 720) }}>
-        <AuthenticScratchJrSoccerUI kickPhase="ready" selectedChar="cat" width={860} height={720} />
-      </div>
-
-      {/* Right Explanation Card */}
-      <MacWindowCard
-        left={995}
-        top={235}
-        width={825}
-        height={720}
-        titleBarColor={CREAM}
-        headerLabel="4 Karakter di Lapangan Hijau"
-        padding={42}
-      >
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 36, marginTop: 12 }}>
-            <BulletRow icon="landscape" bgColor={TEAL_SOFT} fontSize={32}>
-              Pasang latar <strong>Lapangan Hijau / Taman</strong>
-            </BulletRow>
-            <BulletRow icon="soccer-ball" bgColor={SUNNY_SOFT} fontSize={32}>
-              Tambah <strong>Kucing Tic</strong>, <strong>Bola</strong>, <strong>Gawang</strong>, &amp; <strong>Bintang Skor</strong>!
-            </BulletRow>
-          </div>
-
-          <div style={{ padding: '24px 28px', borderRadius: 22, background: SKY_SOFT, border: `3px solid ${CHARCOAL}`, ...row, gap: 18 }}>
-            <JuniorIcon name="bulb" size={40} />
-            <div style={{ fontSize: 26, fontWeight: 700, lineHeight: 1.35, color: CHARCOAL }}>
-              Taruh <strong>Bintang Skor</strong> di pojok kanan atas langit seperti papan skor stadion!
-            </div>
-          </div>
-        </div>
-      </MacWindowCard>
-    </JuniorFrame>
-  );
-};
+const Slide03SiapkanLapangan: Page = () => (
+  <StandardSlide
+    theme="sunnySky"
+    title={
+      <>
+        Siapkan <InlineHighlight>Lapangan</InlineHighlight> &amp; <InlineHighlight color="#D1FAE5">4 Karakter!</InlineHighlight>
+      </>
+    }
+    visual={
+      <AuthenticScratchJrSoccerUI kickPhase="ready" selectedChar="cat" width="100%" height="100%" />
+    }
+    descTitle="4 Karakter Lapangan"
+    bullets={[
+      'Pasang latar lapangan hijau',
+      'Tambah Tic, Bola, dan Gawang',
+      'Taruh Bintang Skor di langit',
+    ]}
+    mascot="laptop"
+  />
+);
 
 // ============================================================================
 // SLIDE 04 — Jurus Tendangan Juara!
 // ============================================================================
-const Slide04JurusTendangan: Page = () => {
-  return (
-    <JuniorFrame badge="JURUS MENENDANG BOLA" accentDot={SKY}>
-      <SlideTitle>
-        Tendang Bola <Highlight>Melesat Kencang!</Highlight>
-      </SlideTitle>
-
-      <MacWindowCard
-        left={X0}
-        top={235}
-        width={1720}
-        height={720}
-        titleBarColor={CREAM}
-        headerLabel="2 Karakter Bekerja Sama: Kucing Tic Menendang Bola!"
-        padding={34}
-      >
-        <div style={{ display: 'flex', gap: 34, height: '100%' }}>
-          {/* Kartu Kiri — Kode Kucing Tic */}
-          <div
-            style={{
-              flex: 1,
-              borderRadius: 24,
-              background: SUNNY_SOFT,
-              border: `3.5px solid ${CHARCOAL}`,
-              boxShadow: `0 8px 0 ${SUNNY}`,
-              padding: '28px 26px',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              textAlign: 'center',
-            }}
-          >
-            <div style={{ ...row, gap: 14 }}>
-              <TicCatSvg size={82} />
-              <div style={{ padding: '8px 22px', borderRadius: 99, background: SUNNY, border: `2.5px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700 }}>
-                Kode Kucing Tic
-              </div>
-            </div>
-
-            <div style={{ ...row, alignItems: 'flex-start', justifyContent: 'center' }}>
-              <ScratchJrBlock kind="start-tap" scale={1.15} />
-              <div style={{ marginLeft: -16 }}><ScratchJrBlock kind="move-right" num={2} scale={1.15} /></div>
-              <div style={{ marginLeft: -16 }}><ScratchJrBlock kind="move-left" num={2} scale={1.15} /></div>
-            </div>
-
-            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700, color: CHARCOAL }}>
-              Diklik -&gt; <span style={{ color: '#B45309' }}>Maju Menendang!</span>
+const Slide04JurusTendangan: Page = () => (
+  <StandardSlide
+    theme="mintSky"
+    title={
+      <>
+        Tendang Bola <InlineHighlight>Melesat Kencang!</InlineHighlight>
+      </>
+    }
+    visual={
+      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', gap: 24 }}>
+        <div
+          style={{
+            flex: 1,
+            borderRadius: 24,
+            background: SUNNY_SOFT,
+            border: `3px solid ${CHARCOAL}`,
+            padding: '22px 28px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+          }}
+        >
+          <div style={{ ...row, gap: 16 }}>
+            <TicCatSvg size={84} />
+            <div style={{ padding: '8px 20px', borderRadius: 99, background: SUNNY, border: `2.5px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
+              Kode Kucing Tic
             </div>
           </div>
-
-          {/* Kartu Kanan — Kode Bola */}
-          <div
-            style={{
-              flex: 1,
-              borderRadius: 24,
-              background: SKY_SOFT,
-              border: `3.5px solid ${CHARCOAL}`,
-              boxShadow: `0 8px 0 ${SKY}`,
-              padding: '28px 26px',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              textAlign: 'center',
-            }}
-          >
-            <div style={{ ...row, gap: 14 }}>
-              <SoccerBallSvg size={72} />
-              <div style={{ padding: '8px 22px', borderRadius: 99, background: SKY, color: WHITE, border: `2.5px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700 }}>
-                Kode Bola
-              </div>
-            </div>
-
-            <div style={{ ...row, alignItems: 'flex-start', justifyContent: 'center' }}>
-              <ScratchJrBlock kind="start-bump" scale={1.15} activeGlow />
-              <div style={{ marginLeft: -16 }}><ScratchJrBlock kind="speed-fast" scale={1.15} activeGlow /></div>
-              <div style={{ marginLeft: -16 }}><ScratchJrBlock kind="move-right" num={6} scale={1.15} /></div>
-            </div>
-
-            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700, color: CHARCOAL }}>
-              Tersentuh Tic -&gt; <span style={{ color: '#1D4ED8' }}>Melesat ke Gawang!</span>
-            </div>
+          <div style={{ ...row, alignItems: 'flex-start' }}>
+            <ScratchJrBlock kind="start-tap" scale={1.08} />
+            <div style={{ marginLeft: -14 }}><ScratchJrBlock kind="move-right" num={2} scale={1.08} /></div>
+            <div style={{ marginLeft: -14 }}><ScratchJrBlock kind="move-left" num={2} scale={1.08} /></div>
           </div>
         </div>
-      </MacWindowCard>
-    </JuniorFrame>
-  );
-};
+
+        <div
+          style={{
+            flex: 1,
+            borderRadius: 24,
+            background: SKY_SOFT,
+            border: `3px solid ${CHARCOAL}`,
+            padding: '22px 28px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+          }}
+        >
+          <div style={{ ...row, gap: 16 }}>
+            <SoccerBallSvg size={76} />
+            <div style={{ padding: '8px 20px', borderRadius: 99, background: SKY, color: WHITE, border: `2.5px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
+              Kode Bola
+            </div>
+          </div>
+          <div style={{ ...row, alignItems: 'flex-start' }}>
+            <ScratchJrBlock kind="start-bump" scale={1.08} activeGlow />
+            <div style={{ marginLeft: -14 }}><ScratchJrBlock kind="speed-fast" scale={1.08} activeGlow /></div>
+            <div style={{ marginLeft: -14 }}><ScratchJrBlock kind="move-right" num={6} scale={1.08} /></div>
+          </div>
+        </div>
+      </div>
+    }
+    descTitle="Kerja Sama Tendang"
+    bullets={[
+      'Diklik: Tic maju lalu mundur',
+      'Tabrakan: bola melesat kencang',
+    ]}
+    mascot="point-left"
+  />
+);
 
 // ============================================================================
 // SLIDE 05 — Rahasia Wasit Gol: Gawang Kirim Amplop!
 // ============================================================================
-const Slide05WasitGol: Page = () => {
-  return (
-    <JuniorFrame badge="DETEKSI GOL AJAIB" accentDot={SUNNY}>
-      <SlideTitle>
-        Gawang <Highlight>Bersorak &ldquo;GOOOL!&rdquo;</Highlight>
-      </SlideTitle>
-
-      {/* Left Spotlight Card: Ball entering Goal + 3 Blocks */}
-      <MacWindowCard
-        left={X0}
-        top={235}
-        width={840}
-        height={720}
-        titleBarColor={TEAL_SOFT}
-        headerLabel="Kode Gawang (Wasit Gol Otomatis)"
-        padding={32}
-      >
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div style={{ width: '100%', height: 340, borderRadius: 24, border: `3.5px solid ${CHARCOAL}`, position: 'relative', overflow: 'hidden' }}>
-            <SoccerFieldBackdropSvg />
-            <div style={{ position: 'absolute', inset: 0, ...row, justifyContent: 'center', alignItems: 'flex-end', paddingBottom: 24, gap: 16 }}>
-              <SoccerBallSvg size={72} />
-              <GoalBurstBadge size={94} />
-              <SoccerGoalSvg width={108} height={140} />
-            </div>
-          </div>
-
-          <div style={{ ...row, alignItems: 'flex-start', justifyContent: 'center' }}>
-            <ScratchJrBlock kind="start-bump" scale={1.3} activeGlow />
-            <div style={{ marginLeft: -18 }}><ScratchJrBlock kind="sound-goal" scale={1.3} /></div>
-            <div style={{ marginLeft: -18 }}><ScratchJrBlock kind="send-yellow" scale={1.3} activeGlow /></div>
+const Slide05WasitGol: Page = () => (
+  <StandardSlide
+    theme="lavenderPeach"
+    title={
+      <>
+        Gawang <InlineHighlight>Bersorak &ldquo;GOOOL!&rdquo;</InlineHighlight>
+      </>
+    }
+    visual={
+      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between', gap: 22 }}>
+        <div style={{ width: '100%', flex: 1, borderRadius: 24, border: `3px solid ${CHARCOAL}`, position: 'relative', overflow: 'hidden' }}>
+          <SoccerFieldBackdropSvg />
+          <div style={{ position: 'absolute', inset: 0, ...row, justifyContent: 'center', alignItems: 'flex-end', paddingBottom: 28, gap: 24 }}>
+            <SoccerBallSvg size={82} />
+            <GoalBurstBadge size={110} />
+            <SoccerGoalSvg width={120} height={154} />
           </div>
         </div>
-      </MacWindowCard>
 
-      {/* Right Explanation Card */}
-      <MacWindowCard
-        left={980}
-        top={235}
-        width={840}
-        height={720}
-        titleBarColor={CREAM}
-        headerLabel="Tugas Karakter Gawang"
-        padding={42}
-      >
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 38, marginTop: 12 }}>
-            <BulletRow icon="soccer-goal" bgColor={TEAL_SOFT} fontSize={32}>
-              Ketuk karakter <strong>Gawang</strong> di panel kiri
-            </BulletRow>
-            <BulletRow icon="mail-send" bgColor={SUNNY_SOFT} fontSize={32}>
-              Rangkai: <strong>Tabrakan</strong> + <strong>Suara &ldquo;Goool!&rdquo;</strong> + <strong>Kirim Amplop Kuning</strong>
-            </BulletRow>
-          </div>
-
-          <div style={{ padding: '24px 28px', borderRadius: 22, background: SUNNY_SOFT, border: `3px solid ${CHARCOAL}`, ...row, gap: 18 }}>
-            <JuniorIcon name="bulb" size={40} />
-            <div style={{ fontSize: 26, fontWeight: 700, lineHeight: 1.35, color: CHARCOAL }}>
-              Amplop Kuning dari Gawang memberi sinyal ke <strong>Bintang Skor</strong> dan <strong>Kucing Tic</strong> bahwa gol sudah tercipta!
-            </div>
-          </div>
+        <div style={{ ...row, alignItems: 'flex-start', justifyContent: 'center' }}>
+          <ScratchJrBlock kind="start-bump" scale={1.32} activeGlow />
+          <div style={{ marginLeft: -18 }}><ScratchJrBlock kind="sound-goal" scale={1.32} /></div>
+          <div style={{ marginLeft: -18 }}><ScratchJrBlock kind="send-yellow" scale={1.32} activeGlow /></div>
         </div>
-      </MacWindowCard>
-    </JuniorFrame>
-  );
-};
+      </div>
+    }
+    descTitle="Wasit Gawang Ajaib"
+    bullets={[
+      'Tabrakan bola berbunyi GOOOL!',
+      'Kirim amplop kuning ke semua',
+    ]}
+    mascot="point-left"
+  />
+);
 
 // ============================================================================
 // SLIDE 06 — Permainan Cepat: Blok Apa untuk Bintang Skor?
 // ============================================================================
 const Slide06AyoTebak: Page = () => {
-  const live = useIsActivePage();
   const [picked, setPicked] = useState<'A' | 'B' | null>(null);
 
   return (
-    <JuniorFrame badge="AYO TEBAK!" accentDot={CORAL}>
-      <SlideTitle align="center" maxWidth={1620} top={118} size={46}>
-        Saat <Highlight>Gol Terjadi,</Highlight> Blok Apa Biar <Highlight color="#FEF9C3">Bintang Skor Muncul?</Highlight>
-      </SlideTitle>
-
-      {/* Top Visual Equation Strip */}
-      <div
-        style={{
-          ...abs(260, 200, 1400, 128),
-          borderRadius: 26,
-          background: WHITE,
-          border: `3.5px solid ${CHARCOAL}`,
-          boxShadow: `0 6px 0 ${CHARCOAL}`,
-          padding: '0 40px',
-          ...row,
-          justifyContent: 'center',
-          gap: 24,
-        }}
-      >
-        <ScratchJrBlock kind="recv-yellow" scale={0.78} />
-        <JuniorIcon name="arrow-right" size={38} />
-        <div
-          style={{
-            width: 108,
-            height: 92,
-            borderRadius: 20,
-            background: picked === 'A' ? TEAL_SOFT : SUNNY_SOFT,
-            border: `3.5px dashed ${picked === 'A' ? TEAL : CHARCOAL}`,
-            ...centerCol,
-          }}
-        >
-          {picked === 'A' ? <ScratchJrBlock kind="show" scale={0.76} /> : <JuniorIcon name="question" size={44} />}
-        </div>
-        <JuniorIcon name="arrow-right" size={38} />
-        <ScratchJrBlock kind="sound-goal" scale={0.78} />
-      </div>
-
-      {/* Interactive Choice Cards */}
-      <div style={{ ...abs(190, 355, 1540, 395), display: 'flex', gap: 56 }}>
-        {/* Kartu A (Benar: Blok Show) */}
-        <button
-          type="button"
-          onClick={() => {
-            playGoalFanfare(true);
-            setPicked('A');
-          }}
-          className="cpj31-card-btn"
-          style={{
-            flex: 1,
-            borderRadius: 32,
-            background: picked === 'A' ? TEAL_SOFT : WHITE,
-            border: `4px solid ${picked === 'A' ? TEAL : CHARCOAL}`,
-            boxShadow: `0 10px 0 ${picked === 'A' ? TEAL : CHARCOAL}`,
-            padding: 28,
-            ...centerCol,
-            gap: 14,
-            position: 'relative',
-          }}
-        >
-          <div style={{ ...abs(26, 22), padding: '6px 18px', borderRadius: 99, background: TEAL_SOFT, border: `2.5px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
-            PILIHAN A
-          </div>
-
-          <div style={{ marginTop: 12 }}>
-            <ScratchJrBlock kind="show" scale={1.45} />
-          </div>
-
-          <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 36, fontWeight: 700, color: CHARCOAL }}>
-            Blok Muncul (Show)
-          </div>
-
-          {picked === 'A' && (
-            <div style={{ ...row, gap: 10, padding: '8px 20px', borderRadius: 99, background: TEAL, color: WHITE, border: `2.5px solid ${CHARCOAL}`, fontSize: 21, fontWeight: 800 }}>
-              <JuniorIcon name="check" size={24} />
-              <span>Benar! Blok Muncul (Show) menampilkan Bintang Skor!</span>
+    <StandardSlide
+      theme="roseSunny"
+      title={
+        <>
+          Blok Apa Biar <InlineHighlight>Bintang Skor Muncul?</InlineHighlight>
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', gap: 24 }}>
+          <div
+            style={{
+              height: 150,
+              borderRadius: 24,
+              background: SUNNY_SOFT,
+              border: `3px solid ${CHARCOAL}`,
+              padding: '0 28px',
+              ...row,
+              justifyContent: 'center',
+              gap: 22,
+            }}
+          >
+            <ScratchJrBlock kind="recv-yellow" scale={0.86} />
+            <ArrowRightSvg size={38} />
+            <div
+              style={{
+                width: 118,
+                height: 98,
+                borderRadius: 20,
+                background: picked === 'A' ? TEAL_SOFT : WHITE,
+                border: `3px dashed ${picked === 'A' ? TEAL : CHARCOAL}`,
+                ...centerCol,
+              }}
+            >
+              {picked === 'A' ? <ScratchJrBlock kind="show" scale={0.78} /> : <QuestionSvg size={44} />}
             </div>
-          )}
-        </button>
-
-        {/* Kartu B (Salah: Blok Hide) */}
-        <button
-          type="button"
-          onClick={() => setPicked('B')}
-          className="cpj31-card-btn"
-          style={{
-            flex: 1,
-            borderRadius: 32,
-            background: picked === 'B' ? CORAL_SOFT : WHITE,
-            border: `4px solid ${picked === 'B' ? CORAL : CHARCOAL}`,
-            boxShadow: `0 10px 0 ${picked === 'B' ? CORAL : CHARCOAL}`,
-            padding: 28,
-            ...centerCol,
-            gap: 14,
-            position: 'relative',
-            animation: picked === 'B' ? 'cpj31-shake 0.35s ease' : undefined,
-          }}
-        >
-          <div style={{ ...abs(26, 22), padding: '6px 18px', borderRadius: 99, background: CORAL_SOFT, border: `2.5px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
-            PILIHAN B
+            <ArrowRightSvg size={38} />
+            <ScratchJrBlock kind="sound-goal" scale={0.86} />
           </div>
 
-          <div style={{ marginTop: 12 }}>
-            <ScratchJrBlock kind="hide" scale={1.45} />
+          <div style={{ flex: 1, display: 'flex', gap: 28 }}>
+            <button
+              type="button"
+              onClick={() => {
+                playGoalFanfare(true);
+                setPicked('A');
+              }}
+              className="cpj-card-btn"
+              style={{
+                flex: 1,
+                borderRadius: 28,
+                background: picked === 'A' ? TEAL_SOFT : WHITE,
+                border: `3.5px solid ${picked === 'A' ? TEAL : CHARCOAL}`,
+                boxShadow: CPJ.softShadow,
+                padding: 24,
+                ...centerCol,
+                gap: 14,
+                position: 'relative',
+              }}
+            >
+              <div style={{ ...abs(20, 18), padding: '6px 16px', borderRadius: 99, background: TEAL_SOFT, border: `2px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 20, fontWeight: 700 }}>
+                PILIHAN A
+              </div>
+              <div style={{ marginTop: 18 }}>
+                <ScratchJrBlock kind="show" scale={1.36} />
+              </div>
+              <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700, color: CHARCOAL }}>
+                Blok Muncul (Show)
+              </div>
+              {picked === 'A' && (
+                <div style={{ ...row, gap: 8, padding: '8px 18px', borderRadius: 99, background: TEAL, color: WHITE, border: `2px solid ${CHARCOAL}`, fontSize: 19, fontWeight: 800 }}>
+                  <CheckSvg size={22} />
+                  <span>Benar! Bintang Muncul!</span>
+                </div>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setPicked('B')}
+              className="cpj-card-btn"
+              style={{
+                flex: 1,
+                borderRadius: 28,
+                background: picked === 'B' ? CORAL_SOFT : WHITE,
+                border: `3.5px solid ${picked === 'B' ? CORAL : CHARCOAL}`,
+                boxShadow: CPJ.softShadow,
+                padding: 24,
+                ...centerCol,
+                gap: 14,
+                position: 'relative',
+                animation: picked === 'B' ? 'cpj31-shake 0.35s ease' : undefined,
+              }}
+            >
+              <div style={{ ...abs(20, 18), padding: '6px 16px', borderRadius: 99, background: CORAL_SOFT, border: `2px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 20, fontWeight: 700 }}>
+                PILIHAN B
+              </div>
+              <div style={{ marginTop: 18 }}>
+                <ScratchJrBlock kind="hide" scale={1.36} />
+              </div>
+              <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700, color: CHARCOAL }}>
+                Blok Sembunyi (Hide)
+              </div>
+              {picked === 'B' && (
+                <div style={{ ...row, gap: 8, padding: '8px 18px', borderRadius: 99, background: CORAL, color: WHITE, border: `2px solid ${CHARCOAL}`, fontSize: 19, fontWeight: 800 }}>
+                  <CrossSvg size={22} />
+                  <span>Ups! Itu sembunyi!</span>
+                </div>
+              )}
+            </button>
           </div>
-
-          <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 36, fontWeight: 700, color: CHARCOAL }}>
-            Blok Sembunyi (Hide)
-          </div>
-
-          {picked === 'B' && (
-            <div style={{ ...row, gap: 10, padding: '8px 20px', borderRadius: 99, background: CORAL, color: WHITE, border: `2.5px solid ${CHARCOAL}`, fontSize: 21, fontWeight: 800 }}>
-              <JuniorIcon name="cross" size={24} />
-              <span>Ups! Blok Sembunyi malah menyembunyikan bintangnya!</span>
-            </div>
-          )}
-        </button>
-      </div>
-
-      {/* Bottom Prompt */}
-      <div style={{ ...abs(190, 765, 1540, 235), ...row, justifyContent: 'center', gap: 34 }}>
-        <div style={{ animation: live ? 'cpj31-float 3s ease-in-out infinite' : undefined }}>
-          <BikoMascot
-            pose="thinking"
-            width={205}
-            badgeIcon={<JuniorIcon name="question" size={22} />}
-            speechBubble={picked === 'A' ? 'Gol mantap!' : 'Ayo tebak!'}
-          />
         </div>
-        <div style={{ padding: '20px 34px', borderRadius: 26, background: WHITE, border: `3.5px solid ${CHARCOAL}`, boxShadow: `0 7px 0 ${CHARCOAL}`, ...row, gap: 18 }}>
-          <div style={{ width: 62, height: 62, borderRadius: 18, background: SUNNY, border: `3px solid ${CHARCOAL}`, ...centerCol }}>
-            <JuniorIcon name="question" size={34} />
-          </div>
-          <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 31, fontWeight: 700, color: CHARCOAL }}>
-            Tunjuk blok yang benar di layarmu ya!
-          </div>
-        </div>
-      </div>
-    </JuniorFrame>
+      }
+      descTitle="Ayo Tebak Blok!"
+      bullets={[
+        'Gawang kirim amplop kuning',
+        'Pilih blok pemuncul bintang',
+      ]}
+      mascot="thinking"
+    />
   );
 };
 
 // ============================================================================
 // SLIDE 07 — Jurus Bintang Skor & Selebrasi Gol!
 // ============================================================================
-const Slide07SelebrasiSkor: Page = () => {
-  const live = useIsActivePage();
-
-  return (
-    <JuniorFrame badge="SELEBRASI & SKOR" accentDot={LAVENDER}>
-      <SlideTitle>
-        Rangkai <Highlight>Bintang Skor</Highlight> &amp; <Highlight color="#F3EEFF">Selebrasi!</Highlight>
-      </SlideTitle>
-
-      <MacWindowCard
-        left={X0}
-        top={235}
-        width={1360}
-        height={720}
-        titleBarColor={CREAM}
-        headerLabel="Reaksi Bintang Skor & Selebrasi Kucing Tic saat Gol"
-        padding={32}
-      >
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', gap: 26 }}>
-          {/* Kartu Atas — Kode Bintang Skor */}
-          <div
-            style={{
-              flex: 1,
-              borderRadius: 24,
-              background: SUNNY_SOFT,
-              border: `3.5px solid ${CHARCOAL}`,
-              boxShadow: `0 7px 0 ${SUNNY}`,
-              padding: '20px 26px',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between',
-            }}
-          >
-            <div style={{ ...row, gap: 14 }}>
-              <ScoreStarSvg size={54} />
-              <div style={{ padding: '6px 20px', borderRadius: 99, background: SUNNY, border: `2.5px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
-                KODE BINTANG SKOR
-              </div>
-            </div>
-
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-              <div style={{ ...row, alignItems: 'flex-start' }}>
-                <ScratchJrBlock kind="start-flag" scale={0.96} />
-                <div style={{ marginLeft: -12 }}><ScratchJrBlock kind="hide" scale={0.96} /></div>
-              </div>
-              <div style={{ width: 3, height: 100, background: '#E2E8F0' }} />
-              <div style={{ ...row, alignItems: 'flex-start' }}>
-                <ScratchJrBlock kind="recv-yellow" scale={0.96} activeGlow />
-                <div style={{ marginLeft: -12 }}><ScratchJrBlock kind="show" scale={0.96} activeGlow /></div>
-                <div style={{ marginLeft: -12 }}><ScratchJrBlock kind="grow" scale={0.96} activeGlow /></div>
-              </div>
+const Slide07SelebrasiSkor: Page = () => (
+  <StandardSlide
+    theme="mintRose"
+    title={
+      <>
+        Rangkai <InlineHighlight>Bintang Skor</InlineHighlight> &amp; <InlineHighlight color="#F3EEFF">Selebrasi!</InlineHighlight>
+      </>
+    }
+    visual={
+      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', gap: 24 }}>
+        <div
+          style={{
+            flex: 1,
+            borderRadius: 24,
+            background: SUNNY_SOFT,
+            border: `3px solid ${CHARCOAL}`,
+            padding: '20px 26px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+          }}
+        >
+          <div style={{ ...row, gap: 14 }}>
+            <ScoreStarSvg size={50} />
+            <div style={{ padding: '6px 20px', borderRadius: 99, background: SUNNY, border: `2.5px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 21, fontWeight: 700 }}>
+              KODE BINTANG SKOR
             </div>
           </div>
 
-          {/* Kartu Bawah — Kode Selebrasi Tic */}
-          <div
-            style={{
-              flex: 1,
-              borderRadius: 24,
-              background: LAVENDER_SOFT,
-              border: `3.5px solid ${CHARCOAL}`,
-              boxShadow: `0 7px 0 ${LAVENDER}`,
-              padding: '20px 26px',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between',
-            }}
-          >
-            <div style={{ ...row, gap: 14 }}>
-              <TicCatSvg size={64} waving />
-              <div style={{ padding: '6px 20px', borderRadius: 99, background: LAVENDER, color: WHITE, border: `2.5px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
-                KODE SELEBRASI KUCING TIC
-              </div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+            <div style={{ ...row, alignItems: 'flex-start' }}>
+              <ScratchJrBlock kind="start-flag" scale={0.94} />
+              <div style={{ marginLeft: -12 }}><ScratchJrBlock kind="hide" scale={0.94} /></div>
             </div>
-
-            <div style={{ ...row, alignItems: 'flex-start', justifyContent: 'center' }}>
-              <ScratchJrBlock kind="recv-yellow" scale={1.06} activeGlow />
-              <div style={{ marginLeft: -14 }}><ScratchJrBlock kind="hop" num={3} scale={1.06} /></div>
-              <div style={{ marginLeft: -14 }}><ScratchJrBlock kind="turn-right" scale={1.06} /></div>
-              <div style={{ marginLeft: -14 }}><ScratchJrBlock kind="say-goal" scale={1.06} /></div>
+            <div style={{ width: 3, height: 100, background: '#E2E8F0' }} />
+            <div style={{ ...row, alignItems: 'flex-start' }}>
+              <ScratchJrBlock kind="recv-yellow" scale={0.94} activeGlow />
+              <div style={{ marginLeft: -12 }}><ScratchJrBlock kind="show" scale={0.94} activeGlow /></div>
+              <div style={{ marginLeft: -12 }}><ScratchJrBlock kind="grow" scale={0.94} activeGlow /></div>
             </div>
           </div>
         </div>
-      </MacWindowCard>
 
-      <div
-        style={{
-          ...abs(1475, 345, 360, 560),
-          ...centerCol,
-          animation: live ? 'cpj31-float 3.2s ease-in-out infinite' : undefined,
-        }}
-      >
-        <BikoMascot
-          pose="point-left"
-          width={335}
-          badgeIcon={<JuniorIcon name="star-glow" size={22} />}
-          speechBubble="GOOOL! Hore!"
-        />
+        <div
+          style={{
+            flex: 1,
+            borderRadius: 24,
+            background: LAVENDER_SOFT,
+            border: `3px solid ${CHARCOAL}`,
+            padding: '20px 26px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+          }}
+        >
+          <div style={{ ...row, gap: 14 }}>
+            <TicCatSvg size={60} waving />
+            <div style={{ padding: '6px 20px', borderRadius: 99, background: LAVENDER, color: WHITE, border: `2.5px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 21, fontWeight: 700 }}>
+              KODE SELEBRASI KUCING TIC
+            </div>
+          </div>
+
+          <div style={{ ...row, alignItems: 'flex-start', justifyContent: 'center' }}>
+            <ScratchJrBlock kind="recv-yellow" scale={1.04} activeGlow />
+            <div style={{ marginLeft: -14 }}><ScratchJrBlock kind="hop" num={3} scale={1.04} /></div>
+            <div style={{ marginLeft: -14 }}><ScratchJrBlock kind="turn-right" scale={1.04} /></div>
+            <div style={{ marginLeft: -14 }}><ScratchJrBlock kind="say-goal" scale={1.04} /></div>
+          </div>
+        </div>
       </div>
-    </JuniorFrame>
-  );
-};
+    }
+    descTitle="Bintang & Selebrasi"
+    bullets={[
+      'Bendera hijau: bintang sembunyi',
+      'Amplop kuning: bintang muncul besar',
+      'Tic lompat, putar, dan bersorak',
+    ]}
+    mascot="point-left"
+  />
+);
 
 // ============================================================================
 // SLIDE 08 — Tips Jagoan Game Mini Soccer (BOLEH vs JANGAN)
 // ============================================================================
-const Slide08TipsSoccer: Page = () => {
-  return (
-    <JuniorFrame badge="TIPS GAME OLAHRAGA" accentDot={TEAL}>
-      <SlideTitle>
-        Rahasia Tendanganmu <Highlight>Selalu Gol!</Highlight>
-      </SlideTitle>
-
-      {/* Kolom Kiri — BOLEH */}
-      <MacWindowCard
-        left={X0}
-        top={235}
-        width={835}
-        height={720}
-        titleBarColor={TEAL_SOFT}
-        headerLabel="BOLEH & SERU"
-        padding={34}
-      >
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-          <div style={{ ...row, gap: 14 }}>
-            <div style={{ padding: '10px 26px', borderRadius: 99, background: TEAL, color: WHITE, border: `3px solid ${CHARCOAL}`, boxShadow: `0 4px 0 ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700, ...row, gap: 10 }}>
-              <JuniorIcon name="check" size={28} />
-              <span>BOLEH</span>
+const Slide08TipsSoccer: Page = () => (
+  <StandardSlide
+    theme="skySunny"
+    title={
+      <>
+        Rahasia Tendanganmu <InlineHighlight>Selalu Gol!</InlineHighlight>
+      </>
+    }
+    visual={
+      <div style={{ width: '100%', height: '100%', display: 'flex', gap: 26 }}>
+        <div
+          style={{
+            flex: 1,
+            borderRadius: 24,
+            background: TEAL_SOFT,
+            border: `3px solid ${CHARCOAL}`,
+            padding: 24,
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+          }}
+        >
+          <div style={{ ...row, gap: 12 }}>
+            <CheckSvg size={32} />
+            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700, color: '#047857' }}>
+              BOLEH
             </div>
           </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 26 }}>
-            <BulletRow icon="ruler" bgColor={TEAL_SOFT} fontSize={30}>
-              Sejajarkan tinggi <strong>Kucing Tic, Bola, &amp; Gawang</strong>
-            </BulletRow>
-            <BulletRow icon="hide" bgColor={SUNNY_SOFT} fontSize={30}>
-              Pasang <strong>Bendera Hijau + Sembunyi</strong> di <strong>Bintang Skor</strong> saat mulai
-            </BulletRow>
+          <div style={{ fontSize: 25, fontWeight: 700, lineHeight: 1.35, color: CHARCOAL }}>
+            Sejajarkan tinggi Kucing Tic, Bola, dan Gawang.
           </div>
-
-          <div style={{ height: 245, borderRadius: 22, border: `3.5px solid ${TEAL}`, position: 'relative', overflow: 'hidden' }}>
+          <div style={{ height: 260, borderRadius: 20, border: `3px solid ${TEAL}`, position: 'relative', overflow: 'hidden' }}>
             <SoccerFieldBackdropSvg />
             <div style={{ position: 'absolute', inset: 0, ...row, justifyContent: 'space-around', alignItems: 'flex-end', paddingBottom: 18 }}>
-              <TicCatSvg size={115} />
+              <TicCatSvg size={110} />
               <SoccerBallSvg size={54} />
               <SoccerGoalSvg width={82} height={106} />
-              <JuniorIcon name="check" size={56} />
             </div>
           </div>
         </div>
-      </MacWindowCard>
 
-      {/* Kolom Kanan — JANGAN */}
-      <MacWindowCard
-        left={985}
-        top={235}
-        width={835}
-        height={720}
-        titleBarColor={CORAL_SOFT}
-        headerLabel="JANGAN DILAKUKAN"
-        padding={34}
-      >
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-          <div style={{ ...row, gap: 14 }}>
-            <div style={{ padding: '10px 26px', borderRadius: 99, background: CORAL, color: WHITE, border: `3px solid ${CHARCOAL}`, boxShadow: `0 4px 0 ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700, ...row, gap: 10 }}>
-              <JuniorIcon name="cross" size={28} />
-              <span>JANGAN</span>
+        <div
+          style={{
+            flex: 1,
+            borderRadius: 24,
+            background: CORAL_SOFT,
+            border: `3px solid ${CHARCOAL}`,
+            padding: 24,
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+          }}
+        >
+          <div style={{ ...row, gap: 12 }}>
+            <CrossSvg size={32} />
+            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700, color: '#B91C1C' }}>
+              JANGAN
             </div>
           </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 26 }}>
-            <BulletRow icon="see-no-evil" bgColor={CORAL_SOFT} fontSize={30}>
-              Menaruh gawang <strong>Terlalu Tinggi</strong> di langit
-            </BulletRow>
-            <BulletRow icon="shuffle" bgColor={SUNNY_SOFT} fontSize={30}>
-              Memakai <strong>Warna Amplop Berbeda</strong> antara Gawang &amp; Bintang
-            </BulletRow>
+          <div style={{ fontSize: 25, fontWeight: 700, lineHeight: 1.35, color: CHARCOAL }}>
+            Jangan taruh gawang melayang tinggi di langit.
           </div>
-
-          <div style={{ height: 245, borderRadius: 22, background: CORAL_SOFT, border: `3.5px solid ${CORAL}`, position: 'relative', overflow: 'hidden', ...row, justifyContent: 'space-around', alignItems: 'center', padding: '0 24px' }}>
-            <div style={{ alignSelf: 'flex-end', marginBottom: 20 }}>
+          <div style={{ height: 260, borderRadius: 20, background: WHITE, border: `3px solid ${CORAL}`, position: 'relative', overflow: 'hidden', ...row, justifyContent: 'space-around', alignItems: 'center', padding: '0 20px' }}>
+            <div style={{ alignSelf: 'flex-end', marginBottom: 22 }}>
               <SoccerBallSvg size={64} />
             </div>
-            <JuniorIcon name="arrow-right" size={44} />
+            <ArrowRightSvg size={42} color={CORAL} />
             <div style={{ alignSelf: 'flex-start', marginTop: 18 }}>
               <SoccerGoalSvg width={86} height={105} />
             </div>
-            <JuniorIcon name="cross" size={62} />
           </div>
         </div>
-      </MacWindowCard>
-    </JuniorFrame>
-  );
-};
+      </div>
+    }
+    descTitle="Tips Tendangan Jitu"
+    bullets={[
+      'Sejajarkan posisi Tic dan gawang',
+      'Sembunyikan bintang saat mulai',
+      'Samakan warna amplop pesan',
+    ]}
+    mascot="thumbs-up"
+  />
+);
 
 // ============================================================================
 // SLIDE 09 — Misi Praktik: Mainkan Mini Soccer Buatanmu!
 // ============================================================================
 const Slide09MisiPraktik: Page = () => {
-  const live = useIsActivePage();
   const [kickPhase, setKickPhase] = useState<'ready' | 'kicking' | 'goal'>('ready');
   const [charTab, setCharTab] = useState<'cat' | 'ball' | 'goal' | 'star'>('cat');
 
@@ -1953,235 +1393,156 @@ const Slide09MisiPraktik: Page = () => {
   };
 
   return (
-    <JuniorFrame badge="AYO BUAT & MAIN!" accentDot={TEAL}>
-      <SlideTitle>
-        Misi <Highlight>Tendangan Juara Mini Soccer!</Highlight>
-      </SlideTitle>
-
-      {/* Top 3 Horizontal ScratchJr-style Mission Steps */}
-      <div style={{ ...abs(X0, 224, W, 152), display: 'flex', gap: 24 }}>
-        {[
-          {
-            num: '1',
-            bg: SKY_SOFT,
-            badgeBg: SKY,
-            badgeText: WHITE,
-            icon: 'soccer-ball' as JuniorIconName,
-            text: (
-              <>
-                Siapkan <strong>Lapangan, Tic, Bola, Gawang, &amp; Bintang Skor</strong>
-              </>
-            ),
-          },
-          {
-            num: '2',
-            bg: SUNNY_SOFT,
-            badgeBg: SUNNY,
-            badgeText: CHARCOAL,
-            icon: 'puzzle' as JuniorIconName,
-            text: (
-              <>
-                Rangkai kode <strong>Tendang, Gol, Bintang Skor, &amp; Selebrasi</strong>
-              </>
-            ),
-          },
-          {
-            num: '3',
-            bg: TEAL_SOFT,
-            badgeBg: TEAL,
-            badgeText: WHITE,
-            icon: 'fullscreen' as JuniorIconName,
-            text: (
-              <>
-                Klik <strong>Layar Penuh</strong>, klik Tic, &amp; cetak <strong>GOOOL!</strong>
-              </>
-            ),
-          },
-        ].map((item) => (
-          <div
-            key={item.num}
-            style={{
-              flex: 1,
-              borderRadius: 22,
-              background: item.bg,
-              border: `3.5px solid ${CHARCOAL}`,
-              boxShadow: `0 6px 0 ${CHARCOAL}`,
-              padding: '16px 22px',
-              ...row,
-              gap: 16,
-            }}
-          >
-            <div style={{ width: 56, height: 56, borderRadius: 18, background: item.badgeBg, color: item.badgeText, border: `3px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700, ...centerCol, flexShrink: 0 }}>
-              {item.num}
-            </div>
-            <div style={{ fontSize: 22, fontWeight: 800, lineHeight: 1.24 }}>
-              <JuniorIcon name={item.icon} size={26} style={{ marginRight: 8 }} />
-              {item.text}
-            </div>
+    <StandardSlide
+      theme="sunnySky"
+      title={
+        <>
+          Misi <InlineHighlight>Tendangan Juara Mini Soccer!</InlineHighlight>
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div style={{ flex: 1, minHeight: 0 }}>
+            <AuthenticScratchJrSoccerUI
+              kickPhase={kickPhase}
+              selectedChar={charTab}
+              onSelectChar={setCharTab}
+              onKickBall={handleKick}
+              onReset={() => setKickPhase('ready')}
+              width="100%"
+              height="100%"
+            />
           </div>
-        ))}
-      </div>
-
-      {/* Playable Authentic ScratchJr Mini Soccer Workspace */}
-      <div style={{ ...abs(X0, 400, 1280, 565) }}>
-        <AuthenticScratchJrSoccerUI
-          kickPhase={kickPhase}
-          selectedChar={charTab}
-          onSelectChar={setCharTab}
-          onKickBall={handleKick}
-          onReset={() => setKickPhase('ready')}
-          width={1280}
-          height={565}
-        />
-      </div>
-
-      {/* Cheering Biko & Kick Button */}
-      <div style={{ ...abs(1405, 420, 435, 530), ...centerCol, gap: 18 }}>
-        <div style={{ animation: live ? 'cpj31-hop 2.4s ease-in-out infinite' : undefined }}>
-          <BikoMascot
-            pose="thumbs-up"
-            width={345}
-            badgeIcon={<JuniorIcon name="soccer-ball" size={24} />}
-            speechBubble={kickPhase === 'goal' ? 'GOOOL!' : 'Tendang Bola!'}
-          />
+          <div style={{ ...row, justifyContent: 'center', gap: 16, flexShrink: 0 }}>
+            <button
+              type="button"
+              onClick={handleKick}
+              className="cpj-card-btn"
+              style={{
+                padding: '12px 28px',
+                borderRadius: 18,
+                background: TEAL,
+                color: WHITE,
+                border: `3px solid ${CHARCOAL}`,
+                boxShadow: CPJ.softShadow,
+                fontFamily: 'var(--osd-font-display)',
+                fontSize: 24,
+                fontWeight: 700,
+              }}
+            >
+              Klik Kucing Tic!
+            </button>
+            <button
+              type="button"
+              onClick={() => setKickPhase('ready')}
+              className="cpj-card-btn"
+              style={{
+                padding: '12px 24px',
+                borderRadius: 18,
+                background: SUNNY,
+                color: CHARCOAL,
+                border: `3px solid ${CHARCOAL}`,
+                boxShadow: CPJ.softShadow,
+                fontFamily: 'var(--osd-font-display)',
+                fontSize: 24,
+                fontWeight: 700,
+              }}
+            >
+              Ulangi
+            </button>
+          </div>
         </div>
-        <button
-          type="button"
-          onClick={handleKick}
-          className="cpj31-card-btn"
-          style={{
-            padding: '14px 26px',
-            borderRadius: 20,
-            background: TEAL,
-            color: WHITE,
-            border: `3.5px solid ${CHARCOAL}`,
-            boxShadow: `0 6px 0 ${CHARCOAL}`,
-            fontFamily: 'var(--osd-font-display)',
-            fontSize: 25,
-            fontWeight: 700,
-            ...row,
-            gap: 10,
-          }}
-        >
-          <JuniorIcon name="soccer-ball" size={26} />
-          <span>Klik Kucing Tic!</span>
-        </button>
-      </div>
-    </JuniorFrame>
+      }
+      descTitle="Waktunya Praktik!"
+      bullets={[
+        'Pilih karakter di panel kiri',
+        'Rangkai kode tendang dan gol',
+        'Klik Tic dan cetak gol!',
+      ]}
+      mascot="thumbs-up"
+    />
   );
 };
 
 // ============================================================================
-// SLIDE 10 — Lencana Juara Pertemuan 31 (Celebration Center Card)
+// SLIDE 10 — Lencana Juara Pertemuan 31
 // ============================================================================
-const Slide10Lencana: Page = () => {
-  const live = useIsActivePage();
-
-  return (
-    <JuniorFrame badge="MISI SELESAI!" accentDot={SUNNY}>
-      <div aria-hidden style={{ ...abs(165, 225), animation: live ? 'cpj31-confetti 2.4s ease-in-out infinite' : undefined }}>
-        <JuniorIcon name="party" size={48} />
-      </div>
-      <div aria-hidden style={{ ...abs(1700, 210), animation: live ? 'cpj31-confetti 2.8s ease-in-out infinite' : undefined }}>
-        <JuniorIcon name="trophy" size={50} />
-      </div>
-      <div aria-hidden style={{ ...abs(150, 790), animation: live ? 'cpj31-twinkle 2.6s ease-in-out infinite' : undefined }}>
-        <JuniorIcon name="sparkle" size={44} />
-      </div>
-
-      <SlideTitle align="center" maxWidth={1540} top={122} size={56}>
-        Hore! Kamu <Highlight>Juara Pembuat Game Olahraga!</Highlight>{' '}
-        <JuniorIcon name="party" size={50} />
-      </SlideTitle>
-
-      {/* Celebration Center Card */}
-      <MacWindowCard
-        left={260}
-        top={245}
-        width={1060}
-        height={700}
-        titleBarColor={SUNNY_SOFT}
-        headerLabel="Penghargaan Pertemuan 31"
-        padding={36}
+const Slide10Lencana: Page = () => (
+  <StandardSlide
+    theme="celebrate"
+    title={
+      <>
+        Hore! Kamu <InlineHighlight>Juara Game Olahraga!</InlineHighlight>
+      </>
+    }
+    visual={
+      <div
+        style={{
+          width: '100%',
+          height: '100%',
+          borderRadius: 24,
+          background: SUNNY_SOFT,
+          border: `3px solid ${CHARCOAL}`,
+          padding: 36,
+          ...centerCol,
+          justifyContent: 'space-between',
+          textAlign: 'center',
+        }}
       >
+        <div style={{ ...row, gap: 34, animation: 'cpj31-float 3.2s ease-in-out infinite' }}>
+          <svg width={270} height={270} viewBox="0 0 240 240" fill="none">
+            <path d="M84 152 L66 222 L98 202 L114 224 L118 160 Z" fill={TEAL} stroke={CHARCOAL} strokeWidth={4} strokeLinejoin="round" />
+            <path d="M156 152 L174 222 L142 202 L126 224 L122 160 Z" fill={SUNNY} stroke={CHARCOAL} strokeWidth={4} strokeLinejoin="round" />
+            <circle cx="120" cy="108" r="82" fill={SUNNY} stroke={CHARCOAL} strokeWidth={5} />
+            <circle cx="120" cy="108" r="68" fill={TEAL_SOFT} stroke={CHARCOAL} strokeWidth={3.5} />
+            <circle cx="120" cy="108" r="38" fill={WHITE} stroke={CHARCOAL} strokeWidth={4} />
+            <polygon points="120,89 136,100 130,119 110,119 104,100" fill={CHARCOAL} />
+            <path d="M120 89 V70 M136 100 L153 93 M130 119 L141 136 M110 119 L99 136 M104 100 L87 93" stroke={CHARCOAL} strokeWidth={3.4} strokeLinecap="round" />
+            <polygon points="74,64 78,73 88,74 80,81 82,91 74,86 66,91 68,81 60,74 70,73" fill={SUNNY} stroke={CHARCOAL} strokeWidth={2.2} />
+            <polygon points="166,64 170,73 180,74 172,81 174,91 166,86 158,91 160,81 152,74 162,73" fill={SUNNY} stroke={CHARCOAL} strokeWidth={2.2} />
+          </svg>
+          <div style={{ animation: 'cpj31-hop 1.9s ease-in-out infinite' }}>
+            <TicCatSvg size={200} waving />
+          </div>
+        </div>
+
         <div
           style={{
-            height: '100%',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            textAlign: 'center',
+            padding: '14px 36px',
+            borderRadius: 99,
+            background: SUNNY,
+            border: `3px solid ${CHARCOAL}`,
+            fontFamily: 'var(--osd-font-display)',
+            fontSize: 32,
+            fontWeight: 700,
+            color: CHARCOAL,
           }}
         >
-          {/* Bespoke Golden Soccer Trophy & Star Medal SVG */}
-          <div style={{ animation: live ? 'cpj31-float 3.2s ease-in-out infinite' : undefined }}>
-            <svg width={260} height={260} viewBox="0 0 240 240" fill="none">
-              <path d="M84 152 L66 222 L98 202 L114 224 L118 160 Z" fill={TEAL} stroke={CHARCOAL} strokeWidth={4} strokeLinejoin="round" />
-              <path d="M156 152 L174 222 L142 202 L126 224 L122 160 Z" fill={SUNNY} stroke={CHARCOAL} strokeWidth={4} strokeLinejoin="round" />
-              <circle cx="120" cy="108" r="82" fill={SUNNY} stroke={CHARCOAL} strokeWidth={5} />
-              <circle cx="120" cy="108" r="68" fill={TEAL_SOFT} stroke={CHARCOAL} strokeWidth={3.5} />
-              {/* Soccer Ball Center */}
-              <circle cx="120" cy="108" r="38" fill={WHITE} stroke={CHARCOAL} strokeWidth={4} />
-              <polygon points="120,89 136,100 130,119 110,119 104,100" fill={CHARCOAL} />
-              <path d="M120 89 V70 M136 100 L153 93 M130 119 L141 136 M110 119 L99 136 M104 100 L87 93" stroke={CHARCOAL} strokeWidth={3.4} strokeLinecap="round" />
-              {/* Mini Gold Stars */}
-              <polygon points="74,64 78,73 88,74 80,81 82,91 74,86 66,91 68,81 60,74 70,73" fill={SUNNY} stroke={CHARCOAL} strokeWidth={2.2} />
-              <polygon points="166,64 170,73 180,74 172,81 174,91 166,86 158,91 160,81 152,74 162,73" fill={SUNNY} stroke={CHARCOAL} strokeWidth={2.2} />
-            </svg>
-          </div>
-
-          <div
-            style={{
-              padding: '14px 36px',
-              borderRadius: 99,
-              background: SUNNY,
-              border: `3.5px solid ${CHARCOAL}`,
-              boxShadow: `0 6px 0 ${CHARCOAL}`,
-              fontFamily: 'var(--osd-font-display)',
-              fontSize: 33,
-              fontWeight: 700,
-              ...row,
-              gap: 12,
-            }}
-          >
-            <JuniorIcon name="medal" size={34} />
-            <span>Lencana Master Mini Soccer &amp; Bintang Skor</span>
-          </div>
-
-          <div
-            style={{
-              fontFamily: 'var(--osd-font-display)',
-              fontSize: 30,
-              fontWeight: 700,
-              lineHeight: 1.38,
-              maxWidth: 920,
-              color: CHARCOAL,
-            }}
-          >
-            Kamu sudah jago membuat{' '}
-            <Highlight color="#D1FAE5">Game Sepak Bola, Selebrasi Gol, &amp; Papan Skor!</Highlight>
-          </div>
+          Lencana Master Mini Soccer &amp; Bintang Skor
         </div>
-      </MacWindowCard>
 
-      {/* Jumping Biko & Kucing Tic Celebrating */}
-      <div style={{ ...abs(1360, 415, 480, 500), ...centerCol }}>
-        <div style={{ ...row, alignItems: 'flex-end', gap: 4 }}>
-          <BikoMascot
-            pose="jump"
-            width={295}
-            badgeIcon={<JuniorIcon name="trophy" size={22} />}
-            speechBubble="Juara Soccer!"
-          />
-          <div style={{ animation: live ? 'cpj31-hop 1.9s ease-in-out infinite' : undefined, marginBottom: 14 }}>
-            <TicCatSvg size={185} waving />
-          </div>
+        <div
+          style={{
+            fontFamily: 'var(--osd-font-display)',
+            fontSize: 28,
+            fontWeight: 700,
+            lineHeight: 1.38,
+            color: CHARCOAL,
+          }}
+        >
+          Kamu sudah jago bikin <InlineHighlight color="#D1FAE5">Game Sepak Bola &amp; Papan Skor!</InlineHighlight>
         </div>
       </div>
-    </JuniorFrame>
-  );
-};
+    }
+    descTitle="Selamat Juara!"
+    bullets={[
+      'Game mini soccer sukses',
+      'Bintang skor menyala saat gol',
+      'Siap ke pesta arcade!',
+    ]}
+    mascot="jump"
+  />
+);
 
 // ============================================================================
 // Speaker Notes (Talk Track for Mentors teaching Ages 5–7)

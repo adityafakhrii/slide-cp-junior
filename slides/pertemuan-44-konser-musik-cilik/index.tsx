@@ -1,73 +1,53 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
-import type { DesignSystem, Page, SlideMeta, SlideTransition } from '@open-slide/core';
-import { useIsActivePage, useSlidePageNumber } from '@open-slide/core';
-import { BikoMascot } from '../../components/BikoMascot';
-import { JuniorIcon, type JuniorIconName } from '../../components/JuniorIcons';
+import { useEffect, useState, type ReactNode } from 'react';
+import type { Page, SlideMeta } from '@open-slide/core';
+import { useIsActivePage } from '@open-slide/core';
+import {
+  CleanCanvas,
+  CoverSlide,
+  StandardSlide,
+  SlideHeading,
+  Highlight,
+  InlineHighlight,
+  WhiteBox,
+  BulletList,
+  BikoCorner,
+  CLEAN_DESIGN,
+  CLEAN_TRANSITION,
+  CPJ,
+  abs,
+} from '../../components/CleanSlideKit';
 
 // ============================================================================
-// Webfont Loading & Scoped Keyframe Styles (loaded once in <head>)
+// Scoped Stage Keyframes (animations only; fonts & .cpj-card-btn in CleanSlideKit)
 // ============================================================================
-const SLIDE_ID = 'pertemuan-44-konser-musik-cilik';
-const FONT_HREF =
-  'https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap';
-const FONT_LINK_ID = `osd-webfont-${SLIDE_ID}`;
-const STYLE_ID = `osd-styles-${SLIDE_ID}`;
-
-const SCOPED_CSS = `
-@keyframes cpj44-float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-9px); }
-}
+const EXTRA_STYLE_ID = 'osd-styles-p44-extra';
+const EXTRA_CSS = `
 @keyframes cpj44-hop {
   0%, 100% { transform: translateY(0px) scale(1); }
-  45% { transform: translateY(-15px) scale(1.05); }
-}
-@keyframes cpj44-twinkle {
-  0%, 100% { opacity: 0.92; transform: scale(1) rotate(0deg); }
-  50% { opacity: 0.45; transform: scale(0.84) rotate(12deg); }
+  50% { transform: translateY(-10px) scale(1.03); }
 }
 @keyframes cpj44-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.78); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.75); }
   50% { box-shadow: 0 0 0 12px rgba(251, 191, 36, 0); }
-}
-@keyframes cpj44-confetti {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(10px) rotate(18deg); }
 }
 @keyframes cpj44-shake {
   0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-7px) rotate(-3deg); }
-  75% { transform: translateX(7px) rotate(3deg); }
-}
-.cpj44-card-btn {
-  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms ease;
-  cursor: pointer;
-}
-.cpj44-card-btn:hover {
-  transform: translateY(-4px);
-}
-.cpj44-card-btn:active {
-  transform: translateY(2px);
+  25% { transform: translateX(-6px) rotate(-2deg); }
+  75% { transform: translateX(6px) rotate(2deg); }
 }
 `;
 
-if (typeof document !== 'undefined') {
-  let link = document.getElementById(FONT_LINK_ID) as HTMLLinkElement | null;
-  if (!link) {
-    link = document.createElement('link');
-    link.id = FONT_LINK_ID;
-    link.rel = 'stylesheet';
-    document.head.appendChild(link);
-  }
-  if (link.href !== FONT_HREF) link.href = FONT_HREF;
-
-  let style = document.getElementById(STYLE_ID);
-  if (!style) {
-    style = document.createElement('style');
-    style.id = STYLE_ID;
-    document.head.appendChild(style);
-  }
-  if (style.textContent !== SCOPED_CSS) style.textContent = SCOPED_CSS;
+function useExtraStyles() {
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    let style = document.getElementById(EXTRA_STYLE_ID);
+    if (!style) {
+      style = document.createElement('style');
+      style.id = EXTRA_STYLE_ID;
+      document.head.appendChild(style);
+    }
+    if (style.textContent !== EXTRA_CSS) style.textContent = EXTRA_CSS;
+  }, []);
 }
 
 /** Play authentic MIDI piano/instrument notes (Do=60, Re=62, Mi=64) or Snare Drum via Web Audio API */
@@ -109,9 +89,9 @@ function playMusicTone(
       osc.stop(ctx.currentTime + 0.25);
     } else {
       const freqMap: Record<60 | 62 | 64, number> = {
-        60: 261.63, // C4 (Do)
-        62: 293.66, // D4 (Re)
-        64: 329.63, // E4 (Mi)
+        60: 261.63,
+        62: 293.66,
+        64: 329.63,
       };
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
@@ -133,334 +113,81 @@ function playMusicTone(
   }
 }
 
-// ============================================================================
-// Design System & Official CODEPOLITAN Junior Palette
-// ============================================================================
-export const design: DesignSystem = {
-  palette: {
-    bg: '#FFFBF0',
-    text: '#1E1E2C',
-    accent: '#4D97FF',
-  },
-  fonts: {
-    display: '"Fredoka", "Plus Jakarta Sans", system-ui, sans-serif',
-    body: '"Plus Jakarta Sans", system-ui, sans-serif',
-  },
-  typeScale: {
-    hero: 88,
-    body: 28,
-  },
-  radius: 24,
-};
+export const design = CLEAN_DESIGN;
+export const transition = CLEAN_TRANSITION;
 
-const CREAM = '#FFFBF0';
-const SAND_GRID = '#F4ECDC';
-const WHITE = '#FFFFFF';
-const CHARCOAL = '#1E1E2C';
-const MUTED = '#525266';
-const TEAL = '#10B981';
-const TEAL_SOFT = '#ECFDF5';
 const MUSIC_TEAL = '#14B8A6';
 const MUSIC_TEAL_DARK = '#0F766E';
-const MUSIC_TEAL_SOFT = '#CCFBF1';
-const CORAL = '#F45B49';
-const CORAL_SOFT = '#FEF2F2';
-const SUNNY = '#FBBF24';
-const SUNNY_SOFT = '#FEF9C3';
-const STABILO = '#FEF08A';
-const LAVENDER = '#A78BFA';
-const SKY = '#60A5FA';
-const SKY_SOFT = '#EFF6FF';
-const PINK = '#EC4899';
-const PINK_SOFT = '#FCE7F3';
 const SCRATCH_BLUE = '#4D97FF';
 const SCRATCH_LOOKS = '#9966FF';
 const SCRATCH_EVENT = '#FFBF00';
+const PINK = '#EC4899';
 
-const X0 = 100;
-const W = 1720;
-
-const EASE_OUT = 'cubic-bezier(0, 0, 0.2, 1)';
-const EASE_IN = 'cubic-bezier(0.4, 0, 1, 1)';
-const HOLD: Keyframe[] = [{ opacity: 1 }, { opacity: 1 }];
-
-export const transition: SlideTransition = {
-  duration: 240,
-  exit: { duration: 240, easing: EASE_IN, keyframes: HOLD },
-  enter: {
-    duration: 240,
-    easing: EASE_OUT,
-    keyframes: [
-      { opacity: 0, transform: 'translateY(8px)' },
-      { opacity: 1, transform: 'translateY(0)' },
-    ],
-  },
-};
-
-const abs = (left: number, top: number, width?: number, height?: number): CSSProperties => ({
-  position: 'absolute',
-  left,
-  top,
-  width,
-  height,
-  boxSizing: 'border-box',
-});
-
-const row: CSSProperties = { display: 'flex', alignItems: 'center' };
-const centerCol: CSSProperties = {
-  display: 'flex',
-  flexDirection: 'column',
-  alignItems: 'center',
-  justifyContent: 'center',
-};
+void CleanCanvas;
+void SlideHeading;
+void WhiteBox;
+void BulletList;
+void BikoCorner;
+void abs;
 
 // ============================================================================
-// Shared Chrome, Background Grid & Micro-Decorations
+// Clean Inline SVG & Scratch 3.0 Music Visuals
 // ============================================================================
-const JuniorFrame = ({
-  badge,
-  accentDot = MUSIC_TEAL,
-  children,
-}: {
-  badge: string;
-  accentDot?: string;
-  children: ReactNode;
-}) => {
-  const { current, total } = useSlidePageNumber();
-  const live = useIsActivePage();
-
-  return (
-    <div
-      style={{
-        position: 'relative',
-        width: '100%',
-        height: '100%',
-        backgroundColor: CREAM,
-        backgroundImage: `linear-gradient(to right, ${SAND_GRID} 1.5px, transparent 1.5px), linear-gradient(to bottom, ${SAND_GRID} 1.5px, transparent 1.5px)`,
-        backgroundSize: '48px 48px',
-        color: CHARCOAL,
-        fontFamily: 'var(--osd-font-body)',
-        overflow: 'hidden',
-        WebkitFontSmoothing: 'antialiased',
-      }}
-    >
-      <div aria-hidden style={{ ...abs(46, 200), fontFamily: 'var(--osd-font-display)', fontSize: 40, fontWeight: 700, color: LAVENDER, opacity: 0.25, transform: 'rotate(-10deg)', pointerEvents: 'none' }}>
-        {'{ }'}
-      </div>
-      <div aria-hidden style={{ ...abs(1816, 170), fontFamily: 'var(--osd-font-display)', fontSize: 38, fontWeight: 700, color: SKY, opacity: 0.26, transform: 'rotate(12deg)', pointerEvents: 'none' }}>
-        {'</>'}
-      </div>
-      <div aria-hidden style={{ ...abs(42, 870), fontFamily: 'var(--osd-font-display)', fontSize: 36, fontWeight: 700, color: TEAL, opacity: 0.24, transform: 'rotate(-8deg)', pointerEvents: 'none' }}>
-        {'( )'}
-      </div>
-      <div aria-hidden style={{ ...abs(1826, 860), fontFamily: 'var(--osd-font-display)', fontSize: 38, fontWeight: 700, color: CORAL, opacity: 0.25, transform: 'rotate(9deg)', pointerEvents: 'none' }}>
-        {'##'}
-      </div>
-
-      <svg
-        aria-hidden
-        width={42}
-        height={42}
-        viewBox="0 0 40 40"
-        style={{
-          ...abs(1750, 74),
-          pointerEvents: 'none',
-          animation: live ? 'cpj44-twinkle 2.8s ease-in-out infinite' : undefined,
-        }}
-      >
-        <path
-          d="M20 2 L24.5 15.5 L38 20 L24.5 24.5 L20 38 L15.5 24.5 L2 20 L15.5 15.5 Z"
-          fill={SUNNY}
-          stroke={CHARCOAL}
-          strokeWidth={2.2}
-          strokeLinejoin="round"
-        />
-      </svg>
-
-      {/* Top Left Header Pill Badge */}
-      <div
-        style={{
-          ...abs(X0, 56),
-          ...row,
-          gap: 12,
-          padding: '12px 26px',
-          borderRadius: 999,
-          background: WHITE,
-          border: `2.5px solid ${CHARCOAL}`,
-          boxShadow: `0 5px 0 ${CHARCOAL}`,
-          fontSize: 20,
-          fontWeight: 800,
-          letterSpacing: '0.04em',
-          textTransform: 'uppercase',
-          zIndex: 5,
-        }}
-      >
-        <span style={{ width: 14, height: 14, borderRadius: 99, background: accentDot, border: `2px solid ${CHARCOAL}`, display: 'inline-block' }} />
-        <span>{badge}</span>
-      </div>
-
-      {/* Top Right Slide Number Pill */}
-      <div
-        style={{
-          ...abs(1680, 56),
-          ...row,
-          gap: 10,
-          padding: '12px 22px',
-          borderRadius: 999,
-          background: WHITE,
-          border: `2.5px solid ${CHARCOAL}`,
-          boxShadow: `0 4px 0 ${CHARCOAL}`,
-          fontSize: 20,
-          fontWeight: 800,
-          fontFamily: 'var(--osd-font-display)',
-          zIndex: 5,
-        }}
-      >
-        <span style={{ color: TEAL }}>{String(current).padStart(2, '0')}</span>
-        <span style={{ color: '#A1A1B5' }}>/</span>
-        <span>{String(total).padStart(2, '0')}</span>
-      </div>
-
-      {children}
-
-      {/* Subtle Bottom Program Strip */}
-      <div style={{ ...abs(X0, 1020, W, 34), ...row, justifyContent: 'space-between', fontSize: 18, fontWeight: 700, color: '#7A7689' }}>
-        <span style={{ ...row, gap: 10 }}>
-          <span style={{ width: 10, height: 10, borderRadius: 3, background: SCRATCH_BLUE, border: `1.5px solid ${CHARCOAL}`, display: 'inline-block' }} />
-          <span>CODEPOLITAN Junior • Level 1: Code Explorer</span>
-        </span>
-        <span>Pertemuan 44 • Konser Musik Cilik!</span>
-      </div>
-    </div>
-  );
-};
-
-const Highlight = ({ children, color = STABILO }: { children: ReactNode; color?: string }) => (
-  <span style={{ background: color, padding: '2px 18px 6px', borderRadius: 16, boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone', display: 'inline-block' }}>
-    {children}
-  </span>
+const MusicNoteSvg = ({ size = 24, color = CPJ.white }: { size?: number; color?: string }) => (
+  <svg width={size} height={size} viewBox="0 0 28 28" fill="none">
+    <circle cx="8" cy="21" r="4" fill={color} stroke={CPJ.charcoal} strokeWidth={2} />
+    <circle cx="20" cy="18" r="4" fill={color} stroke={CPJ.charcoal} strokeWidth={2} />
+    <path d="M12 21 V7 L24 4 V18" stroke={CPJ.charcoal} strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
 );
 
-const SlideTitle = ({
-  children,
-  top = 136,
-  size = 56,
-  maxWidth = 1520,
-  align = 'left',
-}: {
-  children: ReactNode;
-  top?: number;
-  size?: number;
-  maxWidth?: number;
-  align?: 'left' | 'center';
-}) => (
-  <h2
-    style={{
-      ...abs(align === 'center' ? (1920 - maxWidth) / 2 : X0, top, maxWidth),
-      margin: 0,
-      fontFamily: 'var(--osd-font-display)',
-      fontSize: size,
-      fontWeight: 700,
-      lineHeight: 1.16,
-      letterSpacing: '-0.015em',
-      color: CHARCOAL,
-      textAlign: align,
-    }}
-  >
-    {children}
-  </h2>
+const CheckSvg = ({ size = 28 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 32 32" fill="none">
+    <circle cx="16" cy="16" r="14" fill={CPJ.teal} />
+    <path d="M9.5 16.5 L14 21 L22.5 11.5" stroke={CPJ.white} strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
 );
 
-const MacWindowCard = ({
-  left,
-  top,
-  width,
-  height,
-  titleBarColor = WHITE,
-  headerLabel,
-  children,
-  padding = 36,
-}: {
-  left: number;
-  top: number;
-  width: number;
-  height: number;
-  titleBarColor?: string;
-  headerLabel?: string;
-  children: ReactNode;
-  padding?: number;
-}) => (
-  <div
-    style={{
-      ...abs(left, top, width, height),
-      background: WHITE,
-      borderRadius: 28,
-      border: `3px solid ${CHARCOAL}`,
-      boxShadow: `0 8px 0 ${CHARCOAL}`,
-      display: 'flex',
-      flexDirection: 'column',
-      overflow: 'hidden',
-    }}
-  >
-    <div style={{ height: 54, background: titleBarColor, borderBottom: `2.5px solid ${CHARCOAL}`, padding: '0 24px', ...row, justifyContent: 'space-between', flexShrink: 0 }}>
-      <div style={{ ...row, gap: 10 }}>
-        <span style={{ width: 16, height: 16, borderRadius: 99, background: CORAL, border: `2px solid ${CHARCOAL}` }} />
-        <span style={{ width: 16, height: 16, borderRadius: 99, background: SUNNY, border: `2px solid ${CHARCOAL}` }} />
-        <span style={{ width: 16, height: 16, borderRadius: 99, background: TEAL, border: `2px solid ${CHARCOAL}` }} />
-      </div>
-      {headerLabel && (
-        <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 19, fontWeight: 700, color: MUTED }}>
-          {headerLabel}
-        </span>
-      )}
-    </div>
-    <div style={{ flex: 1, padding, position: 'relative' }}>{children}</div>
-  </div>
+const CrossSvg = ({ size = 28 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 32 32" fill="none">
+    <circle cx="16" cy="16" r="14" fill={CPJ.coral} />
+    <path d="M11 11 L21 21 M21 11 L11 21" stroke={CPJ.white} strokeWidth={3.5} strokeLinecap="round" />
+  </svg>
 );
 
-const BulletRow = ({
-  icon,
-  bgColor = SKY_SOFT,
-  children,
-  fontSize = 30,
-}: {
-  icon: JuniorIconName;
-  bgColor?: string;
-  children: ReactNode;
-  fontSize?: number;
-}) => (
-  <div style={{ ...row, gap: 20, alignItems: 'center' }}>
-    <div style={{ width: 64, height: 64, borderRadius: 20, background: bgColor, border: `2.8px solid ${CHARCOAL}`, boxShadow: `0 4px 0 ${CHARCOAL}`, ...centerCol, flexShrink: 0 }}>
-      <JuniorIcon name={icon} size={34} />
-    </div>
-    <div style={{ fontSize, fontWeight: 700, lineHeight: 1.32, color: CHARCOAL }}>{children}</div>
-  </div>
+const ArrowRightSvg = ({ size = 32 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 36 36" fill="none">
+    <path d="M6 18 H28 M20 10 L29 18 L20 26" stroke={CPJ.charcoal} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
 );
 
-// ============================================================================
-// Reusable Pertemuan 44 Visuals (Piano Sprite, Snare Drum, Music Blocks)
-// ============================================================================
+const MutedSpeakerSvg = ({ size = 95 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 100 100" fill="none">
+    <path d="M20 38 H36 L56 22 V78 L36 62 H20 Z" fill="#CBD5E1" stroke={CPJ.charcoal} strokeWidth={4} strokeLinejoin="round" />
+    <path d="M68 38 L86 58 M86 38 L68 58" stroke={CPJ.coral} strokeWidth={6} strokeLinecap="round" />
+  </svg>
+);
 
 const ScratchCatSvg = ({ size = 115, waving = false }: { size?: number; waving?: boolean }) => (
   <svg width={size} height={size} viewBox="0 0 140 140" fill="none">
     <ellipse cx="70" cy="128" rx="34" ry="7" fill="rgba(30,30,44,0.14)" />
-    <path d="M40 100 C20 96, 14 78, 25 69 C32 63, 38 71, 35 78 C33 83, 38 90, 46 90" fill="#FF8C1A" stroke={CHARCOAL} strokeWidth={3.8} strokeLinecap="round" />
-    <ellipse cx="56" cy="120" rx="11" ry="7" fill="#FF8C1A" stroke={CHARCOAL} strokeWidth={3.6} />
-    <ellipse cx="84" cy="120" rx="11" ry="7" fill="#FF8C1A" stroke={CHARCOAL} strokeWidth={3.6} />
-    <ellipse cx="70" cy="96" rx="25" ry="23" fill="#FF8C1A" stroke={CHARCOAL} strokeWidth={3.8} />
-    <ellipse cx="70" cy="98" rx="14" ry="14" fill={WHITE} />
-    <path d="M46 86 C35 90, 35 103, 45 103" fill="#FF8C1A" stroke={CHARCOAL} strokeWidth={3.6} strokeLinecap="round" />
-    <path d={waving ? 'M94 82 C112 72, 114 54, 105 50 C98 46, 92 58, 92 72' : 'M94 86 C105 90, 105 103, 95 103'} fill="#FF8C1A" stroke={CHARCOAL} strokeWidth={3.6} strokeLinecap="round" />
-    <path d="M36 52 L34 16 L60 35 Z" fill="#FF8C1A" stroke={CHARCOAL} strokeWidth={3.8} strokeLinejoin="round" />
-    <path d="M104 52 L106 16 L80 35 Z" fill="#FF8C1A" stroke={CHARCOAL} strokeWidth={3.8} strokeLinejoin="round" />
-    <ellipse cx="70" cy="56" rx="38" ry="29" fill="#FF8C1A" stroke={CHARCOAL} strokeWidth={3.8} />
-    <ellipse cx="70" cy="65" rx="25" ry="16" fill={WHITE} />
-    <ellipse cx="56" cy="50" rx="7" ry="9" fill={WHITE} stroke={CHARCOAL} strokeWidth={2.6} />
-    <ellipse cx="84" cy="50" rx="7" ry="9" fill={WHITE} stroke={CHARCOAL} strokeWidth={2.6} />
-    <circle cx="58" cy="50" r="3.4" fill={CHARCOAL} />
-    <circle cx="82" cy="50" r="3.4" fill={CHARCOAL} />
-    <polygon points="66,58 74,58 70,63" fill={CHARCOAL} />
-    <path d="M62 67 Q70 74 78 67" stroke={CHARCOAL} strokeWidth={3} strokeLinecap="round" fill="none" />
+    <path d="M40 100 C20 96, 14 78, 25 69 C32 63, 38 71, 35 78 C33 83, 38 90, 46 90" fill="#FF8C1A" stroke={CPJ.charcoal} strokeWidth={3.8} strokeLinecap="round" />
+    <ellipse cx="56" cy="120" rx="11" ry="7" fill="#FF8C1A" stroke={CPJ.charcoal} strokeWidth={3.6} />
+    <ellipse cx="84" cy="120" rx="11" ry="7" fill="#FF8C1A" stroke={CPJ.charcoal} strokeWidth={3.6} />
+    <ellipse cx="70" cy="96" rx="25" ry="23" fill="#FF8C1A" stroke={CPJ.charcoal} strokeWidth={3.8} />
+    <ellipse cx="70" cy="98" rx="14" ry="14" fill={CPJ.white} />
+    <path d="M46 86 C35 90, 35 103, 45 103" fill="#FF8C1A" stroke={CPJ.charcoal} strokeWidth={3.6} strokeLinecap="round" />
+    <path d={waving ? 'M94 82 C112 72, 114 54, 105 50 C98 46, 92 58, 92 72' : 'M94 86 C105 90, 105 103, 95 103'} fill="#FF8C1A" stroke={CPJ.charcoal} strokeWidth={3.6} strokeLinecap="round" />
+    <path d="M36 52 L34 16 L60 35 Z" fill="#FF8C1A" stroke={CPJ.charcoal} strokeWidth={3.8} strokeLinejoin="round" />
+    <path d="M104 52 L106 16 L80 35 Z" fill="#FF8C1A" stroke={CPJ.charcoal} strokeWidth={3.8} strokeLinejoin="round" />
+    <ellipse cx="70" cy="56" rx="38" ry="29" fill="#FF8C1A" stroke={CPJ.charcoal} strokeWidth={3.8} />
+    <ellipse cx="70" cy="65" rx="25" ry="16" fill={CPJ.white} />
+    <ellipse cx="56" cy="50" rx="7" ry="9" fill={CPJ.white} stroke={CPJ.charcoal} strokeWidth={2.6} />
+    <ellipse cx="84" cy="50" rx="7" ry="9" fill={CPJ.white} stroke={CPJ.charcoal} strokeWidth={2.6} />
+    <circle cx="58" cy="50" r="3.4" fill={CPJ.charcoal} />
+    <circle cx="82" cy="50" r="3.4" fill={CPJ.charcoal} />
+    <polygon points="66,58 74,58 70,63" fill={CPJ.charcoal} />
+    <path d="M62 67 Q70 74 78 67" stroke={CPJ.charcoal} strokeWidth={3} strokeLinecap="round" fill="none" />
   </svg>
 );
 
@@ -480,18 +207,15 @@ const RainbowPianoSvg = ({
     fill="none"
     style={{ filter: `hue-rotate(${hueRotateDeg}deg)`, transition: 'filter 180ms ease' }}
   >
-    <rect x="10" y="14" width="240" height="122" rx="18" fill={WHITE} stroke={CHARCOAL} strokeWidth={4.5} />
-    {/* Three Main Rainbow Keys */}
-    <rect x="22" y="24" width="68" height="100" rx="10" fill={activeNote === 60 ? '#93C5FD' : '#DBEAFE'} stroke={CHARCOAL} strokeWidth={3.5} />
-    <rect x="96" y="24" width="68" height="100" rx="10" fill={activeNote === 62 ? SUNNY : '#FEF9C3'} stroke={CHARCOAL} strokeWidth={3.5} />
-    <rect x="170" y="24" width="68" height="100" rx="10" fill={activeNote === 64 ? '#6EE7B7' : '#D1FAE5'} stroke={CHARCOAL} strokeWidth={3.5} />
-    {/* Black Sharps */}
-    <rect x="76" y="24" width="34" height="58" rx="7" fill={CHARCOAL} />
-    <rect x="150" y="24" width="34" height="58" rx="7" fill={CHARCOAL} />
-    {/* Key Labels */}
-    <text x="56" y="108" textAnchor="middle" fill={CHARCOAL} fontFamily="Fredoka, sans-serif" fontSize="22" fontWeight="700">Do</text>
-    <text x="130" y="108" textAnchor="middle" fill={CHARCOAL} fontFamily="Fredoka, sans-serif" fontSize="22" fontWeight="700">Re</text>
-    <text x="204" y="108" textAnchor="middle" fill={CHARCOAL} fontFamily="Fredoka, sans-serif" fontSize="22" fontWeight="700">Mi</text>
+    <rect x="10" y="14" width="240" height="122" rx="18" fill={CPJ.white} stroke={CPJ.charcoal} strokeWidth={4.5} />
+    <rect x="22" y="24" width="68" height="100" rx="10" fill={activeNote === 60 ? '#93C5FD' : '#DBEAFE'} stroke={CPJ.charcoal} strokeWidth={3.5} />
+    <rect x="96" y="24" width="68" height="100" rx="10" fill={activeNote === 62 ? CPJ.sunny : '#FEF9C3'} stroke={CPJ.charcoal} strokeWidth={3.5} />
+    <rect x="170" y="24" width="68" height="100" rx="10" fill={activeNote === 64 ? '#6EE7B7' : '#D1FAE5'} stroke={CPJ.charcoal} strokeWidth={3.5} />
+    <rect x="76" y="24" width="34" height="58" rx="7" fill={CPJ.charcoal} />
+    <rect x="150" y="24" width="34" height="58" rx="7" fill={CPJ.charcoal} />
+    <text x="56" y="108" textAnchor="middle" fill={CPJ.charcoal} fontFamily="Fredoka, sans-serif" fontSize="22" fontWeight="700">Do</text>
+    <text x="130" y="108" textAnchor="middle" fill={CPJ.charcoal} fontFamily="Fredoka, sans-serif" fontSize="22" fontWeight="700">Re</text>
+    <text x="204" y="108" textAnchor="middle" fill={CPJ.charcoal} fontFamily="Fredoka, sans-serif" fontSize="22" fontWeight="700">Mi</text>
   </svg>
 );
 
@@ -503,15 +227,13 @@ const SnareDrumSvg = ({ size = 128, hit = false }: { size?: number; hit?: boolea
     fill="none"
     style={{ transform: hit ? 'scale(1.08)' : 'scale(1)', transition: 'transform 140ms ease' }}
   >
-    {/* Drum Sticks */}
-    <line x1="28" y1="24" x2="64" y2="50" stroke={CHARCOAL} strokeWidth={5} strokeLinecap="round" />
-    <line x1="112" y1="24" x2="76" y2="50" stroke={CHARCOAL} strokeWidth={5} strokeLinecap="round" />
-    <circle cx="64" cy="50" r="6" fill={SUNNY} stroke={CHARCOAL} strokeWidth={2.5} />
-    <circle cx="76" cy="50" r="6" fill={SUNNY} stroke={CHARCOAL} strokeWidth={2.5} />
-    {/* Drum Body */}
-    <rect x="24" y="54" width="92" height="56" rx="14" fill={PINK} stroke={CHARCOAL} strokeWidth={4} />
-    <ellipse cx="70" cy="54" rx="46" ry="15" fill={SUNNY_SOFT} stroke={CHARCOAL} strokeWidth={4} />
-    <path d="M40 69 L56 108 L70 70 L84 108 L100 69" fill="none" stroke={WHITE} strokeWidth={3.5} strokeLinejoin="round" />
+    <line x1="28" y1="24" x2="64" y2="50" stroke={CPJ.charcoal} strokeWidth={5} strokeLinecap="round" />
+    <line x1="112" y1="24" x2="76" y2="50" stroke={CPJ.charcoal} strokeWidth={5} strokeLinecap="round" />
+    <circle cx="64" cy="50" r="6" fill={CPJ.sunny} stroke={CPJ.charcoal} strokeWidth={2.5} />
+    <circle cx="76" cy="50" r="6" fill={CPJ.sunny} stroke={CPJ.charcoal} strokeWidth={2.5} />
+    <rect x="24" y="54" width="92" height="56" rx="14" fill={PINK} stroke={CPJ.charcoal} strokeWidth={4} />
+    <ellipse cx="70" cy="54" rx="46" ry="15" fill="#FEF9C3" stroke={CPJ.charcoal} strokeWidth={4} />
+    <path d="M40 69 L56 108 L70 70 L84 108 L100 69" fill="none" stroke={CPJ.white} strokeWidth={3.5} strokeLinejoin="round" />
   </svg>
 );
 
@@ -525,16 +247,16 @@ const Scratch3KeyHatBlock = ({ keyName = '1', scale = 1 }: { keyName?: string; s
       padding: `0 ${Math.round(18 * scale)}px`,
       borderRadius: `${Math.round(28 * scale)}px ${Math.round(28 * scale)}px ${Math.round(10 * scale)}px ${Math.round(10 * scale)}px`,
       background: SCRATCH_EVENT,
-      border: `2.8px solid ${CHARCOAL}`,
+      border: `2.5px solid ${CPJ.charcoal}`,
       fontFamily: 'var(--osd-font-display)',
       fontSize: Math.round(18 * scale),
       fontWeight: 700,
-      color: CHARCOAL,
+      color: CPJ.charcoal,
       whiteSpace: 'nowrap',
     }}
   >
     <span>when</span>
-    <span style={{ padding: `${Math.round(2 * scale)}px ${Math.round(12 * scale)}px`, borderRadius: 99, background: '#D99B00', color: WHITE, border: `2px solid ${CHARCOAL}`, fontSize: Math.round(16 * scale) }}>
+    <span style={{ padding: `${Math.round(2 * scale)}px ${Math.round(12 * scale)}px`, borderRadius: 99, background: '#D99B00', color: CPJ.white, border: `2px solid ${CPJ.charcoal}`, fontSize: Math.round(16 * scale) }}>
       {keyName}
     </span>
     <span>key pressed</span>
@@ -551,15 +273,15 @@ const Scratch3MusicBlock = ({ scale = 1, children }: { scale?: number; children:
       padding: `0 ${Math.round(16 * scale)}px`,
       borderRadius: Math.round(12 * scale),
       background: MUSIC_TEAL,
-      border: `2.8px solid ${CHARCOAL}`,
+      border: `2.5px solid ${CPJ.charcoal}`,
       fontFamily: 'var(--osd-font-display)',
       fontSize: Math.round(18 * scale),
       fontWeight: 700,
-      color: WHITE,
+      color: CPJ.white,
       whiteSpace: 'nowrap',
     }}
   >
-    <JuniorIcon name="music-note" size={Math.round(20 * scale)} />
+    <MusicNoteSvg size={Math.round(20 * scale)} color={CPJ.sunnyBright} />
     {children}
   </div>
 );
@@ -574,11 +296,11 @@ const Scratch3LooksBlock = ({ scale = 1, children }: { scale?: number; children:
       padding: `0 ${Math.round(16 * scale)}px`,
       borderRadius: Math.round(12 * scale),
       background: SCRATCH_LOOKS,
-      border: `2.8px solid ${CHARCOAL}`,
+      border: `2.5px solid ${CPJ.charcoal}`,
       fontFamily: 'var(--osd-font-display)',
       fontSize: Math.round(18 * scale),
       fontWeight: 700,
-      color: WHITE,
+      color: CPJ.white,
       whiteSpace: 'nowrap',
     }}
   >
@@ -587,13 +309,13 @@ const Scratch3LooksBlock = ({ scale = 1, children }: { scale?: number; children:
 );
 
 const WhiteOval = ({ val }: { val: string | number }) => (
-  <span style={{ padding: '2px 10px', borderRadius: 99, background: WHITE, border: `2px solid ${CHARCOAL}`, color: CHARCOAL }}>
+  <span style={{ padding: '2px 10px', borderRadius: 99, background: CPJ.white, border: `2px solid ${CPJ.charcoal}`, color: CPJ.charcoal }}>
     {val}
   </span>
 );
 
 const TealDrop = ({ label }: { label: string }) => (
-  <span style={{ padding: '2px 11px', borderRadius: 99, background: MUSIC_TEAL_DARK, border: `2px solid ${WHITE}`, color: WHITE }}>
+  <span style={{ padding: '2px 11px', borderRadius: 99, background: MUSIC_TEAL_DARK, border: `2px solid ${CPJ.white}`, color: CPJ.white }}>
     {label}
   </span>
 );
@@ -602,270 +324,216 @@ const TealDrop = ({ label }: { label: string }) => (
 // SLIDE 01 — Cover
 // ============================================================================
 const Slide01Cover: Page = () => {
+  useExtraStyles();
   const live = useIsActivePage();
 
   return (
-    <JuniorFrame badge="CODEPOLITAN JUNIOR • PERTEMUAN 44" accentDot={MUSIC_TEAL}>
-      {/* Left Hero Copy */}
-      <div style={{ ...abs(X0, 225, 860) }}>
-        <div
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 10,
-            padding: '8px 20px',
-            borderRadius: 99,
-            background: MUSIC_TEAL_SOFT,
-            border: `2.5px solid ${CHARCOAL}`,
-            fontFamily: 'var(--osd-font-display)',
-            fontSize: 22,
-            fontWeight: 700,
-            marginBottom: 22,
-          }}
-        >
-          <JuniorIcon name="music-note" size={26} />
-          <span>Scratch 3.0 • Music Extension Interaktif</span>
-        </div>
-
-        <h1
-          style={{
-            margin: 0,
-            fontFamily: 'var(--osd-font-display)',
-            fontSize: 88,
-            fontWeight: 700,
-            lineHeight: 1.05,
-            letterSpacing: '-0.02em',
-          }}
-        >
-          <Highlight>Konser Musik</Highlight>
+    <CoverSlide
+      title={
+        <>
+          Konser Musik
           <br />
-          <Highlight>Cilik!</Highlight>
-        </h1>
-
-        <p style={{ margin: '30px 0 0', fontSize: 31, fontWeight: 700, lineHeight: 1.4, color: MUTED, maxWidth: 790 }}>
-          Merancang <strong style={{ color: CHARCOAL }}>Piano &amp; Alat Musik Digital</strong>{' '}
-          Interaktif dengan Tombol Keyboard!
-        </p>
-
-        <div style={{ ...row, gap: 16, marginTop: 34 }}>
-          <div style={{ padding: '12px 24px', borderRadius: 18, background: MUSIC_TEAL_SOFT, border: `2.5px solid ${CHARCOAL}`, boxShadow: `0 4px 0 ${CHARCOAL}`, ...row, gap: 10, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
-            <JuniorIcon name="music-note" size={24} />
-            <span>play note</span>
-          </div>
-          <div style={{ padding: '12px 24px', borderRadius: 18, background: SUNNY_SOFT, border: `2.5px solid ${CHARCOAL}`, boxShadow: `0 4px 0 ${CHARCOAL}`, ...row, gap: 10, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
-            <JuniorIcon name="keyboard" size={24} />
-            <span>Tombol 1 - 2 - 3</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Right Visual: Biko Musician + Scratch Cat + Rainbow Piano Concert Stage */}
-      <MacWindowCard
-        left={1010}
-        top={185}
-        width={810}
-        height={690}
-        titleBarColor={MUSIC_TEAL_SOFT}
-        headerLabel="Scratch 3.0 • Panggung Konser Musik"
-        padding={26}
-      >
+          <Highlight color={CPJ.sunnyBright}>Cilik!</Highlight>
+        </>
+      }
+      subtitle="Piano Digital Pakai Tombol Keyboard"
+      previews={[
+        {
+          label: 'Music',
+          borderColor: MUSIC_TEAL,
+          visual: <MusicNoteSvg size={72} color={MUSIC_TEAL} />,
+        },
+        {
+          label: 'Piano',
+          borderColor: CPJ.sky,
+          visual: <RainbowPianoSvg width={132} activeNote={60} />,
+        },
+        {
+          label: 'Drum',
+          borderColor: PINK,
+          visual: <SnareDrumSvg size={88} />,
+        },
+      ]}
+      heroVisual={
         <div
           style={{
+            width: '100%',
             height: '100%',
-            borderRadius: 20,
-            border: `3px solid ${CHARCOAL}`,
+            borderRadius: 28,
             background: 'linear-gradient(180deg, #1E1B4B 0%, #312E81 65%, #4338CA 100%)',
-            position: 'relative',
-            overflow: 'hidden',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'space-around',
+            padding: 28,
           }}
         >
-          <div style={{ ...abs(44, 30), animation: live ? 'cpj44-twinkle 2.2s ease-in-out infinite' : undefined }}>
-            <JuniorIcon name="music-note" size={58} />
-          </div>
-          <div style={{ ...abs(660, 36), animation: live ? 'cpj44-twinkle 2.8s ease-in-out infinite' : undefined }}>
-            <JuniorIcon name="star-glow" size={58} />
-          </div>
-
-          <div style={{ ...abs(345, 72), animation: live ? 'cpj44-hop 2.4s ease-in-out infinite' : undefined }}>
-            <ScratchCatSvg size={185} waving />
+          <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
+            <div style={{ animation: live ? 'cpj44-hop 2.4s ease-in-out infinite' : undefined }}>
+              <ScratchCatSvg size={180} waving />
+            </div>
+            <SnareDrumSvg size={145} />
           </div>
 
-          <div style={{ ...abs(305, 255) }}>
-            <RainbowPianoSvg width={310} activeNote={60} />
-          </div>
+          <RainbowPianoSvg width={360} activeNote={62} />
 
-          <div style={{ ...abs(18, 220), animation: live ? 'cpj44-float 3s ease-in-out infinite' : undefined }}>
-            <BikoMascot
-              pose="thumbs-up"
-              width={240}
-              badgeIcon={<JuniorIcon name="music-note" size={20} />}
-              speechBubble="Do Re Mi!"
-            />
-          </div>
-
-          <div style={{ ...abs(34, 485) }}>
-            <Scratch3MusicBlock scale={0.9}>
-              <span>play note</span>
-              <WhiteOval val={60} />
-              <span>for</span>
-              <WhiteOval val={0.25} />
-              <span>beats</span>
-            </Scratch3MusicBlock>
-          </div>
+          <Scratch3MusicBlock scale={1.06}>
+            <span>play note</span>
+            <WhiteOval val={60} />
+            <span>for</span>
+            <WhiteOval val={0.25} />
+            <span>beats</span>
+          </Scratch3MusicBlock>
         </div>
-      </MacWindowCard>
-    </JuniorFrame>
+      }
+      mascot="wave"
+    />
   );
 };
 
 // ============================================================================
-// SLIDE 02 — Misi Hari Ini (2 Kartu Misi)
+// SLIDE 02 — Misi Hari Ini
 // ============================================================================
 const Slide02Misi: Page = () => {
-  const live = useIsActivePage();
+  useExtraStyles();
 
   return (
-    <JuniorFrame badge="MISI HARI INI" accentDot={SUNNY}>
-      <SlideTitle>
-        Apa Misi Konser Kita <Highlight>Hari Ini?</Highlight>
-      </SlideTitle>
-
-      {/* Biko Left Anchor */}
-      <div style={{ ...abs(95, 295, 360, 620), ...centerCol }}>
-        <div style={{ animation: live ? 'cpj44-hop 2.6s ease-in-out infinite' : undefined }}>
-          <BikoMascot
-            pose="point-left"
-            width={320}
-            badgeIcon={<JuniorIcon name="music-note" size={22} />}
-            speechBubble="Ayo bermusik!"
-          />
-        </div>
-      </div>
-
-      {/* macOS Window with 2 Cards */}
-      <MacWindowCard
-        left={480}
-        top={240}
-        width={1340}
-        height={700}
-        titleBarColor={MUSIC_TEAL_SOFT}
-        headerLabel="Misi Pertemuan 44"
-        padding={42}
-      >
-        <div style={{ display: 'flex', gap: 36, height: '100%' }}>
-          {/* Card 1: Open Music Extension */}
+    <StandardSlide
+      theme="skyMint"
+      title={
+        <>
+          Apa <Highlight color={CPJ.skyLight}>Misi Konser</Highlight> Hari Ini?
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32 }}>
           <div
             style={{
-              flex: 1,
-              borderRadius: 24,
-              background: MUSIC_TEAL_SOFT,
-              border: `3.5px solid ${CHARCOAL}`,
-              boxShadow: `0 7px 0 ${CHARCOAL}`,
-              padding: '32px 28px',
+              borderRadius: 28,
+              background: '#CCFBF1',
+              border: `3px solid ${MUSIC_TEAL}`,
+              boxShadow: CPJ.softShadow,
+              padding: 32,
               display: 'flex',
               flexDirection: 'column',
-              justifyContent: 'space-between',
               alignItems: 'center',
+              justifyContent: 'space-between',
               textAlign: 'center',
             }}
           >
-            <div style={{ padding: '8px 22px', borderRadius: 99, background: MUSIC_TEAL, color: WHITE, border: `2.5px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
-              MISI 1
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18 }}>
-              <RainbowPianoSvg width={215} />
-              <Scratch3MusicBlock scale={0.86}>
-                <span>play note</span>
-                <WhiteOval val={60} />
-              </Scratch3MusicBlock>
-            </div>
-
-            <div style={{ fontSize: 31, fontWeight: 800, lineHeight: 1.32, color: CHARCOAL }}>
-              Buka <span style={{ color: MUSIC_TEAL_DARK }}>Rak Blok Musik</span> &amp; Pilih{' '}
-              <strong>Alat Musik</strong>
-            </div>
+            <span style={{ padding: '8px 24px', borderRadius: 99, background: MUSIC_TEAL, color: CPJ.white, fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700 }}>
+              1. Rak Musik
+            </span>
+            <RainbowPianoSvg width={250} />
+            <Scratch3MusicBlock scale={0.95}>
+              <span>play note</span>
+              <WhiteOval val={60} />
+            </Scratch3MusicBlock>
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700 }}>
+              Buka Music Extension
+            </span>
           </div>
 
-          {/* Card 2: Play Notes via Keyboard */}
           <div
             style={{
-              flex: 1,
-              borderRadius: 24,
-              background: SUNNY_SOFT,
-              border: `3.5px solid ${CHARCOAL}`,
-              boxShadow: `0 7px 0 ${CHARCOAL}`,
-              padding: '32px 28px',
+              borderRadius: 28,
+              background: '#FEF9C3',
+              border: `3px solid ${CPJ.sunnyLight}`,
+              boxShadow: CPJ.softShadow,
+              padding: 32,
               display: 'flex',
               flexDirection: 'column',
-              justifyContent: 'space-between',
               alignItems: 'center',
+              justifyContent: 'space-between',
               textAlign: 'center',
             }}
           >
-            <div style={{ padding: '8px 22px', borderRadius: 99, background: SUNNY, color: CHARCOAL, border: `2.5px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
-              MISI 2
-            </div>
-
-            <div style={{ ...row, gap: 16 }}>
+            <span style={{ padding: '8px 24px', borderRadius: 99, background: CPJ.sunny, color: CPJ.charcoal, fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700 }}>
+              2. Keyboard
+            </span>
+            <div style={{ display: 'flex', gap: 16 }}>
               {[
-                { key: '1', note: 'Do', bg: SKY_SOFT },
-                { key: '2', note: 'Re', bg: SUNNY },
-                { key: '3', note: 'Mi', bg: TEAL_SOFT },
+                { key: '1', note: 'Do', bg: '#EFF6FF' },
+                { key: '2', note: 'Re', bg: CPJ.sunny },
+                { key: '3', note: 'Mi', bg: '#ECFDF5' },
               ].map((k) => (
-                <div key={k.key} style={{ width: 92, height: 105, borderRadius: 18, background: k.bg, border: `3px solid ${CHARCOAL}`, boxShadow: `0 5px 0 ${CHARCOAL}`, ...centerCol, gap: 4 }}>
-                  <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 34, fontWeight: 700 }}>{k.key}</span>
-                  <span style={{ fontSize: 20, fontWeight: 800 }}>{k.note}</span>
+                <div
+                  key={k.key}
+                  style={{
+                    width: 100,
+                    height: 118,
+                    borderRadius: 20,
+                    background: k.bg,
+                    border: `3px solid ${CPJ.charcoal}`,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: 4,
+                  }}
+                >
+                  <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 38, fontWeight: 700 }}>{k.key}</span>
+                  <span style={{ fontSize: 22, fontWeight: 800 }}>{k.note}</span>
                 </div>
               ))}
             </div>
-
-            <div style={{ fontSize: 31, fontWeight: 800, lineHeight: 1.32, color: CHARCOAL }}>
-              Mainkan <span style={{ color: '#B45309' }}>Nada &amp; Instrumen</span> Pakai{' '}
-              <strong>Keyboard!</strong>
-            </div>
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700 }}>
+              Mainkan Do - Re - Mi
+            </span>
           </div>
         </div>
-      </MacWindowCard>
-    </JuniorFrame>
+      }
+      descTitle="Misi Hari Ini:"
+      bullets={[
+        <>Buka <InlineHighlight color={CPJ.tealLight}>rak blok musik</InlineHighlight></>,
+        <>Pilih suara alat musik</>,
+        <>Mainkan pakai <InlineHighlight>tombol 1-2-3</InlineHighlight></>,
+      ]}
+    />
   );
 };
 
 // ============================================================================
-// SLIDE 03 — Jurus Baru: Buka Rak Blok Musik (Add Extension)
+// SLIDE 03 — Buka Rak Blok Musik (Add Extension)
 // ============================================================================
 const Slide03AddExtension: Page = () => {
+  useExtraStyles();
   const live = useIsActivePage();
 
   return (
-    <JuniorFrame badge="FITUR SPESIAL • MUSIC" accentDot={SCRATCH_BLUE}>
-      <SlideTitle>
-        Buka Rak <Highlight>Blok Musik!</Highlight>
-      </SlideTitle>
-
-      {/* Left Scratch 3.0 Bottom-Left Extension Mockup */}
-      <MacWindowCard
-        left={X0}
-        top={245}
-        width={840}
-        height={680}
-        titleBarColor={SKY_SOFT}
-        headerLabel="Pojok Kiri Bawah Scratch 3.0"
-        padding={28}
-      >
-        <div style={{ height: '100%', display: 'flex', gap: 24 }}>
-          {/* Category Rail with Glowing Add Extension button */}
-          <div style={{ width: 175, borderRadius: 20, background: '#F8FAFC', border: `2.5px solid ${CHARCOAL}`, padding: 14, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'center' }}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 14, alignItems: 'center' }}>
+    <StandardSlide
+      theme="sunnySky"
+      title={
+        <>
+          Buka Rak <Highlight color={CPJ.tealLight}>Blok Musik!</Highlight>
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'flex', gap: 32, alignItems: 'center' }}>
+          <div
+            style={{
+              width: 240,
+              height: '100%',
+              borderRadius: 26,
+              background: '#F8FAFC',
+              border: `3px solid ${CPJ.charcoal}`,
+              padding: 20,
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+            }}
+          >
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 18, alignItems: 'center' }}>
               {[
                 { label: 'Motion', color: SCRATCH_BLUE },
                 { label: 'Looks', color: SCRATCH_LOOKS },
                 { label: 'Sound', color: '#CF63CF' },
                 { label: 'Events', color: SCRATCH_EVENT },
               ].map((cat) => (
-                <div key={cat.label} style={{ ...centerCol, gap: 4 }}>
-                  <span style={{ width: 28, height: 28, borderRadius: 99, background: cat.color, border: `2px solid ${CHARCOAL}` }} />
-                  <span style={{ fontSize: 14, fontWeight: 800 }}>{cat.label}</span>
+                <div key={cat.label} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
+                  <span style={{ width: 34, height: 34, borderRadius: 99, background: cat.color, border: `2px solid ${CPJ.charcoal}` }} />
+                  <span style={{ fontSize: 16, fontWeight: 800 }}>{cat.label}</span>
                 </div>
               ))}
             </div>
@@ -873,144 +541,82 @@ const Slide03AddExtension: Page = () => {
             <div
               style={{
                 width: '100%',
-                padding: '14px 10px',
-                borderRadius: 16,
+                padding: '16px 12px',
+                borderRadius: 18,
                 background: SCRATCH_BLUE,
-                color: WHITE,
-                border: `3.5px solid ${CHARCOAL}`,
+                color: CPJ.white,
+                border: `3px solid ${CPJ.charcoal}`,
                 animation: live ? 'cpj44-pulse 1.8s infinite' : undefined,
-                ...centerCol,
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
                 gap: 6,
+                textAlign: 'center',
               }}
             >
-              <JuniorIcon name="plus-circle" size={34} />
-              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 16, fontWeight: 700, textAlign: 'center' }}>
+              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700, lineHeight: 1 }}>+</span>
+              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 18, fontWeight: 700 }}>
                 Add Extension
               </span>
             </div>
           </div>
 
-          {/* Music Extension Card */}
-          <div style={{ flex: 1, ...centerCol, gap: 22 }}>
-            <div style={{ ...row, gap: 12 }}>
-              <JuniorIcon name="arrow-right" size={44} />
-              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700, color: MUTED }}>
-                Lalu pilih kartu:
-              </span>
-            </div>
+          <ArrowRightSvg size={44} />
 
-            <div
-              style={{
-                width: 390,
-                padding: 28,
-                borderRadius: 26,
-                background: MUSIC_TEAL_SOFT,
-                border: `4px solid ${MUSIC_TEAL}`,
-                boxShadow: `0 9px 0 ${CHARCOAL}`,
-                ...centerCol,
-                gap: 16,
-                textAlign: 'center',
-              }}
-            >
-              <RainbowPianoSvg width={210} activeNote={62} />
-              <div style={{ padding: '8px 26px', borderRadius: 99, background: MUSIC_TEAL, color: WHITE, border: `2.5px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700 }}>
-                Music
-              </div>
-              <div style={{ fontSize: 22, fontWeight: 700, color: CHARCOAL }}>
-                Play instruments &amp; drums!
-              </div>
-            </div>
+          <div
+            style={{
+              flex: 1,
+              height: '82%',
+              borderRadius: 30,
+              background: '#CCFBF1',
+              border: `4px solid ${MUSIC_TEAL}`,
+              boxShadow: CPJ.softShadow,
+              padding: 32,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'space-around',
+              textAlign: 'center',
+            }}
+          >
+            <RainbowPianoSvg width={290} activeNote={62} />
+            <span style={{ padding: '10px 34px', borderRadius: 99, background: MUSIC_TEAL, color: CPJ.white, fontFamily: 'var(--osd-font-display)', fontSize: 34, fontWeight: 700 }}>
+              Music
+            </span>
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700, color: CPJ.charcoal }}>
+              Play instruments &amp; drums!
+            </span>
           </div>
         </div>
-      </MacWindowCard>
-
-      {/* Right Explanation Card */}
-      <MacWindowCard
-        left={980}
-        top={245}
-        width={840}
-        height={680}
-        titleBarColor={WHITE}
-        headerLabel="Cara Membuka Blok Musik"
-        padding={42}
-      >
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 38 }}>
-            <BulletRow icon="plus-circle" bgColor={SKY_SOFT} fontSize={32}>
-              Klik tombol biru <strong>Add Extension</strong> di pojok kiri bawah
-            </BulletRow>
-            <BulletRow icon="music-note" bgColor={MUSIC_TEAL_SOFT} fontSize={32}>
-              Pilih kartu <strong>Music</strong> (gambar piano &amp; not musik) untuk membuka blok nada!
-            </BulletRow>
-          </div>
-
-          <div style={{ ...row, gap: 20, padding: '18px 24px', borderRadius: 20, background: SUNNY_SOFT, border: `3px solid ${CHARCOAL}` }}>
-            <BikoMascot pose="point-left" width={145} />
-            <div style={{ fontSize: 25, fontWeight: 800, lineHeight: 1.32 }}>
-              Setelah diklik, rak blok baru berwarna <strong>Hijau Tosca</strong> langsung muncul di daftar blokmu!
-            </div>
-          </div>
-        </div>
-      </MacWindowCard>
-    </JuniorFrame>
+      }
+      descTitle="Cara Buka Musik:"
+      bullets={[
+        <>Klik <InlineHighlight color={CPJ.skyLight}>Add Extension</InlineHighlight></>,
+        <>Pilih kartu <InlineHighlight color={CPJ.tealLight}>Music</InlineHighlight></>,
+        <>Rak blok hijau muncul</>,
+      ]}
+    />
   );
 };
 
 // ============================================================================
-// SLIDE 04 — Blok Musik Baru: Mainkan Nada Piano (play note)
+// SLIDE 04 — Mainkan Nada Piano (play note)
 // ============================================================================
 const Slide04PlayNote: Page = () => {
+  useExtraStyles();
   const [selectedNote, setSelectedNote] = useState<60 | 62 | 64>(60);
 
   return (
-    <JuniorFrame badge="BLOK MUSIK • NADA PIANO" accentDot={MUSIC_TEAL}>
-      <SlideTitle>
-        Blok <Highlight color="#CCFBF1">play note</Highlight> &amp;{' '}
-        <Highlight>Piano Mini!</Highlight>
-      </SlideTitle>
-
-      {/* Left Spotlight Explanation */}
-      <MacWindowCard
-        left={X0}
-        top={245}
-        width={880}
-        height={680}
-        titleBarColor={WHITE}
-        headerLabel="Pilih Nada Do - Re - Mi"
-        padding={42}
-      >
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 36 }}>
-            <BulletRow icon="music-note" bgColor={MUSIC_TEAL_SOFT} fontSize={31}>
-              Pilih blok <code>play note (60) for (0.25) beats</code>
-            </BulletRow>
-            <BulletRow icon="keyboard" bgColor={SUNNY_SOFT} fontSize={31}>
-              Klik angkanya -&gt; Muncul <strong>Tuts Piano Mini</strong> untuk pilih nada{' '}
-              <strong>Do (60), Re (62), Mi (64)</strong>!
-            </BulletRow>
-          </div>
-
-          <div style={{ ...row, gap: 18 }}>
-            <BikoMascot pose="thumbs-up" width={160} speechBubble="Klik tutsnya!" />
-            <div style={{ padding: '16px 22px', borderRadius: 20, background: SKY_SOFT, border: `3px solid ${CHARCOAL}`, fontSize: 25, fontWeight: 800, lineHeight: 1.34 }}>
-              Coba klik tuts <strong>Do, Re, Mi</strong> di sebelah kanan untuk dengar nadanya!
-            </div>
-          </div>
-        </div>
-      </MacWindowCard>
-
-      {/* Right Interactive Mini Piano Block Showcase */}
-      <MacWindowCard
-        left={1020}
-        top={245}
-        width={800}
-        height={680}
-        titleBarColor={MUSIC_TEAL_SOFT}
-        headerLabel="Klik Tuts Piano di Bawah Blok!"
-        padding={36}
-      >
-        <div style={{ height: '100%', ...centerCol, justifyContent: 'space-around' }}>
-          <Scratch3MusicBlock scale={1.24}>
+    <StandardSlide
+      theme="mintSky"
+      title={
+        <>
+          Blok <Highlight color={CPJ.tealLight}>play note</Highlight> &amp; Piano Mini!
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-around' }}>
+          <Scratch3MusicBlock scale={1.36}>
             <span>play note</span>
             <WhiteOval val={selectedNote} />
             <span>for</span>
@@ -1018,42 +624,51 @@ const Slide04PlayNote: Page = () => {
             <span>beats</span>
           </Scratch3MusicBlock>
 
-          {/* Interactive Clickable Mini Piano Popup */}
-          <div style={{ padding: 22, borderRadius: 24, background: WHITE, border: `3.5px solid ${CHARCOAL}`, boxShadow: `0 8px 0 ${CHARCOAL}`, display: 'flex', gap: 16 }}>
+          <div
+            style={{
+              padding: 28,
+              borderRadius: 28,
+              background: '#F8FAFC',
+              border: `3px solid ${CPJ.charcoal}`,
+              boxShadow: CPJ.softShadow,
+              display: 'flex',
+              gap: 24,
+            }}
+          >
             {([
-              { midi: 60, name: 'Do', color: SKY_SOFT },
-              { midi: 62, name: 'Re', color: SUNNY_SOFT },
-              { midi: 64, name: 'Mi', color: TEAL_SOFT },
+              { midi: 60, name: 'Do', color: '#EFF6FF' },
+              { midi: 62, name: 'Re', color: '#FEF9C3' },
+              { midi: 64, name: 'Mi', color: '#ECFDF5' },
             ] as const).map((k) => {
               const active = selectedNote === k.midi;
               return (
                 <button
                   key={k.midi}
                   type="button"
+                  className="cpj-card-btn"
                   onClick={() => {
                     setSelectedNote(k.midi);
                     playMusicTone(k.midi, 'Piano');
                   }}
-                  className="cpj44-card-btn"
                   style={{
-                    width: 155,
-                    height: 215,
-                    borderRadius: 18,
-                    background: active ? SUNNY : k.color,
-                    border: `3.5px solid ${CHARCOAL}`,
-                    boxShadow: `0 6px 0 ${CHARCOAL}`,
+                    width: 195,
+                    height: 270,
+                    borderRadius: 22,
+                    background: active ? CPJ.sunny : k.color,
+                    border: `3.5px solid ${CPJ.charcoal}`,
+                    boxShadow: active ? `0 0 0 4px ${CPJ.charcoal}` : CPJ.softShadow,
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'flex-end',
                     alignItems: 'center',
-                    paddingBottom: 18,
-                    gap: 6,
+                    paddingBottom: 22,
+                    gap: 10,
                   }}
                 >
-                  <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 38, fontWeight: 700, color: CHARCOAL }}>
+                  <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 46, fontWeight: 700, color: CPJ.charcoal }}>
                     {k.name}
                   </span>
-                  <span style={{ padding: '4px 12px', borderRadius: 99, background: WHITE, border: `2px solid ${CHARCOAL}`, fontSize: 20, fontWeight: 800 }}>
+                  <span style={{ padding: '4px 16px', borderRadius: 99, background: CPJ.white, border: `2px solid ${CPJ.charcoal}`, fontSize: 24, fontWeight: 800 }}>
                     {k.midi}
                   </span>
                 </button>
@@ -1061,44 +676,42 @@ const Slide04PlayNote: Page = () => {
             })}
           </div>
         </div>
-      </MacWindowCard>
-    </JuniorFrame>
+      }
+      descTitle="Pilih Nada Piano"
+      bullets={[
+        <>Klik angka pada <InlineHighlight color={CPJ.tealLight}>play note</InlineHighlight></>,
+        <>Muncul tuts piano mini</>,
+        <>Do (60), Re (62), Mi (64)</>,
+      ]}
+      mascot="thumbs-up"
+    />
   );
 };
 
 // ============================================================================
-// SLIDE 05 — Ganti Suara Alat Musik (set instrument) & Tambah Drum!
+// SLIDE 05 — Ganti Alat Musik & Tambah Drum
 // ============================================================================
 const Slide05PilihInstrumen: Page = () => {
+  useExtraStyles();
   const [instrument, setInstrument] = useState<'Piano' | 'Marimba' | 'Gitar'>('Piano');
   const [drumHit, setDrumHit] = useState(false);
 
   return (
-    <JuniorFrame badge="PILIH INSTRUMEN SERU" accentDot={MUSIC_TEAL}>
-      <SlideTitle>
-        Ganti <Highlight color="#CCFBF1">Suara Alat Musikmu!</Highlight>
-      </SlideTitle>
-
-      {/* Left Window with 2 Instrument Cards */}
-      <MacWindowCard
-        left={X0}
-        top={235}
-        width={1360}
-        height={720}
-        titleBarColor={MUSIC_TEAL_SOFT}
-        headerLabel="Klik Kartu untuk Dengar Suaranya!"
-        padding={34}
-      >
-        <div style={{ display: 'flex', gap: 32, height: '100%' }}>
-          {/* Card Left: Choose Instrument */}
+    <StandardSlide
+      theme="lavenderPeach"
+      title={
+        <>
+          Ganti <Highlight color={CPJ.tealLight}>Alat Musikmu!</Highlight>
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28 }}>
           <div
             style={{
-              flex: 1,
-              borderRadius: 24,
-              background: MUSIC_TEAL_SOFT,
-              border: `3.5px solid ${MUSIC_TEAL}`,
-              boxShadow: `0 7px 0 ${CHARCOAL}`,
-              padding: '26px 24px',
+              borderRadius: 28,
+              background: '#CCFBF1',
+              border: `3px solid ${MUSIC_TEAL}`,
+              padding: 28,
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
@@ -1106,33 +719,32 @@ const Slide05PilihInstrumen: Page = () => {
               textAlign: 'center',
             }}
           >
-            <div style={{ padding: '6px 20px', borderRadius: 99, background: MUSIC_TEAL, color: WHITE, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
+            <span style={{ padding: '8px 24px', borderRadius: 99, background: MUSIC_TEAL, color: CPJ.white, fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700 }}>
               Pilih Instrumen
-            </div>
+            </span>
 
-            <Scratch3MusicBlock scale={0.96}>
+            <Scratch3MusicBlock scale={0.98}>
               <span>set instrument to</span>
-              <TealDrop label={`(1) ${instrument}`} />
+              <TealDrop label={instrument} />
             </Scratch3MusicBlock>
 
-            <div style={{ ...row, gap: 12 }}>
+            <div style={{ display: 'flex', gap: 12 }}>
               {(['Piano', 'Marimba', 'Gitar'] as const).map((inst) => (
                 <button
                   key={inst}
                   type="button"
+                  className="cpj-card-btn"
                   onClick={() => {
                     setInstrument(inst);
                     playMusicTone(60, inst);
                   }}
-                  className="cpj44-card-btn"
                   style={{
-                    padding: '10px 18px',
-                    borderRadius: 14,
-                    background: instrument === inst ? SUNNY : WHITE,
-                    border: `2.8px solid ${CHARCOAL}`,
-                    boxShadow: `0 4px 0 ${CHARCOAL}`,
+                    padding: '12px 20px',
+                    borderRadius: 16,
+                    background: instrument === inst ? CPJ.sunny : CPJ.white,
+                    border: `3px solid ${CPJ.charcoal}`,
                     fontFamily: 'var(--osd-font-display)',
-                    fontSize: 20,
+                    fontSize: 22,
                     fontWeight: 700,
                   }}
                 >
@@ -1141,27 +753,25 @@ const Slide05PilihInstrumen: Page = () => {
               ))}
             </div>
 
-            <div style={{ padding: '12px 20px', borderRadius: 14, background: WHITE, border: `2.5px solid ${CHARCOAL}`, fontSize: 24, fontWeight: 800 }}>
-              Bisa diubah jadi <strong>Gitar, Trompet, atau Marimba!</strong>
-            </div>
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700 }}>
+              Klik untuk dengar suaranya
+            </span>
           </div>
 
-          {/* Card Right: Add Snare Drum */}
           <button
             type="button"
+            className="cpj-card-btn"
             onClick={() => {
               setDrumHit(true);
               playMusicTone('drum');
               setTimeout(() => setDrumHit(false), 180);
             }}
-            className="cpj44-card-btn"
             style={{
-              flex: 1,
-              borderRadius: 24,
-              background: PINK_SOFT,
-              border: `3.5px solid ${PINK}`,
-              boxShadow: `0 7px 0 ${CHARCOAL}`,
-              padding: '26px 24px',
+              borderRadius: 28,
+              background: '#FCE7F3',
+              border: `3px solid ${PINK}`,
+              boxShadow: CPJ.softShadow,
+              padding: 28,
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
@@ -1169,374 +779,345 @@ const Slide05PilihInstrumen: Page = () => {
               textAlign: 'center',
             }}
           >
-            <div style={{ padding: '6px 20px', borderRadius: 99, background: PINK, color: WHITE, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
+            <span style={{ padding: '8px 24px', borderRadius: 99, background: PINK, color: CPJ.white, fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700 }}>
               Tambah Drum!
-            </div>
+            </span>
 
-            <SnareDrumSvg size={140} hit={drumHit} />
+            <SnareDrumSvg size={175} hit={drumHit} />
 
-            <Scratch3MusicBlock scale={0.82}>
+            <Scratch3MusicBlock scale={0.88}>
               <span>play drum</span>
               <TealDrop label="Snare" />
+              <span>0.25</span>
+            </Scratch3MusicBlock>
+
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700 }}>
+              Klik untuk pukul drum
+            </span>
+          </button>
+        </div>
+      }
+      descTitle="Suara Band Seru"
+      bullets={[
+        <>Ubah suara dengan <InlineHighlight color={CPJ.tealLight}>set instrument</InlineHighlight></>,
+        <>Tambah ketukan <InlineHighlight color={CPJ.pinkLight}>play drum</InlineHighlight></>,
+        <>Klik kartu untuk tes</>,
+      ]}
+      mascot="thumbs-up"
+    />
+  );
+};
+
+// ============================================================================
+// SLIDE 06 — Permainan Cepat: Tombol Mana untuk Nada Do?
+// ============================================================================
+const Slide06AyoTebak: Page = () => {
+  useExtraStyles();
+  const [picked, setPicked] = useState<'A' | 'B' | null>(null);
+
+  return (
+    <StandardSlide
+      theme="roseSunny"
+      title={
+        <>
+          Tombol Mana untuk Nada <Highlight color={CPJ.sunnyBright}>Do (60)?</Highlight>
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', gap: 22 }}>
+          <div
+            style={{
+              padding: '14px 24px',
+              borderRadius: 22,
+              background: '#CCFBF1',
+              border: `3px solid ${MUSIC_TEAL}`,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 18,
+            }}
+          >
+            <Scratch3KeyHatBlock keyName="1" scale={0.95} />
+            <ArrowRightSvg size={32} />
+            <Scratch3MusicBlock scale={0.95}>
+              <span>play note</span>
+              <WhiteOval val={60} />
               <span>for</span>
               <WhiteOval val={0.25} />
               <span>beats</span>
             </Scratch3MusicBlock>
+          </div>
 
-            <div style={{ padding: '12px 20px', borderRadius: 14, background: WHITE, border: `2.5px solid ${CHARCOAL}`, fontSize: 24, fontWeight: 800 }}>
-              Tekan <strong>Space</strong> -&gt; Bunyi ketukan <strong>Drum Meriah!</strong>
-            </div>
-          </button>
+          <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28 }}>
+            <button
+              type="button"
+              className="cpj-card-btn"
+              onClick={() => {
+                playMusicTone(60, 'Piano');
+                setPicked('A');
+              }}
+              style={{
+                borderRadius: 28,
+                background: picked === 'A' ? '#ECFDF5' : '#F8FAFC',
+                border: `4px solid ${picked === 'A' ? CPJ.teal : CPJ.charcoal}`,
+                boxShadow: picked === 'A' ? `0 0 0 4px ${CPJ.teal}` : CPJ.softShadow,
+                padding: 28,
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                textAlign: 'center',
+              }}
+            >
+              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700 }}>
+                A. Tombol Angka 1
+              </span>
+
+              <div style={{ width: 165, height: 155, borderRadius: 28, background: CPJ.sunny, border: `4px solid ${CPJ.charcoal}`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 80, fontWeight: 700 }}>1</span>
+              </div>
+
+              <div style={{ minHeight: 46, display: 'flex', alignItems: 'center', gap: 10 }}>
+                {picked === 'A' ? (
+                  <>
+                    <CheckSvg size={32} />
+                    <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 25, fontWeight: 700, color: '#047857' }}>
+                      Benar! Nada Do!
+                    </span>
+                  </>
+                ) : (
+                  <span style={{ fontSize: 22, fontWeight: 700, color: CPJ.muted }}>Klik untuk cek</span>
+                )}
+              </div>
+            </button>
+
+            <button
+              type="button"
+              className="cpj-card-btn"
+              onClick={() => {
+                playMusicTone('boing');
+                setPicked('B');
+              }}
+              style={{
+                borderRadius: 28,
+                background: picked === 'B' ? '#FEF2F2' : '#F8FAFC',
+                border: `4px solid ${picked === 'B' ? CPJ.coral : CPJ.charcoal}`,
+                boxShadow: picked === 'B' ? `0 0 0 4px ${CPJ.coral}` : CPJ.softShadow,
+                padding: 28,
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                textAlign: 'center',
+                animation: picked === 'B' ? 'cpj44-shake 320ms ease' : undefined,
+              }}
+            >
+              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700 }}>
+                B. Tombol Space
+              </span>
+
+              <div style={{ width: 320, height: 120, borderRadius: 24, background: '#EFF6FF', border: `4px solid ${CPJ.charcoal}`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 44, fontWeight: 700 }}>SPACE</span>
+              </div>
+
+              <div style={{ minHeight: 46, display: 'flex', alignItems: 'center', gap: 10 }}>
+                {picked === 'B' ? (
+                  <>
+                    <CrossSvg size={32} />
+                    <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 25, fontWeight: 700, color: '#B91C1C' }}>
+                      Bukan angka 1!
+                    </span>
+                  </>
+                ) : (
+                  <span style={{ fontSize: 22, fontWeight: 700, color: CPJ.muted }}>Klik untuk cek</span>
+                )}
+              </div>
+            </button>
+          </div>
         </div>
-      </MacWindowCard>
-
-      {/* Right Scratch Cat & Biko */}
-      <div style={{ ...abs(1485, 340, 350, 580), ...centerCol, justifyContent: 'space-between' }}>
-        <ScratchCatSvg size={175} waving />
-        <BikoMascot pose="thumbs-up" width={275} badgeIcon={<JuniorIcon name="music-note" size={22} />} speechBubble="Band seru!" />
-      </div>
-    </JuniorFrame>
+      }
+      descTitle={picked === 'A' ? 'Tepat Sekali!' : picked === 'B' ? 'Coba Lagi Ya!' : 'Ayo Tebak!'}
+      bullets={
+        picked === 'A'
+          ? [
+              <>Blok tulis <InlineHighlight>1 key pressed</InlineHighlight></>,
+              <>Nada Do langsung bunyi</>,
+            ]
+          : picked === 'B'
+            ? [
+                <>Lihat tulisan di blok topi</>,
+                <>Cari <InlineHighlight>tombol angka 1</InlineHighlight></>,
+              ]
+            : [
+                <>Lihat blok di atas</>,
+                <>Pilih kartu A atau B</>,
+              ]
+      }
+      mascot={picked === 'A' ? 'thumbs-up' : 'thinking'}
+    />
   );
 };
 
 // ============================================================================
-// SLIDE 06 — Permainan Cepat: Tombol Mana untuk Nada "Do"?
-// ============================================================================
-const Slide06AyoTebak: Page = () => {
-  const [picked, setPicked] = useState<'A' | 'B' | null>(null);
-  const live = useIsActivePage();
-
-  return (
-    <JuniorFrame badge="AYO TEBAK!" accentDot={SUNNY}>
-      <SlideTitle top={124} size={46} maxWidth={1680}>
-        Tombol Keyboard Mana yang Ditekan untuk Nada <Highlight>Do (60)?</Highlight>
-      </SlideTitle>
-
-      {/* Question Block Strip */}
-      <div
-        style={{
-          ...abs(X0, 210, W, 110),
-          borderRadius: 22,
-          background: MUSIC_TEAL_SOFT,
-          border: `3px solid ${MUSIC_TEAL}`,
-          ...row,
-          justifyContent: 'center',
-          gap: 18,
-          padding: '0 24px',
-        }}
-      >
-        <Scratch3KeyHatBlock keyName="1" scale={0.94} />
-        <JuniorIcon name="arrow-right" size={32} />
-        <Scratch3MusicBlock scale={0.94}>
-          <span>play note</span>
-          <WhiteOval val={60} />
-          <span>for</span>
-          <WhiteOval val={0.25} />
-          <span>beats</span>
-        </Scratch3MusicBlock>
-      </div>
-
-      {/* Card A — Correct: Key 1 */}
-      <button
-        type="button"
-        onClick={() => {
-          playMusicTone(60, 'Piano');
-          setPicked('A');
-        }}
-        className="cpj44-card-btn"
-        style={{
-          ...abs(X0, 345, 820, 415),
-          borderRadius: 30,
-          background: picked === 'A' ? TEAL_SOFT : WHITE,
-          border: `4px solid ${picked === 'A' ? TEAL : CHARCOAL}`,
-          boxShadow: `0 10px 0 ${CHARCOAL}`,
-          padding: 28,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          textAlign: 'center',
-        }}
-      >
-        <div style={{ ...row, gap: 14 }}>
-          <span style={{ width: 50, height: 50, borderRadius: 16, background: SUNNY, border: `3px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700, ...centerCol }}>
-            A
-          </span>
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700 }}>
-            Tombol Angka 1
-          </span>
-        </div>
-
-        <div style={{ width: 150, height: 145, borderRadius: 26, background: SUNNY, border: `4px solid ${CHARCOAL}`, boxShadow: `0 8px 0 ${CHARCOAL}`, ...centerCol }}>
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 74, fontWeight: 700 }}>1</span>
-        </div>
-
-        <div style={{ minHeight: 46, ...row }}>
-          {picked === 'A' ? (
-            <div style={{ padding: '8px 22px', borderRadius: 99, background: TEAL, color: WHITE, border: `2.5px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, ...row, gap: 10 }}>
-              <JuniorIcon name="check" size={24} />
-              <span>Benar! Nada Do berbunyi!</span>
-            </div>
-          ) : (
-            <span style={{ fontSize: 22, fontWeight: 700, color: MUTED }}>Klik kartu ini untuk cek!</span>
-          )}
-        </div>
-      </button>
-
-      {/* Card B — Wrong: Space */}
-      <button
-        type="button"
-        onClick={() => {
-          playMusicTone('boing');
-          setPicked('B');
-        }}
-        className="cpj44-card-btn"
-        style={{
-          ...abs(1000, 345, 820, 415),
-          borderRadius: 30,
-          background: picked === 'B' ? CORAL_SOFT : WHITE,
-          border: `4px solid ${picked === 'B' ? CORAL : CHARCOAL}`,
-          boxShadow: `0 10px 0 ${CHARCOAL}`,
-          padding: 28,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          textAlign: 'center',
-          animation: picked === 'B' ? 'cpj44-shake 320ms ease' : undefined,
-        }}
-      >
-        <div style={{ ...row, gap: 14 }}>
-          <span style={{ width: 50, height: 50, borderRadius: 16, background: SKY, color: WHITE, border: `3px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700, ...centerCol }}>
-            B
-          </span>
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700 }}>
-            Tombol Space
-          </span>
-        </div>
-
-        <div style={{ width: 390, height: 115, borderRadius: 24, background: SKY_SOFT, border: `4px solid ${CHARCOAL}`, boxShadow: `0 8px 0 ${CHARCOAL}`, ...centerCol }}>
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 44, fontWeight: 700 }}>SPACE</span>
-        </div>
-
-        <div style={{ minHeight: 46, ...row }}>
-          {picked === 'B' ? (
-            <div style={{ padding: '8px 22px', borderRadius: 99, background: CORAL, color: WHITE, border: `2.5px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, ...row, gap: 10 }}>
-              <JuniorIcon name="cross" size={24} />
-              <span>Bukan! Di blok tertulis angka 1!</span>
-            </div>
-          ) : (
-            <span style={{ fontSize: 22, fontWeight: 700, color: MUTED }}>Klik kartu ini untuk cek!</span>
-          )}
-        </div>
-      </button>
-
-      {/* Bottom Biko Prompt Bar */}
-      <div
-        style={{
-          ...abs(X0, 790, W, 185),
-          borderRadius: 28,
-          background: SUNNY_SOFT,
-          border: `3.5px solid ${CHARCOAL}`,
-          boxShadow: `0 8px 0 ${CHARCOAL}`,
-          padding: '0 44px',
-          ...row,
-          justifyContent: 'center',
-          gap: 36,
-        }}
-      >
-        <div style={{ animation: live ? 'cpj44-float 2.6s ease-in-out infinite' : undefined }}>
-          <BikoMascot pose="thinking" width={155} badgeIcon={<JuniorIcon name="question" size={22} />} />
-        </div>
-        <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 34, fontWeight: 700, color: CHARCOAL }}>
-          {picked === 'A'
-            ? 'Hebat! when [1] key pressed artinya menekan tombol angka 1!'
-            : picked === 'B'
-              ? 'Ups! Blok topinya tertulis when [1] key pressed. Cari tombol angka 1 ya!'
-              : 'Tunjuk tombol keyboard yang benar di layarmu ya!'}
-        </div>
-      </div>
-    </JuniorFrame>
-  );
-};
-
-// ============================================================================
-// SLIDE 07 — Resep Konser Musik: Petakan Tombol 1, 2, 3!
+// SLIDE 07 — Resep Konser Musik: Petakan Tombol 1, 2, 3
 // ============================================================================
 const Slide07ResepKonser: Page = () => {
-  const [activeNote, setActiveNote] = useState<60 | 62 | 64 | null>(60);
+  useExtraStyles();
+  const [activeNote, setActiveNote] = useState<60 | 62 | 64>(60);
   const [hue, setHue] = useState(0);
 
   return (
-    <JuniorFrame badge="RESEP PIANO DIGITAL" accentDot={SUNNY}>
-      <SlideTitle>
-        Petakan <Highlight>3 Nada</Highlight> ke Tombol Keyboard!
-      </SlideTitle>
-
-      {/* Left Window: 3 Note Stack Cards */}
-      <MacWindowCard
-        left={X0}
-        top={235}
-        width={1260}
-        height={720}
-        titleBarColor={MUSIC_TEAL_SOFT}
-        headerLabel="Klik Kartu Nada untuk Mainkan & Ubah Warna!"
-        padding={28}
-      >
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 18 }}>
-          {([
-            { keyName: '1', note: 60 as const, label: 'Nada Do', dotColor: SKY, bg: SKY_SOFT },
-            { keyName: '2', note: 62 as const, label: 'Nada Re', dotColor: SUNNY, bg: SUNNY_SOFT },
-            { keyName: '3', note: 64 as const, label: 'Nada Mi', dotColor: TEAL, bg: TEAL_SOFT },
-          ]).map((item) => (
-            <button
-              key={item.keyName}
-              type="button"
-              onClick={() => {
-                playMusicTone(item.note, 'Piano');
-                setActiveNote(item.note);
-                setHue((h) => (h + 75) % 360);
-              }}
-              className="cpj44-card-btn"
-              style={{
-                flex: 1,
-                borderRadius: 22,
-                background: item.bg,
-                border: `3.5px solid ${activeNote === item.note ? CHARCOAL : item.dotColor}`,
-                boxShadow: `0 6px 0 ${CHARCOAL}`,
-                padding: '12px 24px',
-                ...row,
-                justifyContent: 'space-between',
-                gap: 16,
-              }}
-            >
-              <div style={{ ...row, gap: 14 }}>
-                <div style={{ width: 56, height: 56, borderRadius: 16, background: item.dotColor, color: item.keyName === '2' ? CHARCOAL : WHITE, border: `3px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700, ...centerCol }}>
-                  {item.keyName}
-                </div>
-                <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700 }}>
-                  {item.label}
-                </div>
-              </div>
-
-              <div style={{ ...row, gap: 8 }}>
-                <Scratch3KeyHatBlock keyName={item.keyName} scale={0.78} />
-                <JuniorIcon name="arrow-right" size={24} />
-                <Scratch3MusicBlock scale={0.78}>
-                  <span>play note</span>
-                  <WhiteOval val={item.note} />
-                </Scratch3MusicBlock>
-                <JuniorIcon name="arrow-right" size={24} />
-                <Scratch3LooksBlock scale={0.78}>
-                  <span>color +25</span>
-                </Scratch3LooksBlock>
-              </div>
-            </button>
-          ))}
-        </div>
-      </MacWindowCard>
-
-      {/* Right Interactive Rainbow Piano Preview */}
-      <MacWindowCard
-        left={1395}
-        top={235}
-        width={425}
-        height={720}
-        titleBarColor={SUNNY_SOFT}
-        headerLabel="Sprite Piano"
-        padding={26}
-      >
-        <div style={{ height: '100%', ...centerCol, justifyContent: 'space-around' }}>
-          <RainbowPianoSvg width={340} activeNote={activeNote} hueRotateDeg={hue} />
-          <div style={{ padding: '12px 22px', borderRadius: 16, background: MUSIC_TEAL_SOFT, border: `2.5px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, textAlign: 'center' }}>
-            {activeNote === 60 ? 'Nada Do (60) Aktif!' : activeNote === 62 ? 'Nada Re (62) Aktif!' : 'Nada Mi (64) Aktif!'}
+    <StandardSlide
+      theme="mintRose"
+      title={
+        <>
+          Petakan <Highlight color={CPJ.sunnyBright}>3 Nada</Highlight> ke Keyboard!
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 18 }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 28, padding: 14, borderRadius: 24, background: '#F8FAFC', border: `3px solid ${CPJ.skyLight}` }}>
+            <RainbowPianoSvg width={270} activeNote={activeNote} hueRotateDeg={hue} />
+            <span style={{ padding: '10px 24px', borderRadius: 99, background: '#CCFBF1', border: `2.5px solid ${MUSIC_TEAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700 }}>
+              {activeNote === 60 ? 'Nada Do (60) Aktif' : activeNote === 62 ? 'Nada Re (62) Aktif' : 'Nada Mi (64) Aktif'}
+            </span>
           </div>
-          <BikoMascot pose="thumbs-up" width={225} speechBubble="Warna-warni!" />
+
+          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 14 }}>
+            {([
+              { keyName: '1', note: 60 as const, label: 'Do', dotColor: CPJ.sky, bg: '#EFF6FF' },
+              { keyName: '2', note: 62 as const, label: 'Re', dotColor: CPJ.sunny, bg: '#FEF9C3' },
+              { keyName: '3', note: 64 as const, label: 'Mi', dotColor: CPJ.teal, bg: '#ECFDF5' },
+            ]).map((item) => (
+              <button
+                key={item.keyName}
+                type="button"
+                className="cpj-card-btn"
+                onClick={() => {
+                  playMusicTone(item.note, 'Piano');
+                  setActiveNote(item.note);
+                  setHue((h) => (h + 75) % 360);
+                }}
+                style={{
+                  flex: 1,
+                  borderRadius: 22,
+                  background: item.bg,
+                  border: `3px solid ${activeNote === item.note ? CPJ.charcoal : item.dotColor}`,
+                  boxShadow: activeNote === item.note ? `0 0 0 3px ${CPJ.charcoal}` : CPJ.softShadow,
+                  padding: '10px 22px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: 12,
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                  <span style={{ width: 48, height: 48, borderRadius: 14, background: item.dotColor, color: item.keyName === '2' ? CPJ.charcoal : CPJ.white, border: `2.5px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    {item.keyName}
+                  </span>
+                  <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700 }}>{item.label}</span>
+                </div>
+
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <Scratch3KeyHatBlock keyName={item.keyName} scale={0.78} />
+                  <Scratch3MusicBlock scale={0.78}>
+                    <span>play note</span>
+                    <WhiteOval val={item.note} />
+                  </Scratch3MusicBlock>
+                  <Scratch3LooksBlock scale={0.78}>
+                    <span>color +25</span>
+                  </Scratch3LooksBlock>
+                </div>
+              </button>
+            ))}
+          </div>
         </div>
-      </MacWindowCard>
-    </JuniorFrame>
+      }
+      descTitle="Resep 3 Nada:"
+      bullets={[
+        <>Tombol <InlineHighlight color={CPJ.skyLight}>1</InlineHighlight> untuk Do (60)</>,
+        <>Tombol <InlineHighlight>2</InlineHighlight> untuk Re (62)</>,
+        <>Tombol <InlineHighlight color={CPJ.tealLight}>3</InlineHighlight> untuk Mi (64)</>,
+      ]}
+    />
   );
 };
 
 // ============================================================================
-// SLIDE 08 — Tips Jagoan Konser Musik Cilik (BOLEH vs JANGAN)
+// SLIDE 08 — Tips Musisi Coder (BOLEH vs JANGAN)
 // ============================================================================
 const Slide08TipsKonser: Page = () => {
-  return (
-    <JuniorFrame badge="TIPS MUSISI CODER" accentDot={TEAL}>
-      <SlideTitle>
-        Rahasia Konser Musikmu <Highlight>Merdu &amp; Seru!</Highlight>
-      </SlideTitle>
+  useExtraStyles();
 
-      {/* Kolom Kiri — BOLEH */}
-      <MacWindowCard
-        left={X0}
-        top={235}
-        width={835}
-        height={720}
-        titleBarColor={TEAL_SOFT}
-        headerLabel="BOLEH & MERDU"
-        padding={34}
-      >
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-          <div style={{ ...row, gap: 14 }}>
-            <div style={{ padding: '10px 26px', borderRadius: 99, background: TEAL, color: WHITE, border: `3px solid ${CHARCOAL}`, boxShadow: `0 4px 0 ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700, ...row, gap: 10 }}>
-              <JuniorIcon name="check" size={28} />
+  return (
+    <StandardSlide
+      theme="skySunny"
+      title={
+        <>
+          Rahasia Konser <Highlight color={CPJ.tealLight}>Merdu &amp; Seru!</Highlight>
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28 }}>
+          <div
+            style={{
+              borderRadius: 28,
+              background: '#ECFDF5',
+              border: `4px solid ${CPJ.tealLight}`,
+              padding: 28,
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              textAlign: 'center',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 24px', borderRadius: 99, background: CPJ.teal, color: CPJ.white, fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700 }}>
+              <CheckSvg size={28} />
               <span>BOLEH</span>
             </div>
+
+            <RainbowPianoSvg width={275} activeNote={62} />
+
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700, color: '#047857' }}>
+              Tombol berurutan 1 - 2 - 3
+            </span>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 26 }}>
-            <BulletRow icon="keyboard" bgColor={TEAL_SOFT} fontSize={29}>
-              Pilih tombol keyboard yang <strong>Berurutan</strong> (<code>1, 2, 3</code> atau <code>A, S, D</code>)
-            </BulletRow>
-            <BulletRow icon="rainbow" bgColor={SUNNY_SOFT} fontSize={29}>
-              Tambah <code>change color effect</code> agar alat musik <strong>Menyala</strong> saat ditekan!
-            </BulletRow>
-          </div>
-
-          <div style={{ height: 245, borderRadius: 22, background: TEAL_SOFT, border: `3.5px solid ${TEAL}`, ...row, justifyContent: 'space-around', alignItems: 'center', padding: '0 24px' }}>
-            <BikoMascot pose="thumbs-up" width={185} speechBubble="1 - 2 - 3!" />
-            <RainbowPianoSvg width={215} activeNote={62} />
-            <JuniorIcon name="check" size={58} />
-          </div>
-        </div>
-      </MacWindowCard>
-
-      {/* Kolom Kanan — JANGAN */}
-      <MacWindowCard
-        left={985}
-        top={235}
-        width={835}
-        height={720}
-        titleBarColor={CORAL_SOFT}
-        headerLabel="JANGAN DILAKUKAN"
-        padding={34}
-      >
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-          <div style={{ ...row, gap: 14 }}>
-            <div style={{ padding: '10px 26px', borderRadius: 99, background: CORAL, color: WHITE, border: `3px solid ${CHARCOAL}`, boxShadow: `0 4px 0 ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700, ...row, gap: 10 }}>
-              <JuniorIcon name="cross" size={28} />
+          <div
+            style={{
+              borderRadius: 28,
+              background: '#FEF2F2',
+              border: `4px solid ${CPJ.coralLight}`,
+              padding: 28,
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              textAlign: 'center',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 24px', borderRadius: 99, background: CPJ.coral, color: CPJ.white, fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700 }}>
+              <CrossSvg size={28} />
               <span>JANGAN</span>
             </div>
-          </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 26 }}>
-            <BulletRow icon="shuffle" bgColor={CORAL_SOFT} fontSize={29}>
-              Memakai <strong>Tombol yang Sama</strong> untuk semua nada (bunyinya bertabrakan)
-            </BulletRow>
-            <BulletRow icon="mute" bgColor={SUNNY_SOFT} fontSize={29}>
-              Membiarkan <strong>Suara Laptop Mute / Kecil</strong>
-            </BulletRow>
-          </div>
+            <MutedSpeakerSvg size={155} />
 
-          <div style={{ height: 245, borderRadius: 22, background: CORAL_SOFT, border: `3.5px solid ${CORAL}`, ...row, justifyContent: 'space-around', alignItems: 'center', padding: '0 24px' }}>
-            <JuniorIcon name="mute" size={115} />
-            <JuniorIcon name="cross" size={64} />
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700, color: '#B91C1C' }}>
+              Suara laptop mati / mute
+            </span>
           </div>
         </div>
-      </MacWindowCard>
-    </JuniorFrame>
+      }
+      descTitle="Tips Musisi:"
+      bullets={[
+        <><InlineHighlight color={CPJ.tealLight}>BOLEH</InlineHighlight> tombol 1, 2, 3</>,
+        <><InlineHighlight color={CPJ.tealLight}>BOLEH</InlineHighlight> tambah efek warna</>,
+        <><InlineHighlight color="#FECACA">JANGAN</InlineHighlight> matikan suara</>,
+      ]}
+      mascot="thumbs-up"
+    />
   );
 };
 
@@ -1544,6 +1125,7 @@ const Slide08TipsKonser: Page = () => {
 // SLIDE 09 — Misi Praktik: Gelar Konser Musik Cilikmu!
 // ============================================================================
 const Slide09MisiPraktik: Page = () => {
+  useExtraStyles();
   const live = useIsActivePage();
   const [instrument, setInstrument] = useState<'Piano' | 'Marimba' | 'Gitar'>('Piano');
   const [activeNote, setActiveNote] = useState<60 | 62 | 64 | null>(null);
@@ -1582,297 +1164,200 @@ const Slide09MisiPraktik: Page = () => {
   }, [live, instrument]);
 
   return (
-    <JuniorFrame badge="AYO BUAT & MAIN!" accentDot={MUSIC_TEAL}>
-      <SlideTitle>
-        Misi <Highlight>Konser Musik Cilik!</Highlight>
-      </SlideTitle>
+    <StandardSlide
+      theme="skyMint"
+      title={
+        <>
+          Misi <Highlight>Konser Musik Cilik!</Highlight>
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', gap: 18 }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, color: CPJ.charcoal }}>
+              Pilih Alat Musik:
+            </span>
+            <div style={{ display: 'flex', gap: 12 }}>
+              {(['Piano', 'Marimba', 'Gitar'] as const).map((inst) => (
+                <button
+                  key={inst}
+                  type="button"
+                  className="cpj-card-btn"
+                  onClick={() => setInstrument(inst)}
+                  style={{
+                    padding: '8px 22px',
+                    borderRadius: 99,
+                    background: instrument === inst ? CPJ.sunny : '#F3F4F6',
+                    color: CPJ.charcoal,
+                    border: `2.5px solid ${instrument === inst ? CPJ.charcoal : '#D1D5DB'}`,
+                    fontFamily: 'var(--osd-font-display)',
+                    fontSize: 20,
+                    fontWeight: 700,
+                  }}
+                >
+                  {inst}
+                </button>
+              ))}
+            </div>
+          </div>
 
-      {/* Top 3 Horizontal Mission Steps */}
-      <div style={{ ...abs(X0, 224, W, 152), display: 'flex', gap: 24 }}>
-        {[
-          {
-            num: '1',
-            bg: SKY_SOFT,
-            badgeBg: SKY,
-            badgeText: WHITE,
-            icon: 'mic' as JuniorIconName,
-            text: (
-              <>
-                Pasang latar <strong>Panggung Konser</strong> + Sprite <strong>Piano / Drum</strong>
-              </>
-            ),
-          },
-          {
-            num: '2',
-            bg: SUNNY_SOFT,
-            badgeBg: SUNNY,
-            badgeText: CHARCOAL,
-            icon: 'music-note' as JuniorIconName,
-            text: (
-              <>
-                Buka <strong>Music Extension</strong> &amp; rangkai <strong>when [1/2/3] key pressed</strong> + <strong>play note</strong>
-              </>
-            ),
-          },
-          {
-            num: '3',
-            bg: TEAL_SOFT,
-            badgeBg: TEAL,
-            badgeText: WHITE,
-            icon: 'keyboard' as JuniorIconName,
-            text: (
-              <>
-                Tekan tombol <strong>1 - 2 - 3 - 1</strong> (atau Space untuk Drum) &amp; mainkan melodi!
-              </>
-            ),
-          },
-        ].map((item) => (
           <div
-            key={item.num}
             style={{
               flex: 1,
-              borderRadius: 22,
-              background: item.bg,
-              border: `3.5px solid ${CHARCOAL}`,
-              boxShadow: `0 6px 0 ${CHARCOAL}`,
-              padding: '16px 22px',
-              ...row,
-              gap: 16,
+              borderRadius: 26,
+              background: 'linear-gradient(180deg, #1E1B4B 0%, #312E81 66%, #4338CA 100%)',
+              padding: 24,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-around',
             }}
           >
-            <div style={{ width: 56, height: 56, borderRadius: 18, background: item.badgeBg, color: item.badgeText, border: `3px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700, ...centerCol, flexShrink: 0 }}>
-              {item.num}
-            </div>
-            <div style={{ fontSize: 22, fontWeight: 800, lineHeight: 1.24 }}>
-              <JuniorIcon name={item.icon} size={26} style={{ marginRight: 8 }} />
-              {item.text}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Playable Interactive Scratch 3.0 Concert Stage */}
-      <div
-        style={{
-          ...abs(X0, 400, 1280, 565),
-          borderRadius: 24,
-          border: `3.5px solid ${CHARCOAL}`,
-          boxShadow: `0 10px 0 ${CHARCOAL}`,
-          background: WHITE,
-          overflow: 'hidden',
-          display: 'flex',
-          flexDirection: 'column',
-        }}
-      >
-        {/* Top Bar with Instrument Selector */}
-        <div
-          style={{
-            height: 48,
-            background: SCRATCH_BLUE,
-            borderBottom: `2.5px solid ${CHARCOAL}`,
-            padding: '0 18px',
-            ...row,
-            justifyContent: 'space-between',
-            color: WHITE,
-            fontFamily: 'var(--osd-font-display)',
-            fontSize: 18,
-            fontWeight: 700,
-          }}
-        >
-          <span>SCRATCH 3.0 • Panggung Konser Digital</span>
-          <div style={{ ...row, gap: 8 }}>
-            <span style={{ fontSize: 15 }}>Alat Musik:</span>
-            {(['Piano', 'Marimba', 'Gitar'] as const).map((inst) => (
-              <button
-                key={inst}
-                type="button"
-                onClick={() => setInstrument(inst)}
-                style={{
-                  padding: '3px 12px',
-                  borderRadius: 99,
-                  background: instrument === inst ? SUNNY : 'rgba(255,255,255,0.2)',
-                  color: instrument === inst ? CHARCOAL : WHITE,
-                  border: `2px solid ${CHARCOAL}`,
-                  fontFamily: 'var(--osd-font-display)',
-                  fontSize: 15,
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                }}
-              >
-                {inst}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Stage + Playable Keys */}
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', background: 'linear-gradient(180deg, #1E1B4B 0%, #312E81 66%, #4338CA 100%)', padding: 18, justifyContent: 'space-between' }}>
-          <div style={{ ...row, justifyContent: 'space-around', alignItems: 'center' }}>
-            <ScratchCatSvg size={155} waving />
-            <RainbowPianoSvg width={310} activeNote={activeNote} hueRotateDeg={hue} />
-            <SnareDrumSvg size={160} hit={drumHit} />
+            <ScratchCatSvg size={180} waving />
+            <RainbowPianoSvg width={340} activeNote={activeNote} hueRotateDeg={hue} />
+            <SnareDrumSvg size={175} hit={drumHit} />
           </div>
 
-          {/* Clickable Musical Keyboard Buttons */}
-          <div style={{ ...row, justifyContent: 'center', gap: 18 }}>
+          <div style={{ display: 'flex', justifyContent: 'center', gap: 16 }}>
             {([
-              { keyLabel: '1', note: 60 as const, name: 'Do (60)', bg: SKY_SOFT },
-              { keyLabel: '2', note: 62 as const, name: 'Re (62)', bg: SUNNY_SOFT },
-              { keyLabel: '3', note: 64 as const, name: 'Mi (64)', bg: TEAL_SOFT },
+              { keyLabel: '1', note: 60 as const, name: 'Do', bg: '#EFF6FF' },
+              { keyLabel: '2', note: 62 as const, name: 'Re', bg: '#FEF9C3' },
+              { keyLabel: '3', note: 64 as const, name: 'Mi', bg: '#ECFDF5' },
             ]).map((btn) => (
               <button
                 key={btn.keyLabel}
                 type="button"
+                className="cpj-card-btn"
                 onClick={() => playNoteKey(btn.note)}
-                className="cpj44-card-btn"
                 style={{
-                  padding: '12px 28px',
+                  padding: '12px 26px',
                   borderRadius: 18,
-                  background: activeNote === btn.note ? SUNNY : btn.bg,
-                  border: `3px solid ${CHARCOAL}`,
-                  boxShadow: `0 6px 0 ${CHARCOAL}`,
-                  ...row,
-                  gap: 12,
+                  background: activeNote === btn.note ? CPJ.sunny : btn.bg,
+                  border: `3px solid ${CPJ.charcoal}`,
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 10,
                   fontFamily: 'var(--osd-font-display)',
                   fontSize: 24,
                   fontWeight: 700,
                 }}
               >
-                <span style={{ padding: '2px 10px', borderRadius: 8, background: WHITE, border: `2px solid ${CHARCOAL}` }}>
+                <span style={{ padding: '2px 10px', borderRadius: 8, background: CPJ.white, border: `2px solid ${CPJ.charcoal}` }}>
                   {btn.keyLabel}
                 </span>
                 <span>{btn.name}</span>
               </button>
             ))}
+
             <button
               type="button"
+              className="cpj-card-btn"
               onClick={hitDrum}
-              className="cpj44-card-btn"
               style={{
-                padding: '12px 30px',
+                padding: '12px 28px',
                 borderRadius: 18,
-                background: drumHit ? SUNNY : PINK_SOFT,
-                border: `3px solid ${CHARCOAL}`,
-                boxShadow: `0 6px 0 ${CHARCOAL}`,
-                ...row,
+                background: drumHit ? CPJ.sunny : '#FCE7F3',
+                border: `3px solid ${CPJ.charcoal}`,
+                display: 'flex',
+                alignItems: 'center',
                 gap: 10,
                 fontFamily: 'var(--osd-font-display)',
                 fontSize: 24,
                 fontWeight: 700,
               }}
             >
-              <span style={{ padding: '2px 10px', borderRadius: 8, background: WHITE, border: `2px solid ${CHARCOAL}` }}>
+              <span style={{ padding: '2px 10px', borderRadius: 8, background: CPJ.white, border: `2px solid ${CPJ.charcoal}` }}>
                 Space
               </span>
-              <span>Drum!</span>
+              <span>Drum</span>
             </button>
           </div>
         </div>
-      </div>
-
-      {/* Cheering Biko */}
-      <div style={{ ...abs(1405, 420, 435, 530), ...centerCol, gap: 14 }}>
-        <div style={{ animation: live ? 'cpj44-hop 2.4s ease-in-out infinite' : undefined }}>
-          <BikoMascot
-            pose="thumbs-up"
-            width={325}
-            badgeIcon={<JuniorIcon name="music-note" size={24} />}
-            speechBubble={activeNote ? 'Merdu sekali!' : drumHit ? 'Asyik drum!' : 'Tekan 1 2 3!'}
-          />
-        </div>
-      </div>
-    </JuniorFrame>
+      }
+      descTitle="3 Langkah Mudah:"
+      bullets={[
+        <>1. Pilih latar &amp; piano</>,
+        <>2. Buka <InlineHighlight color={CPJ.tealLight}>blok Music</InlineHighlight></>,
+        <>3. Tekan <InlineHighlight>1, 2, 3 &amp; Space</InlineHighlight></>,
+      ]}
+      mascot="thumbs-up"
+    />
   );
 };
 
 // ============================================================================
-// SLIDE 10 — Lencana Juara Pertemuan 44 (Celebration Center Card)
+// SLIDE 10 — Lencana Juara Pertemuan 44
 // ============================================================================
 const Slide10Lencana: Page = () => {
+  useExtraStyles();
   const live = useIsActivePage();
 
   return (
-    <JuniorFrame badge="MISI SELESAI!" accentDot={SUNNY}>
-      <div aria-hidden style={{ ...abs(165, 225), animation: live ? 'cpj44-confetti 2.4s ease-in-out infinite' : undefined }}>
-        <JuniorIcon name="party" size={48} />
-      </div>
-      <div aria-hidden style={{ ...abs(1700, 210), animation: live ? 'cpj44-confetti 2.8s ease-in-out infinite' : undefined }}>
-        <JuniorIcon name="music-note" size={50} />
-      </div>
-
-      <SlideTitle top={135} size={58} align="center" maxWidth={1540}>
-        Hore! Kamu Musisi &amp; Komposer <Highlight>Digital Hebat!</Highlight>
-      </SlideTitle>
-
-      {/* Center Celebration Window */}
-      <MacWindowCard
-        left={260}
-        top={260}
-        width={1060}
-        height={690}
-        titleBarColor={SUNNY_SOFT}
-        headerLabel="Penghargaan Pertemuan 44"
-        padding={36}
-      >
-        <div style={{ height: '100%', ...centerCol, gap: 22, textAlign: 'center' }}>
-          {/* Golden Treble Clef & Rainbow Piano Medal */}
-          <div style={{ animation: live ? 'cpj44-float 2.6s ease-in-out infinite' : undefined }}>
-            <svg width={215} height={215} viewBox="0 0 210 210">
-              <path d="M72 128 L52 195 L82 180 L96 198 L106 135 Z" fill={MUSIC_TEAL} stroke={CHARCOAL} strokeWidth={4} strokeLinejoin="round" />
-              <path d="M138 128 L158 195 L128 180 L114 198 L104 135 Z" fill={PINK} stroke={CHARCOAL} strokeWidth={4} strokeLinejoin="round" />
-              <circle cx="105" cy="96" r="72" fill={SUNNY} stroke={CHARCOAL} strokeWidth={5} />
-              <circle cx="105" cy="96" r="56" fill={SUNNY_SOFT} stroke={CHARCOAL} strokeWidth={3.2} />
-              {/* Mini Rainbow Piano Keys */}
-              <rect x="65" y="92" width="24" height="36" rx="4" fill={SKY} stroke={CHARCOAL} strokeWidth={2.8} />
-              <rect x="93" y="92" width="24" height="36" rx="4" fill={WHITE} stroke={CHARCOAL} strokeWidth={2.8} />
-              <rect x="121" y="92" width="24" height="36" rx="4" fill={TEAL} stroke={CHARCOAL} strokeWidth={2.8} />
-              {/* Music Note */}
-              <circle cx="94" cy="76" r="9" fill={CORAL} stroke={CHARCOAL} strokeWidth={2.6} />
-              <path d="M103 76 L103 48 L124 54 L124 72" fill="none" stroke={CHARCOAL} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
-              <circle cx="115" cy="74" r="9" fill={CORAL} stroke={CHARCOAL} strokeWidth={2.6} />
+    <StandardSlide
+      theme="celebrate"
+      title={
+        <>
+          Hore! Kamu <Highlight color={CPJ.sunnyBright}>Musisi Digital!</Highlight>
+        </>
+      }
+      visual={
+        <div
+          style={{
+            width: '100%',
+            height: '100%',
+            borderRadius: 28,
+            background: 'linear-gradient(135deg, #FEF9C3 0%, #CCFBF1 52%, #E0F2FE 100%)',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'space-around',
+            padding: 32,
+            textAlign: 'center',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 44 }}>
+            <svg width={240} height={240} viewBox="0 0 210 210">
+              <path d="M72 128 L52 195 L82 180 L96 198 L106 135 Z" fill={MUSIC_TEAL} stroke={CPJ.charcoal} strokeWidth={4} strokeLinejoin="round" />
+              <path d="M138 128 L158 195 L128 180 L114 198 L104 135 Z" fill={PINK} stroke={CPJ.charcoal} strokeWidth={4} strokeLinejoin="round" />
+              <circle cx="105" cy="96" r="72" fill={CPJ.sunny} stroke={CPJ.charcoal} strokeWidth={5} />
+              <circle cx="105" cy="96" r="56" fill="#FEF9C3" stroke={CPJ.charcoal} strokeWidth={3.2} />
+              <rect x="65" y="92" width="24" height="36" rx="4" fill={CPJ.sky} stroke={CPJ.charcoal} strokeWidth={2.8} />
+              <rect x="93" y="92" width="24" height="36" rx="4" fill={CPJ.white} stroke={CPJ.charcoal} strokeWidth={2.8} />
+              <rect x="121" y="92" width="24" height="36" rx="4" fill={CPJ.teal} stroke={CPJ.charcoal} strokeWidth={2.8} />
+              <circle cx="94" cy="76" r="9" fill={CPJ.coral} stroke={CPJ.charcoal} strokeWidth={2.6} />
+              <path d="M103 76 L103 48 L124 54 L124 72" fill="none" stroke={CPJ.charcoal} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
+              <circle cx="115" cy="74" r="9" fill={CPJ.coral} stroke={CPJ.charcoal} strokeWidth={2.6} />
             </svg>
+
+            <div style={{ animation: live ? 'cpj44-hop 2s ease-in-out infinite' : undefined }}>
+              <ScratchCatSvg size={220} waving />
+            </div>
           </div>
 
           <div
             style={{
-              padding: '14px 36px',
+              padding: '16px 36px',
               borderRadius: 99,
-              background: SUNNY,
-              border: `3.5px solid ${CHARCOAL}`,
-              boxShadow: `0 6px 0 ${CHARCOAL}`,
+              background: CPJ.sunny,
+              border: `3px solid ${CPJ.charcoal}`,
               fontFamily: 'var(--osd-font-display)',
-              fontSize: 33,
+              fontSize: 32,
               fontWeight: 700,
-              ...row,
-              gap: 12,
+              color: CPJ.charcoal,
             }}
           >
-            <JuniorIcon name="medal" size={34} />
-            <span>Lencana Master Konser Musik Interaktif</span>
-          </div>
-
-          <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700, lineHeight: 1.38, maxWidth: 920, color: CHARCOAL }}>
-            Kamu sudah jago memetakan{' '}
-            <Highlight color="#CCFBF1">Tombol Keyboard ke Nada &amp; Alat Musik!</Highlight>
+            Lencana Master Konser Musik Interaktif
           </div>
         </div>
-      </MacWindowCard>
-
-      {/* Jumping Biko & Scratch Cat Celebrating */}
-      <div style={{ ...abs(1360, 415, 480, 500), ...centerCol }}>
-        <div style={{ ...row, alignItems: 'flex-end', gap: 4 }}>
-          <BikoMascot
-            pose="jump"
-            width={295}
-            badgeIcon={<JuniorIcon name="music-note" size={22} />}
-            speechBubble="Konser Hebat!"
-          />
-          <div style={{ animation: live ? 'cpj44-hop 1.9s ease-in-out infinite' : undefined, marginBottom: 14 }}>
-            <ScratchCatSvg size={185} waving />
-          </div>
-        </div>
-      </div>
-    </JuniorFrame>
+      }
+      descTitle="Kamu Hebat!"
+      bullets={[
+        <>Jago <InlineHighlight color={CPJ.tealLight}>blok Music</InlineHighlight></>,
+        <>Jago tombol nada piano</>,
+        <>Siap bermusik lagi!</>,
+      ]}
+      mascot="jump"
+      mascotAlt="Biko melompat gembira"
+    />
   );
 };
 

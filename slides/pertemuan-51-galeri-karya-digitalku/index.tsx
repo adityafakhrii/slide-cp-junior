@@ -1,73 +1,53 @@
-import { useState, type CSSProperties, type ReactNode } from 'react';
-import type { DesignSystem, Page, SlideMeta, SlideTransition } from '@open-slide/core';
-import { useIsActivePage, useSlidePageNumber } from '@open-slide/core';
-import { BikoMascot } from '../../components/BikoMascot';
-import { JuniorIcon, type JuniorIconName } from '../../components/JuniorIcons';
+import { useEffect, useState, type ReactNode } from 'react';
+import type { Page, SlideMeta } from '@open-slide/core';
+import { useIsActivePage } from '@open-slide/core';
+import {
+  CleanCanvas,
+  CoverSlide,
+  StandardSlide,
+  SlideHeading,
+  Highlight,
+  InlineHighlight,
+  WhiteBox,
+  BulletList,
+  BikoCorner,
+  CLEAN_DESIGN,
+  CLEAN_TRANSITION,
+  CPJ,
+  abs,
+} from '../../components/CleanSlideKit';
 
 // ============================================================================
-// Webfont Loading & Scoped Keyframe Styles (loaded once in <head>)
+// Scoped Stage Keyframes
 // ============================================================================
-const SLIDE_ID = 'pertemuan-51-galeri-karya-digitalku';
-const FONT_HREF =
-  'https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap';
-const FONT_LINK_ID = `osd-webfont-${SLIDE_ID}`;
-const STYLE_ID = `osd-styles-${SLIDE_ID}`;
-
-const SCOPED_CSS = `
-@keyframes cpj51-float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-9px); }
-}
+const EXTRA_STYLE_ID = 'osd-styles-p51-extra';
+const EXTRA_CSS = `
 @keyframes cpj51-hop {
   0%, 100% { transform: translateY(0px) scale(1); }
-  45% { transform: translateY(-15px) scale(1.05); }
-}
-@keyframes cpj51-twinkle {
-  0%, 100% { opacity: 0.92; transform: scale(1) rotate(0deg); }
-  50% { opacity: 0.45; transform: scale(0.84) rotate(12deg); }
+  50% { transform: translateY(-10px) scale(1.03); }
 }
 @keyframes cpj51-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.78); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.75); }
   50% { box-shadow: 0 0 0 12px rgba(251, 191, 36, 0); }
-}
-@keyframes cpj51-confetti {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(10px) rotate(18deg); }
 }
 @keyframes cpj51-shake {
   0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-7px) rotate(-3deg); }
-  75% { transform: translateX(7px) rotate(3deg); }
-}
-.cpj51-card-btn {
-  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms ease;
-  cursor: pointer;
-}
-.cpj51-card-btn:hover {
-  transform: translateY(-4px);
-}
-.cpj51-card-btn:active {
-  transform: translateY(2px);
+  25% { transform: translateX(-6px) rotate(-2deg); }
+  75% { transform: translateX(6px) rotate(2deg); }
 }
 `;
 
-if (typeof document !== 'undefined') {
-  let link = document.getElementById(FONT_LINK_ID) as HTMLLinkElement | null;
-  if (!link) {
-    link = document.createElement('link');
-    link.id = FONT_LINK_ID;
-    link.rel = 'stylesheet';
-    document.head.appendChild(link);
-  }
-  if (link.href !== FONT_HREF) link.href = FONT_HREF;
-
-  let style = document.getElementById(STYLE_ID);
-  if (!style) {
-    style = document.createElement('style');
-    style.id = STYLE_ID;
-    document.head.appendChild(style);
-  }
-  if (style.textContent !== SCOPED_CSS) style.textContent = SCOPED_CSS;
+function useExtraStyles() {
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    let style = document.getElementById(EXTRA_STYLE_ID);
+    if (!style) {
+      style = document.createElement('style');
+      style.id = EXTRA_STYLE_ID;
+      document.head.appendChild(style);
+    }
+    if (style.textContent !== EXTRA_CSS) style.textContent = EXTRA_CSS;
+  }, []);
 }
 
 /** Playful camera shutter / save chime via Web Audio API */
@@ -121,349 +101,157 @@ function playGallerySound(kind: 'win' | 'boing' | 'snap') {
   }
 }
 
-// ============================================================================
-// Design System & Official CODEPOLITAN Junior Palette
-// ============================================================================
-export const design: DesignSystem = {
-  palette: {
-    bg: '#FFFBF0',
-    text: '#1E1E2C',
-    accent: '#4D97FF',
-  },
-  fonts: {
-    display: '"Fredoka", "Plus Jakarta Sans", system-ui, sans-serif',
-    body: '"Plus Jakarta Sans", system-ui, sans-serif',
-  },
-  typeScale: {
-    hero: 88,
-    body: 28,
-  },
-  radius: 24,
-};
+export const design = CLEAN_DESIGN;
+export const transition = CLEAN_TRANSITION;
 
-const CREAM = '#FFFBF0';
-const SAND_GRID = '#F4ECDC';
-const WHITE = '#FFFFFF';
-const CHARCOAL = '#1E1E2C';
-const MUTED = '#525266';
-const TEAL = '#10B981';
-const TEAL_SOFT = '#ECFDF5';
-const CORAL = '#F45B49';
-const CORAL_SOFT = '#FEF2F2';
-const SUNNY = '#FBBF24';
-const SUNNY_SOFT = '#FEF9C3';
-const STABILO = '#FEF08A';
-const LAVENDER = '#A78BFA';
-const LAVENDER_SOFT = '#F5F3FF';
-const SKY = '#60A5FA';
-const SKY_SOFT = '#EFF6FF';
 const SCRATCH_BLUE = '#4D97FF';
+const PINK = '#EC4899';
 
-const X0 = 100;
-const W = 1720;
-
-const EASE_OUT = 'cubic-bezier(0, 0, 0.2, 1)';
-const EASE_IN = 'cubic-bezier(0.4, 0, 1, 1)';
-const HOLD: Keyframe[] = [{ opacity: 1 }, { opacity: 1 }];
-
-export const transition: SlideTransition = {
-  duration: 240,
-  exit: { duration: 240, easing: EASE_IN, keyframes: HOLD },
-  enter: {
-    duration: 240,
-    easing: EASE_OUT,
-    keyframes: [
-      { opacity: 0, transform: 'translateY(8px)' },
-      { opacity: 1, transform: 'translateY(0)' },
-    ],
-  },
-};
-
-const abs = (left: number, top: number, width?: number, height?: number): CSSProperties => ({
-  position: 'absolute',
-  left,
-  top,
-  width,
-  height,
-  boxSizing: 'border-box',
-});
-
-const row: CSSProperties = { display: 'flex', alignItems: 'center' };
-const centerCol: CSSProperties = {
-  display: 'flex',
-  flexDirection: 'column',
-  alignItems: 'center',
-  justifyContent: 'center',
-};
+void CleanCanvas;
+void SlideHeading;
+void WhiteBox;
+void BulletList;
+void BikoCorner;
+void abs;
 
 // ============================================================================
-// Shared Chrome, Background Grid & Micro-Decorations
+// Clean Inline SVG Visuals
 // ============================================================================
-const JuniorFrame = ({
-  badge,
-  accentDot = SCRATCH_BLUE,
-  children,
-}: {
-  badge: string;
-  accentDot?: string;
-  children: ReactNode;
-}) => {
-  const { current, total } = useSlidePageNumber();
-  const live = useIsActivePage();
-
-  return (
-    <div
-      style={{
-        position: 'relative',
-        width: '100%',
-        height: '100%',
-        backgroundColor: CREAM,
-        backgroundImage: `linear-gradient(to right, ${SAND_GRID} 1.5px, transparent 1.5px), linear-gradient(to bottom, ${SAND_GRID} 1.5px, transparent 1.5px)`,
-        backgroundSize: '48px 48px',
-        color: CHARCOAL,
-        fontFamily: 'var(--osd-font-body)',
-        overflow: 'hidden',
-        WebkitFontSmoothing: 'antialiased',
-      }}
-    >
-      <div aria-hidden style={{ ...abs(46, 200), fontFamily: 'var(--osd-font-display)', fontSize: 40, fontWeight: 700, color: LAVENDER, opacity: 0.25, transform: 'rotate(-10deg)', pointerEvents: 'none' }}>
-        {'{ }'}
-      </div>
-      <div aria-hidden style={{ ...abs(1816, 170), fontFamily: 'var(--osd-font-display)', fontSize: 38, fontWeight: 700, color: SKY, opacity: 0.26, transform: 'rotate(12deg)', pointerEvents: 'none' }}>
-        {'</>'}
-      </div>
-      <div aria-hidden style={{ ...abs(42, 870), fontFamily: 'var(--osd-font-display)', fontSize: 36, fontWeight: 700, color: TEAL, opacity: 0.24, transform: 'rotate(-8deg)', pointerEvents: 'none' }}>
-        {'( )'}
-      </div>
-      <div aria-hidden style={{ ...abs(1826, 860), fontFamily: 'var(--osd-font-display)', fontSize: 38, fontWeight: 700, color: CORAL, opacity: 0.25, transform: 'rotate(9deg)', pointerEvents: 'none' }}>
-        {'##'}
-      </div>
-
-      <svg
-        aria-hidden
-        width={42}
-        height={42}
-        viewBox="0 0 40 40"
-        style={{
-          ...abs(1750, 74),
-          pointerEvents: 'none',
-          animation: live ? 'cpj51-twinkle 2.8s ease-in-out infinite' : undefined,
-        }}
-      >
-        <path
-          d="M20 2 L24.5 15.5 L38 20 L24.5 24.5 L20 38 L15.5 24.5 L2 20 L15.5 15.5 Z"
-          fill={SUNNY}
-          stroke={CHARCOAL}
-          strokeWidth={2.2}
-          strokeLinejoin="round"
-        />
-      </svg>
-
-      {/* Top Left Header Pill Badge */}
-      <div
-        style={{
-          ...abs(X0, 56),
-          ...row,
-          gap: 12,
-          padding: '12px 26px',
-          borderRadius: 999,
-          background: WHITE,
-          border: `2.5px solid ${CHARCOAL}`,
-          boxShadow: `0 5px 0 ${CHARCOAL}`,
-          fontSize: 20,
-          fontWeight: 800,
-          letterSpacing: '0.04em',
-          textTransform: 'uppercase',
-          zIndex: 5,
-        }}
-      >
-        <span style={{ width: 14, height: 14, borderRadius: 99, background: accentDot, border: `2px solid ${CHARCOAL}`, display: 'inline-block' }} />
-        <span>{badge}</span>
-      </div>
-
-      {/* Top Right Slide Number Pill */}
-      <div
-        style={{
-          ...abs(1680, 56),
-          ...row,
-          gap: 10,
-          padding: '12px 22px',
-          borderRadius: 999,
-          background: WHITE,
-          border: `2.5px solid ${CHARCOAL}`,
-          boxShadow: `0 4px 0 ${CHARCOAL}`,
-          fontSize: 20,
-          fontWeight: 800,
-          fontFamily: 'var(--osd-font-display)',
-          zIndex: 5,
-        }}
-      >
-        <span style={{ color: TEAL }}>{String(current).padStart(2, '0')}</span>
-        <span style={{ color: '#A1A1B5' }}>/</span>
-        <span>{String(total).padStart(2, '0')}</span>
-      </div>
-
-      {children}
-
-      {/* Subtle Bottom Program Strip */}
-      <div style={{ ...abs(X0, 1020, W, 34), ...row, justifyContent: 'space-between', fontSize: 18, fontWeight: 700, color: '#7A7689' }}>
-        <span style={{ ...row, gap: 10 }}>
-          <span style={{ width: 10, height: 10, borderRadius: 3, background: SCRATCH_BLUE, border: `1.5px solid ${CHARCOAL}`, display: 'inline-block' }} />
-          <span>CODEPOLITAN Junior • Level 1: Code Explorer</span>
-        </span>
-        <span>Pertemuan 51 • Galeri Karya Digitalku!</span>
-      </div>
-    </div>
-  );
-};
-
-const Highlight = ({ children, color = STABILO }: { children: ReactNode; color?: string }) => (
-  <span style={{ background: color, padding: '2px 18px 6px', borderRadius: 16, boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone', display: 'inline-block' }}>
-    {children}
-  </span>
+const FlagSvg = ({ size = 64 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 80 80" fill="none">
+    <line x1="20" y1="12" x2="20" y2="68" stroke={CPJ.charcoal} strokeWidth={5} strokeLinecap="round" />
+    <path d="M22 14 C38 8, 48 22, 64 16 V44 C48 50, 38 36, 22 42 Z" fill={CPJ.teal} stroke={CPJ.charcoal} strokeWidth={3.5} strokeLinejoin="round" />
+  </svg>
 );
 
-const SlideTitle = ({
-  children,
-  top = 136,
-  size = 56,
-  maxWidth = 1520,
-  align = 'left',
-}: {
-  children: ReactNode;
-  top?: number;
-  size?: number;
-  maxWidth?: number;
-  align?: 'left' | 'center';
-}) => (
-  <h2
-    style={{
-      ...abs(align === 'center' ? (1920 - maxWidth) / 2 : X0, top, maxWidth),
-      margin: 0,
-      fontFamily: 'var(--osd-font-display)',
-      fontSize: size,
-      fontWeight: 700,
-      lineHeight: 1.16,
-      letterSpacing: '-0.015em',
-      color: CHARCOAL,
-      textAlign: align,
-    }}
-  >
-    {children}
-  </h2>
+const CheckSvg = ({ size = 28 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 32 32" fill="none">
+    <circle cx="16" cy="16" r="14" fill={CPJ.teal} />
+    <path d="M9.5 16.5 L14 21 L22.5 11.5" stroke={CPJ.white} strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
 );
 
-const MacWindowCard = ({
-  left,
-  top,
-  width,
-  height,
-  titleBarColor = WHITE,
-  headerLabel,
-  children,
-  padding = 36,
-}: {
-  left: number;
-  top: number;
-  width: number;
-  height: number;
-  titleBarColor?: string;
-  headerLabel?: string;
-  children: ReactNode;
-  padding?: number;
-}) => (
-  <div
-    style={{
-      ...abs(left, top, width, height),
-      background: WHITE,
-      borderRadius: 28,
-      border: `3px solid ${CHARCOAL}`,
-      boxShadow: `0 8px 0 ${CHARCOAL}`,
-      display: 'flex',
-      flexDirection: 'column',
-      overflow: 'hidden',
-    }}
-  >
-    <div style={{ height: 54, background: titleBarColor, borderBottom: `2.5px solid ${CHARCOAL}`, padding: '0 24px', ...row, justifyContent: 'space-between', flexShrink: 0 }}>
-      <div style={{ ...row, gap: 10 }}>
-        <span style={{ width: 16, height: 16, borderRadius: 99, background: CORAL, border: `2px solid ${CHARCOAL}` }} />
-        <span style={{ width: 16, height: 16, borderRadius: 99, background: SUNNY, border: `2px solid ${CHARCOAL}` }} />
-        <span style={{ width: 16, height: 16, borderRadius: 99, background: TEAL, border: `2px solid ${CHARCOAL}` }} />
-      </div>
-      {headerLabel && (
-        <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 19, fontWeight: 700, color: MUTED }}>
-          {headerLabel}
-        </span>
-      )}
-    </div>
-    <div style={{ flex: 1, padding, position: 'relative' }}>{children}</div>
-  </div>
+const CrossSvg = ({ size = 28 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 32 32" fill="none">
+    <circle cx="16" cy="16" r="14" fill={CPJ.coral} />
+    <path d="M11 11 L21 21 M21 11 L11 21" stroke={CPJ.white} strokeWidth={3.5} strokeLinecap="round" />
+  </svg>
 );
 
-const BulletRow = ({
-  icon,
-  bgColor = SKY_SOFT,
-  children,
-  fontSize = 30,
-}: {
-  icon: JuniorIconName;
-  bgColor?: string;
-  children: ReactNode;
-  fontSize?: number;
-}) => (
-  <div style={{ ...row, gap: 20, alignItems: 'center' }}>
-    <div style={{ width: 64, height: 64, borderRadius: 20, background: bgColor, border: `2.8px solid ${CHARCOAL}`, boxShadow: `0 4px 0 ${CHARCOAL}`, ...centerCol, flexShrink: 0 }}>
-      <JuniorIcon name={icon} size={34} />
-    </div>
-    <div style={{ fontSize, fontWeight: 700, lineHeight: 1.32, color: CHARCOAL }}>{children}</div>
-  </div>
+const FolderSvg = ({ size = 82 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 100 100" fill="none">
+    <path d="M14 26 H40 L48 34 H86 V78 H14 Z" fill={CPJ.sunny} stroke={CPJ.charcoal} strokeWidth={3.8} strokeLinejoin="round" />
+    <rect x="18" y="40" width="64" height="34" rx="6" fill={CPJ.sunnyBright} stroke={CPJ.charcoal} strokeWidth={3} />
+  </svg>
 );
 
-// ============================================================================
-// Reusable Pertemuan 51 Visuals (Scratch Cat, Framed Gallery Snapshot Card)
-// ============================================================================
+const MicSvg = ({ size = 82 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 100 100" fill="none">
+    <rect x="36" y="16" width="28" height="44" rx="14" fill={CPJ.lavender} stroke={CPJ.charcoal} strokeWidth={3.8} />
+    <path d="M24 46 C24 64, 76 64, 76 46" stroke={CPJ.charcoal} strokeWidth={4} strokeLinecap="round" fill="none" />
+    <line x1="50" y1="62" x2="50" y2="82" stroke={CPJ.charcoal} strokeWidth={4.5} strokeLinecap="round" />
+    <line x1="34" y1="82" x2="66" y2="82" stroke={CPJ.charcoal} strokeWidth={4.5} strokeLinecap="round" />
+  </svg>
+);
+
+const LandscapeSvg = ({ size = 82 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 100 100" fill="none">
+    <rect x="12" y="18" width="76" height="64" rx="14" fill={CPJ.skyLight} stroke={CPJ.charcoal} strokeWidth={3.6} />
+    <circle cx="34" cy="36" r="9" fill={CPJ.sunnyBright} stroke={CPJ.charcoal} strokeWidth={2.5} />
+    <path d="M14 72 L38 46 L56 64 L68 50 L86 72 V78 H14 Z" fill={CPJ.teal} stroke={CPJ.charcoal} strokeWidth={3} strokeLinejoin="round" />
+  </svg>
+);
+
+const MusicNoteSvg = ({ size = 64 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 100 100" fill="none">
+    <circle cx="32" cy="72" r="12" fill={CPJ.lavender} stroke={CPJ.charcoal} strokeWidth={3.6} />
+    <circle cx="68" cy="64" r="12" fill={PINK} stroke={CPJ.charcoal} strokeWidth={3.6} />
+    <path d="M44 72 V24 L80 18 V64" stroke={CPJ.charcoal} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+const TrophySvg = ({ size = 68 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 100 100" fill="none">
+    <path d="M28 24 H72 L66 56 C62 66, 38 66, 34 56 Z" fill={CPJ.sunny} stroke={CPJ.charcoal} strokeWidth={3.6} strokeLinejoin="round" />
+    <rect x="44" y="64" width="12" height="14" fill={CPJ.charcoal} />
+    <rect x="32" y="76" width="36" height="10" rx="4" fill={SCRATCH_BLUE} stroke={CPJ.charcoal} strokeWidth={3} />
+  </svg>
+);
+
+const RocketSvg = ({ size = 68 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 100 100" fill="none">
+    <path d="M50 14 C68 30, 72 58, 50 78 C28 58, 32 30, 50 14 Z" fill={CPJ.coral} stroke={CPJ.charcoal} strokeWidth={3.6} />
+    <circle cx="50" cy="42" r="10" fill={CPJ.skyLight} stroke={CPJ.charcoal} strokeWidth={3} />
+  </svg>
+);
+
+const StarSvg = ({ size = 68 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 100 100" fill="none">
+    <path d="M50 10 L61 36 L89 39 L67 58 L74 86 L50 71 L26 86 L33 58 L11 39 L39 36 Z" fill={CPJ.sunnyBright} stroke={CPJ.charcoal} strokeWidth={3.6} strokeLinejoin="round" />
+  </svg>
+);
+
+const AppleSvg = ({ size = 68 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 100 100" fill="none">
+    <path d="M52 20 C64 12, 76 18, 70 28 C64 34, 54 28, 52 20 Z" fill={CPJ.teal} stroke={CPJ.charcoal} strokeWidth={3} />
+    <path d="M50 32 C30 22, 16 38, 18 58 C20 80, 34 90, 44 86 C48 84, 52 84, 56 86 C66 90, 80 80, 82 58 C84 38, 70 22, 50 32 Z" fill={CPJ.coral} stroke={CPJ.charcoal} strokeWidth={4} />
+  </svg>
+);
+
+const StopSvg = ({ size = 105 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 100 100" fill="none">
+    <polygon points="32,12 68,12 88,32 88,68 68,88 32,88 12,68 12,32" fill={CPJ.coral} stroke={CPJ.charcoal} strokeWidth={4.5} strokeLinejoin="round" />
+  </svg>
+);
+
+const MutedSpeakerSvg = ({ size = 115 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 100 100" fill="none">
+    <path d="M20 38 H36 L56 22 V78 L36 62 H20 Z" fill="#CBD5E1" stroke={CPJ.charcoal} strokeWidth={4} strokeLinejoin="round" />
+    <path d="M68 38 L86 58 M86 38 L68 58" stroke={CPJ.coral} strokeWidth={6} strokeLinecap="round" />
+  </svg>
+);
 
 const ScratchCatSvg = ({ size = 115, clapping = false }: { size?: number; clapping?: boolean }) => (
   <svg width={size} height={size} viewBox="0 0 140 140" fill="none">
     <ellipse cx="70" cy="128" rx="34" ry="7" fill="rgba(30,30,44,0.14)" />
-    <path d="M40 100 C20 96, 14 78, 25 69 C32 63, 38 71, 35 78 C33 83, 38 90, 46 90" fill="#FF8C1A" stroke={CHARCOAL} strokeWidth={3.8} strokeLinecap="round" />
-    <ellipse cx="56" cy="120" rx="11" ry="7" fill="#FF8C1A" stroke={CHARCOAL} strokeWidth={3.6} />
-    <ellipse cx="84" cy="120" rx="11" ry="7" fill="#FF8C1A" stroke={CHARCOAL} strokeWidth={3.6} />
-    <ellipse cx="70" cy="96" rx="25" ry="23" fill="#FF8C1A" stroke={CHARCOAL} strokeWidth={3.8} />
-    <ellipse cx="70" cy="98" rx="14" ry="14" fill={WHITE} />
-    <path d={clapping ? 'M46 84 C32 72, 34 56, 44 56 C50 56, 52 68, 52 78' : 'M46 86 C35 90, 35 103, 45 103'} fill="#FF8C1A" stroke={CHARCOAL} strokeWidth={3.6} strokeLinecap="round" />
-    <path d={clapping ? 'M94 84 C108 72, 106 56, 96 56 C90 56, 88 68, 88 78' : 'M94 86 C105 90, 105 103, 95 103'} fill="#FF8C1A" stroke={CHARCOAL} strokeWidth={3.6} strokeLinecap="round" />
-    <path d="M36 52 L34 16 L60 35 Z" fill="#FF8C1A" stroke={CHARCOAL} strokeWidth={3.8} strokeLinejoin="round" />
-    <path d="M104 52 L106 16 L80 35 Z" fill="#FF8C1A" stroke={CHARCOAL} strokeWidth={3.8} strokeLinejoin="round" />
-    <ellipse cx="70" cy="56" rx="38" ry="29" fill="#FF8C1A" stroke={CHARCOAL} strokeWidth={3.8} />
-    <ellipse cx="70" cy="65" rx="25" ry="16" fill={WHITE} />
-    <ellipse cx="56" cy="50" rx="7" ry="9" fill={WHITE} stroke={CHARCOAL} strokeWidth={2.6} />
-    <ellipse cx="84" cy="50" rx="7" ry="9" fill={WHITE} stroke={CHARCOAL} strokeWidth={2.6} />
-    <circle cx="58" cy="50" r="3.4" fill={CHARCOAL} />
-    <circle cx="82" cy="50" r="3.4" fill={CHARCOAL} />
-    <polygon points="66,58 74,58 70,63" fill={CHARCOAL} />
-    <path d="M62 67 Q70 74 78 67" stroke={CHARCOAL} strokeWidth={3} strokeLinecap="round" fill="none" />
+    <path d="M40 100 C20 96, 14 78, 25 69 C32 63, 38 71, 35 78 C33 83, 38 90, 46 90" fill="#FF8C1A" stroke={CPJ.charcoal} strokeWidth={3.8} strokeLinecap="round" />
+    <ellipse cx="56" cy="120" rx="11" ry="7" fill="#FF8C1A" stroke={CPJ.charcoal} strokeWidth={3.6} />
+    <ellipse cx="84" cy="120" rx="11" ry="7" fill="#FF8C1A" stroke={CPJ.charcoal} strokeWidth={3.6} />
+    <ellipse cx="70" cy="96" rx="25" ry="23" fill="#FF8C1A" stroke={CPJ.charcoal} strokeWidth={3.8} />
+    <ellipse cx="70" cy="98" rx="14" ry="14" fill={CPJ.white} />
+    <path d={clapping ? 'M46 84 C32 72, 34 56, 44 56 C50 56, 52 68, 52 78' : 'M46 86 C35 90, 35 103, 45 103'} fill="#FF8C1A" stroke={CPJ.charcoal} strokeWidth={3.6} strokeLinecap="round" />
+    <path d={clapping ? 'M94 84 C108 72, 106 56, 96 56 C90 56, 88 68, 88 78' : 'M94 86 C105 90, 105 103, 95 103'} fill="#FF8C1A" stroke={CPJ.charcoal} strokeWidth={3.6} strokeLinecap="round" />
+    <path d="M36 52 L34 16 L60 35 Z" fill="#FF8C1A" stroke={CPJ.charcoal} strokeWidth={3.8} strokeLinejoin="round" />
+    <path d="M104 52 L106 16 L80 35 Z" fill="#FF8C1A" stroke={CPJ.charcoal} strokeWidth={3.8} strokeLinejoin="round" />
+    <ellipse cx="70" cy="56" rx="38" ry="29" fill="#FF8C1A" stroke={CPJ.charcoal} strokeWidth={3.8} />
+    <ellipse cx="70" cy="65" rx="25" ry="16" fill={CPJ.white} />
+    <ellipse cx="56" cy="50" rx="7" ry="9" fill={CPJ.white} stroke={CPJ.charcoal} strokeWidth={2.6} />
+    <ellipse cx="84" cy="50" rx="7" ry="9" fill={CPJ.white} stroke={CPJ.charcoal} strokeWidth={2.6} />
+    <circle cx="58" cy="50" r="3.4" fill={CPJ.charcoal} />
+    <circle cx="82" cy="50" r="3.4" fill={CPJ.charcoal} />
+    <polygon points="66,58 74,58 70,63" fill={CPJ.charcoal} />
+    <path d="M62 67 Q70 74 78 67" stroke={CPJ.charcoal} strokeWidth={3} strokeLinecap="round" fill="none" />
   </svg>
 );
 
 const FramedGalleryTile = ({
   title,
-  icon,
+  visual,
   bg,
 }: {
   title: string;
-  icon: JuniorIconName;
+  visual: ReactNode;
   bg: string;
 }) => (
   <div
     style={{
       flex: 1,
-      height: 195,
-      borderRadius: 20,
-      background: WHITE,
-      border: `3px solid ${CHARCOAL}`,
-      boxShadow: `0 6px 0 ${CHARCOAL}`,
-      padding: 12,
+      height: 220,
+      borderRadius: 22,
+      background: CPJ.white,
+      border: `3px solid ${CPJ.charcoal}`,
+      boxShadow: CPJ.softShadow,
+      padding: 14,
       display: 'flex',
       flexDirection: 'column',
       justifyContent: 'space-between',
@@ -471,10 +259,10 @@ const FramedGalleryTile = ({
       textAlign: 'center',
     }}
   >
-    <div style={{ width: '100%', height: 118, borderRadius: 14, background: bg, border: `2px solid ${CHARCOAL}`, ...centerCol }}>
-      <JuniorIcon name={icon} size={64} />
+    <div style={{ width: '100%', height: 138, borderRadius: 16, background: bg, border: `2px solid ${CPJ.charcoal}`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      {visual}
     </div>
-    <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 19, fontWeight: 700 }}>{title}</span>
+    <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 21, fontWeight: 700 }}>{title}</span>
   </div>
 );
 
@@ -482,385 +270,315 @@ const FramedGalleryTile = ({
 // SLIDE 01 — Cover
 // ============================================================================
 const Slide01Cover: Page = () => {
+  useExtraStyles();
   const live = useIsActivePage();
 
   return (
-    <JuniorFrame badge="CODEPOLITAN JUNIOR • PERTEMUAN 51" accentDot={SCRATCH_BLUE}>
-      {/* Left Hero Copy */}
-      <div style={{ ...abs(X0, 225, 860) }}>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '8px 20px', borderRadius: 99, background: SKY_SOFT, border: `2.5px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, marginBottom: 22 }}>
-          <JuniorIcon name="landscape" size={26} />
-          <span>Portofolio Digital &amp; Latihan Presentasi</span>
-        </div>
-
-        <h1 style={{ margin: 0, fontFamily: 'var(--osd-font-display)', fontSize: 90, fontWeight: 700, lineHeight: 1.05, letterSpacing: '-0.02em' }}>
-          <Highlight>Galeri Karya</Highlight>
+    <CoverSlide
+      title={
+        <>
+          Galeri Karya
           <br />
-          Digitalku!
-        </h1>
-
-        <p style={{ margin: '30px 0 0', fontSize: 31, fontWeight: 700, lineHeight: 1.4, color: MUTED, maxWidth: 790 }}>
-          Menyimpan Proyek, Menyusun <strong style={{ color: CHARCOAL }}>Portofolio</strong> &amp;{' '}
-          <strong style={{ color: CHARCOAL }}>Latihan Presentasi Cilik!</strong>
-        </p>
-
-        <div style={{ ...row, gap: 16, marginTop: 34 }}>
-          <div style={{ padding: '12px 24px', borderRadius: 18, background: SKY_SOFT, border: `2.5px solid ${CHARCOAL}`, boxShadow: `0 4px 0 ${CHARCOAL}`, ...row, gap: 10, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
-            <JuniorIcon name="folder" size={24} />
-            <span>Simpan &amp; Galeri</span>
+          <Highlight color={CPJ.sunnyBright}>Digitalku!</Highlight>
+        </>
+      }
+      subtitle="Portofolio & Latihan Presentasi"
+      previews={[
+        {
+          label: 'Simpan',
+          borderColor: CPJ.sky,
+          visual: <FolderSvg size={78} />,
+        },
+        {
+          label: 'Galeri',
+          borderColor: CPJ.teal,
+          visual: <LandscapeSvg size={78} />,
+        },
+        {
+          label: 'Bicara',
+          borderColor: CPJ.sunny,
+          visual: <MicSvg size={78} />,
+        },
+      ]}
+      heroVisual={
+        <div
+          style={{
+            width: '100%',
+            height: '100%',
+            borderRadius: 28,
+            background: 'linear-gradient(180deg, #EFF6FF 0%, #FEF9C3 100%)',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            padding: 24,
+          }}
+        >
+          <div style={{ display: 'flex', gap: 14, width: '100%' }}>
+            <FramedGalleryTile title="Game" visual={<RocketSvg size={64} />} bg="#BAE6FD" />
+            <FramedGalleryTile title="Musik" visual={<MusicNoteSvg size={64} />} bg="#EDE9FE" />
+            <FramedGalleryTile title="Juara" visual={<TrophySvg size={64} />} bg="#FEF3C7" />
           </div>
-          <div style={{ padding: '12px 24px', borderRadius: 18, background: SUNNY_SOFT, border: `2.5px solid ${CHARCOAL}`, boxShadow: `0 4px 0 ${CHARCOAL}`, ...row, gap: 10, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
-            <JuniorIcon name="mic" size={24} />
-            <span>Latihan Presentasi</span>
+
+          <div style={{ animation: live ? 'cpj51-hop 2.4s ease-in-out infinite' : undefined }}>
+            <ScratchCatSvg size={215} clapping />
           </div>
         </div>
-      </div>
-
-      {/* Right Visual: Biko with Star Album & Mic + Scratch Cat Framed Gallery */}
-      <MacWindowCard
-        left={1010}
-        top={185}
-        width={810}
-        height={690}
-        titleBarColor={SUNNY_SOFT}
-        headerLabel="Scratch 3.0 • Galeri Karyaku"
-        padding={26}
-      >
-        <div style={{ height: '100%', borderRadius: 20, border: `3px solid ${CHARCOAL}`, background: 'linear-gradient(180deg, #EFF6FF 0%, #FEF9C3 100%)', position: 'relative', overflow: 'hidden', padding: 22, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', gap: 16 }}>
-            <FramedGalleryTile title="Flyer Game" icon="bird" bg="#BAE6FD" />
-            <FramedGalleryTile title="Konser Musik" icon="music-note" bg="#EDE9FE" />
-            <FramedGalleryTile title="Proyek Akhir" icon="trophy" bg="#FEF3C7" />
-          </div>
-
-          <div style={{ ...row, justifyContent: 'space-around', alignItems: 'flex-end' }}>
-            <div style={{ animation: live ? 'cpj51-float 3s ease-in-out infinite' : undefined }}>
-              <BikoMascot pose="thumbs-up" width={245} badgeIcon={<JuniorIcon name="mic" size={22} />} speechBubble="Siap cerita!" />
-            </div>
-            <div style={{ animation: live ? 'cpj51-hop 2.4s ease-in-out infinite' : undefined }}>
-              <ScratchCatSvg size={180} clapping />
-            </div>
-          </div>
-        </div>
-      </MacWindowCard>
-    </JuniorFrame>
+      }
+      mascot="wave"
+    />
   );
 };
 
 // ============================================================================
-// SLIDE 02 — Misi Hari Ini (2 Kartu Misi)
+// SLIDE 02 — Misi Hari Ini
 // ============================================================================
 const Slide02Misi: Page = () => {
-  const live = useIsActivePage();
+  useExtraStyles();
 
   return (
-    <JuniorFrame badge="MISI SPESIAL HARI INI" accentDot={SUNNY}>
-      <SlideTitle>
-        Apa Misi Kita <Highlight>Hari Ini?</Highlight>
-      </SlideTitle>
-
-      {/* Biko Left Anchor */}
-      <div style={{ ...abs(95, 295, 360, 620), ...centerCol }}>
-        <div style={{ animation: live ? 'cpj51-hop 2.6s ease-in-out infinite' : undefined }}>
-          <BikoMascot pose="point-left" width={320} badgeIcon={<JuniorIcon name="mic" size={22} />} speechBubble="Album & Mic!" />
-        </div>
-      </div>
-
-      {/* macOS Window with 2 Cards */}
-      <MacWindowCard
-        left={480}
-        top={240}
-        width={1340}
-        height={700}
-        titleBarColor={SKY_SOFT}
-        headerLabel="Misi Pertemuan 51"
-        padding={42}
-      >
-        <div style={{ display: 'flex', gap: 36, height: '100%' }}>
-          {/* Card 1: Save & Portfolio */}
-          <div style={{ flex: 1, borderRadius: 24, background: SKY_SOFT, border: `3.5px solid ${CHARCOAL}`, boxShadow: `0 7px 0 ${CHARCOAL}`, padding: '32px 28px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'center', textAlign: 'center' }}>
-            <div style={{ padding: '8px 22px', borderRadius: 99, background: SKY, color: WHITE, border: `2.5px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
-              MISI 1
+    <StandardSlide
+      theme="skyMint"
+      title={
+        <>
+          Apa <Highlight color={CPJ.skyLight}>Misi Kita</Highlight> Hari Ini?
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32 }}>
+          <div
+            style={{
+              borderRadius: 28,
+              background: '#EFF6FF',
+              border: `3px solid ${CPJ.skyLight}`,
+              boxShadow: CPJ.softShadow,
+              padding: 32,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              textAlign: 'center',
+            }}
+          >
+            <span style={{ padding: '8px 24px', borderRadius: 99, background: CPJ.sky, color: CPJ.white, fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700 }}>
+              1. Portofolio
+            </span>
+            <div style={{ display: 'flex', gap: 18 }}>
+              <FolderSvg size={110} />
+              <LandscapeSvg size={110} />
             </div>
-            <div style={{ ...row, gap: 18 }}>
-              <JuniorIcon name="folder" size={88} />
-              <JuniorIcon name="landscape" size={88} />
-            </div>
-            <div style={{ fontSize: 31, fontWeight: 800, lineHeight: 1.32, color: CHARCOAL }}>
-              Simpan Proyek &amp; Susun <span style={{ color: '#1D4ED8' }}>Galeri Portofolio</span>
-            </div>
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700 }}>
+              Simpan &amp; Galeri Foto
+            </span>
           </div>
 
-          {/* Card 2: Presentation Practice */}
-          <div style={{ flex: 1, borderRadius: 24, background: SUNNY_SOFT, border: `3.5px solid ${CHARCOAL}`, boxShadow: `0 7px 0 ${CHARCOAL}`, padding: '32px 28px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'center', textAlign: 'center' }}>
-            <div style={{ padding: '8px 22px', borderRadius: 99, background: SUNNY, color: CHARCOAL, border: `2.5px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
-              MISI 2
-            </div>
-            <div style={{ ...row, gap: 18 }}>
-              <JuniorIcon name="mic" size={90} />
-              <JuniorIcon name="say" size={86} />
-            </div>
-            <div style={{ fontSize: 31, fontWeight: 800, lineHeight: 1.32, color: CHARCOAL }}>
-              Latihan <span style={{ color: '#B45309' }}>Presentasi Cilik</span> Ceritakan Karyamu!
-            </div>
+          <div
+            style={{
+              borderRadius: 28,
+              background: '#FEF9C3',
+              border: `3px solid ${CPJ.sunnyLight}`,
+              boxShadow: CPJ.softShadow,
+              padding: 32,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              textAlign: 'center',
+            }}
+          >
+            <span style={{ padding: '8px 24px', borderRadius: 99, background: CPJ.sunny, fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700 }}>
+              2. Presentasi
+            </span>
+            <MicSvg size={130} />
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700 }}>
+              Latihan Cerita Karya
+            </span>
           </div>
         </div>
-      </MacWindowCard>
-    </JuniorFrame>
+      }
+      descTitle="Misi Hari Ini:"
+      bullets={[
+        <>Simpan proyek ke komputer</>,
+        <>Susun <InlineHighlight color={CPJ.skyLight}>galeri portofolio</InlineHighlight></>,
+        <>Latihan presentasi cilik</>,
+      ]}
+    />
   );
 };
 
 // ============================================================================
-// SLIDE 03 — Langkah #1: Beri Nama & Simpan Proyek dengan Aman!
+// SLIDE 03 — Beri Nama & Simpan Proyek
 // ============================================================================
 const Slide03SimpanProyek: Page = () => {
+  useExtraStyles();
   const live = useIsActivePage();
   const [savedToast, setSavedToast] = useState(false);
 
   return (
-    <JuniorFrame badge="SIMPAN PROYEK AKHIR" accentDot={SCRATCH_BLUE}>
-      <SlideTitle>
-        Beri <Highlight>Nama Keren</Highlight> &amp; Simpan!
-      </SlideTitle>
-
-      {/* Left Scratch 3.0 Top File Menu Mockup */}
-      <MacWindowCard
-        left={X0}
-        top={245}
-        width={840}
-        height={680}
-        titleBarColor={SKY_SOFT}
-        headerLabel="Menu Atas Scratch 3.0"
-        padding={26}
-      >
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-          {/* Simulated Blue Scratch Nav Bar */}
-          <div style={{ borderRadius: 18, border: `3px solid ${CHARCOAL}`, overflow: 'hidden', background: WHITE }}>
-            <div style={{ height: 58, background: SCRATCH_BLUE, padding: '0 16px', ...row, gap: 14, color: WHITE }}>
-              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 20, fontWeight: 700 }}>SCRATCH</span>
-              <span style={{ padding: '5px 14px', borderRadius: 10, background: 'rgba(255,255,255,0.22)', border: `2px solid ${SUNNY}`, fontWeight: 800 }}>
+    <StandardSlide
+      theme="sunnySky"
+      title={
+        <>
+          Beri <Highlight color={CPJ.sunnyBright}>Nama Keren</Highlight> &amp; Simpan!
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 22 }}>
+          <div style={{ borderRadius: 24, border: `3px solid ${CPJ.charcoal}`, overflow: 'hidden', background: CPJ.white, flex: 1, display: 'flex', flexDirection: 'column' }}>
+            <div style={{ height: 68, background: SCRATCH_BLUE, padding: '0 22px', display: 'flex', alignItems: 'center', gap: 16, color: CPJ.white }}>
+              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700 }}>SCRATCH</span>
+              <span style={{ padding: '6px 16px', borderRadius: 10, background: 'rgba(255,255,255,0.22)', border: `2px solid ${CPJ.sunny}`, fontWeight: 800, fontSize: 20 }}>
                 File
               </span>
-              <div style={{ flex: 1, padding: '6px 14px', borderRadius: 10, background: WHITE, color: CHARCOAL, border: `2.5px solid ${SUNNY}`, fontFamily: 'var(--osd-font-display)', fontSize: 18, fontWeight: 700 }}>
+              <div style={{ flex: 1, padding: '8px 16px', borderRadius: 12, background: CPJ.white, color: CPJ.charcoal, border: `2.5px solid ${CPJ.sunny}`, fontFamily: 'var(--osd-font-display)', fontSize: 20, fontWeight: 700 }}>
                 Game Tangkap Bintang - Biko
               </div>
             </div>
 
-            {/* Dropdown Menu */}
-            <div style={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 10, width: 350 }}>
-              <div style={{ padding: '8px 14px', fontSize: 18, fontWeight: 700, color: MUTED }}>New</div>
-              <div style={{ padding: '8px 14px', fontSize: 18, fontWeight: 700, color: MUTED }}>Load from your computer</div>
+            <div style={{ padding: 28, display: 'flex', flexDirection: 'column', gap: 16, flex: 1, justifyContent: 'center' }}>
+              <div style={{ fontSize: 22, fontWeight: 700, color: CPJ.muted, paddingLeft: 16 }}>New</div>
+              <div style={{ fontSize: 22, fontWeight: 700, color: CPJ.muted, paddingLeft: 16 }}>Load from your computer</div>
               <button
                 type="button"
+                className="cpj-card-btn"
                 onClick={() => {
                   playGallerySound('win');
                   setSavedToast(true);
                 }}
-                className="cpj51-card-btn"
                 style={{
-                  padding: '12px 16px',
-                  borderRadius: 14,
-                  background: SUNNY,
-                  border: `3px solid ${CHARCOAL}`,
+                  padding: '16px 24px',
+                  borderRadius: 18,
+                  background: CPJ.sunny,
+                  border: `3px solid ${CPJ.charcoal}`,
                   animation: live ? 'cpj51-pulse 1.8s infinite' : undefined,
                   fontFamily: 'var(--osd-font-display)',
-                  fontSize: 20,
+                  fontSize: 26,
                   fontWeight: 700,
                   textAlign: 'left',
-                  ...row,
-                  gap: 10,
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 14,
+                  maxWidth: 460,
                 }}
               >
-                <JuniorIcon name="folder" size={24} />
+                <FolderSvg size={38} />
                 <span>Save to your computer</span>
               </button>
             </div>
           </div>
 
-          <div style={{ ...row, justifyContent: 'space-between', alignItems: 'center' }}>
-            <BikoMascot pose="point-left" width={190} speechBubble={savedToast ? 'Tersimpan!' : 'Klik Save!'} />
-            {savedToast && (
-              <div style={{ padding: '14px 24px', borderRadius: 18, background: TEAL_SOFT, border: `3px solid ${TEAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700, ...row, gap: 10 }}>
-                <JuniorIcon name="check" size={30} />
-                <span>File .sb3 tersimpan aman!</span>
-              </div>
-            )}
-          </div>
+          {savedToast && (
+            <div style={{ padding: '14px 26px', borderRadius: 18, background: '#ECFDF5', border: `3px solid ${CPJ.teal}`, fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12 }}>
+              <CheckSvg size={32} />
+              <span>File .sb3 tersimpan aman!</span>
+            </div>
+          )}
         </div>
-      </MacWindowCard>
-
-      {/* Right Explanation Card */}
-      <MacWindowCard
-        left={980}
-        top={245}
-        width={840}
-        height={680}
-        titleBarColor={WHITE}
-        headerLabel="2 Langkah Menyimpan Karya"
-        padding={42}
-      >
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 38 }}>
-            <BulletRow icon="abc" bgColor={SUNNY_SOFT} fontSize={31}>
-              Ketik <strong>Judul Proyekmu</strong> di kotak atas (Contoh: <code>Game Tangkap Bintang - Biko</code>)
-            </BulletRow>
-            <BulletRow icon="folder" bgColor={TEAL_SOFT} fontSize={31}>
-              Klik menu <strong><code>File</code> -&gt; <code>Save to your computer</code></strong> agar file tersimpan aman!
-            </BulletRow>
-          </div>
-
-          <div style={{ padding: '20px 26px', borderRadius: 20, background: SKY_SOFT, border: `3px solid ${CHARCOAL}`, ...row, gap: 16, fontSize: 25, fontWeight: 800 }}>
-            <JuniorIcon name="star-glow" size={34} />
-            <span>Menambahkan namamu di judul file membuat file proyekmu gampang dikenali saat pameran!</span>
-          </div>
-        </div>
-      </MacWindowCard>
-    </JuniorFrame>
+      }
+      descTitle="Simpan Proyek:"
+      bullets={[
+        <>Ketik <InlineHighlight>judul &amp; namamu</InlineHighlight></>,
+        <>Klik menu File</>,
+        <>Pilih Save to computer</>,
+      ]}
+      mascot="thumbs-up"
+    />
   );
 };
 
 // ============================================================================
-// SLIDE 04 — Langkah #2: Kenalan Sama "Portofolio Digital"!
+// SLIDE 04 — Portofolio Digital
 // ============================================================================
 const Slide04PortofolioDigital: Page = () => {
+  useExtraStyles();
+
   return (
-    <JuniorFrame badge="KAMUS KREATOR CILIK" accentDot={TEAL}>
-      <SlideTitle>
-        Apa Itu <Highlight>Portofolio Digital?</Highlight>
-      </SlideTitle>
-
-      {/* Left Spotlight Explanation */}
-      <MacWindowCard
-        left={X0}
-        top={245}
-        width={860}
-        height={680}
-        titleBarColor={WHITE}
-        headerLabel="Kamus Kreator Cilik"
-        padding={42}
-      >
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 38 }}>
-            <BulletRow icon="landscape" bgColor={SUNNY_SOFT} fontSize={32}>
-              <strong>Portofolio:</strong> Album pameran berisi <strong>Foto &amp; Cerita Karya Terbaikmu!</strong>
-            </BulletRow>
-            <BulletRow icon="fullscreen" bgColor={SKY_SOFT} fontSize={32}>
-              Kita ambil <strong>Foto Layar (Screenshot)</strong> saat karya dimainkan di Layar Penuh!
-            </BulletRow>
-          </div>
-
-          <div style={{ padding: '20px 26px', borderRadius: 20, background: TEAL_SOFT, border: `3px solid ${TEAL}`, ...row, gap: 16, fontSize: 25, fontWeight: 800 }}>
-            <JuniorIcon name="sparkle" size={34} />
-            <span>Portofolio bisa ditunjukkan kepada ayah, ibu, dan teman-teman sebagai kenangan karya hebatmu!</span>
-          </div>
-        </div>
-      </MacWindowCard>
-
-      {/* Right Colorful Gallery Wall Mockup */}
-      <MacWindowCard
-        left={1000}
-        top={245}
-        width={820}
-        height={680}
-        titleBarColor={SUNNY_SOFT}
-        headerLabel="Dinding Pameran Galeri Karyaku"
-        padding={30}
-      >
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'center' }}>
-          <div style={{ padding: '8px 28px', borderRadius: 99, background: SCRATCH_BLUE, color: WHITE, border: `3px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700 }}>
+    <StandardSlide
+      theme="mintSky"
+      title={
+        <>
+          Apa Itu <Highlight color={CPJ.tealLight}>Portofolio Digital?</Highlight>
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-around', alignItems: 'center' }}>
+          <span style={{ padding: '10px 34px', borderRadius: 99, background: SCRATCH_BLUE, color: CPJ.white, fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700 }}>
             GALERI KARYAKU
+          </span>
+
+          <div style={{ width: '100%', display: 'flex', gap: 22 }}>
+            <FramedGalleryTile title="Luar Angkasa" visual={<RocketSvg size={72} />} bg="#1E1B4B" />
+            <FramedGalleryTile title="Panen Buah" visual={<AppleSvg size={72} />} bg="#DCFCE7" />
+            <FramedGalleryTile title="Konser Musik" visual={<MusicNoteSvg size={72} />} bg="#FCE7F3" />
           </div>
 
-          <div style={{ width: '100%', display: 'flex', gap: 16 }}>
-            <FramedGalleryTile title="Cerita Luar Angkasa" icon="rocket" bg="#1E1B4B" />
-            <FramedGalleryTile title="Panen Buah" icon="apple" bg="#DCFCE7" />
-            <FramedGalleryTile title="Konser Musik" icon="music-note" bg="#FCE7F3" />
-          </div>
-
-          <BikoMascot pose="thumbs-up" width={205} speechBubble="Album keren!" />
+          <ScratchCatSvg size={180} clapping />
         </div>
-      </MacWindowCard>
-    </JuniorFrame>
+      }
+      descTitle="Album Pameran:"
+      bullets={[
+        <>Album <InlineHighlight color={CPJ.tealLight}>foto karya</InlineHighlight></>,
+        <>Ambil foto layar penuh</>,
+        <>Tunjukkan ke keluarga</>,
+      ]}
+    />
   );
 };
 
 // ============================================================================
-// SLIDE 05 — Langkah #3: Jurus Latihan Presentasi Cilik!
+// SLIDE 05 — 3 Langkah Bercerita dengan Percaya Diri
 // ============================================================================
 const Slide05JurusPresentasi: Page = () => {
-  return (
-    <JuniorFrame badge="JURUS PRESENTASI CILIK" accentDot={SUNNY}>
-      <SlideTitle>
-        <Highlight>3 Langkah</Highlight> Bercerita dengan Percaya Diri!
-      </SlideTitle>
+  useExtraStyles();
 
-      {/* Left 3 Steps Window */}
-      <MacWindowCard
-        left={X0}
-        top={235}
-        width={1320}
-        height={720}
-        titleBarColor={SUNNY_SOFT}
-        headerLabel="Panduan Presentasi 3 Langkah"
-        padding={32}
-      >
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 20 }}>
-          {[
-            {
-              title: 'Langkah 1 • Sapa & Kenalkan',
-              desc: '"Halo! Namaku ..., ini karyaku ...!"',
-              bg: SKY_SOFT,
-              border: SKY,
-              icon: 'hand' as JuniorIconName,
-            },
-            {
-              title: 'Langkah 2 • Tunjukkan Aksinya',
-              desc: 'Tekan Bendera Hijau & mainkan di Layar Penuh!',
-              bg: SUNNY_SOFT,
-              border: SUNNY,
-              icon: 'gamepad' as JuniorIconName,
-            },
-            {
-              title: 'Langkah 3 • Cerita Bagian Seru',
-              desc: '"Bagian favoritku adalah saat ...!"',
-              bg: TEAL_SOFT,
-              border: TEAL,
-              icon: 'star-glow' as JuniorIconName,
-            },
-          ].map((step) => (
+  const steps = [
+    { title: '1. Sapa & Kenalkan', desc: '"Halo! Namaku ..., ini karyaku!"', bg: '#EFF6FF', border: CPJ.sky },
+    { title: '2. Tunjukkan Aksinya', desc: 'Klik Bendera Hijau & Layar Penuh!', bg: '#FEF9C3', border: CPJ.sunny },
+    { title: '3. Cerita Bagian Seru', desc: '"Bagian favoritku adalah saat ...!"', bg: '#ECFDF5', border: CPJ.teal },
+  ];
+
+  return (
+    <StandardSlide
+      theme="lavenderPeach"
+      title={
+        <>
+          <Highlight color={CPJ.sunnyBright}>3 Langkah</Highlight> Presentasi Percaya Diri!
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 20 }}>
+          {steps.map((step) => (
             <div
               key={step.title}
               style={{
                 flex: 1,
-                borderRadius: 22,
+                borderRadius: 24,
                 background: step.bg,
-                border: `3.5px solid ${step.border}`,
-                boxShadow: `0 6px 0 ${CHARCOAL}`,
-                padding: '18px 28px',
-                ...row,
-                gap: 24,
+                border: `3px solid ${step.border}`,
+                boxShadow: CPJ.softShadow,
+                padding: '20px 30px',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'center',
               }}
             >
-              <div style={{ width: 82, height: 82, borderRadius: 22, background: WHITE, border: `3px solid ${CHARCOAL}`, ...centerCol, flexShrink: 0 }}>
-                <JuniorIcon name={step.icon} size={46} />
+              <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700, color: CPJ.charcoal }}>
+                {step.title}
               </div>
-              <div>
-                <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 29, fontWeight: 700, color: CHARCOAL }}>
-                  {step.title}
-                </div>
-                <div style={{ fontSize: 27, fontWeight: 800, color: MUTED, marginTop: 4 }}>{step.desc}</div>
+              <div style={{ fontSize: 25, fontWeight: 700, color: CPJ.muted, marginTop: 6 }}>
+                {step.desc}
               </div>
             </div>
           ))}
         </div>
-      </MacWindowCard>
-
-      {/* Right Biko Mic & Clapping Cat */}
-      <div style={{ ...abs(1455, 310, 380, 620), ...centerCol, justifyContent: 'space-between' }}>
-        <BikoMascot pose="thumbs-up" width={295} badgeIcon={<JuniorIcon name="mic" size={22} />} speechBubble="Suara jelas!" />
-        <ScratchCatSvg size={185} clapping />
-      </div>
-    </JuniorFrame>
+      }
+      descTitle="Jurus Presentasi:"
+      bullets={[
+        <>1. Sapa &amp; kenalkan diri</>,
+        <>2. Demo di <InlineHighlight>layar penuh</InlineHighlight></>,
+        <>3. Ceritakan bagian seru</>,
+      ]}
+    />
   );
 };
 
@@ -868,426 +586,330 @@ const Slide05JurusPresentasi: Page = () => {
 // SLIDE 06 — Permainan Cepat: Pilih Cara Menyimpan Proyek!
 // ============================================================================
 const Slide06AyoTebak: Page = () => {
+  useExtraStyles();
   const [picked, setPicked] = useState<'A' | 'B' | null>(null);
-  const live = useIsActivePage();
 
   return (
-    <JuniorFrame badge="AYO TEBAK!" accentDot={SUNNY}>
-      <SlideTitle size={50} maxWidth={1680}>
-        Menu Mana di Scratch 3.0 untuk <Highlight>Menyimpan Proyek</Highlight> ke Komputer?
-      </SlideTitle>
+    <StandardSlide
+      theme="roseSunny"
+      title={
+        <>
+          Menu Mana untuk <Highlight color={CPJ.pinkLight}>Menyimpan Proyek?</Highlight>
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28 }}>
+          <button
+            type="button"
+            className="cpj-card-btn"
+            onClick={() => {
+              playGallerySound('win');
+              setPicked('A');
+            }}
+            style={{
+              borderRadius: 28,
+              background: picked === 'A' ? '#ECFDF5' : '#F8FAFC',
+              border: `4px solid ${picked === 'A' ? CPJ.teal : CPJ.charcoal}`,
+              boxShadow: picked === 'A' ? `0 0 0 4px ${CPJ.teal}` : CPJ.softShadow,
+              padding: 28,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              textAlign: 'center',
+            }}
+          >
+            <span style={{ width: 64, height: 64, borderRadius: 20, background: CPJ.sunny, border: `3px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 34, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              A
+            </span>
 
-      {/* Card A — Correct: File -> Save to your computer */}
-      <button
-        type="button"
-        onClick={() => {
-          playGallerySound('win');
-          setPicked('A');
-        }}
-        className="cpj51-card-btn"
-        style={{
-          ...abs(X0, 250, 820, 490),
-          borderRadius: 30,
-          background: picked === 'A' ? TEAL_SOFT : WHITE,
-          border: `4px solid ${picked === 'A' ? TEAL : CHARCOAL}`,
-          boxShadow: `0 10px 0 ${CHARCOAL}`,
-          padding: 36,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          textAlign: 'center',
-        }}
-      >
-        <div style={{ ...row, gap: 14 }}>
-          <span style={{ width: 52, height: 52, borderRadius: 16, background: SUNNY, border: `3px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700, ...centerCol }}>
-            A
-          </span>
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700 }}>
-            Save to your computer
-          </span>
-        </div>
+            <FolderSvg size={115} />
 
-        <div style={{ padding: '18px 34px', borderRadius: 22, background: SKY_SOFT, border: `3.5px solid ${SCRATCH_BLUE}`, boxShadow: `0 6px 0 ${CHARCOAL}`, ...row, gap: 16, fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700 }}>
-          <JuniorIcon name="folder" size={44} />
-          <span>File -&gt; Save to your computer</span>
-        </div>
+            <span style={{ padding: '12px 22px', borderRadius: 18, background: '#EFF6FF', border: `3px solid ${SCRATCH_BLUE}`, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
+              File -&gt; Save to your computer
+            </span>
 
-        <div style={{ minHeight: 54, ...row }}>
-          {picked === 'A' ? (
-            <div style={{ padding: '10px 24px', borderRadius: 99, background: TEAL, color: WHITE, border: `2.5px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700, ...row, gap: 10 }}>
-              <JuniorIcon name="check" size={26} />
-              <span>Benar! Menu ini menyimpan proyekmu dengan aman!</span>
+            <div style={{ minHeight: 46, display: 'flex', alignItems: 'center', gap: 10 }}>
+              {picked === 'A' ? (
+                <>
+                  <CheckSvg size={32} />
+                  <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 25, fontWeight: 700, color: '#047857' }}>
+                    Benar! Tersimpan!
+                  </span>
+                </>
+              ) : (
+                <span style={{ fontSize: 22, fontWeight: 700, color: CPJ.muted }}>Klik untuk cek</span>
+              )}
             </div>
-          ) : (
-            <span style={{ fontSize: 23, fontWeight: 700, color: MUTED }}>Klik kartu ini untuk cek!</span>
-          )}
-        </div>
-      </button>
+          </button>
 
-      {/* Card B — Wrong: Stop Button */}
-      <button
-        type="button"
-        onClick={() => {
-          playGallerySound('boing');
-          setPicked('B');
-        }}
-        className="cpj51-card-btn"
-        style={{
-          ...abs(1000, 250, 820, 490),
-          borderRadius: 30,
-          background: picked === 'B' ? CORAL_SOFT : WHITE,
-          border: `4px solid ${picked === 'B' ? CORAL : CHARCOAL}`,
-          boxShadow: `0 10px 0 ${CHARCOAL}`,
-          padding: 36,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          textAlign: 'center',
-          animation: picked === 'B' ? 'cpj51-shake 320ms ease' : undefined,
-        }}
-      >
-        <div style={{ ...row, gap: 14 }}>
-          <span style={{ width: 52, height: 52, borderRadius: 16, background: SKY, color: WHITE, border: `3px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700, ...centerCol }}>
-            B
-          </span>
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700 }}>
-            Tombol Stop
-          </span>
-        </div>
+          <button
+            type="button"
+            className="cpj-card-btn"
+            onClick={() => {
+              playGallerySound('boing');
+              setPicked('B');
+            }}
+            style={{
+              borderRadius: 28,
+              background: picked === 'B' ? '#FEF2F2' : '#F8FAFC',
+              border: `4px solid ${picked === 'B' ? CPJ.coral : CPJ.charcoal}`,
+              boxShadow: picked === 'B' ? `0 0 0 4px ${CPJ.coral}` : CPJ.softShadow,
+              padding: 28,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              textAlign: 'center',
+              animation: picked === 'B' ? 'cpj51-shake 320ms ease' : undefined,
+            }}
+          >
+            <span style={{ width: 64, height: 64, borderRadius: 20, background: CPJ.sky, color: CPJ.white, border: `3px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 34, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              B
+            </span>
 
-        <JuniorIcon name="stop" size={120} />
+            <StopSvg size={115} />
 
-        <div style={{ minHeight: 54, ...row }}>
-          {picked === 'B' ? (
-            <div style={{ padding: '10px 24px', borderRadius: 99, background: CORAL, color: WHITE, border: `2.5px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700, ...row, gap: 10 }}>
-              <JuniorIcon name="cross" size={26} />
-              <span>Bukan! Itu cuma menghentikan panggung game!</span>
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700 }}>
+              Tombol Stop Merah
+            </span>
+
+            <div style={{ minHeight: 46, display: 'flex', alignItems: 'center', gap: 10 }}>
+              {picked === 'B' ? (
+                <>
+                  <CrossSvg size={32} />
+                  <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 25, fontWeight: 700, color: '#B91C1C' }}>
+                    Hanya berhenti!
+                  </span>
+                </>
+              ) : (
+                <span style={{ fontSize: 22, fontWeight: 700, color: CPJ.muted }}>Klik untuk cek</span>
+              )}
             </div>
-          ) : (
-            <span style={{ fontSize: 23, fontWeight: 700, color: MUTED }}>Klik kartu ini untuk cek!</span>
-          )}
+          </button>
         </div>
-      </button>
-
-      {/* Bottom Biko Prompt Bar */}
-      <div
-        style={{
-          ...abs(X0, 775, W, 200),
-          borderRadius: 28,
-          background: SUNNY_SOFT,
-          border: `3.5px solid ${CHARCOAL}`,
-          boxShadow: `0 8px 0 ${CHARCOAL}`,
-          padding: '0 44px',
-          ...row,
-          justifyContent: 'center',
-          gap: 36,
-        }}
-      >
-        <div style={{ animation: live ? 'cpj51-float 2.6s ease-in-out infinite' : undefined }}>
-          <BikoMascot pose="thinking" width={165} badgeIcon={<JuniorIcon name="question" size={22} />} />
-        </div>
-        <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 36, fontWeight: 700, color: CHARCOAL }}>
-          {picked === 'A'
-            ? 'Hebat! Klik File lalu pilih Save to your computer ya!'
-            : picked === 'B'
-              ? 'Ups! Tombol merah Stop untuk berhenti. Pilih menu File -> Save!'
-              : 'Tunjuk pilihan yang benar di layarmu ya!'}
-        </div>
-      </div>
-    </JuniorFrame>
+      }
+      descTitle={picked === 'A' ? 'Hebat!' : picked === 'B' ? 'Coba Lagi Ya!' : 'Ayo Tebak!'}
+      bullets={
+        picked === 'A'
+          ? [
+              <>Klik <InlineHighlight color={CPJ.skyLight}>File -&gt; Save</InlineHighlight></>,
+              <>Proyek tersimpan aman</>,
+            ]
+          : picked === 'B'
+            ? [
+                <>Stop untuk berhenti</>,
+                <>Cari menu <InlineHighlight color={CPJ.skyLight}>File -&gt; Save</InlineHighlight></>,
+              ]
+            : [
+                <>Pilih kartu A atau B</>,
+                <>Cari menu simpan</>,
+              ]
+      }
+      mascot={picked === 'A' ? 'thumbs-up' : 'thinking'}
+    />
   );
 };
 
 // ============================================================================
-// SLIDE 07 — Kartu Contekan: Latihan Bicara di Depan Cermin / Teman!
+// SLIDE 07 — Kartu Contekan Latihan Bicara
 // ============================================================================
 const Slide07KartuCerita: Page = () => {
+  useExtraStyles();
+
+  const cards = [
+    { label: '1. Pembuka', quote: '"Halo teman-teman! Namaku Biko."', bg: '#EFF6FF', border: CPJ.sky },
+    { label: '2. Nama Karya', quote: '"Ini proyek akhirku berjudul Luar Angkasa."', bg: '#FEF9C3', border: CPJ.sunny },
+    { label: '3. Cara Main', quote: '"Tekan panah untuk main! Aku suka suaranya!"', bg: '#ECFDF5', border: CPJ.teal },
+  ];
+
   return (
-    <JuniorFrame badge="CONTOH KALIMAT PRESENTASI" accentDot={LAVENDER}>
-      <SlideTitle>
-        Yuk Latihan Pakai <Highlight color="#EDE9FE">Kartu Cerita</Highlight> Ini!
-      </SlideTitle>
-
-      {/* Left Rehearsal Visual */}
-      <MacWindowCard
-        left={X0}
-        top={245}
-        width={640}
-        height={680}
-        titleBarColor={LAVENDER_SOFT}
-        headerLabel="Panggung Latihan Berdua"
-        padding={28}
-      >
-        <div style={{ height: '100%', ...centerCol, justifyContent: 'space-around' }}>
-          <div style={{ ...row, gap: 10, alignItems: 'flex-end' }}>
-            <BikoMascot pose="thumbs-up" width={275} badgeIcon={<JuniorIcon name="mic" size={22} />} speechBubble="Halo teman-teman!" />
-            <ScratchCatSvg size={180} clapping />
-          </div>
-          <div style={{ padding: '12px 24px', borderRadius: 16, background: SUNNY_SOFT, border: `2.5px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, textAlign: 'center' }}>
-            Bacakan kartu di kanan bergantian dengan teman sebangku!
-          </div>
-        </div>
-      </MacWindowCard>
-
-      {/* Right 3 Speech Cards */}
-      <div style={{ ...abs(780, 245, 1040, 680), display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-        {[
-          {
-            label: '1. Pembuka',
-            quote: '"Halo teman-teman! Namaku Biko."',
-            bg: SKY_SOFT,
-            border: SKY,
-            icon: 'hand' as JuniorIconName,
-          },
-          {
-            label: '2. Nama Karya',
-            quote: '"Ini proyek akhirku berjudul Petualangan Luar Angkasa."',
-            bg: SUNNY_SOFT,
-            border: SUNNY,
-            icon: 'rocket' as JuniorIconName,
-          },
-          {
-            label: '3. Cara Main & Favorit',
-            quote: '"Cara mainnya tekan Panah Atas-Bawah. Aku paling suka saat muncul Suara Hore & Skor!"',
-            bg: TEAL_SOFT,
-            border: TEAL,
-            icon: 'mic' as JuniorIconName,
-          },
-        ].map((item) => (
-          <div
-            key={item.label}
-            style={{
-              height: 205,
-              borderRadius: 26,
-              background: item.bg,
-              border: `3.5px solid ${CHARCOAL}`,
-              boxShadow: `0 7px 0 ${CHARCOAL}`,
-              padding: '20px 28px',
-              ...row,
-              gap: 24,
-            }}
-          >
-            <div style={{ width: 82, height: 82, borderRadius: 22, background: WHITE, border: `3px solid ${item.border}`, ...centerCol, flexShrink: 0 }}>
-              <JuniorIcon name={item.icon} size={46} />
-            </div>
-            <div>
-              <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700, color: CHARCOAL }}>
+    <StandardSlide
+      theme="mintRose"
+      title={
+        <>
+          Yuk Latihan Pakai <Highlight color={CPJ.lavenderLight}>Kartu Cerita!</Highlight>
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 20 }}>
+          {cards.map((item) => (
+            <div
+              key={item.label}
+              style={{
+                flex: 1,
+                borderRadius: 24,
+                background: item.bg,
+                border: `3px solid ${item.border}`,
+                boxShadow: CPJ.softShadow,
+                padding: '18px 28px',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'center',
+              }}
+            >
+              <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700, color: CPJ.charcoal }}>
                 {item.label}
               </div>
-              <div style={{ fontSize: 26, fontWeight: 800, color: MUTED, marginTop: 6, lineHeight: 1.3 }}>
+              <div style={{ fontSize: 25, fontWeight: 800, color: CPJ.muted, marginTop: 6 }}>
                 <em>{item.quote}</em>
               </div>
             </div>
-          </div>
-        ))}
-      </div>
-    </JuniorFrame>
+          ))}
+        </div>
+      }
+      descTitle="Latihan Bicara:"
+      bullets={[
+        <>Baca kartu 1 sampai 3</>,
+        <>Latih bersama teman</>,
+        <>Suara jelas &amp; ceria</>,
+      ]}
+    />
   );
 };
 
 // ============================================================================
-// SLIDE 08 — Tips Jagoan Menyusun Galeri & Presentasi (BOLEH vs JANGAN)
+// SLIDE 08 — Tips Pembicara Cilik (BOLEH vs JANGAN)
 // ============================================================================
 const Slide08TipsPresentasi: Page = () => {
-  return (
-    <JuniorFrame badge="TIPS PEMBICARA CILIK" accentDot={TEAL}>
-      <SlideTitle>
-        Rahasia Galeri &amp; Presentasimu <Highlight>Keren!</Highlight>
-      </SlideTitle>
+  useExtraStyles();
 
-      {/* Kolom Kiri — BOLEH */}
-      <MacWindowCard
-        left={X0}
-        top={235}
-        width={835}
-        height={720}
-        titleBarColor={TEAL_SOFT}
-        headerLabel="BOLEH & PERCAYA DIRI"
-        padding={34}
-      >
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-          <div style={{ ...row, gap: 14 }}>
-            <div style={{ padding: '10px 26px', borderRadius: 99, background: TEAL, color: WHITE, border: `3px solid ${CHARCOAL}`, boxShadow: `0 4px 0 ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700, ...row, gap: 10 }}>
-              <JuniorIcon name="check" size={28} />
+  return (
+    <StandardSlide
+      theme="skySunny"
+      title={
+        <>
+          Rahasia Presentasi <Highlight color={CPJ.tealLight}>Keren &amp; Berani!</Highlight>
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28 }}>
+          <div
+            style={{
+              borderRadius: 28,
+              background: '#ECFDF5',
+              border: `4px solid ${CPJ.tealLight}`,
+              padding: 28,
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              textAlign: 'center',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 24px', borderRadius: 99, background: CPJ.teal, color: CPJ.white, fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700 }}>
+              <CheckSvg size={28} />
               <span>BOLEH</span>
             </div>
+
+            <MicSvg size={130} />
+
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700, color: '#047857' }}>
+              Senyum &amp; suara jelas
+            </span>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 26 }}>
-            <BulletRow icon="happy" bgColor={TEAL_SOFT} fontSize={29}>
-              <strong>Tersenyum</strong> &amp; bicara dengan suara yang <strong>Jelas</strong>
-            </BulletRow>
-            <BulletRow icon="fullscreen" bgColor={SUNNY_SOFT} fontSize={29}>
-              Ambil foto layar saat karakter sedang <strong>Beraksi Seru</strong>
-            </BulletRow>
-          </div>
-
-          <div style={{ height: 245, borderRadius: 22, background: TEAL_SOFT, border: `3.5px solid ${TEAL}`, ...row, justifyContent: 'space-around', alignItems: 'center', padding: '0 24px' }}>
-            <BikoMascot pose="thumbs-up" width={180} speechBubble="Suara lantang!" />
-            <JuniorIcon name="mic" size={78} />
-            <JuniorIcon name="check" size={62} />
-          </div>
-        </div>
-      </MacWindowCard>
-
-      {/* Kolom Kanan — JANGAN */}
-      <MacWindowCard
-        left={985}
-        top={235}
-        width={835}
-        height={720}
-        titleBarColor={CORAL_SOFT}
-        headerLabel="JANGAN DILAKUKAN"
-        padding={34}
-      >
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-          <div style={{ ...row, gap: 14 }}>
-            <div style={{ padding: '10px 26px', borderRadius: 99, background: CORAL, color: WHITE, border: `3px solid ${CHARCOAL}`, boxShadow: `0 4px 0 ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700, ...row, gap: 10 }}>
-              <JuniorIcon name="cross" size={28} />
+          <div
+            style={{
+              borderRadius: 28,
+              background: '#FEF2F2',
+              border: `4px solid ${CPJ.coralLight}`,
+              padding: 28,
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              textAlign: 'center',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 24px', borderRadius: 99, background: CPJ.coral, color: CPJ.white, fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700 }}>
+              <CrossSvg size={28} />
               <span>JANGAN</span>
             </div>
-          </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 26 }}>
-            <BulletRow icon="see-no-evil" bgColor={CORAL_SOFT} fontSize={29}>
-              Menutup wajah atau berbicara <strong>Terlalu Pelan</strong>
-            </BulletRow>
-            <BulletRow icon="folder" bgColor={SUNNY_SOFT} fontSize={29}>
-              Lupa memberi <strong>Nama File</strong> saat menyimpan proyek
-            </BulletRow>
-          </div>
+            <MutedSpeakerSvg size={130} />
 
-          <div style={{ height: 245, borderRadius: 22, background: CORAL_SOFT, border: `3.5px solid ${CORAL}`, ...row, justifyContent: 'space-around', alignItems: 'center', padding: '0 24px' }}>
-            <JuniorIcon name="mute" size={105} />
-            <JuniorIcon name="cross" size={64} />
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700, color: '#B91C1C' }}>
+              Suara pelan &amp; tutup wajah
+            </span>
           </div>
         </div>
-      </MacWindowCard>
-    </JuniorFrame>
+      }
+      descTitle="Tips Presentasi:"
+      bullets={[
+        <><InlineHighlight color={CPJ.tealLight}>BOLEH</InlineHighlight> senyum &amp; lantang</>,
+        <><InlineHighlight color={CPJ.tealLight}>BOLEH</InlineHighlight> foto saat beraksi</>,
+        <><InlineHighlight color="#FECACA">JANGAN</InlineHighlight> bicara pelan</>,
+      ]}
+      mascot="thumbs-up"
+    />
   );
 };
 
 // ============================================================================
-// SLIDE 09 — Misi Praktik: Susun Galeri & Latihan Presentasi!
+// SLIDE 09 — Misi Praktik: Studio Portofolio & Latihan Presentasi
 // ============================================================================
 const Slide09MisiPraktik: Page = () => {
-  const live = useIsActivePage();
+  useExtraStyles();
   const [photosCount, setPhotosCount] = useState(1);
   const [stepIdx, setStepIdx] = useState(0);
   const speechSteps = [
     '"Halo! Namaku ..., ini proyek akhirku!"',
-    'Klik Bendera Hijau & tunjukkan aksinya di Layar Penuh!',
-    '"Bagian favoritku adalah saat muncul suara & skor!"',
+    'Klik Bendera Hijau & tunjukkan di Layar Penuh!',
+    '"Bagian favoritku saat muncul suara & skor!"',
   ];
 
   return (
-    <JuniorFrame badge="AYO PRAKTIK & LATIHAN!" accentDot={TEAL}>
-      <SlideTitle>
-        Misi <Highlight>Galeri Karya &amp; Latihan Presentasi!</Highlight>
-      </SlideTitle>
-
-      {/* Top 3 Horizontal Mission Steps */}
-      <div style={{ ...abs(X0, 224, W, 152), display: 'flex', gap: 24 }}>
-        {[
-          {
-            num: '1',
-            bg: SKY_SOFT,
-            badgeBg: SKY,
-            badgeText: WHITE,
-            icon: 'folder' as JuniorIconName,
-            text: (
-              <>
-                Beri nama proyekmu &amp; klik <strong>Save to your computer</strong>
-              </>
-            ),
-          },
-          {
-            num: '2',
-            bg: SUNNY_SOFT,
-            badgeBg: SUNNY,
-            badgeText: CHARCOAL,
-            icon: 'landscape' as JuniorIconName,
-            text: (
-              <>
-                Buka <strong>Layar Penuh</strong>, jalankan proyek, &amp; ambil <strong>Foto Galeri</strong>
-              </>
-            ),
-          },
-          {
-            num: '3',
-            bg: TEAL_SOFT,
-            badgeBg: TEAL,
-            badgeText: WHITE,
-            icon: 'mic' as JuniorIconName,
-            text: (
-              <>
-                Berlatih cerita <strong>3 Langkah Presentasi</strong> bersama mentor / teman!
-              </>
-            ),
-          },
-        ].map((item) => (
-          <div
-            key={item.num}
-            style={{
-              flex: 1,
-              borderRadius: 22,
-              background: item.bg,
-              border: `3.5px solid ${CHARCOAL}`,
-              boxShadow: `0 6px 0 ${CHARCOAL}`,
-              padding: '16px 22px',
-              ...row,
-              gap: 16,
-            }}
-          >
-            <div style={{ width: 56, height: 56, borderRadius: 18, background: item.badgeBg, color: item.badgeText, border: `3px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700, ...centerCol, flexShrink: 0 }}>
-              {item.num}
-            </div>
-            <div style={{ fontSize: 22, fontWeight: 800, lineHeight: 1.24 }}>
-              <JuniorIcon name={item.icon} size={26} style={{ marginRight: 8 }} />
-              {item.text}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Interactive Portfolio Snapshot + Rehearsal Studio */}
-      <MacWindowCard
-        left={X0}
-        top={400}
-        width={1280}
-        height={565}
-        titleBarColor={SCRATCH_BLUE}
-        headerLabel="Studio Portofolio & Latihan Presentasi"
-        padding={22}
-      >
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <div style={{ ...row, justifyContent: 'space-between' }}>
+    <StandardSlide
+      theme="skyMint"
+      title={
+        <>
+          Misi <Highlight>Galeri &amp; Latihan Presentasi!</Highlight>
+        </>
+      }
+      visual={
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 18 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
             <button
               type="button"
+              className="cpj-card-btn"
               onClick={() => {
                 playGallerySound('snap');
                 setPhotosCount((c) => Math.min(3, c + 1));
               }}
-              className="cpj51-card-btn"
-              style={{ padding: '8px 22px', borderRadius: 14, background: SUNNY, border: `2.5px solid ${CHARCOAL}`, boxShadow: `0 4px 0 ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 20, fontWeight: 700, ...row, gap: 10 }}
+              style={{
+                padding: '10px 22px',
+                borderRadius: 16,
+                background: CPJ.sunny,
+                border: `3px solid ${CPJ.charcoal}`,
+                fontFamily: 'var(--osd-font-display)',
+                fontSize: 21,
+                fontWeight: 700,
+              }}
             >
-              <JuniorIcon name="landscape" size={24} />
-              <span>Ambil Foto Galeri ({photosCount}/3)</span>
+              Ambil Foto Galeri ({photosCount}/3)
             </button>
 
-            <div style={{ ...row, gap: 10 }}>
+            <div style={{ display: 'flex', gap: 10 }}>
               {[0, 1, 2].map((i) => (
                 <button
                   key={i}
                   type="button"
+                  className="cpj-card-btn"
                   onClick={() => {
                     playGallerySound('win');
                     setStepIdx(i);
                   }}
-                  className="cpj51-card-btn"
-                  style={{ padding: '8px 18px', borderRadius: 14, background: stepIdx === i ? TEAL : WHITE, color: stepIdx === i ? WHITE : CHARCOAL, border: `2.5px solid ${CHARCOAL}`, fontFamily: 'var(--osd-font-display)', fontSize: 18, fontWeight: 700 }}
+                  style={{
+                    padding: '10px 18px',
+                    borderRadius: 16,
+                    background: stepIdx === i ? CPJ.teal : CPJ.white,
+                    color: stepIdx === i ? CPJ.white : CPJ.charcoal,
+                    border: `2.5px solid ${CPJ.charcoal}`,
+                    fontFamily: 'var(--osd-font-display)',
+                    fontSize: 19,
+                    fontWeight: 700,
+                  }}
                 >
                   Kartu {i + 1}
                 </button>
@@ -1295,124 +917,115 @@ const Slide09MisiPraktik: Page = () => {
             </div>
           </div>
 
-          <div style={{ flex: 1, display: 'flex', gap: 18 }}>
-            <FramedGalleryTile title="Foto 1: Mulai" icon="flag" bg="#DBEAFE" />
+          <div style={{ display: 'flex', gap: 18 }}>
+            <FramedGalleryTile title="Foto 1: Mulai" visual={<FlagSvg size={64} />} bg="#DBEAFE" />
             {photosCount >= 2 ? (
-              <FramedGalleryTile title="Foto 2: Aksi Seru" icon="star-glow" bg="#FEF9C3" />
+              <FramedGalleryTile title="Foto 2: Aksi" visual={<StarSvg size={64} />} bg="#FEF9C3" />
             ) : (
-              <div style={{ flex: 1, height: 195, borderRadius: 20, border: `3px dashed #94A3B8`, ...centerCol, color: MUTED, fontWeight: 800 }}>
-                Klik Ambil Foto!
+              <div style={{ flex: 1, height: 220, borderRadius: 22, border: `3px dashed #94A3B8`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: CPJ.muted, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
+                Klik Ambil Foto
               </div>
             )}
             {photosCount >= 3 ? (
-              <FramedGalleryTile title="Foto 3: Tamat!" icon="trophy" bg="#DCFCE7" />
+              <FramedGalleryTile title="Foto 3: Tamat!" visual={<TrophySvg size={64} />} bg="#DCFCE7" />
             ) : (
-              <div style={{ flex: 1, height: 195, borderRadius: 20, border: `3px dashed #94A3B8`, ...centerCol, color: MUTED, fontWeight: 800 }}>
-                Klik Ambil Foto!
+              <div style={{ flex: 1, height: 220, borderRadius: 22, border: `3px dashed #94A3B8`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: CPJ.muted, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
+                Klik Ambil Foto
               </div>
             )}
           </div>
 
-          <div style={{ padding: '16px 26px', borderRadius: 18, background: SUNNY_SOFT, border: `3px solid ${CHARCOAL}`, ...row, gap: 16 }}>
-            <JuniorIcon name="mic" size={38} />
-            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 25, fontWeight: 700 }}>
-              Latihan Kartu {stepIdx + 1}: {speechSteps[stepIdx]}
-            </div>
+          <div style={{ padding: '18px 26px', borderRadius: 20, background: '#FEF9C3', border: `3px solid ${CPJ.charcoal}`, display: 'flex', alignItems: 'center', gap: 16 }}>
+            <MicSvg size={44} />
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 25, fontWeight: 700 }}>
+              Kartu {stepIdx + 1}: {speechSteps[stepIdx]}
+            </span>
           </div>
         </div>
-      </MacWindowCard>
-
-      {/* Cheering Biko & Scratch Cat */}
-      <div style={{ ...abs(1405, 420, 435, 530), ...centerCol }}>
-        <div style={{ ...row, alignItems: 'flex-end', animation: live ? 'cpj51-hop 2.4s ease-in-out infinite' : undefined }}>
-          <BikoMascot pose="thumbs-up" width={265} badgeIcon={<JuniorIcon name="mic" size={22} />} speechBubble="Percaya diri!" />
-          <ScratchCatSvg size={135} clapping />
-        </div>
-      </div>
-    </JuniorFrame>
+      }
+      descTitle="3 Langkah Mudah:"
+      bullets={[
+        <>1. Simpan file karyamu</>,
+        <>2. Ambil <InlineHighlight>foto galeri</InlineHighlight></>,
+        <>3. Latih 3 kartu cerita</>,
+      ]}
+      mascot="thumbs-up"
+    />
   );
 };
 
 // ============================================================================
-// SLIDE 10 — Lencana Juara Pertemuan 51 (Celebration Center Card)
+// SLIDE 10 — Lencana Juara Pertemuan 51
 // ============================================================================
 const Slide10Lencana: Page = () => {
+  useExtraStyles();
   const live = useIsActivePage();
 
   return (
-    <JuniorFrame badge="MISI SELESAI!" accentDot={SUNNY}>
-      <div aria-hidden style={{ ...abs(165, 225), animation: live ? 'cpj51-confetti 2.4s ease-in-out infinite' : undefined }}>
-        <JuniorIcon name="party" size={48} />
-      </div>
-      <div aria-hidden style={{ ...abs(1700, 210), animation: live ? 'cpj51-confetti 2.8s ease-in-out infinite' : undefined }}>
-        <JuniorIcon name="mic" size={50} />
-      </div>
-
-      <SlideTitle top={135} size={58} align="center" maxWidth={1540}>
-        Hore! Kamu Kurator Galeri &amp; <Highlight>Pembicara Cilik Hebat!</Highlight>
-      </SlideTitle>
-
-      {/* Center Celebration Window */}
-      <MacWindowCard
-        left={260}
-        top={260}
-        width={1060}
-        height={690}
-        titleBarColor={SUNNY_SOFT}
-        headerLabel="Penghargaan Pertemuan 51"
-        padding={36}
-      >
-        <div style={{ height: '100%', ...centerCol, gap: 22, textAlign: 'center' }}>
-          {/* Golden Star Frame & Champion Microphone Medal */}
-          <div style={{ animation: live ? 'cpj51-float 2.6s ease-in-out infinite' : undefined }}>
-            <svg width={215} height={215} viewBox="0 0 210 210">
-              <path d="M72 128 L52 195 L82 180 L96 198 L106 135 Z" fill={SCRATCH_BLUE} stroke={CHARCOAL} strokeWidth={4} strokeLinejoin="round" />
-              <path d="M138 128 L158 195 L128 180 L114 198 L104 135 Z" fill={TEAL} stroke={CHARCOAL} strokeWidth={4} strokeLinejoin="round" />
-              <circle cx="105" cy="96" r="72" fill={SUNNY} stroke={CHARCOAL} strokeWidth={5} />
-              <circle cx="105" cy="96" r="56" fill={SUNNY_SOFT} stroke={CHARCOAL} strokeWidth={3.2} />
-              {/* Framed Star + Mic */}
-              <rect x="68" y="68" width="54" height="52" rx="8" fill={WHITE} stroke={CHARCOAL} strokeWidth={3.5} />
-              <polygon points="95,78 99,86 108,87 101,93 103,102 95,97 87,102 89,93 82,87 91,86" fill={SUNNY} stroke={CHARCOAL} strokeWidth={2} />
-              <circle cx="136" cy="82" r="14" fill={LAVENDER} stroke={CHARCOAL} strokeWidth={3.2} />
-              <rect x="131" y="96" width="10" height="24" rx="4" fill={CHARCOAL} />
+    <StandardSlide
+      theme="celebrate"
+      title={
+        <>
+          Hore! Kamu <Highlight color={CPJ.sunnyBright}>Pembicara Cilik!</Highlight>
+        </>
+      }
+      visual={
+        <div
+          style={{
+            width: '100%',
+            height: '100%',
+            borderRadius: 28,
+            background: 'linear-gradient(135deg, #FEF9C3 0%, #DBEAFE 52%, #DCFCE7 100%)',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'space-around',
+            padding: 32,
+            textAlign: 'center',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 44 }}>
+            <svg width={240} height={240} viewBox="0 0 210 210">
+              <path d="M72 128 L52 195 L82 180 L96 198 L106 135 Z" fill={SCRATCH_BLUE} stroke={CPJ.charcoal} strokeWidth={4} strokeLinejoin="round" />
+              <path d="M138 128 L158 195 L128 180 L114 198 L104 135 Z" fill={CPJ.teal} stroke={CPJ.charcoal} strokeWidth={4} strokeLinejoin="round" />
+              <circle cx="105" cy="96" r="72" fill={CPJ.sunny} stroke={CPJ.charcoal} strokeWidth={5} />
+              <circle cx="105" cy="96" r="56" fill="#FEF9C3" stroke={CPJ.charcoal} strokeWidth={3.2} />
+              <rect x="68" y="68" width="54" height="52" rx="8" fill={CPJ.white} stroke={CPJ.charcoal} strokeWidth={3.5} />
+              <polygon points="95,78 99,86 108,87 101,93 103,102 95,97 87,102 89,93 82,87 91,86" fill={CPJ.sunny} stroke={CPJ.charcoal} strokeWidth={2} />
+              <circle cx="136" cy="82" r="14" fill={CPJ.lavender} stroke={CPJ.charcoal} strokeWidth={3.2} />
+              <rect x="131" y="96" width="10" height="24" rx="4" fill={CPJ.charcoal} />
             </svg>
+
+            <div style={{ animation: live ? 'cpj51-hop 2s ease-in-out infinite' : undefined }}>
+              <ScratchCatSvg size={220} clapping />
+            </div>
           </div>
 
           <div
             style={{
-              padding: '14px 36px',
+              padding: '16px 36px',
               borderRadius: 99,
-              background: SUNNY,
-              border: `3.5px solid ${CHARCOAL}`,
-              boxShadow: `0 6px 0 ${CHARCOAL}`,
+              background: CPJ.sunny,
+              border: `3px solid ${CPJ.charcoal}`,
               fontFamily: 'var(--osd-font-display)',
               fontSize: 32,
               fontWeight: 700,
-              ...row,
-              gap: 12,
+              color: CPJ.charcoal,
             }}
           >
-            <JuniorIcon name="medal" size={34} />
-            <span>Lencana Master Portofolio &amp; Presentasi Cilik</span>
-          </div>
-
-          <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700, lineHeight: 1.38, maxWidth: 920, color: CHARCOAL }}>
-            Kamu sudah siap tampil percaya diri di{' '}
-            <Highlight color="#DBEAFE">Pameran Proyek Akhir!</Highlight>
+            Lencana Master Portofolio &amp; Presentasi Cilik
           </div>
         </div>
-      </MacWindowCard>
-
-      {/* Jumping Biko & Scratch Cat Celebrating */}
-      <div style={{ ...abs(1360, 415, 480, 500), ...centerCol }}>
-        <div style={{ ...row, alignItems: 'flex-end', gap: 4 }}>
-          <BikoMascot pose="jump" width={295} badgeIcon={<JuniorIcon name="mic" size={22} />} speechBubble="Siap Pameran!" />
-          <div style={{ animation: live ? 'cpj51-hop 1.9s ease-in-out infinite' : undefined, marginBottom: 14 }}>
-            <ScratchCatSvg size={185} clapping />
-          </div>
-        </div>
-      </div>
-    </JuniorFrame>
+      }
+      descTitle="Kamu Hebat!"
+      bullets={[
+        <>Galeri foto sudah rapi</>,
+        <>Berani bicara di depan</>,
+        <>Siap Graduation Day!</>,
+      ]}
+      mascot="jump"
+      mascotAlt="Biko melompat gembira"
+    />
   );
 };
 
