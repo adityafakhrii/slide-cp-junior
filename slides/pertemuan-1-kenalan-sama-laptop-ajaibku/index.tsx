@@ -7,7 +7,7 @@ import bikoJump from '../../assets/biko/biko-jump.png';
 
 import imgLogoCdpl from '../../Gambar/logo cdpl.png';
 import imgLaptop from '../../Gambar/laptop.png';
-import imgLayar from '../../Gambar/layar monitor.jpeg';
+import imgLayar from '../../Gambar/SAMSUNG LU32J590UQPXXU 4K Ultra HD 32_ LED Monitor - Black.jpg';
 import imgTrackpad from '../../Gambar/trackpad laptop.jpg';
 import imgMouse from '../../Gambar/mouse wireles.jpg';
 
@@ -531,7 +531,7 @@ const Slide01Cover: Page = () => (
               style={{
                 width: 144,
                 height: 102,
-                objectFit: 'cover',
+                objectFit: item.label === 'Trackpad' ? 'cover' : 'contain',
                 borderRadius: 16,
                 display: 'block',
               }}
@@ -1076,11 +1076,11 @@ const Slide09MisiPraktik: Page = () => {
               style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 24 }}
             />
 
-            <div style={{ position: 'relative', width: '100%', height: '100%', borderRadius: 24, overflow: 'hidden' }}>
+            <div style={{ position: 'relative', width: '100%', height: '100%', borderRadius: 24, overflow: 'hidden', background: WHITE }}>
               <img
                 src={imgLayar}
-                alt="Layar desktop komputer dengan panah bergerak"
-                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                alt="Layar monitor dengan panah bergerak"
+                style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
               />
               <svg
                 width={52}
