@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import type { Page, SlideMeta } from '@open-slide/core';
 import {
   CLEAN_DESIGN,
@@ -12,6 +12,17 @@ import {
 import imgLaptop from '../../Gambar/laptop.png';
 import imgMouse from '../../Gambar/mouse wireles.jpg';
 import imgTrackpad from '../../Gambar/trackpad laptop.jpg';
+import imgBalloonPop from '../../Gambar/Balloon Pop Frenzy.jpg';
+import imgRedCursor from '../../Gambar/Red cute cursor.jpg';
+import imgHandMouseTop from '../../Gambar/Left-Handed School Supplies for Kids.jpg';
+import imgGrabMouse from '../../Gambar/grabbing a mouse.jpg';
+import imgMacTrackpad from '../../Gambar/How to Right-Click on Your Mac.jpg';
+import imgKidCoding from '../../Gambar/“Another destination, another piece of peace_”.jpg';
+import imgKidsOutdoors from '../../Gambar/25+ Birthday Party Games for Kids of All Ages.jpg';
+import imgTiredEyes from '../../Gambar/Lenti a contatto e prodotti per la salute oculare____.jpg';
+import imgDarkTablet from '../../Gambar/download (88).jpg';
+import imgLookWindow from '../../Gambar/waiting for dad.jpg';
+import imgTrophyKid from '../../Gambar/download (89).jpg';
 
 // ============================================================================
 // Scoped Keyframe Styles (only animations needed by interactive visuals)
@@ -20,10 +31,6 @@ const SLIDE_ID = 'pertemuan-2-misi-pecahkan-balon-bintang';
 const STYLE_ID = `osd-styles-${SLIDE_ID}`;
 
 const SCOPED_CSS = `
-@keyframes cpj2-balloon-sway {
-  0%, 100% { transform: translateY(0px) rotate(-2deg); }
-  50% { transform: translateY(-9px) rotate(2deg); }
-}
 @keyframes cpj2-pulse-ring {
   0%, 100% { transform: scale(1); opacity: 0.9; }
   50% { transform: scale(1.14); opacity: 0.45; }
@@ -63,7 +70,7 @@ const rowCenter: CSSProperties = {
 };
 
 // ============================================================================
-// Clean Vector Illustrations (Balloons, Cursor, Top-Down Mouse, Check/Hint)
+// Minimal Interactive Vector Shapes (Only for interactive click targets/quiz)
 // ============================================================================
 const StarBalloonSvg = ({
   color = CPJ.coral,
@@ -91,29 +98,9 @@ const StarBalloonSvg = ({
   </svg>
 );
 
-const CursorArrowSvg = ({
-  size = 58,
-  fill = CPJ.white,
-  style,
-}: {
-  size?: number;
-  fill?: string;
-  style?: CSSProperties;
-}) => (
-  <svg width={size} height={size} viewBox="0 0 56 56" fill="none" style={{ display: 'block', ...style }}>
-    <path
-      d="M12 6 L46 28 L29 32 L38 47 L31 51 L22 36 L12 45 Z"
-      fill={fill}
-      stroke={CPJ.charcoal}
-      strokeWidth={4}
-      strokeLinejoin="round"
-    />
-  </svg>
-);
-
 const TopMouseVector = ({
   litSide,
-  width = 160,
+  width = 155,
   fingerColor = CPJ.sunny,
 }: {
   litSide: 'left' | 'right';
@@ -168,116 +155,144 @@ const StarBadgeSvg = ({ size = 26, fill = CPJ.sunny }: { size?: number; fill?: s
 // ============================================================================
 // SLIDE 01 — Sampul Pertemuan 2
 // ============================================================================
-const Slide01Cover: Page = () => {
-  useP02Styles();
-  return (
-    <CoverSlide
-      title={
-        <>
-          Misi Pecahkan
-          <br />
-          <Highlight color={CPJ.sunnyBright}>Balon Bintang!</Highlight>
-        </>
-      }
-      subtitle="Tangkas Klik Mouse &amp; Jaga Mata Sehat"
-      previews={[
-        {
-          label: 'Balon',
-          borderColor: CPJ.coral,
-          visual: <StarBalloonSvg color={CPJ.coral} width={64} />,
-        },
-        {
-          label: 'Mouse',
-          borderColor: CPJ.sky,
-          visual: (
-            <img
-              src={imgMouse}
-              alt="Mouse wireless asli"
-              style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-            />
-          ),
-        },
-        {
-          label: 'Trackpad',
-          borderColor: CPJ.teal,
-          visual: (
-            <img
-              src={imgTrackpad}
-              alt="Trackpad laptop asli"
-              style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 10 }}
-            />
-          ),
-        },
-      ]}
-      heroVisual={
+const Slide01Cover: Page = () => (
+  <CoverSlide
+    title={
+      <>
+        Misi Pecahkan
+        <br />
+        <Highlight color={CPJ.sunnyBright}>Balon Bintang!</Highlight>
+      </>
+    }
+    subtitle="Tangkas Klik Mouse & Jaga Mata Sehat"
+    previews={[
+      {
+        label: 'Balon',
+        borderColor: CPJ.coral,
+        visual: (
+          <img
+            src={imgBalloonPop}
+            alt="Balon warna-warni pecah"
+            style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 10 }}
+          />
+        ),
+      },
+      {
+        label: 'Panah',
+        borderColor: CPJ.sunny,
+        visual: (
+          <img
+            src={imgRedCursor}
+            alt="Panah kursor merah"
+            style={{ width: '100%', height: '100%', objectFit: 'contain', mixBlendMode: 'multiply' }}
+          />
+        ),
+      },
+      {
+        label: 'Mouse',
+        borderColor: CPJ.sky,
+        visual: (
+          <img
+            src={imgMouse}
+            alt="Mouse wireless asli"
+            style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+          />
+        ),
+      },
+    ]}
+    heroVisual={
+      <div
+        style={{
+          position: 'relative',
+          width: '100%',
+          height: '100%',
+          minHeight: 0,
+          display: 'grid',
+          gridTemplateRows: 'minmax(0, 1fr) 152px',
+          gap: 18,
+        }}
+      >
+        {/* Main Real Balloon Pop Scene + Cursor Arrow */}
         <div
           style={{
             position: 'relative',
             width: '100%',
             height: '100%',
-            borderRadius: 30,
-            background: 'linear-gradient(180deg, #E0F2FE 0%, #FFFDF5 68%, #DCFCE7 100%)',
-            border: `3px solid ${CPJ.skyLight}`,
+            minHeight: 0,
+            borderRadius: 28,
             overflow: 'hidden',
-            ...centerCol,
+            border: `3px solid ${CPJ.skyLight}`,
+            background: CPJ.white,
           }}
         >
-          {/* Floating Star Balloons */}
-          <div style={{ position: 'absolute', left: 48, top: 38, animation: 'cpj2-balloon-sway 3.1s ease-in-out infinite' }}>
-            <StarBalloonSvg color={CPJ.coral} width={118} />
-          </div>
-          <div style={{ position: 'absolute', right: 54, top: 30, animation: 'cpj2-balloon-sway 3.6s ease-in-out infinite' }}>
-            <StarBalloonSvg color={CPJ.sky} width={112} />
-          </div>
-          <div style={{ position: 'absolute', right: 64, bottom: 205, animation: 'cpj2-balloon-sway 2.8s ease-in-out infinite' }}>
-            <StarBalloonSvg color={CPJ.teal} width={96} />
-          </div>
-
-          {/* Cursor Aiming at Balloon */}
-          <div style={{ position: 'absolute', left: 158, top: 138, zIndex: 3 }}>
-            <CursorArrowSvg size={72} fill={CPJ.white} />
-          </div>
-
-          {/* Real Laptop & Mouse Showcase at Base */}
-          <div
+          <img
+            src={imgBalloonPop}
+            alt="Game pecahkan balon warna-warni"
+            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+          />
+          <img
+            src={imgRedCursor}
+            alt="Panah kursor menuju balon"
             style={{
               position: 'absolute',
+              right: 44,
               bottom: 24,
-              left: 24,
-              right: 24,
-              display: 'flex',
-              alignItems: 'flex-end',
-              justifyContent: 'center',
-              gap: 20,
+              width: 88,
+              height: 88,
+              objectFit: 'contain',
+              mixBlendMode: 'multiply',
+              transform: 'rotate(-10deg)',
+            }}
+          />
+        </div>
+
+        {/* Bottom Real Devices Strip: Laptop + Mouse */}
+        <div
+          style={{
+            width: '100%',
+            height: '100%',
+            minHeight: 0,
+            display: 'grid',
+            gridTemplateColumns: '1.35fr 0.65fr',
+            gap: 18,
+          }}
+        >
+          <div
+            style={{
+              position: 'relative',
+              width: '100%',
+              height: '100%',
+              borderRadius: 22,
+              background: '#F8FAFC',
+              border: `2.5px solid ${CPJ.skyLight}`,
+              padding: 10,
+              overflow: 'hidden',
+              ...centerCol,
             }}
           >
-            <img
-              src={imgLaptop}
-              alt="Laptop belajar"
-              style={{ width: 290, height: 220, objectFit: 'contain', display: 'block' }}
-            />
-            <div
-              style={{
-                background: CPJ.white,
-                borderRadius: 22,
-                border: `3px solid ${CPJ.skyLight}`,
-                boxShadow: CPJ.softShadow,
-                padding: 12,
-              }}
-            >
-              <img
-                src={imgMouse}
-                alt="Mouse wireless asli"
-                style={{ width: 112, height: 112, objectFit: 'contain', display: 'block' }}
-              />
-            </div>
+            <img src={imgLaptop} alt="Laptop belajar" style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', display: 'block' }} />
+          </div>
+          <div
+            style={{
+              position: 'relative',
+              width: '100%',
+              height: '100%',
+              borderRadius: 22,
+              background: '#F8FAFC',
+              border: `2.5px solid ${CPJ.tealLight}`,
+              padding: 12,
+              overflow: 'hidden',
+              ...centerCol,
+            }}
+          >
+            <img src={imgMouse} alt="Mouse asli" style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', display: 'block' }} />
           </div>
         </div>
-      }
-      mascot="wave"
-    />
-  );
-};
+      </div>
+    }
+    mascot="wave"
+  />
+);
 
 // ============================================================================
 // SLIDE 02 — Misi Hari Ini
@@ -303,25 +318,35 @@ const Slide02Misi: Page = () => (
       >
         <div
           style={{
-            height: '86%',
+            height: '88%',
             borderRadius: 28,
             background: '#EFF6FF',
             border: `3px solid ${CPJ.skyLight}`,
-            padding: 28,
+            padding: 24,
             ...centerCol,
             justifyContent: 'space-between',
+            gap: 16,
           }}
         >
           <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700, color: '#1D4ED8' }}>
             1. Jago Klik Kiri
           </span>
-          <div style={{ position: 'relative', ...rowCenter, gap: 16 }}>
+          <div
+            style={{
+              width: '100%',
+              flex: 1,
+              minHeight: 0,
+              borderRadius: 22,
+              overflow: 'hidden',
+              background: CPJ.white,
+              border: `2.5px solid ${CPJ.skyLight}`,
+            }}
+          >
             <img
-              src={imgMouse}
-              alt="Mouse asli untuk belajar klik kiri"
-              style={{ width: 195, height: 195, objectFit: 'contain', borderRadius: 20, background: CPJ.white, padding: 12 }}
+              src={imgBalloonPop}
+              alt="Balon bintang untuk diklik"
+              style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
             />
-            <StarBalloonSvg color={CPJ.coral} width={96} />
           </div>
           <span style={{ fontSize: 24, fontWeight: 700, color: CPJ.charcoal, textAlign: 'center' }}>
             Arahkan panah &amp; klik balon
@@ -330,30 +355,36 @@ const Slide02Misi: Page = () => (
 
         <div
           style={{
-            height: '86%',
+            height: '88%',
             borderRadius: 28,
             background: '#ECFDF5',
             border: `3px solid ${CPJ.tealLight}`,
-            padding: 28,
+            padding: 24,
             ...centerCol,
             justifyContent: 'space-between',
+            gap: 16,
           }}
         >
           <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700, color: '#047857' }}>
             2. Jaga Mata Sehat
           </span>
-          <svg width={240} height={190} viewBox="0 0 220 175" fill="none">
-            <circle cx="78" cy="94" r="50" fill={CPJ.white} stroke={CPJ.charcoal} strokeWidth={4} />
-            <circle cx="78" cy="94" r="38" fill="#FEF9C3" stroke={CPJ.charcoal} strokeWidth={2.5} />
-            <path d="M40 48 L54 60 M116 48 L102 60" stroke={CPJ.charcoal} strokeWidth={6} strokeLinecap="round" />
-            <path d="M78 94 V68 M78 94 L98 104" stroke={CPJ.coral} strokeWidth={5} strokeLinecap="round" />
-            <circle cx="78" cy="94" r="5" fill={CPJ.charcoal} />
-            <ellipse cx="164" cy="92" rx="46" ry="30" fill={CPJ.white} stroke={CPJ.charcoal} strokeWidth={4} />
-            <circle cx="164" cy="92" r="17" fill={CPJ.teal} stroke={CPJ.charcoal} strokeWidth={3} />
-            <circle cx="164" cy="92" r="8" fill={CPJ.charcoal} />
-            <circle cx="170" cy="86" r="4" fill={CPJ.white} />
-            <path d="M196 46 L200 56 L210 60 L200 64 L196 74 L192 64 L182 60 L192 56 Z" fill={CPJ.sunny} stroke={CPJ.charcoal} strokeWidth={2} />
-          </svg>
+          <div
+            style={{
+              width: '100%',
+              flex: 1,
+              minHeight: 0,
+              borderRadius: 22,
+              overflow: 'hidden',
+              background: CPJ.white,
+              border: `2.5px solid ${CPJ.tealLight}`,
+            }}
+          >
+            <img
+              src={imgKidCoding}
+              alt="Anak belajar nyaman di depan laptop"
+              style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+            />
+          </div>
           <span style={{ fontSize: 24, fontWeight: 700, color: CPJ.charcoal, textAlign: 'center' }}>
             Atur waktu layar secukupnya
           </span>
@@ -380,13 +411,12 @@ const Slide02Misi: Page = () => (
 // SLIDE 03 — Jurus 1: Gerakkan Panah Ajaib (Kursor Interaktif)
 // ============================================================================
 const BALLOON_TARGETS = [
-  { id: 'coral', label: 'Balon Merah', color: CPJ.coral, left: 460, top: 84 },
-  { id: 'sky', label: 'Balon Biru', color: CPJ.sky, left: 740, top: 190 },
-  { id: 'teal', label: 'Balon Hijau', color: CPJ.teal, left: 510, top: 375 },
+  { id: 'coral', label: 'Balon Merah', color: CPJ.coral, left: 460, top: 76 },
+  { id: 'sky', label: 'Balon Biru', color: CPJ.sky, left: 740, top: 185 },
+  { id: 'teal', label: 'Balon Hijau', color: CPJ.teal, left: 515, top: 372 },
 ];
 
 const Slide03Kursor: Page = () => {
-  useP02Styles();
   const [targetIdx, setTargetIdx] = useState(0);
   const currentTarget = BALLOON_TARGETS[targetIdx];
 
@@ -413,13 +443,13 @@ const Slide03Kursor: Page = () => {
           {/* Direction Compass & Curved Dotted Path */}
           <svg width="100%" height="100%" viewBox="0 0 1000 720" fill="none" style={{ position: 'absolute', inset: 0 }}>
             <path
-              d="M210 500 C270 320, 380 245, 515 200"
+              d="M240 490 C300 320, 400 245, 515 200"
               stroke={CPJ.sky}
               strokeWidth={7}
               strokeDasharray="16 14"
               strokeLinecap="round"
             />
-            <g transform="translate(86, 76)">
+            <g transform="translate(64, 58)">
               <circle cx="62" cy="62" r="54" fill={CPJ.white} stroke={CPJ.charcoal} strokeWidth={3.5} />
               <path d="M62 24 V100 M24 62 H100" stroke={CPJ.teal} strokeWidth={5.5} strokeLinecap="round" />
               <path
@@ -432,11 +462,11 @@ const Slide03Kursor: Page = () => {
             </g>
           </svg>
 
-          {/* Real Mouse Photo Card at Bottom-Left */}
+          {/* Real Hand Moving Mouse Photo Card at Bottom-Left */}
           <div
             style={{
               position: 'absolute',
-              left: 56,
+              left: 44,
               bottom: 92,
               background: CPJ.white,
               borderRadius: 24,
@@ -447,7 +477,11 @@ const Slide03Kursor: Page = () => {
               gap: 8,
             }}
           >
-            <img src={imgMouse} alt="Mouse digeser pelan" style={{ width: 150, height: 120, objectFit: 'contain' }} />
+            <img
+              src={imgHandMouseTop}
+              alt="Tangan menggerakkan mouse"
+              style={{ width: 175, height: 150, objectFit: 'contain' }}
+            />
             <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, color: CPJ.charcoal }}>
               Geser Pelan
             </span>
@@ -498,18 +532,22 @@ const Slide03Kursor: Page = () => {
             );
           })}
 
-          {/* Smooth Gliding Cursor Arrow */}
-          <div
+          {/* Smooth Gliding Real Cursor Arrow Image */}
+          <img
+            src={imgRedCursor}
+            alt="Panah kursor"
             style={{
               position: 'absolute',
-              left: currentTarget.left - 34,
-              top: currentTarget.top + 52,
+              left: currentTarget.left - 44,
+              top: currentTarget.top + 48,
+              width: 82,
+              height: 82,
+              objectFit: 'contain',
+              mixBlendMode: 'multiply',
               pointerEvents: 'none',
               transition: 'left 300ms cubic-bezier(0.22, 1, 0.36, 1), top 300ms cubic-bezier(0.22, 1, 0.36, 1)',
             }}
-          >
-            <CursorArrowSvg size={72} fill={CPJ.white} />
-          </div>
+          />
 
           <div
             style={{
@@ -546,7 +584,7 @@ const Slide03Kursor: Page = () => {
 };
 
 // ============================================================================
-// SLIDE 04 — Jurus 2: Klik Kiri dengan Mouse (Foto Asli + Simulasi Klik)
+// SLIDE 04 — Jurus 2: Klik Kiri dengan Mouse (Foto Asli Tangan + Simulasi Klik)
 // ============================================================================
 const Slide04KlikMouse: Page = () => {
   useP02Styles();
@@ -565,32 +603,49 @@ const Slide04KlikMouse: Page = () => {
           style={{
             width: '100%',
             height: '100%',
+            minHeight: 0,
             display: 'grid',
-            gridTemplateColumns: '0.9fr 1.1fr',
+            gridTemplateColumns: '0.98fr 1.02fr',
+            gridTemplateRows: 'minmax(0, 1fr)',
             gap: 28,
-            alignItems: 'center',
+            alignItems: 'stretch',
           }}
         >
-          {/* Left: Real Mouse Photo + Click Counter */}
-          <div style={{ ...centerCol, gap: 22, height: '100%' }}>
+          {/* Left: Real Hand Pressing Left Mouse Button + Counter */}
+          <div
+            style={{
+              height: '100%',
+              minHeight: 0,
+              display: 'grid',
+              gridTemplateRows: 'minmax(0, 1fr) auto',
+              gap: 16,
+            }}
+          >
             <div
               style={{
                 width: '100%',
+                height: '100%',
+                minHeight: 0,
                 borderRadius: 26,
                 background: '#F8FAFC',
                 border: `3px solid ${CPJ.tealLight}`,
-                padding: 20,
-                ...centerCol,
-                gap: 12,
+                padding: 16,
+                display: 'grid',
+                gridTemplateRows: 'minmax(0, 1fr) auto',
+                justifyItems: 'center',
+                gap: 10,
+                overflow: 'hidden',
               }}
             >
-              <img
-                src={imgMouse}
-                alt="Mouse wireless asli"
-                style={{ width: '100%', height: 290, objectFit: 'contain', display: 'block' }}
-              />
-              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700, color: CPJ.charcoal }}>
-                Mouse Asli
+              <div style={{ position: 'relative', width: '100%', height: '100%', minHeight: 0, borderRadius: 18, overflow: 'hidden' }}>
+                <img
+                  src={imgGrabMouse}
+                  alt="Tangan menekan tombol kiri mouse asli"
+                  style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                />
+              </div>
+              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 25, fontWeight: 700, color: CPJ.charcoal }}>
+                Jari Telunjuk di Kiri
               </span>
             </div>
 
@@ -600,12 +655,12 @@ const Slide04KlikMouse: Page = () => {
                 borderRadius: 22,
                 background: '#FEF9C3',
                 border: `3px solid ${CPJ.sunny}`,
-                padding: '16px 24px',
+                padding: '12px 20px',
                 ...centerCol,
-                gap: 4,
+                gap: 2,
               }}
             >
-              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 44, fontWeight: 700, color: CPJ.coral }}>
+              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 36, fontWeight: 700, color: CPJ.coral, lineHeight: 1.05 }}>
                 KLIK!
               </span>
               <span style={{ fontSize: 22, fontWeight: 800, color: CPJ.charcoal }}>
@@ -617,13 +672,16 @@ const Slide04KlikMouse: Page = () => {
           {/* Right: Interactive Mouse Left-Click Diagram */}
           <div
             style={{
-              height: '94%',
+              height: '100%',
+              minHeight: 0,
               borderRadius: 28,
               background: '#FFFDF7',
               border: `3px dashed ${CPJ.sunny}`,
+              padding: 16,
               ...centerCol,
-              gap: 18,
+              gap: 14,
               position: 'relative',
+              overflow: 'hidden',
             }}
           >
             <button
@@ -638,7 +696,7 @@ const Slide04KlikMouse: Page = () => {
                 ...centerCol,
               }}
             >
-              <svg width={320} height={375} viewBox="0 0 360 420" fill="none">
+              <svg width={300} height={350} viewBox="0 0 360 420" fill="none">
                 <path d="M180 6 C180 34, 180 42, 180 58" stroke={CPJ.charcoal} strokeWidth={8} strokeLinecap="round" />
                 <rect x="64" y="56" width="232" height="332" rx="116" fill={CPJ.white} stroke={CPJ.charcoal} strokeWidth={6} />
                 <path
@@ -726,146 +784,152 @@ const Slide05KlikTrackpad: Page = () => {
           style={{
             width: '100%',
             height: '100%',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'space-between',
+            display: 'grid',
+            gridTemplateColumns: '0.92fr 1.08fr',
+            gap: 24,
             alignItems: 'center',
-            gap: 20,
           }}
         >
-          {/* Top: Real Trackpad Photo + Interactive Palmrest */}
-          <div
-            style={{
-              width: '100%',
-              flex: 1,
-              display: 'grid',
-              gridTemplateColumns: '0.9fr 1.1fr',
-              gap: 24,
-              alignItems: 'center',
-              minHeight: 0,
-            }}
-          >
+          {/* Left: Two Real Trackpad Photos Stacked Cleanly */}
+          <div style={{ height: '100%', display: 'flex', flexDirection: 'column', gap: 18 }}>
             <div
               style={{
-                height: '100%',
+                flex: 1,
+                minHeight: 0,
                 borderRadius: 24,
                 overflow: 'hidden',
                 border: `3px solid ${CPJ.lavenderLight}`,
-                position: 'relative',
+                background: CPJ.white,
               }}
             >
               <img
                 src={imgTrackpad}
-                alt="Trackpad laptop asli disentuh jari"
+                alt="Trackpad laptop asli"
                 style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
               />
             </div>
-
             <div
               style={{
-                height: '100%',
+                flex: 1,
+                minHeight: 0,
                 borderRadius: 24,
-                background: '#F8FAFC',
-                border: `3px solid ${CPJ.lavenderLight}`,
-                padding: 22,
-                ...centerCol,
-                gap: 18,
+                overflow: 'hidden',
+                border: `3px solid ${CPJ.tealLight}`,
+                background: CPJ.white,
               }}
             >
-              {/* Interactive Trackpad Surface */}
-              <button
-                type="button"
-                className="cpj-card-btn"
-                onClick={() => setTapCount((n) => n + 1)}
-                aria-label="Klik area kiri bawah trackpad"
+              <img
+                src={imgMacTrackpad}
+                alt="Jari mengetuk trackpad laptop"
+                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+              />
+            </div>
+          </div>
+
+          {/* Right: Interactive Trackpad Surface */}
+          <div
+            style={{
+              height: '100%',
+              borderRadius: 24,
+              background: '#F8FAFC',
+              border: `3px solid ${CPJ.lavenderLight}`,
+              padding: 22,
+              ...centerCol,
+              gap: 20,
+            }}
+          >
+            <button
+              type="button"
+              className="cpj-card-btn"
+              onClick={() => setTapCount((n) => n + 1)}
+              aria-label="Klik area kiri bawah trackpad"
+              style={{
+                position: 'relative',
+                width: '100%',
+                maxWidth: 430,
+                height: 320,
+                borderRadius: 24,
+                background: CPJ.white,
+                border: `4px solid ${CPJ.charcoal}`,
+                boxShadow: CPJ.softShadow,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <div
                 style={{
-                  position: 'relative',
-                  width: '100%',
-                  maxWidth: 430,
-                  height: 290,
-                  borderRadius: 24,
-                  background: CPJ.white,
-                  border: `4px solid ${CPJ.charcoal}`,
-                  boxShadow: CPJ.softShadow,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
+                  position: 'absolute',
+                  left: '50%',
+                  bottom: 18,
+                  width: 3,
+                  height: 88,
+                  background: '#CBD5E1',
+                  borderRadius: 2,
                 }}
-              >
-                <div
-                  style={{
-                    position: 'absolute',
-                    left: '50%',
-                    bottom: 18,
-                    width: 3,
-                    height: 80,
-                    background: '#CBD5E1',
-                    borderRadius: 2,
-                  }}
-                />
-
-                <div
-                  style={{
-                    position: 'absolute',
-                    left: 28,
-                    bottom: 24,
-                    width: 156,
-                    height: 120,
-                    borderRadius: 20,
-                    background: '#ECFDF5',
-                    border: `3.5px solid ${CPJ.teal}`,
-                    ...centerCol,
-                    gap: 8,
-                  }}
-                >
-                  <div
-                    style={{
-                      width: 48,
-                      height: 48,
-                      borderRadius: '50%',
-                      background: CPJ.teal,
-                      border: `3px solid ${CPJ.charcoal}`,
-                      animation: 'cpj2-pulse-ring 1.6s ease-in-out infinite',
-                    }}
-                  />
-                  <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 20, fontWeight: 700, color: CPJ.charcoal }}>
-                    KIRI BAWAH
-                  </span>
-                </div>
-
-                <span
-                  style={{
-                    position: 'absolute',
-                    right: 26,
-                    top: 26,
-                    padding: '8px 18px',
-                    borderRadius: 14,
-                    background: CPJ.teal,
-                    color: CPJ.white,
-                    border: `2.5px solid ${CPJ.charcoal}`,
-                    fontFamily: 'var(--osd-font-display)',
-                    fontSize: 22,
-                    fontWeight: 700,
-                  }}
-                >
-                  KLIK! ({tapCount}x)
-                </span>
-              </button>
+              />
 
               <div
                 style={{
-                  padding: '10px 22px',
-                  borderRadius: 16,
+                  position: 'absolute',
+                  left: 28,
+                  bottom: 24,
+                  width: 162,
+                  height: 128,
+                  borderRadius: 20,
                   background: '#ECFDF5',
-                  border: `2.5px solid ${CPJ.teal}`,
+                  border: `3.5px solid ${CPJ.teal}`,
+                  ...centerCol,
+                  gap: 8,
+                }}
+              >
+                <div
+                  style={{
+                    width: 48,
+                    height: 48,
+                    borderRadius: '50%',
+                    background: CPJ.teal,
+                    border: `3px solid ${CPJ.charcoal}`,
+                    animation: 'cpj2-pulse-ring 1.6s ease-in-out infinite',
+                  }}
+                />
+                <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 20, fontWeight: 700, color: CPJ.charcoal }}>
+                  KIRI BAWAH
+                </span>
+              </div>
+
+              <span
+                style={{
+                  position: 'absolute',
+                  right: 26,
+                  top: 26,
+                  padding: '8px 18px',
+                  borderRadius: 14,
+                  background: CPJ.teal,
+                  color: CPJ.white,
+                  border: `2.5px solid ${CPJ.charcoal}`,
                   fontFamily: 'var(--osd-font-display)',
                   fontSize: 22,
                   fontWeight: 700,
-                  color: CPJ.charcoal,
                 }}
               >
-                Ketuk bagian kiri bawah trackpad!
-              </div>
+                KLIK! ({tapCount}x)
+              </span>
+            </button>
+
+            <div
+              style={{
+                padding: '10px 22px',
+                borderRadius: 16,
+                background: '#ECFDF5',
+                border: `2.5px solid ${CPJ.teal}`,
+                fontFamily: 'var(--osd-font-display)',
+                fontSize: 22,
+                fontWeight: 700,
+                color: CPJ.charcoal,
+              }}
+            >
+              Ketuk bagian kiri bawah trackpad!
             </div>
           </div>
         </div>
@@ -981,14 +1045,14 @@ const Slide06TebakTombol: Page = () => {
             </button>
           </div>
 
-          {/* Bottom Feedback Banner + Real Mouse Hint */}
+          {/* Bottom Feedback Banner + Real Hand on Mouse Hint */}
           <div
             style={{
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               gap: 18,
-              padding: '16px 26px',
+              padding: '14px 26px',
               borderRadius: 22,
               background: choice === 'left' ? '#ECFDF5' : choice === 'right' ? '#FEF2F2' : '#FEF9C3',
               border: `3px solid ${choice === 'left' ? CPJ.teal : choice === 'right' ? CPJ.coral : CPJ.sunny}`,
@@ -996,7 +1060,7 @@ const Slide06TebakTombol: Page = () => {
           >
             <img
               src={imgMouse}
-              alt="Mouse wireless"
+              alt="Mouse wireless asli"
               style={{ width: 58, height: 58, objectFit: 'contain', borderRadius: 12, background: CPJ.white, padding: 4 }}
             />
             {choice === 'left' && <CheckCircleSvg size={32} color={CPJ.teal} />}
@@ -1026,7 +1090,7 @@ const Slide06TebakTombol: Page = () => {
 };
 
 // ============================================================================
-// SLIDE 07 — Jagoan Screen Time Sehat #1: Atur Waktu Main
+// SLIDE 07 — Jagoan Screen Time Sehat #1: Atur Waktu Main (100% Foto Asli)
 // ============================================================================
 const Slide07AturanWaktu: Page = () => (
   <StandardSlide
@@ -1041,124 +1105,154 @@ const Slide07AturanWaktu: Page = () => (
         style={{
           width: '100%',
           height: '100%',
+          minHeight: 0,
           display: 'grid',
           gridTemplateColumns: '1fr 1fr',
+          gridTemplateRows: 'minmax(0, 1fr)',
           gap: 28,
         }}
       >
         {/* Left: BOLEH */}
         <div
           style={{
+            height: '100%',
+            minHeight: 0,
             borderRadius: 28,
             background: '#ECFDF5',
             border: `3px solid ${CPJ.tealLight}`,
-            padding: 24,
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'space-between',
+            padding: 18,
+            display: 'grid',
+            gridTemplateRows: 'auto minmax(0, 1fr) minmax(0, 1fr)',
+            gap: 14,
+            overflow: 'hidden',
           }}
         >
-          <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 34, fontWeight: 700, color: '#047857', textAlign: 'center' }}>
+          <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700, color: '#047857', textAlign: 'center', lineHeight: 1.15 }}>
             <InlineHighlight color={CPJ.tealLight}>BOLEH</InlineHighlight> Dilakukan
           </div>
 
           <div
             style={{
+              width: '100%',
+              height: '100%',
+              minHeight: 0,
               background: CPJ.white,
-              borderRadius: 22,
+              borderRadius: 20,
               border: `2.5px solid ${CPJ.tealLight}`,
-              padding: 18,
-              ...centerCol,
-              gap: 10,
+              padding: 10,
+              display: 'grid',
+              gridTemplateRows: 'minmax(0, 1fr) auto',
+              justifyItems: 'center',
+              gap: 8,
+              overflow: 'hidden',
             }}
           >
-            <svg width={115} height={115} viewBox="0 0 100 100" fill="none">
-              <circle cx="50" cy="54" r="38" fill="#FEF9C3" stroke={CPJ.charcoal} strokeWidth={4} />
-              <path d="M50 54 V30 M50 54 L68 62" stroke={CPJ.teal} strokeWidth={5} strokeLinecap="round" />
-              <circle cx="50" cy="54" r="4.5" fill={CPJ.charcoal} />
-              <path d="M40 72 Q50 80 60 72" stroke={CPJ.charcoal} strokeWidth={3.2} strokeLinecap="round" />
-              <circle cx="38" cy="46" r="3.5" fill={CPJ.charcoal} />
-              <circle cx="62" cy="46" r="3.5" fill={CPJ.charcoal} />
-            </svg>
-            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 25, fontWeight: 700 }}>Main Secukupnya</span>
+            <div style={{ position: 'relative', width: '100%', height: '100%', minHeight: 0, borderRadius: 14, overflow: 'hidden' }}>
+              <img
+                src={imgKidCoding}
+                alt="Belajar komputer secukupnya dengan duduk rapi"
+                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+              />
+            </div>
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, lineHeight: 1.15 }}>Main Secukupnya</span>
           </div>
 
           <div
             style={{
+              width: '100%',
+              height: '100%',
+              minHeight: 0,
               background: CPJ.white,
-              borderRadius: 22,
+              borderRadius: 20,
               border: `2.5px solid ${CPJ.tealLight}`,
-              padding: 18,
-              ...centerCol,
-              gap: 10,
+              padding: 10,
+              display: 'grid',
+              gridTemplateRows: 'minmax(0, 1fr) auto',
+              justifyItems: 'center',
+              gap: 8,
+              overflow: 'hidden',
             }}
           >
-            <svg width={115} height={115} viewBox="0 0 100 100" fill="none">
-              <circle cx="76" cy="24" r="14" fill={CPJ.sunny} stroke={CPJ.charcoal} strokeWidth={3} />
-              <rect x="44" y="54" width="14" height="34" rx="4" fill="#B45309" stroke={CPJ.charcoal} strokeWidth={3} />
-              <circle cx="51" cy="44" r="26" fill={CPJ.teal} stroke={CPJ.charcoal} strokeWidth={3.5} />
-              <path d="M12 88 H88" stroke={CPJ.teal} strokeWidth={5} strokeLinecap="round" />
-            </svg>
-            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 25, fontWeight: 700 }}>Main di Luar</span>
+            <div style={{ position: 'relative', width: '100%', height: '100%', minHeight: 0, borderRadius: 14, overflow: 'hidden' }}>
+              <img
+                src={imgKidsOutdoors}
+                alt="Anak bermain gembira di taman luar"
+                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+              />
+            </div>
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, lineHeight: 1.15 }}>Main di Luar</span>
           </div>
         </div>
 
         {/* Right: JANGAN */}
         <div
           style={{
+            height: '100%',
+            minHeight: 0,
             borderRadius: 28,
             background: '#FEF2F2',
             border: `3px solid ${CPJ.coralLight}`,
-            padding: 24,
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'space-between',
+            padding: 18,
+            display: 'grid',
+            gridTemplateRows: 'auto minmax(0, 1fr) minmax(0, 1fr)',
+            gap: 14,
+            overflow: 'hidden',
           }}
         >
-          <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 34, fontWeight: 700, color: '#B91C1C', textAlign: 'center' }}>
+          <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700, color: '#B91C1C', textAlign: 'center', lineHeight: 1.15 }}>
             <InlineHighlight color="#FECACA">JANGAN</InlineHighlight> Dilakukan
           </div>
 
           <div
             style={{
+              width: '100%',
+              height: '100%',
+              minHeight: 0,
               background: CPJ.white,
-              borderRadius: 22,
+              borderRadius: 20,
               border: `2.5px solid ${CPJ.coralLight}`,
-              padding: 18,
-              ...centerCol,
-              gap: 10,
+              padding: 10,
+              display: 'grid',
+              gridTemplateRows: 'minmax(0, 1fr) auto',
+              justifyItems: 'center',
+              gap: 8,
+              overflow: 'hidden',
             }}
           >
-            <svg width={115} height={115} viewBox="0 0 100 100" fill="none">
-              <circle cx="50" cy="52" r="36" fill="#FEE2E2" stroke={CPJ.charcoal} strokeWidth={4} />
-              <path d="M32 40 L42 50 M42 40 L32 50" stroke={CPJ.coral} strokeWidth={4} strokeLinecap="round" />
-              <path d="M58 40 L68 50 M68 40 L58 50" stroke={CPJ.coral} strokeWidth={4} strokeLinecap="round" />
-              <path d="M36 70 Q50 60 64 70" stroke={CPJ.charcoal} strokeWidth={3.5} strokeLinecap="round" fill="none" />
-            </svg>
-            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 25, fontWeight: 700 }}>Terlalu Lama</span>
+            <div style={{ position: 'relative', width: '100%', height: '100%', minHeight: 0, borderRadius: 14, overflow: 'hidden' }}>
+              <img
+                src={imgTiredEyes}
+                alt="Anak matanya lelah karena terlalu lama menatap layar"
+                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 25%', display: 'block' }}
+              />
+            </div>
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, lineHeight: 1.15 }}>Terlalu Lama</span>
           </div>
 
           <div
             style={{
+              width: '100%',
+              height: '100%',
+              minHeight: 0,
               background: CPJ.white,
-              borderRadius: 22,
+              borderRadius: 20,
               border: `2.5px solid ${CPJ.coralLight}`,
-              padding: 18,
-              ...centerCol,
-              gap: 10,
+              padding: 10,
+              display: 'grid',
+              gridTemplateRows: 'minmax(0, 1fr) auto',
+              justifyItems: 'center',
+              gap: 8,
+              overflow: 'hidden',
             }}
           >
-            <svg width={115} height={115} viewBox="0 0 100 100" fill="none">
-              <rect x="10" y="10" width="80" height="80" rx="22" fill={CPJ.charcoal} />
-              <path
-                d="M58 22 C40 24, 30 38, 30 54 C30 70, 44 82, 62 78 C46 72, 42 56, 46 42 C48 32, 54 26, 58 22 Z"
-                fill={CPJ.sunny}
+            <div style={{ position: 'relative', width: '100%', height: '100%', minHeight: 0, borderRadius: 14, overflow: 'hidden' }}>
+              <img
+                src={imgDarkTablet}
+                alt="Bermain layar di ruangan gelap larut malam"
+                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center bottom', display: 'block' }}
               />
-              <text x="64" y="42" fontFamily='"Fredoka", sans-serif' fontSize="18" fontWeight="700" fill={CPJ.white}>
-                Zzz
-              </text>
-            </svg>
-            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 25, fontWeight: 700 }}>Larut Malam</span>
+            </div>
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, lineHeight: 1.15 }}>Larut Malam</span>
           </div>
         </div>
       </div>
@@ -1181,7 +1275,7 @@ const Slide07AturanWaktu: Page = () => (
 );
 
 // ============================================================================
-// SLIDE 08 — Jagoan Screen Time Sehat #2: Sayangi Mata Hebatmu!
+// SLIDE 08 — Jagoan Screen Time Sehat #2: Sayangi Mata Hebatmu! (100% Foto Asli)
 // ============================================================================
 const Slide08SayangiMata: Page = () => (
   <StandardSlide
@@ -1204,59 +1298,75 @@ const Slide08SayangiMata: Page = () => (
       >
         <div
           style={{
-            height: '86%',
+            height: '88%',
             borderRadius: 28,
             background: '#EFF6FF',
             border: `3px solid ${CPJ.skyLight}`,
-            padding: 28,
+            padding: 24,
             ...centerCol,
             justifyContent: 'space-between',
+            gap: 16,
           }}
         >
           <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700, color: '#1D4ED8' }}>
             1. Lihat Benda Jauh
           </span>
-          <svg width={270} height={220} viewBox="0 0 240 190" fill="none">
-            <rect x="28" y="16" width="184" height="148" rx="22" fill="#BAE6FD" stroke={CPJ.charcoal} strokeWidth={4.5} />
-            <circle cx="166" cy="48" r="18" fill={CPJ.sunny} stroke={CPJ.charcoal} strokeWidth={3} />
-            <path d="M56 62 H104 C112 62, 114 48, 102 46 C98 34, 78 34, 74 46 C62 44, 52 54, 56 62 Z" fill={CPJ.white} stroke={CPJ.charcoal} strokeWidth={2.5} />
-            <path d="M30 132 Q95 96 156 128 Q190 112 210 132 V162 H30 Z" fill="#86EFAC" />
-            <rect x="122" y="102" width="12" height="36" fill="#92400E" stroke={CPJ.charcoal} strokeWidth={2.5} />
-            <circle cx="128" cy="88" r="26" fill={CPJ.teal} stroke={CPJ.charcoal} strokeWidth={3} />
-            <line x1="120" y1="16" x2="120" y2="164" stroke={CPJ.white} strokeWidth={5} />
-            <line x1="28" y1="90" x2="212" y2="90" stroke={CPJ.white} strokeWidth={5} />
-            <rect x="28" y="16" width="184" height="148" rx="22" stroke={CPJ.charcoal} strokeWidth={4.5} />
-          </svg>
+          <div
+            style={{
+              width: '100%',
+              flex: 1,
+              minHeight: 0,
+              borderRadius: 22,
+              overflow: 'hidden',
+              background: CPJ.white,
+              border: `2.5px solid ${CPJ.skyLight}`,
+            }}
+          >
+            <img
+              src={imgLookWindow}
+              alt="Anak melihat pemandangan jauh di luar jendela"
+              style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 75%', display: 'block' }}
+            />
+          </div>
           <span style={{ fontSize: 24, fontWeight: 700, color: CPJ.charcoal, textAlign: 'center' }}>
-            Lihat pohon hijau di luar
+            Lihat ke luar jendela sejenak
           </span>
         </div>
 
         <div
           style={{
-            height: '86%',
+            height: '88%',
             borderRadius: 28,
             background: '#ECFDF5',
             border: `3px solid ${CPJ.tealLight}`,
-            padding: 28,
+            padding: 24,
             ...centerCol,
             justifyContent: 'space-between',
+            gap: 16,
           }}
         >
           <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700, color: '#047857' }}>
-            2. Gerak &amp; Minum Air
+            2. Gerak di Luar
           </span>
-          <svg width={270} height={220} viewBox="0 0 240 190" fill="none">
-            <circle cx="76" cy="56" r="24" fill={CPJ.sunny} stroke={CPJ.charcoal} strokeWidth={3.5} />
-            <path d="M52 104 L30 72 M100 104 L122 72" stroke={CPJ.charcoal} strokeWidth={7} strokeLinecap="round" />
-            <rect x="54" y="84" width="44" height="58" rx="16" fill={CPJ.coral} stroke={CPJ.charcoal} strokeWidth={3.5} />
-            <path d="M148 56 H204 L196 146 H156 Z" fill={CPJ.white} stroke={CPJ.charcoal} strokeWidth={4} strokeLinejoin="round" />
-            <path d="M153 86 H199 L194 142 H158 Z" fill="#7DD3FC" />
-            <circle cx="170" cy="112" r="5" fill={CPJ.white} />
-            <circle cx="184" cy="124" r="3.5" fill={CPJ.white} />
-          </svg>
+          <div
+            style={{
+              width: '100%',
+              flex: 1,
+              minHeight: 0,
+              borderRadius: 22,
+              overflow: 'hidden',
+              background: CPJ.white,
+              border: `2.5px solid ${CPJ.tealLight}`,
+            }}
+          >
+            <img
+              src={imgKidsOutdoors}
+              alt="Anak-anak merentangkan tangan bermain di luar"
+              style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+            />
+          </div>
           <span style={{ fontSize: 24, fontWeight: 700, color: CPJ.charcoal, textAlign: 'center' }}>
-            Regangkan badan &amp; minum air
+            Regangkan badan di taman
           </span>
         </div>
       </div>
@@ -1267,10 +1377,10 @@ const Slide08SayangiMata: Page = () => (
         Istirahat saat <InlineHighlight color={CPJ.skyLight}>mata lelah</InlineHighlight>
       </>,
       <>
-        Lihat <InlineHighlight color={CPJ.tealLight}>pohon hijau</InlineHighlight> jauh
+        Lihat <InlineHighlight color={CPJ.tealLight}>ke luar jendela</InlineHighlight> jauh
       </>,
       <>
-        Minum <InlineHighlight>air putih</InlineHighlight> segar
+        Ayo <InlineHighlight>gerakkan badan</InlineHighlight> segar
       </>,
     ]}
     mascot="thumbs-up"
@@ -1316,29 +1426,42 @@ const Slide09MisiBalon: Page = () => {
             height: '100%',
             display: 'flex',
             flexDirection: 'column',
-            gap: 20,
+            gap: 18,
           }}
         >
-          {/* Top Row: Score + Reset */}
+          {/* Top Row: Score + Target Preview + Reset */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
-            <div
-              style={{
-                padding: '10px 22px',
-                borderRadius: 16,
-                background: '#FEF9C3',
-                border: `2.5px solid ${CPJ.sunny}`,
-                display: 'flex',
-                alignItems: 'center',
-                gap: 10,
-                fontFamily: 'var(--osd-font-display)',
-                fontSize: 26,
-                fontWeight: 700,
-              }}
-            >
-              <StarBadgeSvg size={28} fill={CPJ.sunny} />
-              <span>
-                Bintang: {score} / {balloons.length}
-              </span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+              <div
+                style={{
+                  padding: '10px 22px',
+                  borderRadius: 16,
+                  background: '#FEF9C3',
+                  border: `2.5px solid ${CPJ.sunny}`,
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 10,
+                  fontFamily: 'var(--osd-font-display)',
+                  fontSize: 26,
+                  fontWeight: 700,
+                }}
+              >
+                <StarBadgeSvg size={28} fill={CPJ.sunny} />
+                <span>
+                  Bintang: {score} / {balloons.length}
+                </span>
+              </div>
+              <img
+                src={imgBalloonPop}
+                alt="Contoh balon pecah"
+                style={{
+                  width: 96,
+                  height: 54,
+                  objectFit: 'cover',
+                  borderRadius: 14,
+                  border: `2.5px solid ${CPJ.skyLight}`,
+                }}
+              />
             </div>
 
             <button
@@ -1459,7 +1582,7 @@ const Slide09MisiBalon: Page = () => {
 };
 
 // ============================================================================
-// SLIDE 10 — Penutup (Lencana Jagoan Klik)
+// SLIDE 10 — Penutup (Foto Asli Juara Pegang Piala + Lencana)
 // ============================================================================
 const Slide10Lencana: Page = () => (
   <StandardSlide
@@ -1474,38 +1597,32 @@ const Slide10Lencana: Page = () => (
         style={{
           width: '100%',
           height: '100%',
-          borderRadius: 28,
-          background: 'radial-gradient(circle, #FEF9C3 0%, #FFFDF5 62%, #ECFDF5 100%)',
-          ...centerCol,
-          gap: 28,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: 20,
         }}
       >
-        <svg width={320} height={310} viewBox="0 0 260 250" fill="none">
-          <path d="M90 156 L66 238 L104 218 L122 240 L122 156 Z" fill={CPJ.coral} stroke={CPJ.charcoal} strokeWidth={4} strokeLinejoin="round" />
-          <path d="M170 156 L194 238 L156 218 L138 240 L138 156 Z" fill={CPJ.teal} stroke={CPJ.charcoal} strokeWidth={4} strokeLinejoin="round" />
-          <circle cx="130" cy="98" r="82" fill={CPJ.sunny} stroke={CPJ.charcoal} strokeWidth={5} />
-          <circle cx="130" cy="98" r="64" fill="#FEF3C7" stroke={CPJ.charcoal} strokeWidth={3.5} />
-          <path
-            d="M90 68 Q130 52 170 68 V100 C170 124, 150 140, 130 148 C110 140, 90 124, 90 100 Z"
-            fill={CPJ.white}
-            stroke={CPJ.charcoal}
-            strokeWidth={3.5}
-            strokeLinejoin="round"
+        <div
+          style={{
+            width: '100%',
+            flex: 1,
+            minHeight: 0,
+            borderRadius: 28,
+            overflow: 'hidden',
+            background: '#F8FAFC',
+            border: `3px solid ${CPJ.sunny}`,
+            padding: 12,
+            ...centerCol,
+          }}
+        >
+          <img
+            src={imgTrophyKid}
+            alt="Anak juara gembira memegang piala emas"
+            style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: 20, display: 'block' }}
           />
-          <path
-            d="M112 80 L146 102 L129 106 L137 122 L130 126 L122 110 L112 119 Z"
-            fill={CPJ.sky}
-            stroke={CPJ.charcoal}
-            strokeWidth={3}
-            strokeLinejoin="round"
-          />
-          <path
-            d="M150 76 L154 83 L162 84 L156 89 L157 97 L150 93 L143 97 L144 89 L138 84 L146 83 Z"
-            fill={CPJ.sunny}
-            stroke={CPJ.charcoal}
-            strokeWidth={2}
-          />
-        </svg>
+        </div>
 
         <div
           style={{
@@ -1556,7 +1673,7 @@ Kita akan belajar menggerakkan panah ajaib dan menjaga kesehatan mata saat pakai
 2. Menjadi Jagoan Screen Time Sehat supaya mata selalu bersinar cerah!`,
 
   `Jurus Pertama: Gerakkan Panah Ajaib!
-Geser mouse atau trackpad pelan ke kiri, kanan, atas, atau bawah sampai panah putih menunjuk tepat ke balon bintang.`,
+Geser mouse atau trackpad pelan ke kiri, kanan, atas, atau bawah sampai panah menunjuk tepat ke balon bintang.`,
 
   `Jurus Kedua: Ayo tekan Klik Kiri pakai Mouse!
 Gunakan jari telunjuk kananmu, lalu tekan tombol bagian KIRI satu kali saja sampai bunyi "Klik!".`,
@@ -1571,8 +1688,8 @@ Coba anak-anak tunjuk di gambar layar: mana tombol untuk KLIK KIRI — Pilihan A
 BOLEH main & belajar secukupnya dan bermain di luar. JANGAN menatap layar terlalu lama atau main sampai larut malam ya!`,
 
   `Tips menjaga mata hebat:
-1. Kalau mata lelah, lihat pemandangan atau benda jauh seperti pohon hijau di luar jendela.
-2. Gerakkan badan peregangan dan minum air putih!`,
+1. Kalau mata lelah, lihat pemandangan atau benda jauh di luar jendela sejenak.
+2. Regangkan badan dan bermain aktif di luar!`,
 
   `Waktunya praktik Game Balon Bintang!
 Langkah 1: Arahkan panah. Langkah 2: Klik kiri 1 kali. Langkah 3: DOR! Ayo klik balon warna-warni di layar untuk mengumpulkan bintang!`,
