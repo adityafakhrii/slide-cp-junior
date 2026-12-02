@@ -7,9 +7,11 @@ import bikoJump from '../../assets/biko/biko-jump.png';
 
 import imgLogoCdpl from '../../Gambar/logo cdpl.png';
 import imgLaptop from '../../Gambar/laptop.png';
-import imgLayar from '../../Gambar/SAMSUNG LU32J590UQPXXU 4K Ultra HD 32_ LED Monitor - Black.jpg';
+import imgLayar from '../../Gambar/download (88).jpg';
+import imgKeyboard from "../../Gambar/Backslash _ (umgedrehter Schrägstrich) mit der Tastatur - so geht's bei Windows.jpg";
 import imgTrackpad from '../../Gambar/trackpad laptop.jpg';
 import imgMouse from '../../Gambar/mouse wireles.jpg';
+import imgTrophyKid from '../../Gambar/download (89).jpg';
 
 import imgTanganBersih from '../../assets/pertemuan-1/tangan-bersih-laptop.jpg';
 import imgBahayaAir from '../../assets/pertemuan-1/bahaya-air-laptop.jpg';
@@ -598,70 +600,9 @@ const Slide01Cover: Page = () => (
 );
 
 // ============================================================================
-// SLIDE 02 — Misi Hari Ini
+// SLIDE 02 — Layar (Gambar Asli dari Folder Gambar)
 // ============================================================================
-const Slide02Misi: Page = () => (
-  <StandardSlide
-    bg="linear-gradient(135deg, #E0F2FE 0%, #FFFDF5 52%, #D1FAE5 100%)"
-    blobA={SKY_LIGHT}
-    blobB={TEAL_LIGHT}
-    borderColor={SKY_LIGHT}
-    title={
-      <>
-        Apa <Highlight color={SKY_LIGHT}>Misi Kita</Highlight> Hari Ini?
-      </>
-    }
-    visual={
-      <div
-        style={{
-          width: '100%',
-          height: '100%',
-          display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          gap: 36,
-          alignItems: 'center',
-        }}
-      >
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18 }}>
-          <img
-            src={imgLaptop}
-            alt="Mengenal bagian laptop"
-            style={{ width: 420, height: 420, objectFit: 'contain', borderRadius: 24 }}
-          />
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700 }}>
-            1. Bagian Laptop
-          </span>
-        </div>
-
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18 }}>
-          <img
-            src={imgDudukTegak}
-            alt="Merawat dan memakai laptop dengan rapi"
-            style={{ width: '100%', height: 420, objectFit: 'contain', borderRadius: 24 }}
-          />
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700 }}>
-            2. Cara Merawatnya
-          </span>
-        </div>
-      </div>
-    }
-    descTitle="Misi Hari Ini:"
-    bullets={[
-      <>
-        Kenali <InlineHighlight color={SKY_LIGHT}>bagian laptop</InlineHighlight>
-      </>,
-      <>
-        Jaga laptop agar <InlineHighlight color={TEAL_LIGHT}>awet</InlineHighlight>
-      </>,
-    ]}
-    bulletColor={SKY}
-  />
-);
-
-// ============================================================================
-// SLIDE 03 — Layar (Gambar Asli dari Folder Gambar)
-// ============================================================================
-const Slide03Layar: Page = () => (
+const Slide02Layar: Page = () => (
   <StandardSlide
     bg="linear-gradient(135deg, #FEF3C7 0%, #FFFDF5 52%, #E0F2FE 100%)"
     blobA={SUNNY_LIGHT}
@@ -675,7 +616,7 @@ const Slide03Layar: Page = () => (
     visual={
       <img
         src={imgLayar}
-        alt="Layar monitor laptop asli"
+        alt="Layar laptop asli menampilkan gambar biru"
         style={{
           width: '100%',
           height: '100%',
@@ -697,9 +638,9 @@ const Slide03Layar: Page = () => (
 );
 
 // ============================================================================
-// SLIDE 04 — Keyboard (Gambar Asli dari Folder Gambar)
+// SLIDE 03 — Keyboard (Gambar Asli dari Folder Gambar)
 // ============================================================================
-const Slide04Keyboard: Page = () => (
+const Slide03Keyboard: Page = () => (
   <StandardSlide
     bg="linear-gradient(135deg, #DCFCE7 0%, #FFFDF5 52%, #DBEAFE 100%)"
     blobA={TEAL_LIGHT}
@@ -711,32 +652,17 @@ const Slide04Keyboard: Page = () => (
       </>
     }
     visual={
-      <div
+      <img
+        src={imgKeyboard}
+        alt="Tangan mengetik tombol huruf di keyboard laptop asli"
         style={{
           width: '100%',
           height: '100%',
+          objectFit: 'contain',
           borderRadius: 24,
-          overflow: 'hidden',
-          position: 'relative',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
+          display: 'block',
         }}
-      >
-        <img
-          src={imgTrackpad}
-          alt="Keyboard asli laptop dengan tombol huruf"
-          style={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            objectPosition: '0% 0%',
-            transform: 'scale(2.8)',
-            transformOrigin: '0% 0%',
-            display: 'block',
-          }}
-        />
-      </div>
+      />
     }
     descTitle="Keyboard Laptop"
     bullets={[
@@ -1038,9 +964,9 @@ const Slide08Aturan34: Page = () => (
 // SLIDE 09 — Ayo Coba! Sentuh, Geser, Klik (Trackpad + Layar Real)
 // ============================================================================
 const PRACTICE_STEPS = [
-  { num: 1, label: 'Sentuh', color: SKY, left: 260, top: 260 },
-  { num: 2, label: 'Geser', color: SUNNY, left: 520, top: 190 },
-  { num: 3, label: 'Klik!', color: TEAL, left: 480, top: 340 },
+  { num: 1, label: 'Sentuh', color: SKY, left: 240, top: 310 },
+  { num: 2, label: 'Geser', color: SUNNY, left: 540, top: 275 },
+  { num: 3, label: 'Klik!', color: TEAL, left: 430, top: 385 },
 ];
 
 const Slide09MisiPraktik: Page = () => {
@@ -1154,9 +1080,9 @@ const Slide09MisiPraktik: Page = () => {
 };
 
 // ============================================================================
-// SLIDE 10 — Penutup (Anak Hebat Sahabat Laptop)
+// SLIDE 09 — Penutup (Anak Juara Memegang Piala)
 // ============================================================================
-const Slide10Lencana: Page = () => (
+const Slide09Lencana: Page = () => (
   <StandardSlide
     bg="linear-gradient(135deg, #FEF9C3 0%, #FFFDF5 48%, #D1FAE5 100%)"
     blobA={SUNNY_LIGHT}
@@ -1168,27 +1094,17 @@ const Slide10Lencana: Page = () => (
       </>
     }
     visual={
-      <div
+      <img
+        src={imgTrophyKid}
+        alt="Anak gembira memegang piala juara"
         style={{
           width: '100%',
           height: '100%',
-          display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          gap: 32,
-          alignItems: 'center',
+          objectFit: 'contain',
+          borderRadius: 24,
+          display: 'block',
         }}
-      >
-        <img
-          src={imgDudukTegak}
-          alt="Anak belajar laptop dengan senang dan rapi"
-          style={{ width: '100%', height: 520, objectFit: 'contain', borderRadius: 24 }}
-        />
-        <img
-          src={imgLaptop}
-          alt="Laptop siap dipakai belajar"
-          style={{ width: '100%', height: 460, objectFit: 'contain', borderRadius: 24 }}
-        />
-      </div>
+      />
     }
     descTitle="Kamu Hebat!"
     bullets={[
@@ -1210,8 +1126,7 @@ const Slide10Lencana: Page = () => (
 // Speaker Notes (Panduan Pengajar untuk Usia 5–7 Tahun)
 // ============================================================================
 export const notes: (string | undefined)[] = [
-  `Halo teman-teman! Hari ini kita kenalan dengan Laptop Ajaib bersama Biko.`,
-  `Ada dua misi kita hari ini: mengenal bagian laptop dan belajar cara merawatnya.`,
+  `Halo teman-teman! Hari ini kita kenalan dengan Laptop Ajaib bersama Biko: mengenal bagian laptop dan belajar cara merawatnya.`,
   `Ini namanya Layar. Semua gambar lucu dan permainan muncul di layar.`,
   `Ini namanya Keyboard. Punya banyak tombol huruf dan angka. Tekannya pelan-pelan ya!`,
   `Untuk menggerakkan panah di layar, kita bisa geser jari di Trackpad atau pakai Mouse di meja.`,
@@ -1229,13 +1144,12 @@ export const meta: SlideMeta = {
 
 export default [
   Slide01Cover,
-  Slide02Misi,
-  Slide03Layar,
-  Slide04Keyboard,
+  Slide02Layar,
+  Slide03Keyboard,
   Slide05TrackpadMouse,
   Slide06Tebak,
   Slide07Aturan12,
   Slide08Aturan34,
   Slide09MisiPraktik,
-  Slide10Lencana,
+  Slide09Lencana,
 ] satisfies Page[];
