@@ -19,7 +19,11 @@ import {
 } from '../../components/CleanSlideKit';
 import imgKeretaMainan from '../../Gambar/Best Educational Toys for Toddlers and Kids.jpg';
 import imgKepalaKereta from '../../assets/pertemuan-4/kepala-kereta-baru.jpg';
-import imgGerbong from '../../assets/pertemuan-4/gerbong-clean.png';
+import imgGerbongBiru from '../../assets/pertemuan-4/gerbong-clean.png';
+import imgGerbongMerah from '../../assets/pertemuan-4/gerbong-merah.png';
+import imgGerbongKuning from '../../assets/pertemuan-4/gerbong-kuning.png';
+import imgGerbongHijau from '../../assets/pertemuan-4/gerbong-hijau.png';
+import imgGerbongKosong from '../../assets/pertemuan-4/gerbong-kosong.png';
 import imgDetektifAnak from '../../Gambar/The wonder in their eyes______.jpg';
 import imgLegoMerah from '../../assets/pertemuan-4/lego-merah.jpg';
 import imgLegoKuning from '../../assets/pertemuan-4/lego-kuning.jpg';
@@ -31,7 +35,6 @@ import imgStroberi from '../../assets/pertemuan-4/stroberi.jpg';
 import imgLingkaran from '../../Gambar/download (90).jpg';
 import imgKotakBiru from '../../Gambar/LAS FIGURAS GEOMÉTRICAS.jpg';
 import imgSegitiga from '../../Gambar/download (91).jpg';
-import imgTrophyKid from '../../Gambar/download (89).jpg';
 
 // ============================================================================
 // Scoped Keyframe Styles (only animations needed by interactive visuals)
@@ -95,25 +98,15 @@ const CheckCircleSvg = ({ size = 28 }: { size?: number }) => (
   </svg>
 );
 
-const SpokedWheel = ({ size = 28 }: { size?: number }) => (
-  <div
-    style={{
-      width: size,
-      height: size,
-      borderRadius: '50%',
-      background: '#1E293B',
-      border: `2.5px solid #E2E8F0`,
-      boxShadow: '0 2px 4px rgba(15,23,42,0.28)',
-      ...centerCol,
-      position: 'relative',
-      flexShrink: 0,
-    }}
-  >
-    <div style={{ position: 'absolute', width: '78%', height: 2, background: '#94A3B8' }} />
-    <div style={{ position: 'absolute', height: '78%', width: 2, background: '#94A3B8' }} />
-    <div style={{ width: Math.max(8, Math.round(size * 0.3)), height: Math.max(8, Math.round(size * 0.3)), borderRadius: '50%', background: CPJ.sunny, zIndex: 1 }} />
-  </div>
-);
+type WagonColor = 'red' | 'yellow' | 'green' | 'blue' | 'neutral';
+
+const WAGON_IMAGES: Record<WagonColor, string> = {
+  red: imgGerbongMerah,
+  yellow: imgGerbongKuning,
+  green: imgGerbongHijau,
+  blue: imgGerbongBiru,
+  neutral: imgGerbongKosong,
+};
 
 const CouplerBar = ({ width = 8 }: { width?: number }) => (
   <div
@@ -121,7 +114,7 @@ const CouplerBar = ({ width = 8 }: { width?: number }) => (
     style={{
       width,
       height: 10,
-      marginBottom: 22,
+      marginBottom: 24,
       background: '#475569',
       borderTop: `2px solid ${CPJ.charcoal}`,
       borderBottom: `2px solid ${CPJ.charcoal}`,
@@ -130,166 +123,146 @@ const CouplerBar = ({ width = 8 }: { width?: number }) => (
   />
 );
 
-const RealTrainEngine = ({ width = 186, height = 180 }: { width?: number; height?: number }) => {
-  const wheelSize = Math.max(28, Math.round(width * 0.2));
-  const bodyHeight = height - Math.round(wheelSize * 0.48);
-
-  return (
-    <div
+const RealTrainEngine = ({ width = 186, height = 180 }: { width?: number; height?: number }) => (
+  <div
+    style={{
+      width,
+      height,
+      borderRadius: 22,
+      overflow: 'hidden',
+      border: `4px solid ${CPJ.charcoal}`,
+      boxShadow: CPJ.softShadow,
+      background: CPJ.white,
+      flexShrink: 0,
+      position: 'relative',
+    }}
+  >
+    <img
+      src={imgKepalaKereta}
+      alt="Kepala kereta api bermata lucu"
       style={{
-        width,
-        height,
-        position: 'relative',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        flexShrink: 0,
+        width: '100%',
+        height: '100%',
+        objectFit: 'cover',
+        objectPosition: '46% 32%',
+        transform: 'scale(1.28)',
+        transformOrigin: '46% 36%',
+        display: 'block',
       }}
-    >
-      {/* Cab body */}
-      <div
-        style={{
-          width: '100%',
-          height: bodyHeight,
-          borderRadius: 22,
-          overflow: 'hidden',
-          border: `3.5px solid ${CPJ.charcoal}`,
-          boxShadow: CPJ.softShadow,
-          background: CPJ.white,
-          position: 'relative',
-          display: 'flex',
-          flexDirection: 'column',
-        }}
-      >
-        <div style={{ height: 10, width: '100%', background: 'linear-gradient(90deg, #EF4444 0%, #FACC15 50%, #0EA5E9 100%)', borderBottom: `2px solid ${CPJ.charcoal}`, flexShrink: 0 }} />
-        <div style={{ position: 'relative', flex: 1, width: '100%', minHeight: 0 }}>
-          <img
-            src={imgKepalaKereta}
-            alt="Kepala kereta api bermata lucu"
-            style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 32%', display: 'block' }}
-          />
-        </div>
-        <div style={{ height: 8, width: '100%', background: '#DC2626', borderTop: `2px solid ${CPJ.charcoal}`, flexShrink: 0 }} />
-      </div>
-
-      {/* Locomotive Wheels resting on track */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-around', width: '78%', marginTop: -Math.round(wheelSize * 0.52), zIndex: 2 }}>
-        <SpokedWheel size={wheelSize} />
-        <SpokedWheel size={wheelSize} />
-      </div>
-    </div>
-  );
-};
+    />
+  </div>
+);
 
 const PhotoWagonCard = ({
   img,
   alt,
   accentColor,
+  wagonColor = 'blue',
   label,
   isUnknown = false,
+  isActive = false,
   width = 180,
   height = 184,
 }: {
   img?: string;
   alt?: string;
   accentColor: string;
+  wagonColor?: WagonColor;
   label?: string;
   isUnknown?: boolean;
+  isActive?: boolean;
   width?: number;
   height?: number;
 }) => {
-  const labelFontSize = width >= 200 ? 19 : width >= 175 ? 17 : 15;
   const qFontSize = width >= 200 ? 50 : width >= 175 ? 44 : 38;
+  const topFontSize = width >= 200 ? 22 : width >= 175 ? 20 : 18;
 
   return (
     <div
       style={{
-        position: 'relative',
-        width,
-        height,
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        gap: 8,
         flexShrink: 0,
         userSelect: 'none',
       }}
     >
-      {/* Glossy Toy Train Wagon Photo Base */}
-      <img
-        src={imgGerbong}
-        alt="Gerbong kereta mainan"
-        draggable={false}
-        style={{
-          position: 'absolute',
-          inset: 0,
-          width: '100%',
-          height: '100%',
-          objectFit: 'contain',
-          display: 'block',
-          filter: isUnknown ? 'drop-shadow(0 4px 6px rgba(239,68,68,0.22))' : 'drop-shadow(0 4px 8px rgba(15,23,42,0.16))',
-        }}
-      />
-
-      {/* Open Display Window inside Wagon carrying Pattern Cargo */}
-      <div
-        style={{
-          position: 'absolute',
-          left: '18%',
-          right: '18%',
-          top: '17.5%',
-          height: '30.5%',
-          borderRadius: 10,
-          background: isUnknown ? '#FEF9C3' : CPJ.white,
-          border: isUnknown ? `3px dashed ${CPJ.coral}` : `2.5px solid ${accentColor}`,
-          padding: 4,
-          ...centerCol,
-          overflow: 'hidden',
-          boxSizing: 'border-box',
-        }}
-      >
-        {isUnknown ? (
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: qFontSize, fontWeight: 700, color: CPJ.coral, lineHeight: 1 }}>
-            ?
-          </span>
-        ) : (
-          <img
-            src={img}
-            alt={alt ?? label ?? 'Gambar pola'}
-            draggable={false}
-            style={{ width: '92%', height: '92%', objectFit: 'contain', display: 'block' }}
-          />
-        )}
-      </div>
-
-      {/* Crisp Pill Label on Lower Blue Door Panel */}
       {(label || isUnknown) && (
         <div
           style={{
+            padding: width >= 195 ? '7px 16px' : '5px 14px',
+            borderRadius: 16,
+            background: isActive ? CPJ.sunnyBright : isUnknown ? '#FEF2F2' : CPJ.white,
+            border: `2.5px solid ${isActive ? CPJ.charcoal : isUnknown ? CPJ.coral : accentColor}`,
+            boxShadow: isActive ? `0 0 0 3px ${CPJ.sunny}` : CPJ.softShadow,
+            fontFamily: 'var(--osd-font-display)',
+            fontSize: topFontSize,
+            fontWeight: 700,
+            color: isUnknown && !label ? '#B91C1C' : CPJ.charcoal,
+            lineHeight: 1.1,
+            whiteSpace: 'nowrap',
+          }}
+        >
+          {label ?? '?'}
+        </div>
+      )}
+
+      <div
+        style={{
+          position: 'relative',
+          width,
+          height,
+          flexShrink: 0,
+        }}
+      >
+        {/* Colored Toy Train Wagon Photo Matching Pattern */}
+        <img
+          src={WAGON_IMAGES[wagonColor]}
+          alt={label ? `Gerbong ${label}` : 'Gerbong kereta mainan'}
+          draggable={false}
+          style={{
             position: 'absolute',
-            left: '10%',
-            right: '10%',
-            top: '56.5%',
-            height: '18.5%',
-            borderRadius: 99,
-            background: isUnknown ? '#FEF2F2' : CPJ.white,
-            border: `2.5px solid ${isUnknown ? CPJ.coral : accentColor}`,
-            boxShadow: '0 2px 4px rgba(15,23,42,0.18)',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'contain',
+            display: 'block',
+            filter: isUnknown ? 'drop-shadow(0 4px 6px rgba(239,68,68,0.22))' : 'drop-shadow(0 4px 8px rgba(15,23,42,0.16))',
+          }}
+        />
+
+        {/* Open Display Window inside Wagon carrying Pattern Cargo */}
+        <div
+          style={{
+            position: 'absolute',
+            left: '18%',
+            right: '18%',
+            top: '17.5%',
+            height: '30.5%',
+            borderRadius: 10,
+            background: isUnknown ? '#FEF9C3' : CPJ.white,
+            border: isUnknown ? `3px dashed ${CPJ.coral}` : `2.5px solid ${accentColor}`,
+            padding: 4,
             ...centerCol,
-            padding: '0 6px',
+            overflow: 'hidden',
             boxSizing: 'border-box',
           }}
         >
-          <span
-            style={{
-              fontFamily: 'var(--osd-font-display)',
-              fontSize: labelFontSize,
-              fontWeight: 700,
-              color: isUnknown ? '#B91C1C' : CPJ.charcoal,
-              lineHeight: 1,
-              whiteSpace: 'nowrap',
-            }}
-          >
-            {label ?? '?'}
-          </span>
+          {isUnknown ? (
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: qFontSize, fontWeight: 700, color: CPJ.coral, lineHeight: 1 }}>
+              ?
+            </span>
+          ) : (
+            <img
+              src={img}
+              alt={alt ?? label ?? 'Gambar pola'}
+              draggable={false}
+              style={{ width: '92%', height: '92%', objectFit: 'contain', display: 'block' }}
+            />
+          )}
         </div>
-      )}
+      </div>
     </div>
   );
 };
@@ -430,7 +403,15 @@ const Slide01Cover: Page = () => {
             <img
               src={imgKepalaKereta}
               alt="Kepala kereta api bermata lucu"
-              style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 32%', borderRadius: 10 }}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                objectPosition: '46% 32%',
+                transform: 'scale(1.22)',
+                transformOrigin: '46% 36%',
+                borderRadius: 10,
+              }}
             />
           ),
         },
@@ -731,17 +712,18 @@ const Slide03Pola2Warna: Page = () => {
             <div style={{ position: 'relative', zIndex: 1, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', width: '100%' }}>
               <RealTrainEngine width={194} height={186} />
               <CouplerBar width={8} />
-              <PhotoWagonCard img={imgLegoMerah} accentColor={CPJ.coral} label="Merah" width={186} height={190} />
+              <PhotoWagonCard img={imgLegoMerah} accentColor={CPJ.coral} wagonColor="red" label="Merah" width={186} height={190} />
               <CouplerBar width={8} />
-              <PhotoWagonCard img={imgLegoKuning} accentColor={CPJ.sunny} label="Kuning" width={186} height={190} />
+              <PhotoWagonCard img={imgLegoKuning} accentColor={CPJ.sunny} wagonColor="yellow" label="Kuning" width={186} height={190} />
               <CouplerBar width={8} />
-              <PhotoWagonCard img={imgLegoMerah} accentColor={CPJ.coral} label="Merah" width={186} height={190} />
+              <PhotoWagonCard img={imgLegoMerah} accentColor={CPJ.coral} wagonColor="red" label="Merah" width={186} height={190} />
               <CouplerBar width={8} />
-              <PhotoWagonCard img={imgLegoKuning} accentColor={CPJ.sunny} label="Kuning" width={186} height={190} />
+              <PhotoWagonCard img={imgLegoKuning} accentColor={CPJ.sunny} wagonColor="yellow" label="Kuning" width={186} height={190} />
               <CouplerBar width={8} />
               <PhotoWagonCard
                 img={guess === 'red' ? imgLegoMerah : guess === 'yellow' ? imgLegoKuning : undefined}
                 accentColor={guess === 'red' ? CPJ.teal : CPJ.coral}
+                wagonColor={guess === 'red' ? 'red' : guess === 'yellow' ? 'yellow' : 'neutral'}
                 label={guess === 'red' ? 'Merah!' : guess === 'yellow' ? 'Kuning?' : undefined}
                 isUnknown={guess === null}
                 width={186}
@@ -842,10 +824,10 @@ const Slide03Pola2Warna: Page = () => {
 // SLIDE 04 — Detektif Bentuk: Pola Bentuk Seru (Lingkaran & Segitiga Asli)
 // ============================================================================
 const SHAPE_WAGONS = [
-  { img: imgLingkaran, accent: CPJ.coral, label: 'Lingkaran' },
-  { img: imgSegitiga, accent: CPJ.sunny, label: 'Segitiga' },
-  { img: imgLingkaran, accent: CPJ.coral, label: 'Lingkaran' },
-  { img: imgSegitiga, accent: CPJ.sunny, label: 'Segitiga' },
+  { img: imgLingkaran, accent: CPJ.coral, wagonColor: 'red' as WagonColor, label: 'Lingkaran' },
+  { img: imgSegitiga, accent: CPJ.sunny, wagonColor: 'yellow' as WagonColor, label: 'Segitiga' },
+  { img: imgLingkaran, accent: CPJ.coral, wagonColor: 'red' as WagonColor, label: 'Lingkaran' },
+  { img: imgSegitiga, accent: CPJ.sunny, wagonColor: 'yellow' as WagonColor, label: 'Segitiga' },
 ];
 
 const Slide04PolaBentuk: Page = () => {
@@ -902,30 +884,15 @@ const Slide04PolaBentuk: Page = () => {
                         background: 'transparent',
                         border: 'none',
                         padding: 0,
-                        ...centerCol,
-                        gap: 10,
                         transform: active ? 'translateY(-8px)' : 'none',
                       }}
                     >
-                      <div
-                        style={{
-                          padding: '7px 16px',
-                          borderRadius: 16,
-                          background: active ? CPJ.sunnyBright : CPJ.white,
-                          border: `2.5px solid ${CPJ.charcoal}`,
-                          boxShadow: active ? `0 0 0 3px ${CPJ.sunny}` : CPJ.softShadow,
-                          fontFamily: 'var(--osd-font-display)',
-                          fontSize: 22,
-                          fontWeight: 700,
-                          color: CPJ.charcoal,
-                        }}
-                      >
-                        {idx + 1}. {w.label}
-                      </div>
                       <PhotoWagonCard
                         img={w.img}
                         accentColor={active ? CPJ.charcoal : w.accent}
-                        label={w.label}
+                        wagonColor={w.wagonColor}
+                        label={`${idx + 1}. ${w.label}`}
+                        isActive={active}
                         width={220}
                         height={224}
                       />
@@ -1245,19 +1212,20 @@ const Slide06Pola3Warna: Page = () => {
             <div style={{ position: 'relative', zIndex: 1, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', width: '100%' }}>
               <RealTrainEngine width={176} height={172} />
               <CouplerBar width={6} />
-              <PhotoWagonCard img={imgLegoMerah} accentColor={CPJ.coral} label="Merah" width={162} height={166} />
+              <PhotoWagonCard img={imgLegoMerah} accentColor={CPJ.coral} wagonColor="red" label="Merah" width={162} height={166} />
               <CouplerBar width={6} />
-              <PhotoWagonCard img={imgLegoKuning} accentColor={CPJ.sunny} label="Kuning" width={162} height={166} />
+              <PhotoWagonCard img={imgLegoKuning} accentColor={CPJ.sunny} wagonColor="yellow" label="Kuning" width={162} height={166} />
               <CouplerBar width={6} />
-              <PhotoWagonCard img={imgLegoHijau} accentColor={CPJ.teal} label="Hijau" width={162} height={166} />
+              <PhotoWagonCard img={imgLegoHijau} accentColor={CPJ.teal} wagonColor="green" label="Hijau" width={162} height={166} />
               <CouplerBar width={6} />
-              <PhotoWagonCard img={imgLegoMerah} accentColor={CPJ.coral} label="Merah" width={162} height={166} />
+              <PhotoWagonCard img={imgLegoMerah} accentColor={CPJ.coral} wagonColor="red" label="Merah" width={162} height={166} />
               <CouplerBar width={6} />
-              <PhotoWagonCard img={imgLegoKuning} accentColor={CPJ.sunny} label="Kuning" width={162} height={166} />
+              <PhotoWagonCard img={imgLegoKuning} accentColor={CPJ.sunny} wagonColor="yellow" label="Kuning" width={162} height={166} />
               <CouplerBar width={6} />
               <PhotoWagonCard
                 img={answer === 'green' ? imgLegoHijau : answer === 'red' ? imgLegoMerah : answer === 'yellow' ? imgLegoKuning : undefined}
                 accentColor={answer === 'green' ? CPJ.teal : CPJ.coral}
+                wagonColor={answer ?? 'neutral'}
                 label={answer === 'green' ? 'Hijau!' : answer === 'red' ? 'Merah?' : answer === 'yellow' ? 'Kuning?' : undefined}
                 isUnknown={answer === null}
                 width={162}
@@ -1665,42 +1633,43 @@ type TrainOption = {
   label: string;
   img: string;
   accent: string;
+  wagonColor: WagonColor;
   correct: boolean;
 };
 
 const TRAIN_LEVELS: Record<
   'warna' | 'bentuk',
   {
-    wagons: { img: string; accent: string; label: string }[];
+    wagons: { img: string; accent: string; wagonColor: WagonColor; label: string }[];
     options: TrainOption[];
   }
 > = {
   warna: {
     wagons: [
-      { img: imgLegoMerah, accent: CPJ.coral, label: 'Merah' },
-      { img: imgLegoKuning, accent: CPJ.sunny, label: 'Kuning' },
-      { img: imgLegoHijau, accent: CPJ.teal, label: 'Hijau' },
-      { img: imgLegoMerah, accent: CPJ.coral, label: 'Merah' },
-      { img: imgLegoKuning, accent: CPJ.sunny, label: 'Kuning' },
+      { img: imgLegoMerah, accent: CPJ.coral, wagonColor: 'red', label: 'Merah' },
+      { img: imgLegoKuning, accent: CPJ.sunny, wagonColor: 'yellow', label: 'Kuning' },
+      { img: imgLegoHijau, accent: CPJ.teal, wagonColor: 'green', label: 'Hijau' },
+      { img: imgLegoMerah, accent: CPJ.coral, wagonColor: 'red', label: 'Merah' },
+      { img: imgLegoKuning, accent: CPJ.sunny, wagonColor: 'yellow', label: 'Kuning' },
     ],
     options: [
-      { id: 'w-red', label: 'Merah', img: imgLegoMerah, accent: CPJ.coral, correct: false },
-      { id: 'w-green', label: 'Hijau', img: imgLegoHijau, accent: CPJ.teal, correct: true },
-      { id: 'w-blue', label: 'Biru', img: imgLegoBiru, accent: CPJ.sky, correct: false },
+      { id: 'w-red', label: 'Merah', img: imgLegoMerah, accent: CPJ.coral, wagonColor: 'red', correct: false },
+      { id: 'w-green', label: 'Hijau', img: imgLegoHijau, accent: CPJ.teal, wagonColor: 'green', correct: true },
+      { id: 'w-blue', label: 'Biru', img: imgLegoBiru, accent: CPJ.sky, wagonColor: 'blue', correct: false },
     ],
   },
   bentuk: {
     wagons: [
-      { img: imgLingkaran, accent: CPJ.coral, label: 'Lingkaran' },
-      { img: imgSegitiga, accent: CPJ.sunny, label: 'Segitiga' },
-      { img: imgLingkaran, accent: CPJ.coral, label: 'Lingkaran' },
-      { img: imgSegitiga, accent: CPJ.sunny, label: 'Segitiga' },
-      { img: imgLingkaran, accent: CPJ.coral, label: 'Lingkaran' },
+      { img: imgLingkaran, accent: CPJ.coral, wagonColor: 'red', label: 'Lingkaran' },
+      { img: imgSegitiga, accent: CPJ.sunny, wagonColor: 'yellow', label: 'Segitiga' },
+      { img: imgLingkaran, accent: CPJ.coral, wagonColor: 'red', label: 'Lingkaran' },
+      { img: imgSegitiga, accent: CPJ.sunny, wagonColor: 'yellow', label: 'Segitiga' },
+      { img: imgLingkaran, accent: CPJ.coral, wagonColor: 'red', label: 'Lingkaran' },
     ],
     options: [
-      { id: 's-square', label: 'Kotak', img: imgKotakBiru, accent: CPJ.sky, correct: false },
-      { id: 's-circle', label: 'Lingkaran', img: imgLingkaran, accent: CPJ.coral, correct: false },
-      { id: 's-tri', label: 'Segitiga', img: imgSegitiga, accent: CPJ.teal, correct: true },
+      { id: 's-square', label: 'Kotak', img: imgKotakBiru, accent: CPJ.sky, wagonColor: 'blue', correct: false },
+      { id: 's-circle', label: 'Lingkaran', img: imgLingkaran, accent: CPJ.coral, wagonColor: 'red', correct: false },
+      { id: 's-tri', label: 'Segitiga', img: imgSegitiga, accent: CPJ.teal, wagonColor: 'yellow', correct: true },
     ],
   },
 };
@@ -1879,6 +1848,7 @@ const Slide08MisiKereta: Page = () => {
                     <PhotoWagonCard
                       img={w.img}
                       accentColor={w.accent}
+                      wagonColor={w.wagonColor}
                       label={w.label}
                       width={160}
                       height={164}
@@ -1890,6 +1860,7 @@ const Slide08MisiKereta: Page = () => {
                   <PhotoWagonCard
                     img={placed?.img}
                     accentColor={placed ? CPJ.teal : CPJ.coral}
+                    wagonColor={placed ? placed.wagonColor : 'neutral'}
                     label={placed?.label}
                     isUnknown={!placed}
                     width={160}
@@ -1971,7 +1942,7 @@ const Slide08MisiKereta: Page = () => {
 };
 
 // ============================================================================
-// SLIDE 09 — Penutup (Detektif Cilik & Juara Piala Asli)
+// SLIDE 09 — Penutup (Foto Detektif Cilik Pakai Kaca Pembesar)
 // ============================================================================
 const Slide09Lencana: Page = () => (
   <StandardSlide
@@ -1987,64 +1958,35 @@ const Slide09Lencana: Page = () => (
           width: '100%',
           height: '100%',
           minHeight: 0,
-          display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          gridTemplateRows: 'minmax(0, 1fr)',
-          gap: 24,
-          alignItems: 'center',
+          ...centerCol,
         }}
       >
         <div
           style={{
-            height: '88%',
+            width: '72%',
+            height: '94%',
             minHeight: 0,
-            borderRadius: 26,
-            background: '#EFF6FF',
-            border: `3px solid ${CPJ.skyLight}`,
-            padding: 16,
+            borderRadius: 30,
+            background: 'linear-gradient(180deg, #EFF6FF 0%, #FEF9C3 100%)',
+            border: `4px solid ${CPJ.sky}`,
+            boxShadow: CPJ.softShadow,
+            padding: 18,
             display: 'grid',
             gridTemplateRows: 'minmax(0, 1fr) auto',
             justifyItems: 'center',
-            gap: 12,
+            gap: 14,
             overflow: 'hidden',
           }}
         >
-          <div style={{ position: 'relative', width: '100%', height: '100%', minHeight: 0, borderRadius: 18, overflow: 'hidden' }}>
+          <div style={{ position: 'relative', width: '100%', height: '100%', minHeight: 0, borderRadius: 22, overflow: 'hidden' }}>
             <img
               src={imgDetektifAnak}
-              alt="Anak detektif memegang kaca pembesar"
-              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 35%', display: 'block' }}
+              alt="Anak detektif menggunakan kaca pembesar"
+              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 28%', display: 'block' }}
             />
           </div>
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 27, fontWeight: 700, color: '#1D4ED8' }}>
-            Detektif Cilik
-          </span>
-        </div>
-
-        <div
-          style={{
-            height: '88%',
-            minHeight: 0,
-            borderRadius: 26,
-            background: '#FEF9C3',
-            border: `3px solid ${CPJ.sunny}`,
-            padding: 16,
-            display: 'grid',
-            gridTemplateRows: 'minmax(0, 1fr) auto',
-            justifyItems: 'center',
-            gap: 12,
-            overflow: 'hidden',
-          }}
-        >
-          <div style={{ position: 'relative', width: '100%', height: '100%', minHeight: 0, borderRadius: 18, overflow: 'hidden', background: CPJ.white }}>
-            <img
-              src={imgTrophyKid}
-              alt="Anak juara memegang piala emas"
-              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
-            />
-          </div>
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 27, fontWeight: 700, color: '#92400E' }}>
-            Juara Tebak Pola
+          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700, color: '#1D4ED8' }}>
+            Detektif Cilik Hebat!
           </span>
         </div>
       </div>
