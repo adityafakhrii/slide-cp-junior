@@ -1,4 +1,4 @@
-import { Fragment, useState, type CSSProperties, type DragEvent, type ReactNode } from 'react';
+import { useState, type CSSProperties, type DragEvent } from 'react';
 import type { Page, SlideMeta } from '@open-slide/core';
 import {
   CLEAN_DESIGN,
@@ -9,6 +9,18 @@ import {
   InlineHighlight,
   StandardSlide,
 } from '../../components/CleanSlideKit';
+import imgPenjelajahPeta from '../../Gambar/Ai generation.jpg';
+import imgAnakKompas from '../../Gambar/Summer Camp (Natural) Website Template _ WIX.jpg';
+import imgKompasAnak from '../../assets/pertemuan-5/kompas-anak.jpg';
+import imgNaikTangga from '../../assets/pertemuan-5/naik-tangga.jpg';
+import imgTurunTangga from '../../assets/pertemuan-5/turun-tangga.jpg';
+import imgTanganKiri from '../../assets/pertemuan-5/tangan-kiri.jpg';
+import imgTanganKanan from '../../assets/pertemuan-5/tangan-kanan.jpg';
+import imgAnakLencana from '../../assets/pertemuan-5/anak-lencana.jpg';
+import imgArrowUp from '../../assets/pertemuan-5/arrow-up.png';
+import imgArrowDown from '../../assets/pertemuan-5/arrow-down.png';
+import imgArrowLeft from '../../assets/pertemuan-5/arrow-left.png';
+import imgArrowRight from '../../assets/pertemuan-5/arrow-right.png';
 
 export const design = CLEAN_DESIGN;
 export const transition = CLEAN_TRANSITION;
@@ -22,43 +34,37 @@ const centerCol: CSSProperties = {
 };
 
 // ============================================================================
-// Reusable Flat-Vector Arrow Command Blocks & Grid Tokens
+// ScratchJr Arrow Block Tokens & Helpers
 // ============================================================================
 type Dir = 'up' | 'down' | 'left' | 'right';
 
-const DIR_META: Record<Dir, { label: string; color: string; rotate: number }> = {
-  up: { label: 'Atas', color: CPJ.sky, rotate: 0 },
-  down: { label: 'Bawah', color: CPJ.sunny, rotate: 180 },
-  left: { label: 'Kiri', color: CPJ.coral, rotate: -90 },
-  right: { label: 'Kanan', color: CPJ.teal, rotate: 90 },
+const DIR_META: Record<Dir, { label: string; color: string; img: string; rotate: number }> = {
+  up: { label: 'Atas', color: CPJ.sky, img: imgArrowUp, rotate: 0 },
+  down: { label: 'Bawah', color: CPJ.sunny, img: imgArrowDown, rotate: 180 },
+  left: { label: 'Kiri', color: CPJ.coral, img: imgArrowLeft, rotate: -90 },
+  right: { label: 'Kanan', color: CPJ.teal, img: imgArrowRight, rotate: 90 },
 };
 
-const ArrowIconSvg = ({
+const ScratchJrBlockImg = ({
   dir,
-  size = 32,
-  color = CPJ.white,
-  stroke = CPJ.charcoal,
+  size = 64,
 }: {
   dir: Dir;
   size?: number;
-  color?: string;
-  stroke?: string;
 }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 64 64"
-    fill="none"
-    style={{ transform: `rotate(${DIR_META[dir].rotate}deg)`, display: 'block', flexShrink: 0 }}
-  >
-    <path
-      d="M32 10 L52 30 H40 V54 H24 V30 H12 Z"
-      fill={color}
-      stroke={stroke}
-      strokeWidth={4}
-      strokeLinejoin="round"
-    />
-  </svg>
+  <img
+    src={DIR_META[dir].img}
+    alt={`Blok panah ScratchJr ${DIR_META[dir].label}`}
+    draggable={false}
+    style={{
+      width: size,
+      height: Math.round(size * 1.07),
+      objectFit: 'contain',
+      display: 'block',
+      flexShrink: 0,
+      filter: 'drop-shadow(0 3px 5px rgba(15,23,42,0.16))',
+    }}
+  />
 );
 
 const PlayTriangleSvg = ({ size = 20, color = CPJ.white }: { size?: number; color?: string }) => (
@@ -87,12 +93,12 @@ const CheckBadgeSvg = ({ size = 24 }: { size?: number }) => (
 );
 
 /**
- * Arrow block: interactive <button> ONLY when onClick is provided;
- * otherwise clean static <div> with zero push-button shadows.
+ * Interactive or display ScratchJr Arrow Command Card.
+ * Renders as a <button> only when onClick is passed.
  */
-const ArrowCommandBlock = ({
+const ScratchJrCommandCard = ({
   dir,
-  size = 110,
+  size = 108,
   label,
   active = false,
   onClick,
@@ -108,17 +114,17 @@ const ArrowCommandBlock = ({
   onDragStart?: (e: DragEvent<HTMLButtonElement>) => void;
 }) => {
   const m = DIR_META[dir];
-  const arrowSize = Math.round(size * 0.54);
+  const imgSize = Math.round(size * 0.68);
   const content = (
     <>
-      <ArrowIconSvg dir={dir} size={arrowSize} />
+      <ScratchJrBlockImg dir={dir} size={imgSize} />
       {label && (
         <span
           style={{
             fontFamily: 'var(--osd-font-display)',
-            fontSize: Math.max(17, Math.round(size * 0.22)),
+            fontSize: Math.max(17, Math.round(size * 0.21)),
             fontWeight: 700,
-            color: dir === 'down' ? CPJ.charcoal : CPJ.white,
+            color: CPJ.charcoal,
             lineHeight: 1.1,
           }}
         >
@@ -130,10 +136,10 @@ const ArrowCommandBlock = ({
 
   const baseStyle: CSSProperties = {
     width: size,
-    height: label ? size + 26 : size,
-    borderRadius: Math.round(size * 0.22),
-    background: m.color,
-    border: `3.5px solid ${CPJ.charcoal}`,
+    height: label ? size + 24 : size,
+    borderRadius: Math.round(size * 0.2),
+    background: active ? '#FEF9C3' : CPJ.white,
+    border: `3.5px solid ${active ? CPJ.charcoal : m.color}`,
     ...centerCol,
     gap: 4,
     padding: 6,
@@ -163,7 +169,7 @@ const ArrowCommandBlock = ({
     <div
       style={{
         ...baseStyle,
-        boxShadow: active ? `0 0 0 5px ${CPJ.sunnyBright}` : undefined,
+        boxShadow: active ? `0 0 0 5px ${CPJ.sunnyBright}` : CPJ.softShadow,
       }}
     >
       {content}
@@ -219,7 +225,7 @@ const StepArrowConnector = ({ color = CPJ.charcoal, size = 32 }: { color?: strin
 );
 
 // ============================================================================
-// SLIDE 01 — Cover
+// SLIDE 01 — Cover (Foto Petualang Peta + Blok Panah ScratchJr + Kompas)
 // ============================================================================
 const Slide01Cover: Page = () => (
   <CoverSlide
@@ -237,8 +243,8 @@ const Slide01Cover: Page = () => (
         borderColor: CPJ.sky,
         visual: (
           <div style={{ ...row, gap: 10 }}>
-            <ArrowCommandBlock dir="up" size={56} />
-            <ArrowCommandBlock dir="down" size={56} />
+            <ScratchJrBlockImg dir="up" size={54} />
+            <ScratchJrBlockImg dir="down" size={54} />
           </div>
         ),
       },
@@ -247,70 +253,78 @@ const Slide01Cover: Page = () => (
         borderColor: CPJ.teal,
         visual: (
           <div style={{ ...row, gap: 10 }}>
-            <ArrowCommandBlock dir="left" size={56} />
-            <ArrowCommandBlock dir="right" size={56} />
+            <ScratchJrBlockImg dir="left" size={54} />
+            <ScratchJrBlockImg dir="right" size={54} />
           </div>
         ),
       },
       {
-        label: 'Peta Bintang',
+        label: 'Kompas Arah',
         borderColor: CPJ.sunny,
         visual: (
-          <div style={{ ...row, gap: 6 }}>
-            <BikoTokenSvg size={48} />
-            <StepArrowConnector color={CPJ.teal} size={24} />
-            <StarSvg size={46} />
-          </div>
+          <img
+            src={imgKompasAnak}
+            alt="Tangan menunjuk kompas arah"
+            style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 10 }}
+          />
         ),
       },
     ]}
     heroVisual={
-      <div style={{ width: '100%', height: '100%', ...centerCol, gap: 26 }}>
-        {/* 3x3 Treasure Grid Showcase */}
+      <div
+        style={{
+          position: 'relative',
+          width: '100%',
+          height: '100%',
+          minHeight: 0,
+          display: 'grid',
+          gridTemplateRows: 'minmax(0, 1fr) auto',
+          gap: 18,
+        }}
+      >
         <div
           style={{
-            background: '#FFFDF7',
+            position: 'relative',
+            width: '100%',
+            height: '100%',
+            minHeight: 0,
             borderRadius: 28,
-            border: `3.5px solid ${CPJ.charcoal}`,
-            padding: 20,
-            boxShadow: CPJ.softShadow,
+            overflow: 'hidden',
+            border: `3px solid ${CPJ.skyLight}`,
+            background: CPJ.white,
           }}
         >
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 118px)', gap: 12 }}>
-            {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((idx) => {
-              const isStart = idx === 6;
-              const isStar = idx === 2;
-              const isRight = idx === 7 || idx === 4;
-              const isUp = idx === 5;
-              const isTrail = isStart || isRight || isUp;
-              return (
-                <div
-                  key={idx}
-                  style={{
-                    width: 118,
-                    height: 106,
-                    borderRadius: 18,
-                    background: isStar ? '#FEF9C3' : isTrail ? '#ECFDF5' : '#F8FAFC',
-                    border: `2.5px solid ${CPJ.charcoal}`,
-                    ...centerCol,
-                  }}
-                >
-                  {isStart && <BikoTokenSvg size={64} />}
-                  {isStar && <StarSvg size={64} />}
-                  {isRight && <ArrowIconSvg dir="right" size={44} color={CPJ.teal} />}
-                  {isUp && <ArrowIconSvg dir="up" size={44} color={CPJ.sky} />}
-                </div>
-              );
-            })}
-          </div>
+          <img
+            src={imgPenjelajahPeta}
+            alt="Dua anak petualang membaca peta bersama"
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              objectPosition: 'center 20%',
+              display: 'block',
+            }}
+          />
         </div>
 
-        {/* 4 Direction Blocks Row */}
-        <div style={{ ...row, gap: 16 }}>
-          <ArrowCommandBlock dir="up" size={76} />
-          <ArrowCommandBlock dir="down" size={76} />
-          <ArrowCommandBlock dir="left" size={76} />
-          <ArrowCommandBlock dir="right" size={76} />
+        {/* 4 ScratchJr Arrow Blocks Strip */}
+        <div
+          style={{
+            borderRadius: 22,
+            background: '#EFF6FF',
+            border: `2.5px solid ${CPJ.skyLight}`,
+            padding: '10px 16px',
+            ...row,
+            justifyContent: 'center',
+            gap: 18,
+          }}
+        >
+          <ScratchJrBlockImg dir="up" size={62} />
+          <ScratchJrBlockImg dir="down" size={62} />
+          <ScratchJrBlockImg dir="left" size={62} />
+          <ScratchJrBlockImg dir="right" size={62} />
         </div>
       </div>
     }
@@ -319,142 +333,17 @@ const Slide01Cover: Page = () => (
 );
 
 // ============================================================================
-// SLIDE 02 — Misi Hari Ini
+// SLIDE 02 — Kenalan Sama 4 Panah Ajaib (Blok ScratchJr + Anak Kompas)
 // ============================================================================
-const Slide02Misi: Page = () => (
-  <StandardSlide
-    theme="skyMint"
-    title={
-      <>
-        Apa <Highlight color={CPJ.skyLight}>Misi Kita</Highlight> Hari Ini?
-      </>
-    }
-    visual={
-      <div
-        style={{
-          width: '100%',
-          height: '100%',
-          display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          gap: 32,
-          alignItems: 'stretch',
-        }}
-      >
-        <div
-          style={{
-            borderRadius: 28,
-            background: '#EFF6FF',
-            border: `3px solid ${CPJ.skyLight}`,
-            padding: 28,
-            ...centerCol,
-            justifyContent: 'space-between',
-          }}
-        >
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700, color: CPJ.charcoal }}>
-            1. Kenali 4 Panah
-          </span>
-          <div
-            style={{
-              background: CPJ.white,
-              borderRadius: 24,
-              border: `2.5px solid ${CPJ.sky}`,
-              padding: 26,
-              display: 'grid',
-              gridTemplateColumns: '1fr 1fr',
-              gap: 16,
-            }}
-          >
-            <ArrowCommandBlock dir="up" size={92} label="Atas" />
-            <ArrowCommandBlock dir="down" size={92} label="Bawah" />
-            <ArrowCommandBlock dir="left" size={92} label="Kiri" />
-            <ArrowCommandBlock dir="right" size={92} label="Kanan" />
-          </div>
-          <span style={{ fontSize: 23, fontWeight: 700, color: CPJ.muted }}>
-            Atas, Bawah, Kiri, Kanan
-          </span>
-        </div>
-
-        <div
-          style={{
-            borderRadius: 28,
-            background: '#ECFDF5',
-            border: `3px solid ${CPJ.tealLight}`,
-            padding: 28,
-            ...centerCol,
-            justifyContent: 'space-between',
-          }}
-        >
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700, color: CPJ.charcoal }}>
-            2. Jalan di Peta Kotak
-          </span>
-          <div
-            style={{
-              background: CPJ.white,
-              borderRadius: 24,
-              border: `2.5px solid ${CPJ.teal}`,
-              padding: 28,
-              display: 'grid',
-              gridTemplateColumns: 'repeat(3, 108px)',
-              gap: 12,
-            }}
-          >
-            {[
-              { bg: CPJ.white, node: <BikoTokenSvg size={58} /> },
-              { bg: '#FEF9C3', node: <ArrowIconSvg dir="right" size={42} color={CPJ.teal} /> },
-              { bg: CPJ.white, node: null },
-              { bg: CPJ.white, node: null },
-              { bg: '#FEF9C3', node: <ArrowIconSvg dir="down" size={42} color={CPJ.sunny} /> },
-              { bg: '#FEF9C3', node: <StarSvg size={58} /> },
-            ].map((c, idx) => (
-              <div
-                key={idx}
-                style={{
-                  width: 108,
-                  height: 100,
-                  borderRadius: 18,
-                  background: c.bg,
-                  border: `2.5px solid ${CPJ.charcoal}`,
-                  ...centerCol,
-                }}
-              >
-                {c.node}
-              </div>
-            ))}
-          </div>
-          <span style={{ fontSize: 23, fontWeight: 700, color: CPJ.muted }}>
-            1 Panah = 1 Kotak
-          </span>
-        </div>
-      </div>
-    }
-    descTitle="Misi Hari Ini:"
-    bullets={[
-      <>
-        Kenali <InlineHighlight color={CPJ.skyLight}>4 arah panah</InlineHighlight>
-      </>,
-      <>
-        Jalan di <InlineHighlight color={CPJ.tealLight}>peta kotak</InlineHighlight>
-      </>,
-      <>
-        Ambil <InlineHighlight>bintang emas</InlineHighlight>
-      </>,
-    ]}
-    mascot="point-left"
-  />
-);
-
-// ============================================================================
-// SLIDE 03 — Kenalan Sama 4 Panah Ajaib (Interactive Cross-Pad)
-// ============================================================================
-const Slide03CrossPad: Page = () => {
+const Slide02CrossPad: Page = () => {
   const [selected, setSelected] = useState<Dir>('up');
   const activeMeta = DIR_META[selected];
 
   const dirMeaning: Record<Dir, string> = {
-    up: 'Biko melangkah naik 1 kotak',
-    down: 'Biko melangkah turun 1 kotak',
-    left: 'Biko geser ke kiri 1 kotak',
-    right: 'Biko geser ke kanan 1 kotak',
+    up: 'Melangkah naik ke atas 1 kotak',
+    down: 'Melangkah turun ke bawah 1 kotak',
+    left: 'Bergeser ke kiri 1 kotak',
+    right: 'Bergeser ke kanan 1 kotak',
   };
 
   return (
@@ -470,9 +359,10 @@ const Slide03CrossPad: Page = () => {
           style={{
             width: '100%',
             height: '100%',
+            minHeight: 0,
             borderRadius: 24,
             background: 'linear-gradient(180deg, #FFFDF7 0%, #EFF6FF 100%)',
-            padding: 24,
+            padding: 20,
             ...centerCol,
             justifyContent: 'space-between',
           }}
@@ -480,38 +370,42 @@ const Slide03CrossPad: Page = () => {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: '170px 230px 170px',
-              gridTemplateRows: '150px 210px 150px',
+              gridTemplateColumns: '170px 236px 170px',
+              gridTemplateRows: '150px 212px 150px',
               alignItems: 'center',
               justifyItems: 'center',
-              gap: 12,
+              gap: 10,
             }}
           >
             <div />
-            <ArrowCommandBlock dir="up" size={114} label="Atas" active={selected === 'up'} onClick={() => setSelected('up')} />
+            <ScratchJrCommandCard dir="up" size={114} label="Atas" active={selected === 'up'} onClick={() => setSelected('up')} />
             <div />
 
-            <ArrowCommandBlock dir="left" size={114} label="Kiri" active={selected === 'left'} onClick={() => setSelected('left')} />
+            <ScratchJrCommandCard dir="left" size={114} label="Kiri" active={selected === 'left'} onClick={() => setSelected('left')} />
 
             <div
               style={{
-                width: 196,
-                height: 196,
+                width: 204,
+                height: 204,
                 borderRadius: '50%',
                 background: '#FEF9C3',
                 border: `4px solid ${CPJ.charcoal}`,
                 boxShadow: CPJ.softShadow,
-                ...centerCol,
-                gap: 6,
+                overflow: 'hidden',
+                position: 'relative',
               }}
             >
-              <BikoTokenSvg size={118} />
+              <img
+                src={imgAnakKompas}
+                alt="Anak memegang kompas penunjuk arah"
+                style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 25%', display: 'block' }}
+              />
             </div>
 
-            <ArrowCommandBlock dir="right" size={114} label="Kanan" active={selected === 'right'} onClick={() => setSelected('right')} />
+            <ScratchJrCommandCard dir="right" size={114} label="Kanan" active={selected === 'right'} onClick={() => setSelected('right')} />
 
             <div />
-            <ArrowCommandBlock dir="down" size={114} label="Bawah" active={selected === 'down'} onClick={() => setSelected('down')} />
+            <ScratchJrCommandCard dir="down" size={114} label="Bawah" active={selected === 'down'} onClick={() => setSelected('down')} />
             <div />
           </div>
 
@@ -523,7 +417,7 @@ const Slide03CrossPad: Page = () => {
               border: `3px solid ${activeMeta.color}`,
               boxShadow: CPJ.softShadow,
               fontFamily: 'var(--osd-font-display)',
-              fontSize: 28,
+              fontSize: 27,
               fontWeight: 700,
               color: CPJ.charcoal,
             }}
@@ -554,9 +448,9 @@ const Slide03CrossPad: Page = () => {
 };
 
 // ============================================================================
-// SLIDE 04 — Arah Atas & Bawah
+// SLIDE 03 — Arah Atas & Bawah (Foto Asli Naik & Turun Tangga + ScratchJr)
 // ============================================================================
-const Slide04AtasBawah: Page = () => (
+const Slide03AtasBawah: Page = () => (
   <StandardSlide
     theme="mintSky"
     title={
@@ -569,25 +463,31 @@ const Slide04AtasBawah: Page = () => (
         style={{
           width: '100%',
           height: '100%',
+          minHeight: 0,
           display: 'grid',
           gridTemplateColumns: '1fr 1fr',
-          gap: 32,
-          alignItems: 'stretch',
+          gridTemplateRows: 'minmax(0, 1fr)',
+          gap: 28,
         }}
       >
         {/* Kartu 1: Atas = Naik */}
         <div
           style={{
+            height: '100%',
+            minHeight: 0,
             borderRadius: 28,
             background: '#EFF6FF',
             border: `3px solid ${CPJ.skyLight}`,
-            padding: 28,
-            ...centerCol,
-            justifyContent: 'space-between',
+            padding: 22,
+            display: 'grid',
+            gridTemplateRows: 'auto minmax(0, 1fr) auto',
+            justifyItems: 'center',
+            gap: 14,
+            overflow: 'hidden',
           }}
         >
-          <div style={{ ...row, gap: 16 }}>
-            <ArrowCommandBlock dir="up" size={82} label="Atas" />
+          <div style={{ ...row, gap: 14 }}>
+            <ScratchJrCommandCard dir="up" size={76} />
             <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 34, fontWeight: 700 }}>
               Atas = Naik
             </span>
@@ -595,45 +495,54 @@ const Slide04AtasBawah: Page = () => (
 
           <div
             style={{
+              position: 'relative',
               width: '100%',
-              flex: 1,
-              margin: '18px 0',
+              height: '100%',
+              minHeight: 0,
+              borderRadius: 22,
+              border: `3px solid ${CPJ.sky}`,
+              overflow: 'hidden',
               background: CPJ.white,
-              borderRadius: 24,
-              border: `2.5px solid ${CPJ.sky}`,
-              ...centerCol,
             }}
           >
-            <svg width={260} height={310} viewBox="0 0 260 310" fill="none">
-              <path d="M26 66 H124 C138 66, 142 42, 124 38 C116 20, 82 20, 74 38 C52 34, 24 50, 26 66 Z" fill={CPJ.skyLight} stroke={CPJ.charcoal} strokeWidth={3.5} />
-              <path d="M196 22 L203 38 L220 40 L207 52 L211 69 L196 60 L181 69 L185 52 L172 40 L189 38 Z" fill={CPJ.sunny} stroke={CPJ.charcoal} strokeWidth={3} />
-              <line x1="88" y1="86" x2="88" y2="288" stroke="#92400E" strokeWidth={11} strokeLinecap="round" />
-              <line x1="158" y1="86" x2="158" y2="288" stroke="#92400E" strokeWidth={11} strokeLinecap="round" />
-              {[120, 162, 204, 246].map((y) => (
-                <line key={y} x1="88" y1={y} x2="158" y2={y} stroke="#D97706" strokeWidth={9} strokeLinecap="round" />
-              ))}
-              <path d="M206 260 V120 M186 142 L206 116 L226 142" stroke={CPJ.sky} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <img
+              src={imgNaikTangga}
+              alt="Anak berjalan naik tangga ke atas"
+              style={{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                objectPosition: 'center 25%',
+                display: 'block',
+              }}
+            />
           </div>
 
-          <span style={{ fontSize: 24, fontWeight: 700, color: CPJ.muted }}>
-            Seperti naik tangga ke awan
+          <span style={{ fontSize: 23, fontWeight: 700, color: CPJ.charcoal }}>
+            Seperti melangkah naik tangga
           </span>
         </div>
 
         {/* Kartu 2: Bawah = Turun */}
         <div
           style={{
+            height: '100%',
+            minHeight: 0,
             borderRadius: 28,
             background: '#FEF9C3',
             border: `3px solid ${CPJ.sunnyLight}`,
-            padding: 28,
-            ...centerCol,
-            justifyContent: 'space-between',
+            padding: 22,
+            display: 'grid',
+            gridTemplateRows: 'auto minmax(0, 1fr) auto',
+            justifyItems: 'center',
+            gap: 14,
+            overflow: 'hidden',
           }}
         >
-          <div style={{ ...row, gap: 16 }}>
-            <ArrowCommandBlock dir="down" size={82} label="Bawah" />
+          <div style={{ ...row, gap: 14 }}>
+            <ScratchJrCommandCard dir="down" size={76} />
             <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 34, fontWeight: 700 }}>
               Bawah = Turun
             </span>
@@ -641,27 +550,33 @@ const Slide04AtasBawah: Page = () => (
 
           <div
             style={{
+              position: 'relative',
               width: '100%',
-              flex: 1,
-              margin: '18px 0',
+              height: '100%',
+              minHeight: 0,
+              borderRadius: 22,
+              border: `3px solid ${CPJ.sunny}`,
+              overflow: 'hidden',
               background: CPJ.white,
-              borderRadius: 24,
-              border: `2.5px solid ${CPJ.sunny}`,
-              ...centerCol,
             }}
           >
-            <svg width={260} height={310} viewBox="0 0 260 310" fill="none">
-              <path d="M28 56 Q116 88 164 202" stroke={CPJ.coral} strokeWidth={20} strokeLinecap="round" fill="none" />
-              <path d="M28 56 Q116 88 164 202" stroke={CPJ.charcoal} strokeWidth={4} strokeLinecap="round" fill="none" />
-              <path d="M206 66 V196 M186 174 L206 202 L226 174" stroke={CPJ.sunny} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" />
-              <rect x="108" y="218" width="120" height="66" rx="14" fill="#B45309" stroke={CPJ.charcoal} strokeWidth={4} />
-              <path d="M108 242 H228" stroke={CPJ.sunny} strokeWidth={9} />
-              <rect x="158" y="232" width="20" height="24" rx="6" fill={CPJ.sunny} stroke={CPJ.charcoal} strokeWidth={3} />
-            </svg>
+            <img
+              src={imgTurunTangga}
+              alt="Anak melangkah turun dari tangga"
+              style={{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                objectPosition: 'center 55%',
+                display: 'block',
+              }}
+            />
           </div>
 
-          <span style={{ fontSize: 24, fontWeight: 700, color: CPJ.muted }}>
-            Seperti meluncur ke peti harta
+          <span style={{ fontSize: 23, fontWeight: 700, color: CPJ.charcoal }}>
+            Seperti berjalan turun tangga
           </span>
         </div>
       </div>
@@ -680,9 +595,9 @@ const Slide04AtasBawah: Page = () => (
 );
 
 // ============================================================================
-// SLIDE 05 — Arah Kiri & Kanan
+// SLIDE 04 — Arah Kiri & Kanan (Foto Angkat Tangan Kiri/Kanan + ScratchJr)
 // ============================================================================
-const Slide05KiriKanan: Page = () => (
+const Slide04KiriKanan: Page = () => (
   <StandardSlide
     theme="lavenderPeach"
     title={
@@ -695,58 +610,64 @@ const Slide05KiriKanan: Page = () => (
         style={{
           width: '100%',
           height: '100%',
+          minHeight: 0,
           display: 'grid',
           gridTemplateColumns: '1fr 1fr',
-          gap: 32,
-          alignItems: 'stretch',
+          gridTemplateRows: 'minmax(0, 1fr)',
+          gap: 28,
         }}
       >
         {/* Kiri */}
         <div
           style={{
+            height: '100%',
+            minHeight: 0,
             borderRadius: 28,
             background: '#FEF2F2',
             border: `3px solid ${CPJ.coralLight}`,
-            padding: 28,
-            ...centerCol,
-            justifyContent: 'space-between',
+            padding: 22,
+            display: 'grid',
+            gridTemplateRows: 'auto minmax(0, 1fr) auto',
+            justifyItems: 'center',
+            gap: 14,
+            overflow: 'hidden',
           }}
         >
-          <div style={{ ...row, gap: 16 }}>
-            <ArrowCommandBlock dir="left" size={82} label="Kiri" />
-            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 34, fontWeight: 700 }}>
+          <div style={{ ...row, gap: 14 }}>
+            <ScratchJrCommandCard dir="left" size={76} />
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700 }}>
               Geser ke Kiri
             </span>
           </div>
 
           <div
             style={{
+              position: 'relative',
               width: '100%',
-              flex: 1,
-              margin: '18px 0',
+              height: '100%',
+              minHeight: 0,
+              borderRadius: 22,
+              border: `3px solid ${CPJ.coral}`,
+              overflow: 'hidden',
               background: CPJ.white,
-              borderRadius: 24,
-              border: `2.5px solid ${CPJ.coral}`,
-              padding: 24,
-              ...centerCol,
-              gap: 28,
             }}
           >
-            <svg width={220} height={90} viewBox="0 0 220 90" fill="none">
-              <path d="M202 45 H34 M68 18 L28 45 L68 72" stroke={CPJ.coral} strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            <div style={{ ...row, gap: 14 }}>
-              <div style={{ width: 92, height: 92, borderRadius: 18, background: '#FEF2F2', border: `3px dashed ${CPJ.coral}`, ...centerCol }}>
-                <BikoTokenSvg size={64} />
-              </div>
-              <div style={{ width: 92, height: 92, borderRadius: 18, background: '#F8FAFC', border: `2.5px solid ${CPJ.charcoal}`, ...centerCol }}>
-                <ArrowIconSvg dir="left" size={40} color={CPJ.coral} />
-              </div>
-              <div style={{ width: 92, height: 92, borderRadius: 18, background: '#F8FAFC', border: `2.5px solid ${CPJ.charcoal}` }} />
-            </div>
+            <img
+              src={imgTanganKiri}
+              alt="Siswa mengangkat tangan sebelah kiri"
+              style={{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                objectPosition: 'center 28%',
+                display: 'block',
+              }}
+            />
           </div>
 
-          <span style={{ fontSize: 24, fontWeight: 700, color: CPJ.muted }}>
+          <span style={{ fontSize: 23, fontWeight: 700, color: CPJ.charcoal }}>
             Ikuti arah tangan kirimu
           </span>
         </div>
@@ -754,49 +675,54 @@ const Slide05KiriKanan: Page = () => (
         {/* Kanan */}
         <div
           style={{
+            height: '100%',
+            minHeight: 0,
             borderRadius: 28,
             background: '#ECFDF5',
             border: `3px solid ${CPJ.tealLight}`,
-            padding: 28,
-            ...centerCol,
-            justifyContent: 'space-between',
+            padding: 22,
+            display: 'grid',
+            gridTemplateRows: 'auto minmax(0, 1fr) auto',
+            justifyItems: 'center',
+            gap: 14,
+            overflow: 'hidden',
           }}
         >
-          <div style={{ ...row, gap: 16 }}>
-            <ArrowCommandBlock dir="right" size={82} label="Kanan" />
-            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 34, fontWeight: 700 }}>
+          <div style={{ ...row, gap: 14 }}>
+            <ScratchJrCommandCard dir="right" size={76} />
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700 }}>
               Geser ke Kanan
             </span>
           </div>
 
           <div
             style={{
+              position: 'relative',
               width: '100%',
-              flex: 1,
-              margin: '18px 0',
+              height: '100%',
+              minHeight: 0,
+              borderRadius: 22,
+              border: `3px solid ${CPJ.teal}`,
+              overflow: 'hidden',
               background: CPJ.white,
-              borderRadius: 24,
-              border: `2.5px solid ${CPJ.teal}`,
-              padding: 24,
-              ...centerCol,
-              gap: 28,
             }}
           >
-            <svg width={220} height={90} viewBox="0 0 220 90" fill="none">
-              <path d="M18 45 H186 M152 18 L192 45 L152 72" stroke={CPJ.teal} strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            <div style={{ ...row, gap: 14 }}>
-              <div style={{ width: 92, height: 92, borderRadius: 18, background: '#F8FAFC', border: `2.5px solid ${CPJ.charcoal}` }} />
-              <div style={{ width: 92, height: 92, borderRadius: 18, background: '#F8FAFC', border: `2.5px solid ${CPJ.charcoal}`, ...centerCol }}>
-                <ArrowIconSvg dir="right" size={40} color={CPJ.teal} />
-              </div>
-              <div style={{ width: 92, height: 92, borderRadius: 18, background: '#ECFDF5', border: `3px dashed ${CPJ.teal}`, ...centerCol }}>
-                <BikoTokenSvg size={64} />
-              </div>
-            </div>
+            <img
+              src={imgTanganKanan}
+              alt="Siswa mengangkat tangan sebelah kanan"
+              style={{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                objectPosition: 'center 25%',
+                display: 'block',
+              }}
+            />
           </div>
 
-          <span style={{ fontSize: 24, fontWeight: 700, color: CPJ.muted }}>
+          <span style={{ fontSize: 23, fontWeight: 700, color: CPJ.charcoal }}>
             Ikuti arah tangan kananmu
           </span>
         </div>
@@ -816,9 +742,9 @@ const Slide05KiriKanan: Page = () => (
 );
 
 // ============================================================================
-// SLIDE 06 — Permainan Cepat: Ayo Tebak Arahnya!
+// SLIDE 05 — Permainan Cepat: Ayo Tebak Arahnya! (Blok Panah ScratchJr)
 // ============================================================================
-const Slide06TebakArah: Page = () => {
+const Slide05TebakArah: Page = () => {
   const [choice, setChoice] = useState<'left' | 'right' | null>(null);
 
   return (
@@ -888,7 +814,7 @@ const Slide06TebakArah: Page = () => {
                 fontWeight: 700,
               }}
             >
-              {choice === 'right' ? <ArrowIconSvg dir="right" size={40} color={CPJ.teal} /> : <span>Kotak Kosong</span>}
+              {choice === 'right' ? <ScratchJrBlockImg dir="right" size={56} /> : <span>Kotak Kosong</span>}
             </div>
 
             <StepArrowConnector color={CPJ.teal} size={32} />
@@ -922,7 +848,7 @@ const Slide06TebakArah: Page = () => {
             </div>
           </div>
 
-          {/* Two Interactive Choice Cards */}
+          {/* Two Interactive ScratchJr Choice Cards */}
           <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28 }}>
             <button
               type="button"
@@ -933,7 +859,7 @@ const Slide06TebakArah: Page = () => {
                 background: choice === 'left' ? '#FEF2F2' : CPJ.white,
                 border: `4px solid ${choice === 'left' ? CPJ.coral : CPJ.charcoal}`,
                 boxShadow: choice === 'left' ? `0 0 0 5px ${CPJ.coralLight}, ${CPJ.softShadow}` : CPJ.softShadow,
-                padding: '24px 28px',
+                padding: '22px 28px',
                 ...centerCol,
                 justifyContent: 'space-between',
               }}
@@ -941,7 +867,7 @@ const Slide06TebakArah: Page = () => {
               <span style={{ fontSize: 20, fontWeight: 800, color: '#B91C1C', letterSpacing: '0.05em' }}>
                 PILIHAN A
               </span>
-              <ArrowCommandBlock dir="left" size={116} />
+              <ScratchJrBlockImg dir="left" size={114} />
               <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 36, fontWeight: 700, color: CPJ.charcoal }}>
                 Ke Kiri
               </span>
@@ -956,7 +882,7 @@ const Slide06TebakArah: Page = () => {
                 background: choice === 'right' ? '#ECFDF5' : CPJ.white,
                 border: `4px solid ${choice === 'right' ? CPJ.teal : CPJ.charcoal}`,
                 boxShadow: choice === 'right' ? `0 0 0 5px ${CPJ.tealLight}, ${CPJ.softShadow}` : CPJ.softShadow,
-                padding: '24px 28px',
+                padding: '22px 28px',
                 ...centerCol,
                 justifyContent: 'space-between',
               }}
@@ -964,7 +890,7 @@ const Slide06TebakArah: Page = () => {
               <span style={{ fontSize: 20, fontWeight: 800, color: '#047857', letterSpacing: '0.05em' }}>
                 PILIHAN B
               </span>
-              <ArrowCommandBlock dir="right" size={116} />
+              <ScratchJrBlockImg dir="right" size={114} />
               <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 36, fontWeight: 700, color: CPJ.charcoal }}>
                 Ke Kanan
               </span>
@@ -1013,9 +939,9 @@ const Slide06TebakArah: Page = () => {
 };
 
 // ============================================================================
-// SLIDE 07 — Peta Kotak 2D (Grid 3x3)
+// SLIDE 06 — Peta Kotak 2D (Grid 3x3 + Blok Panah ScratchJr)
 // ============================================================================
-const Slide07PetaKotak: Page = () => {
+const Slide06PetaKotak: Page = () => {
   const [step, setStep] = useState<0 | 1 | 2>(2);
   const bikoIndex = step === 0 ? 6 : step === 1 ? 7 : 4;
 
@@ -1071,9 +997,9 @@ const Slide07PetaKotak: Page = () => {
                   ) : isStar ? (
                     <StarSvg size={74} />
                   ) : idx === 6 ? (
-                    <ArrowIconSvg dir="right" size={44} color={CPJ.teal} />
+                    <ScratchJrBlockImg dir="right" size={58} />
                   ) : idx === 7 && step >= 1 ? (
-                    <ArrowIconSvg dir="up" size={44} color={CPJ.sky} />
+                    <ScratchJrBlockImg dir="up" size={58} />
                   ) : null}
                 </div>
               );
@@ -1132,122 +1058,184 @@ const Slide07PetaKotak: Page = () => {
 };
 
 // ============================================================================
-// SLIDE 08 — Tips Komandan: Biar Tidak Nyasar!
+// SLIDE 07 — Tips Komandan: Biar Tidak Nyasar! (Kompas Asli + Blok ScratchJr)
 // ============================================================================
-const Slide08JurusKomando: Page = () => (
-  <StandardSlide
-    theme="skySunny"
-    title={
-      <>
-        Rahasia Biar <Highlight>Tidak Nyasar!</Highlight>
-      </>
-    }
-    visual={
-      <div
-        style={{
-          width: '100%',
-          height: '100%',
-          display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          gap: 32,
-          alignItems: 'stretch',
-        }}
-      >
+const Slide07JurusKomando: Page = () => {
+  const [stepCount, setStepCount] = useState<1 | 2>(1);
+
+  return (
+    <StandardSlide
+      theme="skySunny"
+      title={
+        <>
+          Rahasia Biar <Highlight>Tidak Nyasar!</Highlight>
+        </>
+      }
+      visual={
         <div
           style={{
-            borderRadius: 28,
-            background: '#EFF6FF',
-            border: `3px solid ${CPJ.skyLight}`,
-            padding: 30,
-            ...centerCol,
-            justifyContent: 'space-between',
+            width: '100%',
+            height: '100%',
+            minHeight: 0,
+            display: 'grid',
+            gridTemplateColumns: '1fr 1fr',
+            gridTemplateRows: 'minmax(0, 1fr)',
+            gap: 28,
           }}
         >
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 34, fontWeight: 700 }}>
-            1. Hitung Kotaknya
-          </span>
+          {/* Card 1: Count steps + real compass pointing */}
           <div
             style={{
-              width: '100%',
-              background: CPJ.white,
-              borderRadius: 24,
-              border: `2.5px solid ${CPJ.sky}`,
-              padding: '44px 20px',
-              ...row,
-              justifyContent: 'center',
+              height: '100%',
+              minHeight: 0,
+              borderRadius: 28,
+              background: '#EFF6FF',
+              border: `3px solid ${CPJ.skyLight}`,
+              padding: 24,
+              display: 'grid',
+              gridTemplateRows: 'auto minmax(0, 1fr) auto auto',
+              justifyItems: 'center',
               gap: 14,
+              overflow: 'hidden',
             }}
           >
-            <div style={{ width: 92, height: 92, borderRadius: 18, background: '#EFF6FF', border: `3px solid ${CPJ.charcoal}`, ...centerCol }}>
-              <BikoTokenSvg size={58} />
-            </div>
-            <StepArrowConnector color={CPJ.sky} size={28} />
-            <div style={{ width: 92, height: 92, borderRadius: 18, background: '#FEF9C3', border: `3px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 40, fontWeight: 700, ...centerCol }}>
-              1
-            </div>
-            <StepArrowConnector color={CPJ.sky} size={28} />
-            <div style={{ width: 92, height: 92, borderRadius: 18, background: '#ECFDF5', border: `3px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 40, fontWeight: 700, ...centerCol }}>
-              2
-            </div>
-          </div>
-          <span style={{ fontSize: 24, fontWeight: 700, color: CPJ.muted }}>
-            Tunjuk satu per satu
-          </span>
-        </div>
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700 }}>
+              1. Hitung Kotaknya
+            </span>
 
-        <div
-          style={{
-            borderRadius: 28,
-            background: '#ECFDF5',
-            border: `3px solid ${CPJ.tealLight}`,
-            padding: 30,
-            ...centerCol,
-            justifyContent: 'space-between',
-          }}
-        >
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 34, fontWeight: 700 }}>
-            2. Susun Panahnya
-          </span>
+            <div
+              style={{
+                position: 'relative',
+                width: '100%',
+                height: '100%',
+                minHeight: 0,
+                borderRadius: 22,
+                border: `3px solid ${CPJ.sky}`,
+                overflow: 'hidden',
+                background: CPJ.white,
+              }}
+            >
+              <img
+                src={imgKompasAnak}
+                alt="Tangan menunjuk arah pada kompas"
+                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+              />
+            </div>
+
+            <div style={{ ...row, gap: 10 }}>
+              <div style={{ width: 78, height: 78, borderRadius: 16, background: '#EFF6FF', border: `3px solid ${CPJ.charcoal}`, ...centerCol }}>
+                <BikoTokenSvg size={48} />
+              </div>
+              <StepArrowConnector color={CPJ.sky} size={24} />
+              {([1, 2] as const).map((n) => (
+                <button
+                  key={n}
+                  type="button"
+                  className="cpj-card-btn"
+                  onClick={() => setStepCount(n)}
+                  style={{
+                    width: 78,
+                    height: 78,
+                    borderRadius: 16,
+                    background: stepCount === n ? CPJ.sunnyBright : CPJ.white,
+                    border: `3px solid ${CPJ.charcoal}`,
+                    boxShadow: stepCount === n ? `0 0 0 4px ${CPJ.sky}` : CPJ.softShadow,
+                    fontFamily: 'var(--osd-font-display)',
+                    fontSize: 34,
+                    fontWeight: 700,
+                    ...centerCol,
+                  }}
+                >
+                  {n}
+                </button>
+              ))}
+            </div>
+
+            <span style={{ fontSize: 22, fontWeight: 700, color: CPJ.muted }}>
+              Tunjuk pelan-pelan: Langkah {stepCount}
+            </span>
+          </div>
+
+          {/* Card 2: Snap ScratchJr blocks */}
           <div
             style={{
-              width: '100%',
-              background: CPJ.white,
-              borderRadius: 24,
-              border: `2.5px solid ${CPJ.teal}`,
-              padding: '36px 20px',
-              ...row,
-              justifyContent: 'center',
-              gap: 20,
+              height: '100%',
+              minHeight: 0,
+              borderRadius: 28,
+              background: '#ECFDF5',
+              border: `3px solid ${CPJ.tealLight}`,
+              padding: 24,
+              display: 'grid',
+              gridTemplateRows: 'auto minmax(0, 1fr) auto',
+              justifyItems: 'center',
+              gap: 16,
+              overflow: 'hidden',
             }}
           >
-            <ArrowCommandBlock dir="right" size={98} label="Kanan" />
-            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 42, fontWeight: 700 }}>+</span>
-            <ArrowCommandBlock dir="up" size={98} label="Atas" />
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700 }}>
+              2. Susun Panahnya
+            </span>
+
+            <div
+              style={{
+                width: '100%',
+                height: '100%',
+                minHeight: 0,
+                background: CPJ.white,
+                borderRadius: 24,
+                border: `2.5px solid ${CPJ.teal}`,
+                padding: 20,
+                ...centerCol,
+                gap: 18,
+              }}
+            >
+              <div style={{ ...row, gap: 16 }}>
+                <ScratchJrCommandCard dir="right" size={114} label="Kanan" />
+                <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 40, fontWeight: 700 }}>+</span>
+                <ScratchJrCommandCard dir="up" size={114} label="Atas" />
+              </div>
+
+              <div
+                style={{
+                  padding: '12px 22px',
+                  borderRadius: 16,
+                  background: '#FEF9C3',
+                  border: `2.5px solid ${CPJ.sunny}`,
+                  fontFamily: 'var(--osd-font-display)',
+                  fontSize: 22,
+                  fontWeight: 700,
+                  color: CPJ.charcoal,
+                }}
+              >
+                Sambung blok ScratchJr berurutan!
+              </div>
+            </div>
+
+            <span style={{ fontSize: 22, fontWeight: 700, color: CPJ.muted }}>
+              Pasang blok dari kiri ke kanan
+            </span>
           </div>
-          <span style={{ fontSize: 24, fontWeight: 700, color: CPJ.muted }}>
-            Pasang blok berurutan
-          </span>
         </div>
-      </div>
-    }
-    descTitle="Tips Komandan:"
-    bullets={[
-      <>
-        Hitung kotak <InlineHighlight color={CPJ.skyLight}>pelan-pelan</InlineHighlight>
-      </>,
-      <>
-        Susun panah <InlineHighlight color={CPJ.tealLight}>berurutan</InlineHighlight>
-      </>,
-      <>Cek lagi sebelum jalan</>,
-    ]}
-    mascot="thumbs-up"
-  />
-);
+      }
+      descTitle="Tips Komandan:"
+      bullets={[
+        <>
+          Hitung kotak <InlineHighlight color={CPJ.skyLight}>pelan-pelan</InlineHighlight>
+        </>,
+        <>
+          Susun panah <InlineHighlight color={CPJ.tealLight}>berurutan</InlineHighlight>
+        </>,
+        <>Cek lagi sebelum jalan</>,
+      ]}
+      mascot="thumbs-up"
+    />
+  );
+};
 
 // ============================================================================
-// SLIDE 09 — Misi Praktik: Bantu Biko Ambil Bintang! (Interactive Grid Game)
+// SLIDE 08 — Misi Praktik: Bantu Biko Ambil Bintang! (Blok ScratchJr Interaktif)
 // ============================================================================
-const Slide09MisiAmbilBintang: Page = () => {
+const Slide08MisiAmbilBintang: Page = () => {
   const [commands, setCommands] = useState<(Dir | null)[]>([null, null, null]);
   const [bikoPos, setBikoPos] = useState<{ r: number; c: number }>({ r: 2, c: 0 });
   const [status, setStatus] = useState<'idle' | 'won' | 'oops'>('idle');
@@ -1361,18 +1349,18 @@ const Slide09MisiAmbilBintang: Page = () => {
             })}
           </div>
 
-          {/* Right: Command Builder + Run */}
+          {/* Right: Command Builder + Run using ScratchJr Blocks */}
           <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '16px 0' }}>
             <div>
               <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700, marginBottom: 14 }}>
-                1. Pilih Blok Panah:
+                1. Pilih Blok Panah ScratchJr:
               </div>
               <div style={{ ...row, gap: 14 }}>
                 {(['up', 'down', 'left', 'right'] as Dir[]).map((d) => (
-                  <ArrowCommandBlock
+                  <ScratchJrCommandCard
                     key={d}
                     dir={d}
-                    size={86}
+                    size={92}
                     draggable
                     onDragStart={(e) => e.dataTransfer.setData('text/plain', d)}
                     onClick={() => addCommand(d)}
@@ -1396,10 +1384,10 @@ const Slide09MisiAmbilBintang: Page = () => {
                     onClick={() => clearSlot(idx)}
                     style={{
                       width: 118,
-                      height: 98,
+                      height: 102,
                       borderRadius: 22,
-                      background: cmd ? DIR_META[cmd].color : CPJ.white,
-                      border: cmd ? `3.5px solid ${CPJ.charcoal}` : `3.5px dashed #94A3B8`,
+                      background: cmd ? '#EFF6FF' : CPJ.white,
+                      border: cmd ? `3.5px solid ${DIR_META[cmd].color}` : `3.5px dashed #94A3B8`,
                       boxShadow: cmd ? CPJ.softShadow : 'none',
                       ...centerCol,
                       fontFamily: 'var(--osd-font-display)',
@@ -1408,7 +1396,7 @@ const Slide09MisiAmbilBintang: Page = () => {
                       color: CPJ.muted,
                     }}
                   >
-                    {cmd ? <ArrowIconSvg dir={cmd} size={46} /> : idx + 1}
+                    {cmd ? <ScratchJrBlockImg dir={cmd} size={66} /> : idx + 1}
                   </button>
                 ))}
               </div>
@@ -1506,9 +1494,9 @@ const Slide09MisiAmbilBintang: Page = () => {
 };
 
 // ============================================================================
-// SLIDE 10 — Penutup (Lencana Komandan Arah)
+// SLIDE 09 — Penutup (Foto Anak Laki-Laki dengan Lencana + 4 Panah ScratchJr)
 // ============================================================================
-const Slide10Lencana: Page = () => (
+const Slide09Lencana: Page = () => (
   <StandardSlide
     theme="celebrate"
     title={
@@ -1521,74 +1509,97 @@ const Slide10Lencana: Page = () => (
         style={{
           width: '100%',
           height: '100%',
+          minHeight: 0,
           display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          gap: 32,
+          gridTemplateColumns: '1.1fr 0.9fr',
+          gridTemplateRows: 'minmax(0, 1fr)',
+          gap: 28,
           alignItems: 'center',
         }}
       >
-        <div style={{ ...centerCol, gap: 24 }}>
-          <svg
-            width={280}
-            height={275}
-            viewBox="0 0 260 250"
-            fill="none"
-            style={{ animation: 'cpj-hop 3s ease-in-out infinite' }}
-          >
-            <path d="M90 156 L66 238 L104 218 L122 240 L122 156 Z" fill={CPJ.sky} stroke={CPJ.charcoal} strokeWidth={4} strokeLinejoin="round" />
-            <path d="M170 156 L194 238 L156 218 L138 240 L138 156 Z" fill={CPJ.teal} stroke={CPJ.charcoal} strokeWidth={4} strokeLinejoin="round" />
-            <circle cx="130" cy="98" r="82" fill={CPJ.sunny} stroke={CPJ.charcoal} strokeWidth={5} />
-            <circle cx="130" cy="98" r="64" fill="#FEF3C7" stroke={CPJ.charcoal} strokeWidth={3.5} />
-            <path d="M130 42 L140 72 L130 66 L120 72 Z" fill={CPJ.sky} stroke={CPJ.charcoal} strokeWidth={2.5} strokeLinejoin="round" />
-            <path d="M130 154 L140 124 L130 130 L120 124 Z" fill={CPJ.teal} stroke={CPJ.charcoal} strokeWidth={2.5} strokeLinejoin="round" />
-            <path d="M74 98 L104 88 L98 98 L104 108 Z" fill={CPJ.coral} stroke={CPJ.charcoal} strokeWidth={2.5} strokeLinejoin="round" />
-            <path d="M186 98 L156 88 L162 98 L156 108 Z" fill={CPJ.lavender} stroke={CPJ.charcoal} strokeWidth={2.5} strokeLinejoin="round" />
-            <path
-              d="M130 78 L136 90 L149 92 L139 101 L142 114 L130 107 L118 114 L121 101 L111 92 L124 90 Z"
-              fill={CPJ.white}
-              stroke={CPJ.charcoal}
-              strokeWidth={3}
-              strokeLinejoin="round"
-            />
-          </svg>
+        {/* Boy wearing medal/badge + holding trophy */}
+        <div
+          style={{
+            height: '92%',
+            minHeight: 0,
+            borderRadius: 28,
+            background: '#FEF9C3',
+            border: `4px solid ${CPJ.sunny}`,
+            boxShadow: CPJ.softShadow,
+            padding: 18,
+            display: 'grid',
+            gridTemplateRows: 'minmax(0, 1fr) auto',
+            justifyItems: 'center',
+            gap: 14,
+            overflow: 'hidden',
+          }}
+        >
           <div
             style={{
-              padding: '14px 28px',
+              position: 'relative',
+              width: '100%',
+              height: '100%',
+              minHeight: 0,
               borderRadius: 20,
-              background: '#FEF9C3',
-              border: `3px solid ${CPJ.charcoal}`,
-              fontFamily: 'var(--osd-font-display)',
-              fontSize: 28,
-              fontWeight: 700,
+              overflow: 'hidden',
+              background: '#0F4C3A',
             }}
           >
-            Lencana Komandan Panah
+            <img
+              src={imgAnakLencana}
+              alt="Anak laki-laki memakai medali lencana juara"
+              style={{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                objectFit: 'contain',
+                display: 'block',
+              }}
+            />
+          </div>
+          <div
+            style={{
+              padding: '10px 24px',
+              borderRadius: 18,
+              background: CPJ.white,
+              border: `3px solid ${CPJ.charcoal}`,
+              fontFamily: 'var(--osd-font-display)',
+              fontSize: 27,
+              fontWeight: 700,
+              color: CPJ.charcoal,
+            }}
+          >
+            Lencana Komandan Arah!
           </div>
         </div>
 
+        {/* 4 Jurus Panah ScratchJr */}
         <div
           style={{
+            height: '92%',
+            minHeight: 0,
             borderRadius: 28,
             background: '#EFF6FF',
             border: `3px solid ${CPJ.skyLight}`,
-            padding: 32,
+            padding: 26,
             ...centerCol,
-            gap: 28,
+            justifyContent: 'space-between',
           }}
         >
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700 }}>
+          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700, textAlign: 'center' }}>
             4 Jurus Panah Ajaib
           </span>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 18 }}>
-            <ArrowCommandBlock dir="up" size={96} label="Atas" />
-            <ArrowCommandBlock dir="down" size={96} label="Bawah" />
-            <ArrowCommandBlock dir="left" size={96} label="Kiri" />
-            <ArrowCommandBlock dir="right" size={96} label="Kanan" />
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+            <ScratchJrCommandCard dir="up" size={102} label="Atas" />
+            <ScratchJrCommandCard dir="down" size={102} label="Bawah" />
+            <ScratchJrCommandCard dir="left" size={102} label="Kiri" />
+            <ScratchJrCommandCard dir="right" size={102} label="Kanan" />
           </div>
           <div style={{ ...row, gap: 12 }}>
-            <BikoTokenSvg size={52} />
-            <StepArrowConnector color={CPJ.teal} size={28} />
-            <StarSvg size={50} />
+            <BikoTokenSvg size={48} />
+            <StepArrowConnector color={CPJ.teal} size={26} />
+            <StarSvg size={46} />
           </div>
         </div>
       </div>
@@ -1612,20 +1623,16 @@ const Slide10Lencana: Page = () => (
 // ============================================================================
 export const notes: (string | undefined)[] = [
   `Halo Code Explorer cilik! Di Pertemuan 5 ini, Biko memakai topi petualang dan kompas emas!
-Kita akan belajar Komando Panah Ajaib untuk mengarahkan Biko ke Atas, Bawah, Kiri, dan Kanan.`,
-
-  `Ada dua misi kita hari ini:
-1. Mengenal 4 arah panah ajaib: Atas, Bawah, Kiri, dan Kanan.
-2. Membantu Biko melangkah di peta kotak sampai ke bintang emas!`,
+Misi kita hari ini: mengenal 4 panah ajaib ScratchJr (Atas, Bawah, Kiri, Kanan) dan membantu Biko melangkah di peta kotak mengambil bintang emas.`,
 
   `Ini 4 Panah Ajaib kita!
-Klik masing-masing tombol panah di layar: Atas (naik), Bawah (turun), Kiri, dan Kanan.`,
+Klik masing-masing blok panah ScratchJr di layar: Atas (naik), Bawah (turun), Kiri, dan Kanan.`,
 
   `Jurus Arah #1: Atas dan Bawah!
-Panah ATAS artinya melangkah naik (seperti naik tangga ke awan). Panah BAWAH artinya melangkah turun (seperti meluncur ke peti harta karun).`,
+Panah ATAS artinya melangkah naik (seperti anak berjalan naik tangga ke atas). Panah BAWAH artinya melangkah turun (seperti anak melangkah turun tangga).`,
 
   `Jurus Arah #2: Kiri dan Kanan!
-Arah kiri dan kanan mengikuti pandangan anak di depan layar ya: KIRI jalan ke kiri layar, KANAN jalan ke kanan layar!`,
+Arah kiri dan kanan mengikuti posisi tangan anak di depan layar ya: KIRI seperti tangan kiri terangkat, KANAN seperti tangan kanan terangkat!`,
 
   `Permainan Cepat! Lihat peta di atas: Biko di kiri, ada 1 kotak kosong, lalu Bintang di kanan.
 Biko harus jalan ke mana — Pilihan A (Ke Kiri) atau Pilihan B (Ke Kanan)?`,
@@ -1634,14 +1641,14 @@ Biko harus jalan ke mana — Pilihan A (Ke Kiri) atau Pilihan B (Ke Kanan)?`,
 Ingat aturan emasnya: 1 Panah = Jalan 1 Kotak. Hitung kotaknya pelan-pelan ya: 1 Kanan lalu 1 Atas!`,
 
   `Tips Komandan supaya tidak nyasar:
-1. Hitung jumlah kotak dari tempat Biko berdiri.
-2. Susun blok panahnya satu per satu seperti puzzle!`,
+1. Arahkan langkah dengan teliti seperti melihat kompas, lalu hitung jumlah kotaknya satu per satu.
+2. Susun blok panah ScratchJr berurutan dari kiri ke kanan!`,
 
   `Waktunya praktik Game Ambil Bintang Emas!
-Klik atau geser blok panah ke slot 1, 2, 3 (petunjuk: Kanan, Kanan, Atas), lalu klik tombol Jalan!`,
+Klik atau geser blok panah ScratchJr ke slot 1, 2, 3 (petunjuk: Kanan, Kanan, Atas), lalu klik tombol Jalan!`,
 
   `Selamat untuk semua Komandan Arah cilik!
-Kalian resmi meraih Lencana Komandan Panah Ajaib! Sampai jumpa di petualangan berikutnya bersama Biko!`,
+Kalian resmi meraih Lencana Komandan Arah! Sampai jumpa di petualangan berikutnya bersama Biko!`,
 ];
 
 export const meta: SlideMeta = {
@@ -1651,13 +1658,12 @@ export const meta: SlideMeta = {
 
 export default [
   Slide01Cover,
-  Slide02Misi,
-  Slide03CrossPad,
-  Slide04AtasBawah,
-  Slide05KiriKanan,
-  Slide06TebakArah,
-  Slide07PetaKotak,
-  Slide08JurusKomando,
-  Slide09MisiAmbilBintang,
-  Slide10Lencana,
+  Slide02CrossPad,
+  Slide03AtasBawah,
+  Slide04KiriKanan,
+  Slide05TebakArah,
+  Slide06PetaKotak,
+  Slide07JurusKomando,
+  Slide08MisiAmbilBintang,
+  Slide09Lencana,
 ] satisfies Page[];
