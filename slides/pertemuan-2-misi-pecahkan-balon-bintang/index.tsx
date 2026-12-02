@@ -9,7 +9,6 @@ import {
   InlineHighlight,
   StandardSlide,
 } from '../../components/CleanSlideKit';
-import imgLaptop from '../../Gambar/laptop.png';
 import imgMouse from '../../Gambar/mouse wireles.jpg';
 import imgQuickMouse from '../../Gambar/Quick Online Mouse Test to Spot Broken or Stuck___.jpg';
 import imgTrackpad from '../../Gambar/trackpad laptop.jpg';
@@ -97,7 +96,7 @@ const CheckCircleSvg = ({ size = 30, color = CPJ.teal }: { size?: number; color?
 );
 
 // ============================================================================
-// SLIDE 01 — Sampul Pertemuan 2 (Misi Pecahkan Balon!)
+// SLIDE 01 — Sampul Pertemuan 2 (Misi Pecahkan Balon)
 // ============================================================================
 const Slide01Cover: Page = () => (
   <CoverSlide
@@ -105,135 +104,41 @@ const Slide01Cover: Page = () => (
       <>
         Misi Pecahkan
         <br />
-        <Highlight color={CPJ.sunnyBright}>Balon!</Highlight>
+        <Highlight color={CPJ.sunnyBright}>Balon</Highlight>
       </>
     }
     subtitle="Tangkas Klik Mouse & Jaga Mata Sehat"
-    previews={[
-      {
-        label: 'Balon',
-        borderColor: CPJ.coral,
-        visual: (
-          <img
-            src={imgBalloonPop}
-            alt="Balon warna-warni pecah"
-            style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 10 }}
-          />
-        ),
-      },
-      {
-        label: 'Panah',
-        borderColor: CPJ.sunny,
-        visual: (
-          <img
-            src={imgRedCursor}
-            alt="Panah kursor merah"
-            style={{ width: '100%', height: '100%', objectFit: 'contain', mixBlendMode: 'multiply' }}
-          />
-        ),
-      },
-      {
-        label: 'Klik Kiri',
-        borderColor: CPJ.sky,
-        visual: (
-          <img
-            src={imgQuickMouse}
-            alt="Jari menekan tombol kiri mouse"
-            style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 10 }}
-          />
-        ),
-      },
-    ]}
     heroVisual={
       <div
         style={{
           position: 'relative',
           width: '100%',
           height: '100%',
-          minHeight: 0,
-          display: 'grid',
-          gridTemplateRows: 'minmax(0, 1fr) 172px',
-          gap: 18,
+          borderRadius: 28,
+          overflow: 'hidden',
+          border: `3px solid ${CPJ.skyLight}`,
+          background: '#5CB8FF',
         }}
       >
-        {/* Main Real Scene: Balon Pecah + Kursor Nyata */}
-        <div
+        <img
+          src={imgBalloonPop}
+          alt="Game pecahkan balon warna-warni"
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: '30% center', display: 'block' }}
+        />
+        <img
+          src={imgRedCursor}
+          alt="Panah kursor menuju balon"
           style={{
-            position: 'relative',
-            width: '100%',
-            height: '100%',
-            minHeight: 0,
-            borderRadius: 28,
-            overflow: 'hidden',
-            border: `3px solid ${CPJ.skyLight}`,
-            background: '#5CB8FF',
+            position: 'absolute',
+            right: 44,
+            bottom: 34,
+            width: 108,
+            height: 108,
+            objectFit: 'contain',
+            mixBlendMode: 'multiply',
+            transform: 'rotate(-10deg)',
           }}
-        >
-          <img
-            src={imgBalloonPop}
-            alt="Game pecahkan balon warna-warni"
-            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-          />
-          <img
-            src={imgRedCursor}
-            alt="Panah kursor menuju balon"
-            style={{
-              position: 'absolute',
-              right: 40,
-              bottom: 22,
-              width: 92,
-              height: 92,
-              objectFit: 'contain',
-              mixBlendMode: 'multiply',
-              transform: 'rotate(-10deg)',
-            }}
-          />
-        </div>
-
-        {/* Bottom Strip: Foto Asli Anak Memakai Mouse & Tangan Klik Kiri */}
-        <div
-          style={{
-            width: '100%',
-            height: '100%',
-            minHeight: 0,
-            display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
-            gap: 16,
-          }}
-        >
-          <div
-            style={{
-              position: 'relative',
-              width: '100%',
-              height: '100%',
-              borderRadius: 22,
-              background: '#F8FAFC',
-              border: `2.5px solid ${CPJ.skyLight}`,
-              overflow: 'hidden',
-            }}
-          >
-            <img
-              src={imgQuickMouse}
-              alt="Jari menekan tombol kiri mouse"
-              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-            />
-          </div>
-          <div
-            style={{
-              position: 'relative',
-              width: '100%',
-              height: '100%',
-              borderRadius: 22,
-              background: '#F8FAFC',
-              border: `2.5px solid ${CPJ.tealLight}`,
-              padding: 8,
-              overflow: 'hidden',
-              ...centerCol,
-            }}
-          >
-            <img src={imgLaptop} alt="Laptop belajar" style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', display: 'block' }} />
-          </div>
-        </div>
+        />
       </div>
     }
     mascot="wave"
