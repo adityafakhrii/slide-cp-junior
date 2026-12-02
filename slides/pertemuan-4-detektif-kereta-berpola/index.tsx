@@ -1,16 +1,25 @@
-import { Fragment, useEffect, useState, type CSSProperties, type DragEvent } from 'react';
+import { Fragment, useEffect, useState, type CSSProperties, type DragEvent, type ReactNode } from 'react';
 import type { Page, SlideMeta } from '@open-slide/core';
 import {
+  BulletList,
+  BikoCorner,
   CLEAN_DESIGN,
   CLEAN_TRANSITION,
+  CleanCanvas,
   CPJ,
   CoverSlide,
   Highlight,
   InlineHighlight,
+  SLIDE_THEMES,
+  SlideHeading,
   StandardSlide,
+  WhiteBox,
+  type BikoPose,
+  type SlideThemeName,
 } from '../../components/CleanSlideKit';
 import imgKeretaMainan from '../../Gambar/Best Educational Toys for Toddlers and Kids.jpg';
-import imgKeretaKai from '../../assets/pertemuan-4/kereta-kai.jpg';
+import imgKepalaKereta from '../../assets/pertemuan-4/kepala-kereta-baru.jpg';
+import imgGerbong from '../../assets/pertemuan-4/gerbong-clean.png';
 import imgDetektifAnak from '../../Gambar/The wonder in their eyes______.jpg';
 import imgLegoMerah from '../../assets/pertemuan-4/lego-merah.jpg';
 import imgLegoKuning from '../../assets/pertemuan-4/lego-kuning.jpg';
@@ -86,27 +95,91 @@ const CheckCircleSvg = ({ size = 28 }: { size?: number }) => (
   </svg>
 );
 
-const RealTrainEngine = ({ width = 152, height = 112 }: { width?: number; height?: number }) => (
+const SpokedWheel = ({ size = 28 }: { size?: number }) => (
   <div
     style={{
-      width,
-      height,
-      borderRadius: 20,
-      overflow: 'hidden',
-      border: `3.5px solid ${CPJ.charcoal}`,
-      boxShadow: CPJ.softShadow,
-      background: CPJ.white,
-      flexShrink: 0,
+      width: size,
+      height: size,
+      borderRadius: '50%',
+      background: '#1E293B',
+      border: `2.5px solid #E2E8F0`,
+      boxShadow: '0 2px 4px rgba(15,23,42,0.28)',
+      ...centerCol,
       position: 'relative',
+      flexShrink: 0,
     }}
   >
-    <img
-      src={imgKeretaKai}
-      alt="Kepala kereta api asli"
-      style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-    />
+    <div style={{ position: 'absolute', width: '78%', height: 2, background: '#94A3B8' }} />
+    <div style={{ position: 'absolute', height: '78%', width: 2, background: '#94A3B8' }} />
+    <div style={{ width: Math.max(8, Math.round(size * 0.3)), height: Math.max(8, Math.round(size * 0.3)), borderRadius: '50%', background: CPJ.sunny, zIndex: 1 }} />
   </div>
 );
+
+const CouplerBar = ({ width = 8 }: { width?: number }) => (
+  <div
+    aria-hidden
+    style={{
+      width,
+      height: 10,
+      marginBottom: 22,
+      background: '#475569',
+      borderTop: `2px solid ${CPJ.charcoal}`,
+      borderBottom: `2px solid ${CPJ.charcoal}`,
+      flexShrink: 0,
+    }}
+  />
+);
+
+const RealTrainEngine = ({ width = 186, height = 180 }: { width?: number; height?: number }) => {
+  const wheelSize = Math.max(28, Math.round(width * 0.2));
+  const bodyHeight = height - Math.round(wheelSize * 0.48);
+
+  return (
+    <div
+      style={{
+        width,
+        height,
+        position: 'relative',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        flexShrink: 0,
+      }}
+    >
+      {/* Cab body */}
+      <div
+        style={{
+          width: '100%',
+          height: bodyHeight,
+          borderRadius: 22,
+          overflow: 'hidden',
+          border: `3.5px solid ${CPJ.charcoal}`,
+          boxShadow: CPJ.softShadow,
+          background: CPJ.white,
+          position: 'relative',
+          display: 'flex',
+          flexDirection: 'column',
+        }}
+      >
+        <div style={{ height: 10, width: '100%', background: 'linear-gradient(90deg, #EF4444 0%, #FACC15 50%, #0EA5E9 100%)', borderBottom: `2px solid ${CPJ.charcoal}`, flexShrink: 0 }} />
+        <div style={{ position: 'relative', flex: 1, width: '100%', minHeight: 0 }}>
+          <img
+            src={imgKepalaKereta}
+            alt="Kepala kereta api bermata lucu"
+            style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 32%', display: 'block' }}
+          />
+        </div>
+        <div style={{ height: 8, width: '100%', background: '#DC2626', borderTop: `2px solid ${CPJ.charcoal}`, flexShrink: 0 }} />
+      </div>
+
+      {/* Locomotive Wheels resting on track */}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-around', width: '78%', marginTop: -Math.round(wheelSize * 0.52), zIndex: 2 }}>
+        <SpokedWheel size={wheelSize} />
+        <SpokedWheel size={wheelSize} />
+      </div>
+    </div>
+  );
+};
 
 const PhotoWagonCard = ({
   img,
@@ -114,8 +187,8 @@ const PhotoWagonCard = ({
   accentColor,
   label,
   isUnknown = false,
-  width = 138,
-  height = 132,
+  width = 180,
+  height = 184,
 }: {
   img?: string;
   alt?: string;
@@ -124,93 +197,215 @@ const PhotoWagonCard = ({
   isUnknown?: boolean;
   width?: number;
   height?: number;
-}) => (
-  <div
-    style={{
-      position: 'relative',
-      width,
-      height,
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      flexShrink: 0,
-    }}
-  >
+}) => {
+  const labelFontSize = width >= 200 ? 19 : width >= 175 ? 17 : 15;
+  const qFontSize = width >= 200 ? 50 : width >= 175 ? 44 : 38;
+
+  return (
     <div
       style={{
-        width: '100%',
-        height: height - 22,
-        borderRadius: 20,
-        background: CPJ.white,
-        border: isUnknown ? `4px dashed ${CPJ.coral}` : `3.5px solid ${accentColor}`,
-        boxShadow: isUnknown ? 'none' : CPJ.softShadow,
-        padding: 8,
-        display: 'grid',
-        gridTemplateRows: isUnknown ? '1fr' : 'minmax(0, 1fr) auto',
-        justifyItems: 'center',
-        alignItems: 'center',
-        gap: 4,
-        overflow: 'hidden',
+        position: 'relative',
+        width,
+        height,
+        flexShrink: 0,
+        userSelect: 'none',
       }}
     >
-      {isUnknown ? (
-        <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 44, fontWeight: 700, color: CPJ.coral }}>
-          ?
-        </span>
-      ) : (
-        <>
-          <div style={{ position: 'relative', width: '100%', height: '100%', minHeight: 0 }}>
-            <img
-              src={img}
-              alt={alt ?? label ?? 'Gambar pola'}
-              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
-            />
-          </div>
-          {label && (
-            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 17, fontWeight: 700, color: CPJ.charcoal, lineHeight: 1.1 }}>
-              {label}
-            </span>
-          )}
-        </>
-      )}
-    </div>
+      {/* Glossy Toy Train Wagon Photo Base */}
+      <img
+        src={imgGerbong}
+        alt="Gerbong kereta mainan"
+        draggable={false}
+        style={{
+          position: 'absolute',
+          inset: 0,
+          width: '100%',
+          height: '100%',
+          objectFit: 'contain',
+          display: 'block',
+          filter: isUnknown ? 'drop-shadow(0 4px 6px rgba(239,68,68,0.22))' : 'drop-shadow(0 4px 8px rgba(15,23,42,0.16))',
+        }}
+      />
 
-    {/* Wagon Wheels */}
-    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-around', width: '76%', marginTop: -6 }}>
-      {[0, 1].map((w) => (
+      {/* Open Display Window inside Wagon carrying Pattern Cargo */}
+      <div
+        style={{
+          position: 'absolute',
+          left: '18%',
+          right: '18%',
+          top: '17.5%',
+          height: '30.5%',
+          borderRadius: 10,
+          background: isUnknown ? '#FEF9C3' : CPJ.white,
+          border: isUnknown ? `3px dashed ${CPJ.coral}` : `2.5px solid ${accentColor}`,
+          padding: 4,
+          ...centerCol,
+          overflow: 'hidden',
+          boxSizing: 'border-box',
+        }}
+      >
+        {isUnknown ? (
+          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: qFontSize, fontWeight: 700, color: CPJ.coral, lineHeight: 1 }}>
+            ?
+          </span>
+        ) : (
+          <img
+            src={img}
+            alt={alt ?? label ?? 'Gambar pola'}
+            draggable={false}
+            style={{ width: '92%', height: '92%', objectFit: 'contain', display: 'block' }}
+          />
+        )}
+      </div>
+
+      {/* Crisp Pill Label on Lower Blue Door Panel */}
+      {(label || isUnknown) && (
         <div
-          key={w}
           style={{
-            width: 26,
-            height: 26,
-            borderRadius: '50%',
-            background: CPJ.charcoal,
-            border: `2.5px solid ${CPJ.white}`,
+            position: 'absolute',
+            left: '10%',
+            right: '10%',
+            top: '56.5%',
+            height: '18.5%',
+            borderRadius: 99,
+            background: isUnknown ? '#FEF2F2' : CPJ.white,
+            border: `2.5px solid ${isUnknown ? CPJ.coral : accentColor}`,
+            boxShadow: '0 2px 4px rgba(15,23,42,0.18)',
             ...centerCol,
+            padding: '0 6px',
+            boxSizing: 'border-box',
           }}
         >
-          <div style={{ width: 8, height: 8, borderRadius: '50%', background: CPJ.sunny }} />
+          <span
+            style={{
+              fontFamily: 'var(--osd-font-display)',
+              fontSize: labelFontSize,
+              fontWeight: 700,
+              color: isUnknown ? '#B91C1C' : CPJ.charcoal,
+              lineHeight: 1,
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {label ?? '?'}
+          </span>
         </div>
-      ))}
+      )}
     </div>
-  </div>
-);
+  );
+};
 
 const TrainTrack = ({ width = '100%' }: { width?: string | number }) => (
-  <div style={{ width, height: 18, position: 'relative' }}>
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 4, height: 6, borderRadius: 4, background: '#94A3B8', border: `2px solid ${CPJ.charcoal}` }} />
+  <div style={{ width, height: 22, position: 'relative', flexShrink: 0 }}>
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 2, height: 8, borderRadius: 4, background: '#94A3B8', border: `2px solid ${CPJ.charcoal}` }} />
     <div
       style={{
         position: 'absolute',
         left: 10,
         right: 10,
         top: 10,
-        height: 8,
-        backgroundImage: `repeating-linear-gradient(to right, #92400E 0 18px, transparent 18px 46px)`,
+        height: 10,
+        backgroundImage: `repeating-linear-gradient(to right, #92400E 0 20px, transparent 20px 46px)`,
       }}
     />
   </div>
 );
+
+const TrainSkyDecor = () => (
+  <>
+    <svg
+      aria-hidden
+      viewBox="0 0 1160 150"
+      fill="none"
+      style={{ position: 'absolute', left: 20, right: 20, top: 14, width: 'calc(100% - 40px)', height: 'auto', pointerEvents: 'none', opacity: 0.9 }}
+    >
+      <circle cx="1065" cy="52" r="34" fill="#FDE047" />
+      <circle cx="1065" cy="52" r="46" fill="#FEF08A" opacity="0.45" />
+      <g fill="#FFFFFF" opacity="0.92">
+        <ellipse cx="140" cy="64" rx="56" ry="24" />
+        <ellipse cx="182" cy="54" rx="44" ry="28" />
+        <ellipse cx="222" cy="66" rx="46" ry="22" />
+        <ellipse cx="590" cy="48" rx="48" ry="20" />
+        <ellipse cx="630" cy="40" rx="38" ry="24" />
+        <ellipse cx="668" cy="50" rx="40" ry="18" />
+      </g>
+    </svg>
+  </>
+);
+
+/** Wider visual layout tailored for long trains (Slides 3, 4, 6, 8) matching StandardSlide tokens */
+const TrainSlideLayout = ({
+  theme = 'skyMint',
+  title,
+  visual,
+  descTitle,
+  bullets,
+  bulletColor,
+  mascot = 'point-left',
+  mascotAlt = 'Biko menunjuk gambar',
+}: {
+  theme?: SlideThemeName;
+  title: ReactNode;
+  visual: ReactNode;
+  descTitle: ReactNode;
+  bullets: ReactNode[];
+  bulletColor?: string;
+  mascot?: BikoPose;
+  mascotAlt?: string;
+}) => {
+  const t = SLIDE_THEMES[theme];
+  return (
+    <CleanCanvas theme={theme}>
+      <SlideHeading>{title}</SlideHeading>
+
+      <WhiteBox
+        left={84}
+        top={168}
+        width={1276}
+        height={830}
+        padding={26}
+        borderColor={t.borderColor}
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        {visual}
+      </WhiteBox>
+
+      <WhiteBox
+        left={1388}
+        top={168}
+        width={452}
+        height={390}
+        padding={30}
+        borderColor={t.borderColor}
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+          gap: 18,
+        }}
+      >
+        <h3
+          style={{
+            margin: 0,
+            fontFamily: 'var(--osd-font-display)',
+            fontSize: 33,
+            fontWeight: 700,
+            lineHeight: 1.2,
+            color: CPJ.charcoal,
+          }}
+        >
+          {descTitle}
+        </h3>
+        <BulletList items={bullets} bulletColor={bulletColor ?? t.bulletColor} fontSize={25} gap={15} />
+      </WhiteBox>
+
+      <BikoCorner pose={mascot} alt={mascotAlt} width={345} right={64} bottom={18} />
+    </CleanCanvas>
+  );
+};
 
 // ============================================================================
 // SLIDE 01 — Sampul Pertemuan 4 (Gaya Pertemuan 1 + 100% Foto Asli)
@@ -228,6 +423,17 @@ const Slide01Cover: Page = () => {
       }
       subtitle="Tebak Urutan Warna & Bentuk di Layar"
       previews={[
+        {
+          label: 'Kereta',
+          borderColor: CPJ.teal,
+          visual: (
+            <img
+              src={imgKepalaKereta}
+              alt="Kepala kereta api bermata lucu"
+              style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 32%', borderRadius: 10 }}
+            />
+          ),
+        },
         {
           label: 'Pola Warna',
           borderColor: CPJ.coral,
@@ -247,17 +453,6 @@ const Slide01Cover: Page = () => {
               <img src={imgStroberi} alt="Stroberi" style={{ width: 52, height: 52, objectFit: 'contain' }} />
               <img src={imgPisang} alt="Pisang" style={{ width: 52, height: 52, objectFit: 'contain' }} />
             </div>
-          ),
-        },
-        {
-          label: 'Kereta',
-          borderColor: CPJ.teal,
-          visual: (
-            <img
-              src={imgKeretaKai}
-              alt="Kereta api asli"
-              style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 10 }}
-            />
           ),
         },
       ]}
@@ -475,13 +670,13 @@ const Slide02ApaItuPola: Page = () => {
 };
 
 // ============================================================================
-// SLIDE 03 — Detektif Warna: Pola 2 Warna (Kereta KAI + Balok LEGO Asli)
+// SLIDE 03 — Detektif Warna: Pola 2 Warna (Kepala Kereta Baru + Gerbong Besar)
 // ============================================================================
 const Slide03Pola2Warna: Page = () => {
   const [guess, setGuess] = useState<'red' | 'yellow' | null>(null);
 
   return (
-    <StandardSlide
+    <TrainSlideLayout
       theme="mintSky"
       title={
         <>
@@ -496,18 +691,18 @@ const Slide03Pola2Warna: Page = () => {
             minHeight: 0,
             display: 'grid',
             gridTemplateRows: 'auto minmax(0, 1fr) auto',
-            gap: 18,
+            gap: 20,
           }}
         >
           {/* Clue Bar */}
           <div
             style={{
-              padding: '12px 24px',
-              borderRadius: 20,
+              padding: '16px 28px',
+              borderRadius: 22,
               background: '#FEF9C3',
-              border: `2.5px solid ${CPJ.sunny}`,
+              border: `3px solid ${CPJ.sunny}`,
               fontFamily: 'var(--osd-font-display)',
-              fontSize: 27,
+              fontSize: 31,
               fontWeight: 700,
               textAlign: 'center',
               color: CPJ.charcoal,
@@ -516,59 +711,68 @@ const Slide03Pola2Warna: Page = () => {
             Merah — Kuning — Merah — Kuning — [ ? ]
           </div>
 
-          {/* Train on Track */}
+          {/* Train on Outdoor Track */}
           <div
             style={{
+              position: 'relative',
+              overflow: 'hidden',
               height: '100%',
               minHeight: 0,
-              padding: '20px 14px 16px',
-              borderRadius: 26,
-              background: 'linear-gradient(180deg, #E0F2FE 0%, #F8FAFC 100%)',
+              padding: '28px 14px 20px',
+              borderRadius: 28,
+              background: 'linear-gradient(180deg, #E0F2FE 0%, #F0F9FF 74%, #DCFCE7 75%, #BBF7D0 100%)',
               border: `3px solid ${CPJ.skyLight}`,
               ...centerCol,
               justifyContent: 'flex-end',
+              gap: 6,
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'center', gap: 10, width: '100%' }}>
-              <RealTrainEngine width={150} height={112} />
-              <PhotoWagonCard img={imgLegoMerah} accentColor={CPJ.coral} label="Merah" width={144} height={138} />
-              <PhotoWagonCard img={imgLegoKuning} accentColor={CPJ.sunny} label="Kuning" width={144} height={138} />
-              <PhotoWagonCard img={imgLegoMerah} accentColor={CPJ.coral} label="Merah" width={144} height={138} />
-              <PhotoWagonCard img={imgLegoKuning} accentColor={CPJ.sunny} label="Kuning" width={144} height={138} />
+            <TrainSkyDecor />
+            <div style={{ position: 'relative', zIndex: 1, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', width: '100%' }}>
+              <RealTrainEngine width={194} height={186} />
+              <CouplerBar width={8} />
+              <PhotoWagonCard img={imgLegoMerah} accentColor={CPJ.coral} label="Merah" width={186} height={190} />
+              <CouplerBar width={8} />
+              <PhotoWagonCard img={imgLegoKuning} accentColor={CPJ.sunny} label="Kuning" width={186} height={190} />
+              <CouplerBar width={8} />
+              <PhotoWagonCard img={imgLegoMerah} accentColor={CPJ.coral} label="Merah" width={186} height={190} />
+              <CouplerBar width={8} />
+              <PhotoWagonCard img={imgLegoKuning} accentColor={CPJ.sunny} label="Kuning" width={186} height={190} />
+              <CouplerBar width={8} />
               <PhotoWagonCard
                 img={guess === 'red' ? imgLegoMerah : guess === 'yellow' ? imgLegoKuning : undefined}
                 accentColor={guess === 'red' ? CPJ.teal : CPJ.coral}
                 label={guess === 'red' ? 'Merah!' : guess === 'yellow' ? 'Kuning?' : undefined}
                 isUnknown={guess === null}
-                width={144}
-                height={138}
+                width={186}
+                height={190}
               />
             </div>
             <TrainTrack width="98%" />
           </div>
 
           {/* Interactive Color Buttons + Feedback */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
-            <div style={{ display: 'flex', gap: 12 }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 18 }}>
+            <div style={{ display: 'flex', gap: 14 }}>
               <button
                 type="button"
                 className="cpj-card-btn"
                 onClick={() => setGuess('red')}
                 style={{
-                  padding: '10px 22px',
-                  borderRadius: 18,
+                  padding: '12px 26px',
+                  borderRadius: 20,
                   background: CPJ.white,
                   border: `3.5px solid ${guess === 'red' ? CPJ.teal : CPJ.coral}`,
                   boxShadow: guess === 'red' ? `0 0 0 3px ${CPJ.teal}, ${CPJ.softShadow}` : CPJ.softShadow,
                   ...rowCenter,
-                  gap: 10,
+                  gap: 12,
                   fontFamily: 'var(--osd-font-display)',
-                  fontSize: 25,
+                  fontSize: 27,
                   fontWeight: 700,
                   color: CPJ.charcoal,
                 }}
               >
-                <img src={imgLegoMerah} alt="Pilih balok merah" style={{ width: 40, height: 40, objectFit: 'contain' }} />
+                <img src={imgLegoMerah} alt="Pilih balok merah" style={{ width: 46, height: 46, objectFit: 'contain' }} />
                 <span>Merah</span>
               </button>
               <button
@@ -576,20 +780,20 @@ const Slide03Pola2Warna: Page = () => {
                 className="cpj-card-btn"
                 onClick={() => setGuess('yellow')}
                 style={{
-                  padding: '10px 22px',
-                  borderRadius: 18,
+                  padding: '12px 26px',
+                  borderRadius: 20,
                   background: CPJ.white,
                   border: `3.5px solid ${guess === 'yellow' ? CPJ.coral : CPJ.sunny}`,
                   boxShadow: guess === 'yellow' ? `0 0 0 3px ${CPJ.coral}, ${CPJ.softShadow}` : CPJ.softShadow,
                   ...rowCenter,
-                  gap: 10,
+                  gap: 12,
                   fontFamily: 'var(--osd-font-display)',
-                  fontSize: 25,
+                  fontSize: 27,
                   fontWeight: 700,
                   color: CPJ.charcoal,
                 }}
               >
-                <img src={imgLegoKuning} alt="Pilih balok kuning" style={{ width: 40, height: 40, objectFit: 'contain' }} />
+                <img src={imgLegoKuning} alt="Pilih balok kuning" style={{ width: 46, height: 46, objectFit: 'contain' }} />
                 <span>Kuning</span>
               </button>
             </div>
@@ -597,18 +801,18 @@ const Slide03Pola2Warna: Page = () => {
             <div
               style={{
                 flex: 1,
-                padding: '12px 18px',
-                borderRadius: 18,
+                padding: '14px 22px',
+                borderRadius: 20,
                 background: guess === 'red' ? '#ECFDF5' : guess === 'yellow' ? '#FEF2F2' : '#FEF9C3',
                 border: `3px solid ${guess === 'red' ? CPJ.teal : guess === 'yellow' ? CPJ.coral : CPJ.sunny}`,
                 ...rowCenter,
                 gap: 10,
                 fontFamily: 'var(--osd-font-display)',
-                fontSize: 24,
+                fontSize: 26,
                 fontWeight: 700,
               }}
             >
-              {guess === 'red' && <CheckCircleSvg size={26} />}
+              {guess === 'red' && <CheckCircleSvg size={28} />}
               <span>
                 {guess === 'red'
                   ? 'Tepat! Habis Kuning kembali Merah!'
@@ -648,7 +852,7 @@ const Slide04PolaBentuk: Page = () => {
   const [selected, setSelected] = useState<number>(0);
 
   return (
-    <StandardSlide
+    <TrainSlideLayout
       theme="lavenderPeach"
       title={
         <>
@@ -663,57 +867,70 @@ const Slide04PolaBentuk: Page = () => {
             minHeight: 0,
             display: 'grid',
             gridTemplateRows: 'minmax(0, 1fr) auto',
-            gap: 18,
+            gap: 20,
           }}
         >
-          {/* Train + 4 Interactive Shape Wagons */}
+          {/* Train + 4 Large Interactive Shape Wagons */}
           <div
             style={{
+              position: 'relative',
+              overflow: 'hidden',
               height: '100%',
               minHeight: 0,
-              padding: '20px 14px 16px',
-              borderRadius: 26,
-              background: 'linear-gradient(180deg, #F0FDF4 0%, #FFFBEB 100%)',
+              padding: '28px 16px 20px',
+              borderRadius: 28,
+              background: 'linear-gradient(180deg, #E0F2FE 0%, #F0FDF4 74%, #DCFCE7 75%, #BBF7D0 100%)',
               border: `3px solid ${CPJ.tealLight}`,
               ...centerCol,
               justifyContent: 'flex-end',
+              gap: 6,
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'center', gap: 14, width: '100%' }}>
-              <RealTrainEngine width={156} height={116} />
+            <TrainSkyDecor />
+            <div style={{ position: 'relative', zIndex: 1, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', width: '100%' }}>
+              <RealTrainEngine width={216} height={206} />
               {SHAPE_WAGONS.map((w, idx) => {
                 const active = selected === idx;
                 return (
-                  <button
-                    key={idx}
-                    type="button"
-                    className="cpj-card-btn"
-                    onClick={() => setSelected(idx)}
-                    style={{
-                      background: 'transparent',
-                      border: 'none',
-                      padding: 0,
-                      ...centerCol,
-                      gap: 10,
-                      transform: active ? 'translateY(-6px)' : 'none',
-                    }}
-                  >
-                    <div
+                  <Fragment key={idx}>
+                    <CouplerBar width={10} />
+                    <button
+                      type="button"
+                      className="cpj-card-btn"
+                      onClick={() => setSelected(idx)}
                       style={{
-                        padding: '6px 14px',
-                        borderRadius: 14,
-                        background: active ? CPJ.sunnyBright : CPJ.white,
-                        border: `2.5px solid ${CPJ.charcoal}`,
-                        fontFamily: 'var(--osd-font-display)',
-                        fontSize: 20,
-                        fontWeight: 700,
-                        color: CPJ.charcoal,
+                        background: 'transparent',
+                        border: 'none',
+                        padding: 0,
+                        ...centerCol,
+                        gap: 10,
+                        transform: active ? 'translateY(-8px)' : 'none',
                       }}
                     >
-                      {idx + 1}. {w.label}
-                    </div>
-                    <PhotoWagonCard img={w.img} accentColor={active ? CPJ.charcoal : w.accent} width={166} height={154} />
-                  </button>
+                      <div
+                        style={{
+                          padding: '7px 16px',
+                          borderRadius: 16,
+                          background: active ? CPJ.sunnyBright : CPJ.white,
+                          border: `2.5px solid ${CPJ.charcoal}`,
+                          boxShadow: active ? `0 0 0 3px ${CPJ.sunny}` : CPJ.softShadow,
+                          fontFamily: 'var(--osd-font-display)',
+                          fontSize: 22,
+                          fontWeight: 700,
+                          color: CPJ.charcoal,
+                        }}
+                      >
+                        {idx + 1}. {w.label}
+                      </div>
+                      <PhotoWagonCard
+                        img={w.img}
+                        accentColor={active ? CPJ.charcoal : w.accent}
+                        label={w.label}
+                        width={220}
+                        height={224}
+                      />
+                    </button>
+                  </Fragment>
                 );
               })}
             </div>
@@ -723,21 +940,21 @@ const Slide04PolaBentuk: Page = () => {
           {/* Bottom Sequence Strip */}
           <div
             style={{
-              padding: '12px 24px',
-              borderRadius: 20,
+              padding: '14px 28px',
+              borderRadius: 22,
               background: '#F3EEFF',
-              border: `2.5px solid ${CPJ.lavenderLight}`,
+              border: `3px solid ${CPJ.lavenderLight}`,
               ...rowCenter,
-              gap: 16,
+              gap: 18,
             }}
           >
-            <img src={imgLingkaran} alt="Lingkaran" style={{ width: 48, height: 48, objectFit: 'contain' }} />
-            <ArrowBadgeSvg size={28} />
-            <img src={imgSegitiga} alt="Segitiga" style={{ width: 48, height: 48, objectFit: 'contain' }} />
-            <ArrowBadgeSvg size={28} />
-            <img src={imgLingkaran} alt="Lingkaran" style={{ width: 48, height: 48, objectFit: 'contain' }} />
-            <ArrowBadgeSvg size={28} />
-            <img src={imgSegitiga} alt="Segitiga" style={{ width: 48, height: 48, objectFit: 'contain' }} />
+            <img src={imgLingkaran} alt="Lingkaran" style={{ width: 56, height: 56, objectFit: 'contain' }} />
+            <ArrowBadgeSvg size={32} />
+            <img src={imgSegitiga} alt="Segitiga" style={{ width: 56, height: 56, objectFit: 'contain' }} />
+            <ArrowBadgeSvg size={32} />
+            <img src={imgLingkaran} alt="Lingkaran" style={{ width: 56, height: 56, objectFit: 'contain' }} />
+            <ArrowBadgeSvg size={32} />
+            <img src={imgSegitiga} alt="Segitiga" style={{ width: 56, height: 56, objectFit: 'contain' }} />
           </div>
         </div>
       }
@@ -967,13 +1184,13 @@ const Slide05TebakGerbong: Page = () => {
 };
 
 // ============================================================================
-// SLIDE 06 — Tantangan Detektif: Pola 3 Warna! (Kereta KAI + 3 Balok LEGO)
+// SLIDE 06 — Tantangan Detektif: Pola 3 Warna! (Kepala Kereta Baru + Gerbong Besar)
 // ============================================================================
 const Slide06Pola3Warna: Page = () => {
   const [answer, setAnswer] = useState<'red' | 'yellow' | 'green' | null>(null);
 
   return (
-    <StandardSlide
+    <TrainSlideLayout
       theme="mintRose"
       title={
         <>
@@ -988,18 +1205,18 @@ const Slide06Pola3Warna: Page = () => {
             minHeight: 0,
             display: 'grid',
             gridTemplateRows: 'auto minmax(0, 1fr) auto',
-            gap: 18,
+            gap: 20,
           }}
         >
           {/* Clue Bar */}
           <div
             style={{
-              padding: '12px 20px',
-              borderRadius: 20,
+              padding: '16px 24px',
+              borderRadius: 22,
               background: '#FEF9C3',
-              border: `2.5px solid ${CPJ.sunny}`,
+              border: `3px solid ${CPJ.sunny}`,
               fontFamily: 'var(--osd-font-display)',
-              fontSize: 26,
+              fontSize: 30,
               fontWeight: 700,
               textAlign: 'center',
               color: CPJ.charcoal,
@@ -1008,41 +1225,51 @@ const Slide06Pola3Warna: Page = () => {
             Merah — Kuning — Hijau — Merah — Kuning — [ ? ]
           </div>
 
-          {/* 6-Wagon Train */}
+          {/* 6-Wagon Train on Outdoor Track */}
           <div
             style={{
+              position: 'relative',
+              overflow: 'hidden',
               height: '100%',
               minHeight: 0,
-              padding: '20px 12px 14px',
-              borderRadius: 26,
-              background: 'linear-gradient(180deg, #EFF6FF 0%, #F0FDF4 100%)',
+              padding: '28px 12px 18px',
+              borderRadius: 28,
+              background: 'linear-gradient(180deg, #E0F2FE 0%, #F0FDF4 74%, #DCFCE7 75%, #BBF7D0 100%)',
               border: `3px solid ${CPJ.tealLight}`,
               ...centerCol,
               justifyContent: 'flex-end',
+              gap: 6,
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'center', gap: 8, width: '100%' }}>
-              <RealTrainEngine width={132} height={102} />
-              <PhotoWagonCard img={imgLegoMerah} accentColor={CPJ.coral} label="Merah" width={128} height={126} />
-              <PhotoWagonCard img={imgLegoKuning} accentColor={CPJ.sunny} label="Kuning" width={128} height={126} />
-              <PhotoWagonCard img={imgLegoHijau} accentColor={CPJ.teal} label="Hijau" width={128} height={126} />
-              <PhotoWagonCard img={imgLegoMerah} accentColor={CPJ.coral} label="Merah" width={128} height={126} />
-              <PhotoWagonCard img={imgLegoKuning} accentColor={CPJ.sunny} label="Kuning" width={128} height={126} />
+            <TrainSkyDecor />
+            <div style={{ position: 'relative', zIndex: 1, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', width: '100%' }}>
+              <RealTrainEngine width={176} height={172} />
+              <CouplerBar width={6} />
+              <PhotoWagonCard img={imgLegoMerah} accentColor={CPJ.coral} label="Merah" width={162} height={166} />
+              <CouplerBar width={6} />
+              <PhotoWagonCard img={imgLegoKuning} accentColor={CPJ.sunny} label="Kuning" width={162} height={166} />
+              <CouplerBar width={6} />
+              <PhotoWagonCard img={imgLegoHijau} accentColor={CPJ.teal} label="Hijau" width={162} height={166} />
+              <CouplerBar width={6} />
+              <PhotoWagonCard img={imgLegoMerah} accentColor={CPJ.coral} label="Merah" width={162} height={166} />
+              <CouplerBar width={6} />
+              <PhotoWagonCard img={imgLegoKuning} accentColor={CPJ.sunny} label="Kuning" width={162} height={166} />
+              <CouplerBar width={6} />
               <PhotoWagonCard
                 img={answer === 'green' ? imgLegoHijau : answer === 'red' ? imgLegoMerah : answer === 'yellow' ? imgLegoKuning : undefined}
                 accentColor={answer === 'green' ? CPJ.teal : CPJ.coral}
                 label={answer === 'green' ? 'Hijau!' : answer === 'red' ? 'Merah?' : answer === 'yellow' ? 'Kuning?' : undefined}
                 isUnknown={answer === null}
-                width={128}
-                height={126}
+                width={162}
+                height={166}
               />
             </div>
             <TrainTrack width="98%" />
           </div>
 
           {/* 3 Interactive Color Buttons + Feedback */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14 }}>
-            <div style={{ display: 'flex', gap: 10 }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
+            <div style={{ display: 'flex', gap: 12 }}>
               {[
                 { id: 'red' as const, label: 'Merah', img: imgLegoMerah, border: CPJ.coral },
                 { id: 'yellow' as const, label: 'Kuning', img: imgLegoKuning, border: CPJ.sunny },
@@ -1054,20 +1281,20 @@ const Slide06Pola3Warna: Page = () => {
                   className="cpj-card-btn"
                   onClick={() => setAnswer(opt.id)}
                   style={{
-                    padding: '8px 16px',
-                    borderRadius: 18,
+                    padding: '10px 20px',
+                    borderRadius: 20,
                     background: CPJ.white,
                     border: `3.5px solid ${answer === opt.id ? CPJ.charcoal : opt.border}`,
                     boxShadow: answer === opt.id ? `0 0 0 3px ${opt.border}, ${CPJ.softShadow}` : CPJ.softShadow,
                     ...rowCenter,
-                    gap: 8,
+                    gap: 10,
                     fontFamily: 'var(--osd-font-display)',
-                    fontSize: 22,
+                    fontSize: 25,
                     fontWeight: 700,
                     color: CPJ.charcoal,
                   }}
                 >
-                  <img src={opt.img} alt={opt.label} style={{ width: 34, height: 34, objectFit: 'contain' }} />
+                  <img src={opt.img} alt={opt.label} style={{ width: 40, height: 40, objectFit: 'contain' }} />
                   <span>{opt.label}</span>
                 </button>
               ))}
@@ -1076,18 +1303,18 @@ const Slide06Pola3Warna: Page = () => {
             <div
               style={{
                 flex: 1,
-                padding: '12px 16px',
-                borderRadius: 18,
+                padding: '14px 20px',
+                borderRadius: 20,
                 background: answer === 'green' ? '#ECFDF5' : answer !== null ? '#FEF2F2' : '#FEF9C3',
                 border: `3px solid ${answer === 'green' ? CPJ.teal : answer !== null ? CPJ.coral : CPJ.sunny}`,
                 ...rowCenter,
-                gap: 8,
+                gap: 10,
                 fontFamily: 'var(--osd-font-display)',
-                fontSize: 22,
+                fontSize: 25,
                 fontWeight: 700,
               }}
             >
-              {answer === 'green' && <CheckCircleSvg size={24} />}
+              {answer === 'green' && <CheckCircleSvg size={26} />}
               <span>
                 {answer === 'green'
                   ? 'Hebat! Merah - Kuning - Hijau pas!'
@@ -1516,7 +1743,7 @@ const Slide08MisiKereta: Page = () => {
   };
 
   return (
-    <StandardSlide
+    <TrainSlideLayout
       theme="celebrate"
       title={
         <>
@@ -1529,31 +1756,33 @@ const Slide08MisiKereta: Page = () => {
             width: '100%',
             height: '100%',
             minHeight: 0,
-            borderRadius: 24,
-            background: 'linear-gradient(180deg, #E0F2FE 0%, #FFFBEB 100%)',
+            borderRadius: 26,
+            background: 'linear-gradient(180deg, #E0F2FE 0%, #F0F9FF 72%, #DCFCE7 73%, #BBF7D0 100%)',
             border: `2.5px solid ${CPJ.skyLight}`,
-            padding: 20,
+            padding: 16,
             display: 'grid',
-            gridTemplateRows: 'auto minmax(0, 1fr) auto',
+            gridTemplateRows: 'auto auto minmax(0, 1fr) auto',
             gap: 16,
+            position: 'relative',
+            overflow: 'hidden',
           }}
         >
           {/* Level Tabs & Reset */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div style={{ position: 'relative', zIndex: 1, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <div style={{ display: 'flex', gap: 14 }}>
               <button
                 type="button"
                 className="cpj-card-btn"
                 onClick={() => switchLevel('warna')}
                 style={{
-                  padding: '10px 22px',
-                  borderRadius: 16,
+                  padding: '12px 24px',
+                  borderRadius: 18,
                   background: level === 'warna' ? CPJ.coral : CPJ.white,
                   color: level === 'warna' ? CPJ.white : CPJ.charcoal,
                   border: `2.5px solid ${CPJ.charcoal}`,
                   boxShadow: CPJ.softShadow,
                   fontFamily: 'var(--osd-font-display)',
-                  fontSize: 22,
+                  fontSize: 24,
                   fontWeight: 700,
                 }}
               >
@@ -1564,14 +1793,14 @@ const Slide08MisiKereta: Page = () => {
                 className="cpj-card-btn"
                 onClick={() => switchLevel('bentuk')}
                 style={{
-                  padding: '10px 22px',
-                  borderRadius: 16,
+                  padding: '12px 24px',
+                  borderRadius: 18,
                   background: level === 'bentuk' ? CPJ.teal : CPJ.white,
                   color: level === 'bentuk' ? CPJ.white : CPJ.charcoal,
                   border: `2.5px solid ${CPJ.charcoal}`,
                   boxShadow: CPJ.softShadow,
                   fontFamily: 'var(--osd-font-display)',
-                  fontSize: 22,
+                  fontSize: 24,
                   fontWeight: 700,
                 }}
               >
@@ -1584,14 +1813,14 @@ const Slide08MisiKereta: Page = () => {
               className="cpj-card-btn"
               onClick={() => switchLevel(level)}
               style={{
-                padding: '10px 22px',
-                borderRadius: 16,
+                padding: '12px 24px',
+                borderRadius: 18,
                 background: CPJ.white,
                 color: CPJ.charcoal,
                 border: `2.5px solid ${CPJ.charcoal}`,
                 boxShadow: CPJ.softShadow,
                 fontFamily: 'var(--osd-font-display)',
-                fontSize: 22,
+                fontSize: 24,
                 fontWeight: 700,
               }}
             >
@@ -1599,43 +1828,72 @@ const Slide08MisiKereta: Page = () => {
             </button>
           </div>
 
+          {/* Clue Strip for Active Level */}
+          <div
+            style={{
+              position: 'relative',
+              zIndex: 1,
+              padding: '12px 22px',
+              borderRadius: 20,
+              background: '#FEF9C3',
+              border: `2.5px solid ${CPJ.sunny}`,
+              fontFamily: 'var(--osd-font-display)',
+              fontSize: 26,
+              fontWeight: 700,
+              textAlign: 'center',
+              color: CPJ.charcoal,
+            }}
+          >
+            {level === 'warna'
+              ? 'Merah — Kuning — Hijau — Merah — Kuning — [ ? ]'
+              : 'Lingkaran — Segitiga — Lingkaran — Segitiga — Lingkaran — [ ? ]'}
+          </div>
+
           {/* Train + Drop Slot */}
           <div
             style={{
+              position: 'relative',
               height: '100%',
               minHeight: 0,
               ...centerCol,
               justifyContent: 'flex-end',
-              paddingBottom: 8,
+              paddingBottom: 6,
             }}
           >
+            <TrainSkyDecor />
             <div
               style={{
+                position: 'relative',
+                zIndex: 1,
                 width: '100%',
                 ...centerCol,
+                gap: 6,
                 animation: isSolved ? 'cpj4-chug 1.4s ease-in-out infinite' : undefined,
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'center', gap: 8, width: '100%' }}>
-                <RealTrainEngine width={130} height={102} />
+              <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'center', width: '100%' }}>
+                <RealTrainEngine width={174} height={170} />
                 {currentLevel.wagons.map((w, i) => (
-                  <PhotoWagonCard
-                    key={i}
-                    img={w.img}
-                    accentColor={w.accent}
-                    label={w.label}
-                    width={126}
-                    height={126}
-                  />
+                  <Fragment key={i}>
+                    <CouplerBar width={6} />
+                    <PhotoWagonCard
+                      img={w.img}
+                      accentColor={w.accent}
+                      label={w.label}
+                      width={160}
+                      height={164}
+                    />
+                  </Fragment>
                 ))}
+                <CouplerBar width={6} />
                 <div onDragOver={(e) => e.preventDefault()} onDrop={handleDrop}>
                   <PhotoWagonCard
                     img={placed?.img}
                     accentColor={placed ? CPJ.teal : CPJ.coral}
                     label={placed?.label}
                     isUnknown={!placed}
-                    width={126}
-                    height={126}
+                    width={160}
+                    height={164}
                   />
                 </div>
               </div>
@@ -1644,8 +1902,8 @@ const Slide08MisiKereta: Page = () => {
           </div>
 
           {/* Draggable / Clickable Real Photo Wagon Choices + Feedback */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14 }}>
-            <div style={{ display: 'flex', gap: 10 }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
+            <div style={{ display: 'flex', gap: 12 }}>
               {currentLevel.options.map((opt) => (
                 <button
                   key={opt.id}
@@ -1655,20 +1913,20 @@ const Slide08MisiKereta: Page = () => {
                   onDragStart={(e) => handleDragStart(e, opt.id)}
                   onClick={() => tryOption(opt)}
                   style={{
-                    padding: '8px 16px',
-                    borderRadius: 18,
+                    padding: '10px 20px',
+                    borderRadius: 20,
                     background: CPJ.white,
                     color: CPJ.charcoal,
                     border: `3px solid ${opt.accent}`,
                     boxShadow: CPJ.softShadow,
                     ...rowCenter,
-                    gap: 8,
+                    gap: 10,
                     fontFamily: 'var(--osd-font-display)',
-                    fontSize: 22,
+                    fontSize: 24,
                     fontWeight: 700,
                   }}
                 >
-                  <img src={opt.img} alt={opt.label} style={{ width: 38, height: 38, objectFit: 'contain' }} />
+                  <img src={opt.img} alt={opt.label} style={{ width: 42, height: 42, objectFit: 'contain' }} />
                   <span>{opt.label}</span>
                 </button>
               ))}
@@ -1677,18 +1935,18 @@ const Slide08MisiKereta: Page = () => {
             <div
               style={{
                 flex: 1,
-                padding: '12px 18px',
-                borderRadius: 16,
+                padding: '14px 20px',
+                borderRadius: 18,
                 background: isSolved ? '#ECFDF5' : '#FEF9C3',
                 border: `2.5px solid ${isSolved ? CPJ.teal : CPJ.charcoal}`,
                 ...rowCenter,
                 gap: 8,
-                fontSize: 20,
+                fontSize: 22,
                 fontWeight: 800,
                 color: CPJ.charcoal,
               }}
             >
-              {isSolved && <CheckCircleSvg size={24} />}
+              {isSolved && <CheckCircleSvg size={26} />}
               <span>{feedback.text}</span>
             </div>
           </div>
