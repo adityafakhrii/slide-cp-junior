@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import type { Page, SlideMeta } from '@open-slide/core';
 import {
+  abs,
+  BikoCorner,
   CLEAN_DESIGN,
   CLEAN_TRANSITION,
+  CleanCanvas,
   CPJ,
-  CoverSlide,
   Highlight,
   InlineHighlight,
   StandardSlide,
+  WhiteBox,
 } from '../../components/CleanSlideKit';
 import imgMouse from '../../Gambar/mouse wireles.jpg';
 import imgQuickMouse from '../../Gambar/Quick Online Mouse Test to Spot Broken or Stuck___.jpg';
@@ -99,16 +102,64 @@ const CheckCircleSvg = ({ size = 30, color = CPJ.teal }: { size?: number; color?
 // SLIDE 01 — Sampul Pertemuan 2 (Misi Pecahkan Balon)
 // ============================================================================
 const Slide01Cover: Page = () => (
-  <CoverSlide
-    title={
-      <>
-        Misi Pecahkan
+  <CleanCanvas theme="cover">
+    {/* Left Column: Oversized Hero Title & Clear Subtitle */}
+    <div
+      style={{
+        ...abs(96, 140, 660, 800),
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        gap: 34,
+      }}
+    >
+      <h1
+        style={{
+          margin: 0,
+          fontFamily: 'var(--osd-font-display)',
+          fontSize: 112,
+          fontWeight: 700,
+          lineHeight: 1.08,
+          letterSpacing: '-0.025em',
+          color: CPJ.charcoal,
+        }}
+      >
+        Misi
+        <br />
+        Pecahkan
         <br />
         <Highlight color={CPJ.sunnyBright}>Balon</Highlight>
-      </>
-    }
-    subtitle="Tangkas Klik Mouse & Jaga Mata Sehat"
-    heroVisual={
+      </h1>
+
+      <p
+        style={{
+          margin: 0,
+          fontFamily: 'var(--osd-font-display)',
+          fontSize: 38,
+          fontWeight: 700,
+          color: '#0F766E',
+          lineHeight: 1.32,
+        }}
+      >
+        Tangkas Klik Mouse &amp; Jaga Mata Sehat
+      </p>
+    </div>
+
+    {/* Center-Right Hero Card with Generous Gap to Biko */}
+    <WhiteBox
+      left={790}
+      top={220}
+      width={660}
+      height={630}
+      padding={26}
+      borderColor={CPJ.sunny}
+      style={{
+        borderRadius: 44,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
       <div
         style={{
           position: 'relative',
@@ -123,26 +174,36 @@ const Slide01Cover: Page = () => (
         <img
           src={imgBalloonPop}
           alt="Game pecahkan balon warna-warni"
-          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: '30% center', display: 'block' }}
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            objectPosition: 'center',
+            display: 'block',
+          }}
         />
         <img
           src={imgRedCursor}
           alt="Panah kursor menuju balon"
           style={{
             position: 'absolute',
-            right: 44,
-            bottom: 34,
-            width: 108,
-            height: 108,
+            right: 48,
+            bottom: 36,
+            width: 110,
+            height: 110,
             objectFit: 'contain',
             mixBlendMode: 'multiply',
             transform: 'rotate(-10deg)',
           }}
         />
       </div>
-    }
-    mascot="wave"
-  />
+    </WhiteBox>
+
+    {/* Bottom-Right Mascot with Clear Breathing Room */}
+    <BikoCorner pose="wave" alt="Biko menyapa" width={345} right={44} bottom={22} />
+  </CleanCanvas>
 );
 
 // ============================================================================
