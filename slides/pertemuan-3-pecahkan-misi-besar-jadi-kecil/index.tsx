@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState, type CSSProperties, type DragEvent } from 'react';
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type DragEvent, type PointerEvent } from 'react';
 import type { Page, SlideMeta } from '@open-slide/core';
 import {
   CLEAN_DESIGN,
@@ -18,7 +18,6 @@ import imgTutupRoti from '../../Gambar/23 Things Every Kid Had in Their Lunchbox
 import imgPuzzleKids from '../../Gambar/Princess and Unicorn Puzzle - 72 Pieces Jigsaw Puzzle for Kids.jpg';
 import imgPuzzleTop from '../../Gambar/Customized Family Puzzle_ A Fun Activity for Parents (and a Chance to Test Your Patience) 🧩.jpg';
 import imgQuickMouse from '../../Gambar/Quick Online Mouse Test to Spot Broken or Stuck___.jpg';
-import imgGrabMouse from '../../Gambar/grabbing a mouse.jpg';
 import imgRedCursor from '../../Gambar/Red cute cursor.jpg';
 import imgTrophyKid from '../../Gambar/download (89).jpg';
 
@@ -29,10 +28,6 @@ const SLIDE_ID = 'pertemuan-3-pecahkan-misi-besar-jadi-kecil';
 const STYLE_ID = `osd-styles-${SLIDE_ID}`;
 
 const SCOPED_CSS = `
-@keyframes cpj3-drag-slide {
-  0%, 100% { transform: translate(0px, 0px) scale(1); }
-  45%, 65% { transform: translate(92px, -10px) scale(1.04); }
-}
 @keyframes cpj3-pulse-ring {
   0%, 100% { transform: scale(1); opacity: 0.9; }
   50% { transform: scale(1.14); opacity: 0.45; }
@@ -373,17 +368,75 @@ const Slide02PecahMisi: Page = () => {
 };
 
 // ============================================================================
-// SLIDE 03 — Jurus Baru: Drag & Drop dengan Foto Nyata + Simulasi Interaktif
+// SLIDE 03 — Jurus Baru: Drag & Drop Interaktif (Tekan & Geser Roti Sampai Pas!)
 // ============================================================================
 const DRAG_STEPS = [
-  { num: 1 as const, color: CPJ.sky, soft: '#EFF6FF', title: 'Klik & Tahan', desc: 'Tombol kiri' },
-  { num: 2 as const, color: CPJ.sunny, soft: '#FEF9C3', title: 'Geser Pelan', desc: 'Ke kotak tujuan' },
-  { num: 3 as const, color: CPJ.teal, soft: '#ECFDF5', title: 'Lepas Jari', desc: 'Masuk pas!' },
+  { num: 1 as const, color: CPJ.sky, soft: '#EFF6FF', title: 'Klik & Tahan' },
+  { num: 2 as const, color: CPJ.sunny, soft: '#FEF9C3', title: 'Geser Pelan' },
+  { num: 3 as const, color: CPJ.teal, soft: '#ECFDF5', title: 'Lepas: Pas!' },
 ];
+
+const START_POS = { x: 24, y: 48 };
+const TARGET_POS = { x: 76, y: 48 };
 
 const Slide03DragDrop: Page = () => {
   useP03Styles();
-  const [phase, setPhase] = useState<1 | 2 | 3>(2);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState(START_POS);
+  const [dragging, setDragging] = useState(false);
+  const [placed, setPlaced] = useState(false);
+  const [missed, setMissed] = useState(false);
+
+  const activePhase: 1 | 2 | 3 = placed ? 3 : dragging ? 2 : 1;
+  const nearTarget = dragging && Math.abs(pos.x - TARGET_POS.x) < 16 && Math.abs(pos.y - TARGET_POS.y) < 22;
+
+  const updatePosFromEvent = (e: PointerEvent<HTMLElement>) => {
+    const rect = stageRef.current?.getBoundingClientRect();
+    if (!rect || rect.width === 0 || rect.height === 0) return null;
+    const x = Math.max(12, Math.min(88, ((e.clientX - rect.left) / rect.width) * 100));
+    const y = Math.max(20, Math.min(76, ((e.clientY - rect.top) / rect.height) * 100));
+    return { x, y };
+  };
+
+  const handlePointerDown = (e: PointerEvent<HTMLButtonElement>) => {
+    if (placed) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setDragging(true);
+    setMissed(false);
+    const next = updatePosFromEvent(e);
+    if (next) setPos(next);
+  };
+
+  const handlePointerMove = (e: PointerEvent<HTMLButtonElement>) => {
+    if (!dragging) return;
+    const next = updatePosFromEvent(e);
+    if (next) setPos(next);
+  };
+
+  const handlePointerUp = (e: PointerEvent<HTMLButtonElement>) => {
+    if (!dragging) return;
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+    setDragging(false);
+    const finalPos = updatePosFromEvent(e) ?? pos;
+    const isHit = Math.abs(finalPos.x - TARGET_POS.x) < 16 && Math.abs(finalPos.y - TARGET_POS.y) < 22;
+    if (isHit) {
+      setPos(TARGET_POS);
+      setPlaced(true);
+      setMissed(false);
+    } else {
+      setPos(START_POS);
+      setMissed(true);
+    }
+  };
+
+  const resetDrag = () => {
+    setPos(START_POS);
+    setDragging(false);
+    setPlaced(false);
+    setMissed(false);
+  };
 
   return (
     <StandardSlide
@@ -400,254 +453,232 @@ const Slide03DragDrop: Page = () => {
             height: '100%',
             minHeight: 0,
             display: 'grid',
-            gridTemplateRows: 'auto minmax(0, 1fr)',
-            gap: 20,
+            gridTemplateRows: 'auto minmax(0, 1fr) auto',
+            gap: 18,
           }}
         >
-          {/* 3 Interactive Step Buttons */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 18 }}>
+          {/* Top Live Step Indicators */}
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16 }}>
             {DRAG_STEPS.map((st) => {
-              const active = phase === st.num;
+              const active = activePhase === st.num;
               return (
-                <button
+                <div
                   key={st.num}
-                  type="button"
-                  className="cpj-card-btn"
-                  onClick={() => setPhase(st.num)}
                   style={{
-                    borderRadius: 22,
+                    borderRadius: 20,
                     background: active ? st.soft : CPJ.white,
-                    border: `3.5px solid ${active ? st.color : '#CBD5E1'}`,
-                    boxShadow: active ? `0 0 0 3px ${st.color}, ${CPJ.softShadow}` : CPJ.softShadow,
-                    padding: '12px 16px',
+                    border: `3px solid ${active ? st.color : '#CBD5E1'}`,
+                    boxShadow: active ? `0 0 0 3px ${st.color}, ${CPJ.softShadow}` : 'none',
+                    padding: '10px 14px',
                     display: 'flex',
                     alignItems: 'center',
-                    gap: 14,
-                    textAlign: 'left',
+                    gap: 12,
                   }}
                 >
-                  <StepNumberBadge num={st.num} color={st.color} size={48} />
-                  <div>
-                    <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 23, fontWeight: 700, color: CPJ.charcoal }}>
-                      {st.title}
-                    </div>
-                    <div style={{ fontSize: 18, fontWeight: 700, color: CPJ.muted }}>{st.desc}</div>
-                  </div>
-                </button>
+                  <StepNumberBadge num={st.num} color={st.color} size={42} />
+                  <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, color: CPJ.charcoal }}>
+                    {st.title}
+                  </span>
+                </div>
               );
             })}
           </div>
 
-          {/* 3 Interactive Real-Photo Demonstration Cards */}
+          {/* Interactive Drag Playground Stage */}
           <div
+            ref={stageRef}
             style={{
+              position: 'relative',
+              width: '100%',
               height: '100%',
               minHeight: 0,
-              borderRadius: 24,
-              background: '#FFFDF7',
-              border: `2.5px dashed #CBD5E1`,
-              padding: 18,
-              display: 'grid',
-              gridTemplateColumns: '1fr 1fr 1fr',
-              gridTemplateRows: 'minmax(0, 1fr)',
-              gap: 18,
+              borderRadius: 26,
+              background: 'linear-gradient(180deg, #F0FDF4 0%, #FFFBEB 100%)',
+              border: `3px solid ${placed ? CPJ.teal : CPJ.skyLight}`,
+              overflow: 'hidden',
+              touchAction: 'none',
+              userSelect: 'none',
             }}
           >
-            {/* Phase 1: Real Finger Holding Left Click */}
-            <button
-              type="button"
-              className="cpj-card-btn"
-              onClick={() => setPhase(1)}
+            {/* Dotted Arrow Path */}
+            <svg width="100%" height="100%" viewBox="0 0 1000 460" fill="none" style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+              <path
+                d="M320 220 Q500 135 660 220"
+                stroke={placed ? CPJ.teal : CPJ.sky}
+                strokeWidth={7}
+                strokeDasharray="14 12"
+                strokeLinecap="round"
+              />
+              <path
+                d="M645 202 L666 222 L640 234"
+                stroke={placed ? CPJ.teal : CPJ.sky}
+                strokeWidth={7}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+
+            {/* Target Drop Zone */}
+            <div
               style={{
-                height: '100%',
-                minHeight: 0,
-                borderRadius: 22,
-                background: phase === 1 ? '#EFF6FF' : CPJ.white,
-                border: `3.5px solid ${phase === 1 ? CPJ.sky : '#CBD5E1'}`,
-                boxShadow: phase === 1 ? `0 0 0 3px ${CPJ.sky}, ${CPJ.softShadow}` : CPJ.softShadow,
-                padding: 14,
-                display: 'grid',
-                gridTemplateRows: 'minmax(0, 1fr) auto',
-                justifyItems: 'center',
-                gap: 10,
-                overflow: 'hidden',
+                position: 'absolute',
+                left: `${TARGET_POS.x}%`,
+                top: `${TARGET_POS.y}%`,
+                transform: nearTarget ? 'translate(-50%, -50%) scale(1.06)' : 'translate(-50%, -50%)',
+                width: 192,
+                height: 192,
+                borderRadius: 28,
+                background: placed ? '#ECFDF5' : nearTarget ? '#FEF9C3' : CPJ.white,
+                border: placed ? `4px solid ${CPJ.teal}` : `4px dashed ${nearTarget ? CPJ.sunny : CPJ.teal}`,
+                boxShadow: nearTarget ? `0 0 0 5px rgba(16, 185, 129, 0.2)` : 'none',
+                transition: 'transform 140ms ease, background 140ms ease',
+                ...centerCol,
+                gap: 8,
+                pointerEvents: 'none',
               }}
             >
-              <div style={{ position: 'relative', width: '100%', height: '100%', minHeight: 0, borderRadius: 16, overflow: 'hidden' }}>
+              {!placed && (
+                <>
+                  <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700, color: CPJ.teal }}>
+                    Kotak Pas!
+                  </span>
+                  <span style={{ fontSize: 18, fontWeight: 700, color: CPJ.muted }}>Lepas di sini</span>
+                </>
+              )}
+            </div>
+
+            {/* Small Compact Mouse Hint Badge at Bottom-Left */}
+            <div
+              style={{
+                position: 'absolute',
+                left: 18,
+                bottom: 16,
+                display: 'flex',
+                alignItems: 'center',
+                gap: 10,
+                padding: '8px 14px',
+                borderRadius: 16,
+                background: CPJ.white,
+                border: `2.5px solid ${CPJ.skyLight}`,
+                boxShadow: CPJ.softShadow,
+                pointerEvents: 'none',
+              }}
+            >
+              <img
+                src={imgQuickMouse}
+                alt="Jari menahan tombol kiri mouse"
+                style={{ width: 64, height: 48, objectFit: 'cover', borderRadius: 10 }}
+              />
+              <span style={{ fontSize: 18, fontWeight: 800, color: CPJ.charcoal }}>Tahan klik kiri</span>
+            </div>
+
+            {/* Draggable Compact Bread Photo Card */}
+            <button
+              type="button"
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerUp}
+              onPointerCancel={handlePointerUp}
+              aria-label="Tekan dan geser gambar roti ke kotak tujuan"
+              style={{
+                position: 'absolute',
+                left: `${pos.x}%`,
+                top: `${pos.y}%`,
+                transform: dragging ? 'translate(-50%, -50%) scale(1.07)' : 'translate(-50%, -50%)',
+                width: 146,
+                height: 146,
+                borderRadius: 24,
+                background: CPJ.white,
+                border: `4px solid ${placed ? CPJ.teal : dragging ? CPJ.sunny : CPJ.charcoal}`,
+                boxShadow: dragging ? '0 18px 34px rgba(30,30,44,0.22)' : CPJ.softShadow,
+                padding: 10,
+                cursor: placed ? 'default' : dragging ? 'grabbing' : 'grab',
+                transition: dragging ? 'none' : 'left 260ms cubic-bezier(0.22, 1, 0.36, 1), top 260ms cubic-bezier(0.22, 1, 0.36, 1), transform 140ms ease',
+                zIndex: 5,
+                ...centerCol,
+              }}
+            >
+              <img
+                src={imgAmbilRoti}
+                alt="Gambar roti yang bisa digeser"
+                draggable={false}
+                style={{ width: '100%', height: '100%', objectFit: 'contain', pointerEvents: 'none' }}
+              />
+              {!placed && (
                 <img
-                  src={imgQuickMouse}
-                  alt="Jari menekan dan menahan tombol kiri mouse"
-                  style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                />
-                <div
-                  aria-hidden
+                  src={imgRedCursor}
+                  alt="Panah kursor"
+                  draggable={false}
                   style={{
                     position: 'absolute',
-                    left: '43%',
-                    top: '34%',
-                    width: 56,
-                    height: 56,
-                    borderRadius: '50%',
-                    border: `4px dashed ${CPJ.sunnyBright}`,
-                    background: 'rgba(253, 224, 71, 0.28)',
-                    animation: 'cpj3-pulse-ring 1.5s infinite',
+                    right: -8,
+                    bottom: -8,
+                    width: 44,
+                    height: 44,
+                    objectFit: 'contain',
+                    mixBlendMode: 'multiply',
+                    pointerEvents: 'none',
                   }}
                 />
-              </div>
-              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 23, fontWeight: 700, color: CPJ.charcoal }}>
-                1. Tekan &amp; Tahan
-              </span>
+              )}
             </button>
+          </div>
 
-            {/* Phase 2: Moving Real Photo Card + Cursor */}
-            <button
-              type="button"
-              className="cpj-card-btn"
-              onClick={() => setPhase(2)}
+          {/* Bottom Feedback Banner & Reset Button */}
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
+            <div
               style={{
-                height: '100%',
-                minHeight: 0,
-                borderRadius: 22,
-                background: phase === 2 ? '#FEF9C3' : CPJ.white,
-                border: `3.5px solid ${phase === 2 ? CPJ.sunny : '#CBD5E1'}`,
-                boxShadow: phase === 2 ? `0 0 0 3px ${CPJ.sunny}, ${CPJ.softShadow}` : CPJ.softShadow,
-                padding: 14,
-                display: 'grid',
-                gridTemplateRows: 'minmax(0, 1fr) auto',
-                justifyItems: 'center',
-                gap: 10,
-                overflow: 'hidden',
+                flex: 1,
+                padding: '12px 22px',
+                borderRadius: 18,
+                background: placed ? '#ECFDF5' : missed ? '#FEF2F2' : '#FEF9C3',
+                border: `2.5px solid ${placed ? CPJ.teal : missed ? CPJ.coral : CPJ.sunny}`,
+                display: 'flex',
+                alignItems: 'center',
+                gap: 12,
+                fontFamily: 'var(--osd-font-display)',
+                fontSize: 23,
+                fontWeight: 700,
+                color: CPJ.charcoal,
               }}
             >
-              <div
+              {placed && <CheckCircleSvg size={28} />}
+              <span>
+                {placed
+                  ? 'PAS! Hebat, rotinya berhasil masuk kotak!'
+                  : missed
+                    ? 'Yah lepas di tengah! Tahan terus sampai kotak hijau ya!'
+                    : 'Tekan gambar roti, tahan, lalu geser ke Kotak Pas!'}
+              </span>
+            </div>
+
+            {placed && (
+              <button
+                type="button"
+                className="cpj-card-btn"
+                onClick={resetDrag}
                 style={{
-                  position: 'relative',
-                  width: '100%',
-                  height: '100%',
-                  minHeight: 0,
-                  borderRadius: 16,
-                  background: '#F0FDF4',
-                  border: `2px dashed ${CPJ.tealLight}`,
-                  overflow: 'hidden',
-                  display: 'flex',
-                  alignItems: 'center',
-                  padding: 14,
+                  padding: '12px 24px',
+                  borderRadius: 18,
+                  background: CPJ.white,
+                  border: `2.5px solid ${CPJ.charcoal}`,
+                  boxShadow: CPJ.softShadow,
+                  fontFamily: 'var(--osd-font-display)',
+                  fontSize: 22,
+                  fontWeight: 700,
+                  color: CPJ.charcoal,
                 }}
               >
-                {/* Destination Slot */}
-                <div
-                  style={{
-                    position: 'absolute',
-                    right: 16,
-                    top: '22%',
-                    width: 86,
-                    height: 86,
-                    borderRadius: 18,
-                    background: CPJ.white,
-                    border: `3px dashed ${CPJ.teal}`,
-                    ...centerCol,
-                    fontFamily: 'var(--osd-font-display)',
-                    fontSize: 20,
-                    fontWeight: 700,
-                    color: CPJ.teal,
-                  }}
-                >
-                  PAS!
-                </div>
-                {/* Animated Sliding Card */}
-                <div
-                  style={{
-                    position: 'relative',
-                    width: 92,
-                    height: 92,
-                    borderRadius: 18,
-                    overflow: 'hidden',
-                    border: `3px solid ${CPJ.charcoal}`,
-                    boxShadow: CPJ.softShadow,
-                    background: CPJ.white,
-                    animation: 'cpj3-drag-slide 2.8s ease-in-out infinite',
-                  }}
-                >
-                  <img
-                    src={imgAmbilRoti}
-                    alt="Kartu roti digeser pelan"
-                    style={{ width: '100%', height: '100%', objectFit: 'contain', padding: 4 }}
-                  />
-                  <img
-                    src={imgRedCursor}
-                    alt="Kursor menggeser kartu"
-                    style={{
-                      position: 'absolute',
-                      right: 2,
-                      bottom: 2,
-                      width: 34,
-                      height: 34,
-                      objectFit: 'contain',
-                      mixBlendMode: 'multiply',
-                    }}
-                  />
-                </div>
-              </div>
-              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 23, fontWeight: 700, color: CPJ.charcoal }}>
-                2. Geser Pelan
-              </span>
-            </button>
-
-            {/* Phase 3: Real Hands Fitting Puzzle Piece In */}
-            <button
-              type="button"
-              className="cpj-card-btn"
-              onClick={() => setPhase(3)}
-              style={{
-                height: '100%',
-                minHeight: 0,
-                borderRadius: 22,
-                background: phase === 3 ? '#ECFDF5' : CPJ.white,
-                border: `3.5px solid ${phase === 3 ? CPJ.teal : '#CBD5E1'}`,
-                boxShadow: phase === 3 ? `0 0 0 3px ${CPJ.teal}, ${CPJ.softShadow}` : CPJ.softShadow,
-                padding: 14,
-                display: 'grid',
-                gridTemplateRows: 'minmax(0, 1fr) auto',
-                justifyItems: 'center',
-                gap: 10,
-                overflow: 'hidden',
-              }}
-            >
-              <div style={{ position: 'relative', width: '100%', height: '100%', minHeight: 0, borderRadius: 16, overflow: 'hidden' }}>
-                <img
-                  src={imgPuzzleTop}
-                  alt="Keping puzzle terpasang pas"
-                  style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                />
-                <span
-                  style={{
-                    position: 'absolute',
-                    left: 12,
-                    top: 12,
-                    padding: '4px 14px',
-                    borderRadius: 99,
-                    background: '#ECFDF5',
-                    border: `2.5px solid ${CPJ.teal}`,
-                    fontFamily: 'var(--osd-font-display)',
-                    fontSize: 18,
-                    fontWeight: 700,
-                    color: '#047857',
-                  }}
-                >
-                  PAS!
-                </span>
-              </div>
-              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 23, fontWeight: 700, color: '#047857' }}>
-                3. Lepas: Pas!
-              </span>
-            </button>
+                Coba Lagi
+              </button>
+            )}
           </div>
         </div>
       }
       descTitle="Urutan 1 - 2 - 3:"
       bullets={[
         <>
-          1. <InlineHighlight color={CPJ.skyLight}>Klik &amp; tahan</InlineHighlight> kiri
+          1. <InlineHighlight color={CPJ.skyLight}>Klik &amp; tahan</InlineHighlight> roti
         </>,
         <>
           2. <InlineHighlight>Geser</InlineHighlight> ke kotak
@@ -656,7 +687,8 @@ const Slide03DragDrop: Page = () => {
           3. <InlineHighlight color={CPJ.tealLight}>Lepas jari</InlineHighlight> pas!
         </>,
       ]}
-      mascot="point-left"
+      mascot={placed ? 'thumbs-up' : 'point-left'}
+      mascotAlt={placed ? 'Biko memberi jempol' : 'Biko menunjuk gambar'}
     />
   );
 };
@@ -1092,204 +1124,7 @@ const Slide06BuatRoti: Page = () => {
 };
 
 // ============================================================================
-// SLIDE 07 — Tips Jagoan Drag & Drop (BOLEH vs JANGAN — Foto Asli + Simulasi)
-// ============================================================================
-const Slide07TipsDragDrop: Page = () => (
-  <StandardSlide
-    theme="skySunny"
-    title={
-      <>
-        Rahasia Geser Biar <Highlight color={CPJ.skyLight}>Pas!</Highlight>
-      </>
-    }
-    visual={
-      <div
-        style={{
-          width: '100%',
-          height: '100%',
-          minHeight: 0,
-          display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          gridTemplateRows: 'minmax(0, 1fr)',
-          gap: 28,
-        }}
-      >
-        {/* BOLEH */}
-        <div
-          style={{
-            height: '100%',
-            minHeight: 0,
-            borderRadius: 28,
-            background: '#ECFDF5',
-            border: `3px solid ${CPJ.tealLight}`,
-            padding: 22,
-            display: 'grid',
-            gridTemplateRows: 'auto minmax(0, 1fr) auto',
-            gap: 16,
-            overflow: 'hidden',
-          }}
-        >
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700, color: '#047857', textAlign: 'center' }}>
-            <InlineHighlight color={CPJ.tealLight}>BOLEH</InlineHighlight> Dilakukan
-          </span>
-
-          <div
-            style={{
-              height: '100%',
-              minHeight: 0,
-              background: CPJ.white,
-              borderRadius: 22,
-              border: `2.5px solid ${CPJ.tealLight}`,
-              padding: 14,
-              display: 'grid',
-              gridTemplateRows: 'minmax(0, 1fr) auto',
-              justifyItems: 'center',
-              gap: 12,
-              overflow: 'hidden',
-            }}
-          >
-            <div style={{ position: 'relative', width: '100%', height: '100%', minHeight: 0, borderRadius: 16, overflow: 'hidden' }}>
-              <img
-                src={imgGrabMouse}
-                alt="Jari menahan tombol mouse dengan mantap dan tenang"
-                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 35%', display: 'block' }}
-              />
-              <span
-                style={{
-                  position: 'absolute',
-                  right: 14,
-                  bottom: 14,
-                  padding: '6px 16px',
-                  borderRadius: 99,
-                  background: '#ECFDF5',
-                  border: `2.5px solid ${CPJ.teal}`,
-                  fontFamily: 'var(--osd-font-display)',
-                  fontSize: 20,
-                  fontWeight: 700,
-                  color: '#047857',
-                }}
-              >
-                PAS!
-              </span>
-            </div>
-            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700, color: '#047857' }}>
-              Masuk Tepat!
-            </span>
-          </div>
-
-          <div
-            style={{
-              background: CPJ.white,
-              borderRadius: 18,
-              padding: '14px 18px',
-              fontSize: 23,
-              fontWeight: 700,
-              color: CPJ.charcoal,
-              textAlign: 'center',
-            }}
-          >
-            Tahan tombol &amp; geser pelan
-          </div>
-        </div>
-
-        {/* JANGAN */}
-        <div
-          style={{
-            height: '100%',
-            minHeight: 0,
-            borderRadius: 28,
-            background: '#FEF2F2',
-            border: `3px solid ${CPJ.coralLight}`,
-            padding: 22,
-            display: 'grid',
-            gridTemplateRows: 'auto minmax(0, 1fr) auto',
-            gap: 16,
-            overflow: 'hidden',
-          }}
-        >
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700, color: '#B91C1C', textAlign: 'center' }}>
-            <InlineHighlight color="#FECACA">JANGAN</InlineHighlight> Dilakukan
-          </span>
-
-          <div
-            style={{
-              height: '100%',
-              minHeight: 0,
-              background: CPJ.white,
-              borderRadius: 22,
-              border: `2.5px solid ${CPJ.coralLight}`,
-              padding: 14,
-              display: 'grid',
-              gridTemplateRows: 'minmax(0, 1fr) auto',
-              justifyItems: 'center',
-              gap: 12,
-              overflow: 'hidden',
-            }}
-          >
-            <div style={{ position: 'relative', width: '100%', height: '100%', minHeight: 0, borderRadius: 16, overflow: 'hidden' }}>
-              <img
-                src={imgPuzzleKids}
-                alt="Keping puzzle masih berantakan di luar kotak"
-                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 30%', display: 'block' }}
-              />
-              <span
-                style={{
-                  position: 'absolute',
-                  right: 14,
-                  bottom: 14,
-                  padding: '6px 16px',
-                  borderRadius: 99,
-                  background: '#FEF2F2',
-                  border: `2.5px solid ${CPJ.coral}`,
-                  fontFamily: 'var(--osd-font-display)',
-                  fontSize: 20,
-                  fontWeight: 700,
-                  color: '#B91C1C',
-                }}
-              >
-                LEPAS!
-              </span>
-            </div>
-            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700, color: '#B91C1C' }}>
-              Jatuh di Luar!
-            </span>
-          </div>
-
-          <div
-            style={{
-              background: CPJ.white,
-              borderRadius: 18,
-              padding: '14px 18px',
-              fontSize: 23,
-              fontWeight: 700,
-              color: CPJ.charcoal,
-              textAlign: 'center',
-            }}
-          >
-            Lepas tombol di tengah jalan
-          </div>
-        </div>
-      </div>
-    }
-    descTitle="Tips Geser Rapi:"
-    bullets={[
-      <>
-        <InlineHighlight color={CPJ.tealLight}>Tahan tombol</InlineHighlight> saat geser
-      </>,
-      <>
-        Geser <InlineHighlight color={CPJ.skyLight}>pelan</InlineHighlight> ke kotak
-      </>,
-      <>
-        Jangan lepas <InlineHighlight color="#FECACA">di tengah</InlineHighlight>
-      </>,
-    ]}
-    mascot="thumbs-up"
-    mascotAlt="Biko memberi jempol"
-  />
-);
-
-// ============================================================================
-// SLIDE 08 — Misi Praktik: Game Susun Puzzle Urutan! (Foto Asli Drag & Drop)
+// SLIDE 07 — Misi Praktik: Game Susun Puzzle Urutan! (Foto Asli Drag & Drop)
 // ============================================================================
 type PuzzleItem = {
   id: string;
@@ -1319,7 +1154,7 @@ const PUZZLE_SETS: Record<'gigi' | 'roti', { title: string; items: PuzzleItem[] 
   },
 };
 
-const Slide08MisiPuzzle: Page = () => {
+const Slide07MisiPuzzle: Page = () => {
   const [mode, setMode] = useState<'gigi' | 'roti'>('gigi');
   const [slots, setSlots] = useState<(PuzzleItem | null)[]>([null, null, null]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -1649,9 +1484,9 @@ const Slide08MisiPuzzle: Page = () => {
 };
 
 // ============================================================================
-// SLIDE 09 — Penutup (Foto Asli Juara Pegang Piala)
+// SLIDE 08 — Penutup (Foto Asli Juara Pegang Piala)
 // ============================================================================
-const Slide09Lencana: Page = () => (
+const Slide08Lencana: Page = () => (
   <StandardSlide
     theme="celebrate"
     title={
@@ -1717,10 +1552,6 @@ Langkah 1: Ambil roti tawar.
 Langkah 2: Oles selai cokelat manis.
 Langkah 3: Tutup roti, siap dimakan!`,
 
-  `Ingat Tips Jagoan Drag & Drop:
-BOLEH tahan tombol saat menggeser dan geser pelan-pelan agar pas.
-JANGAN lepas tombol di tengah jalan supaya tidak jatuh di luar kotak!`,
-
   `Waktunya praktik langsung!
 Ikuti blok 1-2-3: Klik & Tahan gambar, Geser ke kotak nomor 1, 2, 3, lalu Lepas sampai semua pas! Mentor bisa pilih Sikat Gigi atau Buat Roti.`,
 
@@ -1740,7 +1571,6 @@ export default [
   Slide04SikatGigi,
   Slide05TebakUrutan,
   Slide06BuatRoti,
-  Slide07TipsDragDrop,
-  Slide08MisiPuzzle,
-  Slide09Lencana,
+  Slide07MisiPuzzle,
+  Slide08Lencana,
 ] satisfies Page[];
