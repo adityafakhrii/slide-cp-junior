@@ -828,11 +828,11 @@ const Slide01Cover: Page = () => {
             <div style={{ borderRadius: 18, background: '#EFF6FF', border: `2.5px solid ${CPJ.charcoal}`, ...centerCol }}>
               <BikoTokenSvg size={84} />
             </div>
-            <div style={{ ...centerCol }}>
-              <RockPhoto size={96} />
+            <div style={{ borderRadius: 18, background: '#FEF2F2', border: `2.5px solid ${CPJ.charcoal}`, ...centerCol }}>
+              <RockPhoto size={90} />
             </div>
-            <div style={{ ...centerCol }}>
-              <CactusPhoto size={98} />
+            <div style={{ borderRadius: 18, background: '#FEF2F2', border: `2.5px solid ${CPJ.charcoal}`, ...centerCol }}>
+              <CactusPhoto size={92} />
             </div>
           </div>
         </div>
@@ -1074,20 +1074,49 @@ const Slide02Rahasia: Page = () => {
 };
 
 // ============================================================================
-// SLIDE 03 — Jurus Maju & Belok! (Interaktif Visual & Minim Teks)
+// SLIDE 03 — Cara Cek Arah & Menghindari Rintangan (Statis & Jelas untuk Anak)
 // ============================================================================
 const Slide03Jurus: Page = () => {
-  const [phase, setPhase] = useState<0 | 1 | 2>(0);
+  type CardinalInfo = {
+    dirLabel: string;
+    open: boolean;
+    statusText: string;
+    content: ReactNode;
+  };
 
-  // Position on 3x2 visual board: 0 = Start [1,0], 1 = Belok [0,0], 2 = Finis [0,2]
-  const bikoPos: [number, number] = phase === 0 ? [1, 0] : phase === 1 ? [0, 0] : [0, 2];
+  const neighbors: Record<string, CardinalInfo> = {
+    '0,1': {
+      dirLabel: 'ATAS',
+      open: true,
+      statusText: 'KOSONG ✓',
+      content: <ScratchJrBlockImg dir="up" size={62} />,
+    },
+    '1,0': {
+      dirLabel: 'KIRI',
+      open: true,
+      statusText: 'KOSONG ✓',
+      content: <ScratchJrBlockImg dir="left" size={62} />,
+    },
+    '1,2': {
+      dirLabel: 'KANAN',
+      open: false,
+      statusText: 'BATU!',
+      content: <RockPhoto size={76} />,
+    },
+    '2,1': {
+      dirLabel: 'BAWAH',
+      open: false,
+      statusText: 'KAKTUS!',
+      content: <CactusPhoto size={74} />,
+    },
+  };
 
   return (
     <StandardSlide
       theme="mintSky"
       title={
         <>
-          Jurus <Highlight color={CPJ.tealLight}>Maju &amp; Belok!</Highlight>
+          Cek <Highlight color={CPJ.tealLight}>4 Arah</Highlight> Biar Aman!
         </>
       }
       visual={
@@ -1095,280 +1124,210 @@ const Slide03Jurus: Page = () => {
           style={{
             width: '100%',
             height: '100%',
+            borderRadius: 24,
+            background: '#F8FAFC',
+            padding: 22,
             display: 'grid',
-            gridTemplateRows: 'auto minmax(0, 1fr) auto',
-            gap: 18,
+            gridTemplateColumns: '544px 1fr',
+            gap: 24,
+            alignItems: 'center',
           }}
         >
-          {/* Top 3 Minimal Interactive Step Pills */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 18 }}>
-            {(
-              [
-                { idx: 0, num: '1', label: 'Cek', bg: '#FEE2E2', border: CPJ.coral },
-                { idx: 1, num: '2', label: 'Belok', bg: '#FEF9C3', border: CPJ.sunny },
-                { idx: 2, num: '3', label: 'Finis!', bg: '#ECFDF5', border: CPJ.teal },
-              ] as const
-            ).map((step) => {
-              const active = phase === step.idx;
-              return (
-                <button
-                  key={step.num}
-                  type="button"
-                  className="cpj-card-btn"
-                  onClick={() => setPhase(step.idx)}
-                  style={{
-                    padding: '12px 18px',
-                    borderRadius: 20,
-                    background: active ? step.bg : CPJ.white,
-                    border: `3.5px solid ${active ? CPJ.charcoal : step.border}`,
-                    boxShadow: active ? `0 0 0 4px ${CPJ.sunnyBright}, ${CPJ.softShadow}` : CPJ.softShadow,
-                    ...row,
-                    justifyContent: 'center',
-                    gap: 12,
-                    fontFamily: 'var(--osd-font-display)',
-                    fontSize: 28,
-                    fontWeight: 700,
-                    color: CPJ.charcoal,
-                  }}
-                >
-                  <span
-                    style={{
-                      width: 40,
-                      height: 40,
-                      borderRadius: 99,
-                      background: step.border,
-                      border: `2.5px solid ${CPJ.charcoal}`,
-                      color: step.num === '2' ? CPJ.charcoal : CPJ.white,
-                      fontSize: 22,
-                      ...centerCol,
-                    }}
-                  >
-                    {step.num}
-                  </span>
-                  <span>{step.label}</span>
-                </button>
-              );
-            })}
-          </div>
+          {/* Left: Static 3x3 Cross Check (Atas, Bawah, Kiri, Kanan) */}
+          <div style={{ ...centerCol, gap: 16 }}>
+            <div
+              style={{
+                padding: '8px 22px',
+                borderRadius: 16,
+                background: '#EFF6FF',
+                border: `2.5px solid ${CPJ.sky}`,
+                fontFamily: 'var(--osd-font-display)',
+                fontSize: 24,
+                fontWeight: 700,
+                color: CPJ.charcoal,
+              }}
+            >
+              Lihat Sekitar Biko:
+            </div>
 
-          {/* Center Interactive Visual Map + Connected ScratchJr Action */}
-          <div
-            style={{
-              background: '#F8FAFC',
-              borderRadius: 26,
-              border: `3px solid ${CPJ.charcoal}`,
-              padding: '20px 26px',
-              display: 'grid',
-              gridTemplateColumns: '1.15fr 0.85fr',
-              gap: 24,
-              alignItems: 'center',
-            }}
-          >
-            {/* Interactive 3x2 Mini-Board: Click Obstacles / Safe Path / Flag */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 174px)', gridTemplateRows: 'repeat(2, 166px)', gap: 14, justifyContent: 'center' }}>
-              {[0, 1].map((r) =>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(3, 168px)',
+                gridTemplateRows: 'repeat(3, 178px)',
+                gap: 12,
+              }}
+            >
+              {[0, 1, 2].map((r) =>
                 [0, 1, 2].map((c) => {
-                  const hasBiko = bikoPos[0] === r && bikoPos[1] === c;
-                  const isRock = r === 1 && c === 1;
-                  const isCactus = r === 1 && c === 2;
-                  const isFlag = r === 0 && c === 2;
-                  const isDetour = (r === 0 && c === 0) || (r === 0 && c === 1);
-                  const litObstacle = phase === 0 && (isRock || isCactus);
-                  const litDetour = phase >= 1 && (isDetour || isFlag);
+                  const key = `${r},${c}`;
+                  const isCenter = r === 1 && c === 1;
+                  const info = neighbors[key];
+
+                  if (!isCenter && !info) {
+                    return (
+                      <div
+                        key={key}
+                        style={{
+                          borderRadius: 20,
+                          background: '#F1F5F9',
+                          border: '2px dashed #CBD5E1',
+                        }}
+                      />
+                    );
+                  }
+
+                  if (isCenter) {
+                    return (
+                      <div
+                        key={key}
+                        style={{
+                          borderRadius: 22,
+                          background: '#EFF6FF',
+                          border: `4px solid ${CPJ.charcoal}`,
+                          boxShadow: `0 0 0 5px ${CPJ.sunnyBright}`,
+                          ...centerCol,
+                          gap: 6,
+                        }}
+                      >
+                        <BikoTokenSvg size={94} />
+                        <span
+                          style={{
+                            padding: '2px 12px',
+                            borderRadius: 99,
+                            background: CPJ.sunnyBright,
+                            border: `2px solid ${CPJ.charcoal}`,
+                            fontFamily: 'var(--osd-font-display)',
+                            fontSize: 16,
+                            fontWeight: 700,
+                          }}
+                        >
+                          BIKO
+                        </span>
+                      </div>
+                    );
+                  }
 
                   return (
-                    <button
-                      key={`${r}-${c}`}
-                      type="button"
-                      className="cpj-card-btn"
-                      onClick={() => {
-                        if (isRock || isCactus) setPhase(0);
-                        else if (isDetour) setPhase(1);
-                        else if (isFlag) setPhase(2);
-                      }}
+                    <div
+                      key={key}
                       style={{
                         borderRadius: 20,
-                        background: litObstacle
-                          ? '#FEE2E2'
-                          : isFlag
-                            ? '#FEF9C3'
-                            : litDetour
-                              ? '#ECFDF5'
-                              : CPJ.white,
-                        border: hasBiko
-                          ? `4px solid ${CPJ.teal}`
-                          : litObstacle
-                            ? `3.5px solid ${CPJ.coral}`
-                            : litDetour
-                              ? `3px dashed ${CPJ.teal}`
-                              : `2.5px solid ${CPJ.charcoal}`,
-                        boxShadow: hasBiko
-                          ? `0 0 0 5px ${CPJ.sunnyBright}`
-                          : litObstacle
-                            ? `0 0 0 4px ${CPJ.coralLight}`
-                            : undefined,
-                        ...centerCol,
-                        position: 'relative',
-                        padding: 0,
+                        background: info.open ? '#ECFDF5' : '#FEF2F2',
+                        border: info.open ? `3.5px dashed ${CPJ.teal}` : `3px solid ${CPJ.coral}`,
+                        padding: '8px 6px',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
                       }}
                     >
-                      {isRock && <RockPhoto size={92} />}
-                      {isCactus && <CactusPhoto size={94} />}
-                      {isFlag && !hasBiko && <FlagPhoto size={98} />}
-                      {r === 1 && c === 0 && !hasBiko && <ScratchJrBlockImg dir="up" size={58} />}
-                      {r === 0 && c === 0 && !hasBiko && phase >= 1 && <ScratchJrBlockImg dir="right" size={58} />}
-                      {r === 0 && c === 1 && !hasBiko && phase === 2 && <ScratchJrBlockImg dir="right" size={58} />}
-                      {hasBiko && (
-                        <BikoTokenSvg
-                          size={96}
-                          style={{ animation: phase === 2 ? 'cpj-hop 1s ease-in-out infinite' : undefined }}
-                        />
-                      )}
-                    </button>
+                      <span
+                        style={{
+                          padding: '2px 12px',
+                          borderRadius: 8,
+                          background: CPJ.white,
+                          border: `1.5px solid ${CPJ.charcoal}`,
+                          fontFamily: 'var(--osd-font-display)',
+                          fontSize: 15,
+                          fontWeight: 700,
+                          color: CPJ.charcoal,
+                        }}
+                      >
+                        {info.dirLabel}
+                      </span>
+
+                      <div style={{ ...centerCol, flex: 1 }}>{info.content}</div>
+
+                      <span
+                        style={{
+                          padding: '3px 12px',
+                          borderRadius: 99,
+                          background: info.open ? CPJ.teal : CPJ.coral,
+                          color: CPJ.white,
+                          fontFamily: 'var(--osd-font-display)',
+                          fontSize: 15,
+                          fontWeight: 700,
+                        }}
+                      >
+                        {info.statusText}
+                      </span>
+                    </div>
                   );
                 }),
               )}
             </div>
-
-            {/* Right Interactive Visual Action Card (No Boxed Blocks, Minimal Text) */}
-            <div style={{ ...centerCol, gap: 20 }}>
-              {phase === 0 && (
-                <button
-                  type="button"
-                  className="cpj-card-btn"
-                  onClick={() => setPhase(1)}
-                  style={{
-                    background: '#FEF2F2',
-                    borderRadius: 26,
-                    border: `3.5px solid ${CPJ.coral}`,
-                    padding: '24px 28px',
-                    ...centerCol,
-                    gap: 14,
-                  }}
-                >
-                  <div style={{ ...row, gap: 16 }}>
-                    <RockPhoto size={92} />
-                    <CactusPhoto size={96} />
-                  </div>
-                  <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700 }}>
-                    Klik &amp; Cek!
-                  </span>
-                </button>
-              )}
-
-              {phase === 1 && (
-                <button
-                  type="button"
-                  className="cpj-card-btn"
-                  onClick={() => setPhase(2)}
-                  style={{
-                    background: 'transparent',
-                    border: 'none',
-                    padding: 8,
-                    ...centerCol,
-                    gap: 14,
-                  }}
-                >
-                  <div style={{ ...row, alignItems: 'center' }}>
-                    <ScratchJrBlockImg dir="up" size={112} style={{ position: 'relative', zIndex: 3 }} />
-                    <ScratchJrBlockImg dir="right" size={112} style={{ position: 'relative', zIndex: 2, marginLeft: -20 }} />
-                    <ScratchJrBlockImg dir="right" size={112} style={{ position: 'relative', zIndex: 1, marginLeft: -20 }} />
-                  </div>
-                  <span
-                    style={{
-                      padding: '8px 22px',
-                      borderRadius: 16,
-                      background: CPJ.sunnyBright,
-                      border: `3px solid ${CPJ.charcoal}`,
-                      fontFamily: 'var(--osd-font-display)',
-                      fontSize: 26,
-                      fontWeight: 700,
-                    }}
-                  >
-                    Klik untuk Jalan!
-                  </span>
-                </button>
-              )}
-
-              {phase === 2 && (
-                <button
-                  type="button"
-                  className="cpj-card-btn"
-                  onClick={() => setPhase(0)}
-                  style={{
-                    background: '#ECFDF5',
-                    borderRadius: 26,
-                    border: `3.5px solid ${CPJ.teal}`,
-                    padding: '22px 28px',
-                    ...centerCol,
-                    gap: 12,
-                  }}
-                >
-                  <div style={{ ...row, gap: 14 }}>
-                    <FlagPhoto size={100} />
-                    <ChestPhoto size={96} />
-                  </div>
-                  <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700, color: '#047857' }}>
-                    FINIS! Ulangi?
-                  </span>
-                </button>
-              )}
-            </div>
           </div>
 
-          {/* Bottom Ultra-Short Visual Cue Strip */}
-          <div
-            style={{
-              ...row,
-              justifyContent: 'space-between',
-              padding: '12px 24px',
-              borderRadius: 18,
-              background: CPJ.white,
-              border: `3px solid ${CPJ.charcoal}`,
-            }}
-          >
-            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 25, fontWeight: 700 }}>
-              {phase === 0 && '1. Klik batu/kaktus dulu!'}
-              {phase === 1 && '2. Klik blok panah nyambung!'}
-              {phase === 2 && '3. Yeay! Biko sampai Finis!'}
-            </span>
-            <button
-              type="button"
-              className="cpj-card-btn"
-              onClick={() => setPhase(((phase + 1) % 3) as 0 | 1 | 2)}
+          {/* Right: Simple Static Rule Cards (Bisa Lewat vs Jangan Tabrak) */}
+          <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 22 }}>
+            <div
               style={{
-                padding: '10px 24px',
-                borderRadius: 16,
-                background: CPJ.teal,
-                color: CPJ.white,
-                border: `3px solid ${CPJ.charcoal}`,
+                borderRadius: 26,
+                background: '#ECFDF5',
+                border: `3.5px solid ${CPJ.teal}`,
                 boxShadow: CPJ.softShadow,
-                fontFamily: 'var(--osd-font-display)',
-                fontSize: 22,
-                fontWeight: 700,
-                ...row,
-                gap: 8,
+                padding: '22px 20px',
+                ...centerCol,
+                gap: 14,
               }}
             >
-              <PlayTriangleSvg size={18} />
-              <span>Lanjut</span>
-            </button>
+              <div style={{ ...row, gap: 10 }}>
+                <CheckBadgeSvg size={32} />
+                <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700, color: '#047857' }}>
+                  Kosong = Boleh!
+                </span>
+              </div>
+              <div style={{ ...row, gap: 14 }}>
+                <ScratchJrBlockImg dir="up" size={76} />
+                <ScratchJrBlockImg dir="left" size={76} />
+              </div>
+              <span style={{ fontSize: 22, fontWeight: 700, color: CPJ.charcoal, textAlign: 'center' }}>
+                Atas &amp; Kiri kosong, bisa lewat!
+              </span>
+            </div>
+
+            <div
+              style={{
+                borderRadius: 26,
+                background: '#FEF2F2',
+                border: `3.5px solid ${CPJ.coral}`,
+                boxShadow: CPJ.softShadow,
+                padding: '22px 20px',
+                ...centerCol,
+                gap: 14,
+              }}
+            >
+              <div style={{ ...row, gap: 10 }}>
+                <CrossBadgeSvg size={32} />
+                <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700, color: '#B91C1C' }}>
+                  Ada Rintangan = Tutup!
+                </span>
+              </div>
+              <div style={{ ...row, gap: 18 }}>
+                <RockPhoto size={86} />
+                <CactusPhoto size={82} />
+              </div>
+              <span style={{ fontSize: 22, fontWeight: 700, color: CPJ.charcoal, textAlign: 'center' }}>
+                Jangan ditabrak, belok ke kotak kosong!
+              </span>
+            </div>
           </div>
         </div>
       }
-      descTitle="3 Jurus Pintar:"
+      descTitle="Cara Cek Jalan:"
       bullets={[
         <>
-          1. <InlineHighlight color="#FECACA">Cek</InlineHighlight> rintangan
+          Cek <InlineHighlight color={CPJ.skyLight}>Atas, Bawah, Kiri, Kanan</InlineHighlight>
         </>,
         <>
-          2. <InlineHighlight>Belok</InlineHighlight> aman
+          Kotak kosong = <InlineHighlight color={CPJ.tealLight}>bisa lewat</InlineHighlight>
         </>,
         <>
-          3. <InlineHighlight color={CPJ.tealLight}>Finis!</InlineHighlight>
+          Batu / kaktus = <InlineHighlight color="#FECACA">belok aman!</InlineHighlight>
         </>,
       ]}
-      mascot={phase === 2 ? 'thumbs-up' : 'point-left'}
+      mascot="detective"
     />
   );
 };
@@ -2179,8 +2138,8 @@ Misi kita: mengenali rintangan batu dan kaktus, lalu menyusun kode panah Scratch
   `Rahasia Penjelajah #1: Awas Ada Rintangan!
 Ajak anak mencoba menyusun blok panah di layar lalu tekan Jalan! Kalau Biko menabrak batu atau kaktus, layar akan memberi instruksi belok dan menunjukkan jalur hijau yang benar.`,
 
-  `Jurus Maju & Belok!
-Klik langkah 1 untuk cek batu & kaktus, langkah 2 klik blok panah yang menyambung agar Biko berbelok, dan langkah 3 maju ke bendera finis!`,
+  `Cek 4 Arah Biar Aman!
+Ajak anak melihat kotak di Atas, Bawah, Kiri, dan Kanan dari Biko. Kotak yang kosong (Atas & Kiri) aman untuk dilewati, sedangkan kotak dengan batu atau kaktus (Kanan & Bawah) tertutup sehingga kita harus berbelok ke kotak kosong.`,
 
   `Latihan Rute #1: Yuk susun 3 blok panah yang menyambung!
 Klik atau tarik blok Atas, Kanan, Kanan, lalu tekan Jalan! supaya Biko belok menghindari batu dan kaktus menuju bendera finis.`,
