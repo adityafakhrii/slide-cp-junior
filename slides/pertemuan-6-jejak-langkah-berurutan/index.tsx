@@ -1262,6 +1262,7 @@ const Slide06JalanBelok: Page = () => {
                   <div
                     key={idx}
                     style={{
+                      position: 'relative',
                       width: 168,
                       height: 152,
                       borderRadius: 20,
@@ -1271,6 +1272,26 @@ const Slide06JalanBelok: Page = () => {
                       ...centerCol,
                     }}
                   >
+                    {idx === 6 && (
+                      <span
+                        style={{
+                          position: 'absolute',
+                          top: 6,
+                          left: 8,
+                          padding: '2px 8px',
+                          borderRadius: 8,
+                          background: '#DBEAFE',
+                          border: `1.5px solid ${CPJ.sky}`,
+                          fontFamily: 'var(--osd-font-display)',
+                          fontSize: 13,
+                          fontWeight: 700,
+                          color: '#1D4ED8',
+                          lineHeight: 1.1,
+                        }}
+                      >
+                        Start
+                      </span>
+                    )}
                     {isBunny && isCarrot ? (
                       <div style={{ ...row, gap: 4 }}>
                         <BunnyPhoto size={86} />
@@ -1284,10 +1305,6 @@ const Slide06JalanBelok: Page = () => {
                       <ScratchJrBlockImg dir="right" size={56} />
                     ) : idx === 7 && step >= 2 ? (
                       <ScratchJrBlockImg dir="up" size={56} />
-                    ) : idx === 6 ? (
-                      <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 18, fontWeight: 700, color: '#94A3B8' }}>
-                        Start
-                      </span>
                     ) : null}
                   </div>
                 );
