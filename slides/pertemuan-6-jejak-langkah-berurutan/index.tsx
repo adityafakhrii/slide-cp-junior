@@ -875,7 +875,7 @@ const Slide03JurusMerangkai: Page = () => {
 // SLIDE 04 — Latihan Jejak #1: Kelinci Jalan Lurus Ambil Wortel (Foto Asli + ScratchJr)
 // ============================================================================
 const Slide04JalanLurus: Page = () => {
-  const [step, setStep] = useState<0 | 1 | 2>(2);
+  const [step, setStep] = useState<0 | 1 | 2>(0);
 
   return (
     <StandardSlide
@@ -1226,7 +1226,7 @@ const Slide05TebakRangkaian: Page = () => {
 // SLIDE 06 — Latihan Jejak #2: Jalan Belok Ambil Wortel! (3x3 Grid + ScratchJr)
 // ============================================================================
 const Slide06JalanBelok: Page = () => {
-  const [step, setStep] = useState<0 | 1 | 2>(2);
+  const [step, setStep] = useState<0 | 1 | 2>(0);
   const bunnyIdx = step === 0 ? 6 : step === 1 ? 7 : 4;
 
   return (
@@ -1257,7 +1257,7 @@ const Slide06JalanBelok: Page = () => {
               {Array.from({ length: 9 }).map((_, idx) => {
                 const isBunny = idx === bunnyIdx;
                 const isCarrot = idx === 4;
-                const isPath = idx === 6 || (step >= 1 && idx === 7);
+                const isPath = (step >= 1 && idx === 6) || (step >= 2 && idx === 7);
                 return (
                   <div
                     key={idx}
@@ -1280,10 +1280,14 @@ const Slide06JalanBelok: Page = () => {
                       <BunnyPhoto size={108} />
                     ) : isCarrot ? (
                       <CarrotPhoto size={104} />
-                    ) : idx === 6 ? (
+                    ) : idx === 6 && step >= 1 ? (
                       <ScratchJrBlockImg dir="right" size={56} />
-                    ) : idx === 7 && step >= 1 ? (
+                    ) : idx === 7 && step >= 2 ? (
                       <ScratchJrBlockImg dir="up" size={56} />
+                    ) : idx === 6 ? (
+                      <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 18, fontWeight: 700, color: '#94A3B8' }}>
+                        Start
+                      </span>
                     ) : null}
                   </div>
                 );
@@ -1730,7 +1734,7 @@ const Slide07MisiKelinci: Page = () => {
 };
 
 // ============================================================================
-// SLIDE 08 — Penutup (Foto Anak Juara Piala + Ringkasan Kelinci & Blok ScratchJr)
+// SLIDE 08 — Penutup (Satu Foto Anak Juara dengan Piala)
 // ============================================================================
 const Slide08Lencana: Page = () => (
   <StandardSlide
@@ -1746,19 +1750,16 @@ const Slide08Lencana: Page = () => (
           width: '100%',
           height: '100%',
           minHeight: 0,
-          display: 'grid',
-          gridTemplateColumns: '1.15fr 0.85fr',
-          gridTemplateRows: 'minmax(0, 1fr)',
-          gap: 26,
-          alignItems: 'center',
+          ...centerCol,
         }}
       >
         <div
           style={{
-            height: '92%',
+            width: '78%',
+            height: '94%',
             minHeight: 0,
-            borderRadius: 28,
-            background: '#FEF9C3',
+            borderRadius: 30,
+            background: 'linear-gradient(180deg, #FEF9C3 0%, #ECFDF5 100%)',
             border: `4px solid ${CPJ.sunny}`,
             boxShadow: CPJ.softShadow,
             padding: 18,
@@ -1769,7 +1770,7 @@ const Slide08Lencana: Page = () => (
             overflow: 'hidden',
           }}
         >
-          <div style={{ position: 'relative', width: '100%', height: '100%', minHeight: 0, borderRadius: 20, overflow: 'hidden', background: CPJ.white }}>
+          <div style={{ position: 'relative', width: '100%', height: '100%', minHeight: 0, borderRadius: 22, overflow: 'hidden', background: '#E6E4E1' }}>
             <img
               src={imgAnakJuara}
               alt="Anak juara memegang piala emas dengan gembira"
@@ -1778,59 +1779,18 @@ const Slide08Lencana: Page = () => (
           </div>
           <div
             style={{
-              padding: '10px 26px',
+              padding: '10px 28px',
               borderRadius: 18,
               background: CPJ.white,
               border: `3px solid ${CPJ.charcoal}`,
               fontFamily: 'var(--osd-font-display)',
-              fontSize: 27,
+              fontSize: 28,
               fontWeight: 700,
               color: CPJ.charcoal,
             }}
           >
             Lencana Jagoan Urutan!
           </div>
-        </div>
-
-        <div
-          style={{
-            height: '92%',
-            minHeight: 0,
-            borderRadius: 28,
-            background: '#ECFDF5',
-            border: `3px solid ${CPJ.tealLight}`,
-            padding: 26,
-            ...centerCol,
-            justifyContent: 'space-around',
-          }}
-        >
-          <div style={{ ...row, gap: 14 }}>
-            <BunnyPhoto size={120} style={{ animation: 'cpj-hop 2.2s ease-in-out infinite' }} />
-            <StepArrowConnector color={CPJ.teal} size={34} />
-            <CarrotPhoto size={108} />
-          </div>
-
-          <div
-            style={{
-              background: CPJ.white,
-              borderRadius: 22,
-              border: `3px solid ${CPJ.teal}`,
-              padding: '18px 22px',
-              ...row,
-            }}
-          >
-            <ScratchJrBlockImg dir="right" size={82} />
-            <div style={{ marginLeft: -14 }}>
-              <ScratchJrBlockImg dir="right" size={82} />
-            </div>
-            <div style={{ marginLeft: -14 }}>
-              <ScratchJrBlockImg dir="up" size={82} />
-            </div>
-          </div>
-
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700, color: '#047857' }}>
-            Sekuens 1 — 2 — 3 Tersambung!
-          </span>
         </div>
       </div>
     }
