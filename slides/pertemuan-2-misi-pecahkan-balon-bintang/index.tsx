@@ -1308,10 +1308,15 @@ const Slide08MisiBalon: Page = () => {
             }}
           >
             {/* Fluffy Decorative Clouds */}
-            <svg width="100%" height="100%" viewBox="0 0 1000 560" fill="none" style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
-              <path d="M80 120 H185 C200 120, 204 94, 182 90 C174 66, 136 66, 126 88 C102 84, 72 104, 80 120 Z" fill="#FFFFFF" opacity={0.7} />
-              <path d="M760 110 H890 C908 110, 912 80, 886 76 C876 48, 830 48, 818 74 C790 70, 750 92, 760 110 Z" fill="#FFFFFF" opacity={0.7} />
-              <path d="M400 490 Q500 440 640 490 T960 480 V560 H0 V480 Q210 445 400 490 Z" fill="#86EFAC" opacity={0.75} />
+            <svg width="100%" height={200} viewBox="0 0 1000 200" preserveAspectRatio="xMidYMin meet" fill="none" style={{ position: 'absolute', top: 0, left: 0, pointerEvents: 'none' }}>
+              <path d="M80 120 H185 C200 120, 204 94, 182 90 C174 66, 136 66, 126 88 C102 84, 72 104, 80 120 Z" fill="#FFFFFF" opacity={0.75} />
+              <path d="M760 110 H890 C908 110, 912 80, 886 76 C876 48, 830 48, 818 74 C790 70, 750 92, 760 110 Z" fill="#FFFFFF" opacity={0.75} />
+            </svg>
+
+            {/* Full-Bleed Rolling Green Grass Along Bottom Edge */}
+            <svg width="100%" height={116} viewBox="0 0 1000 120" preserveAspectRatio="none" fill="none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, display: 'block', pointerEvents: 'none' }}>
+              <path d="M0 44 Q240 6 500 38 T1000 28 V120 H0 Z" fill="#BBF7D0" />
+              <path d="M0 58 Q280 28 560 54 T1000 44 V120 H0 Z" fill="#86EFAC" />
             </svg>
 
             {balloons.map((b) => (
