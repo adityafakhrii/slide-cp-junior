@@ -1,13 +1,13 @@
 import { Fragment, useEffect, useState, type CSSProperties, type DragEvent, type ReactNode } from 'react';
 import type { Page, SlideMeta } from '@open-slide/core';
 import {
+  abs,
   BulletList,
   BikoCorner,
   CLEAN_DESIGN,
   CLEAN_TRANSITION,
   CleanCanvas,
   CPJ,
-  CoverSlide,
   Highlight,
   InlineHighlight,
   SLIDE_THEMES,
@@ -191,15 +191,13 @@ const PhotoWagonCard = ({
       {(label || isUnknown) && (
         <div
           style={{
-            padding: width >= 195 ? '7px 16px' : '5px 14px',
-            borderRadius: 16,
-            background: isActive ? CPJ.sunnyBright : isUnknown ? '#FEF2F2' : CPJ.white,
-            border: `2.5px solid ${isActive ? CPJ.charcoal : isUnknown ? CPJ.coral : accentColor}`,
-            boxShadow: isActive ? `0 0 0 3px ${CPJ.sunny}` : CPJ.softShadow,
             fontFamily: 'var(--osd-font-display)',
-            fontSize: topFontSize,
+            fontSize: topFontSize + 2,
             fontWeight: 700,
-            color: isUnknown && !label ? '#B91C1C' : CPJ.charcoal,
+            color: isActive ? '#0F766E' : isUnknown && !label ? '#B91C1C' : CPJ.charcoal,
+            textDecoration: isActive ? 'underline' : undefined,
+            textDecorationThickness: '3.5px',
+            textUnderlineOffset: '4px',
             lineHeight: 1.1,
             whiteSpace: 'nowrap',
           }}
@@ -381,63 +379,61 @@ const TrainSlideLayout = ({
 };
 
 // ============================================================================
-// SLIDE 01 — Sampul Pertemuan 4 (Gaya Pertemuan 1 + 100% Foto Asli)
+// SLIDE 01 — Sampul Pertemuan 4 (Fokus ke Judul Besar Tanpa 3 Kotak & Subjudul)
 // ============================================================================
 const Slide01Cover: Page = () => {
   useP04Styles();
   return (
-    <CoverSlide
-      title={
-        <>
-          Detektif <Highlight color={CPJ.sunnyBright}>Kereta</Highlight>
+    <CleanCanvas theme="cover">
+      <div
+        style={{
+          ...abs(96, 120, 680, 840),
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+        }}
+      >
+        <h1
+          style={{
+            margin: 0,
+            fontFamily: 'var(--osd-font-display)',
+            fontSize: 108,
+            fontWeight: 800,
+            lineHeight: 1.08,
+            letterSpacing: '-0.025em',
+            color: CPJ.charcoal,
+            textShadow: '0 4px 0 rgba(255,255,255,0.9)',
+          }}
+        >
+          Detektif
+          <br />
+          <span
+            style={{
+              display: 'inline-block',
+              margin: '8px 0',
+              background: CPJ.sunnyBright,
+              padding: '4px 28px 10px',
+              borderRadius: 24,
+              border: `4.5px solid ${CPJ.charcoal}`,
+              boxShadow: '0 8px 0 rgba(30,30,44,0.16)',
+            }}
+          >
+            Kereta
+          </span>
           <br />
           Berpola!
-        </>
-      }
-      subtitle="Tebak Urutan Warna & Bentuk di Layar"
-      previews={[
-        {
-          label: 'Kereta',
-          borderColor: CPJ.teal,
-          visual: (
-            <img
-              src={imgKepalaKereta}
-              alt="Kepala kereta api bermata lucu"
-              style={{
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                objectPosition: '46% 32%',
-                transform: 'scale(1.22)',
-                transformOrigin: '46% 36%',
-                borderRadius: 10,
-              }}
-            />
-          ),
-        },
-        {
-          label: 'Pola Warna',
-          borderColor: CPJ.coral,
-          visual: (
-            <div style={{ ...rowCenter, gap: 4, width: '100%', height: '100%' }}>
-              <img src={imgLegoMerah} alt="Balok merah" style={{ width: 42, height: 42, objectFit: 'contain' }} />
-              <img src={imgLegoKuning} alt="Balok kuning" style={{ width: 42, height: 42, objectFit: 'contain' }} />
-              <img src={imgLegoHijau} alt="Balok hijau" style={{ width: 42, height: 42, objectFit: 'contain' }} />
-            </div>
-          ),
-        },
-        {
-          label: 'Pola Buah',
-          borderColor: CPJ.sky,
-          visual: (
-            <div style={{ ...rowCenter, gap: 6, width: '100%', height: '100%' }}>
-              <img src={imgStroberi} alt="Stroberi" style={{ width: 52, height: 52, objectFit: 'contain' }} />
-              <img src={imgPisang} alt="Pisang" style={{ width: 52, height: 52, objectFit: 'contain' }} />
-            </div>
-          ),
-        },
-      ]}
-      heroVisual={
+        </h1>
+      </div>
+
+      <WhiteBox
+        left={816}
+        top={175}
+        width={635}
+        height={720}
+        padding={28}
+        borderColor={CPJ.sunny}
+        style={{ borderRadius: 44, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+      >
         <div
           style={{
             position: 'relative',
@@ -470,10 +466,7 @@ const Slide01Cover: Page = () => {
 
           <div
             style={{
-              borderRadius: 22,
-              background: '#EFF6FF',
-              border: `2.5px solid ${CPJ.skyLight}`,
-              padding: '12px 16px',
+              padding: '8px 12px',
               ...rowCenter,
               gap: 12,
             }}
@@ -502,9 +495,10 @@ const Slide01Cover: Page = () => {
             </div>
           </div>
         </div>
-      }
-      mascot="wave"
-    />
+      </WhiteBox>
+
+      <BikoCorner pose="wave" alt="Biko menyapa" width={365} right={48} bottom={20} />
+    </CleanCanvas>
   );
 };
 
@@ -675,15 +669,12 @@ const Slide03Pola2Warna: Page = () => {
             gap: 20,
           }}
         >
-          {/* Clue Bar */}
+          {/* Clue Text (tanpa kotak menyerupai tombol) */}
           <div
             style={{
-              padding: '16px 28px',
-              borderRadius: 22,
-              background: '#FEF9C3',
-              border: `3px solid ${CPJ.sunny}`,
+              padding: '6px 12px',
               fontFamily: 'var(--osd-font-display)',
-              fontSize: 31,
+              fontSize: 32,
               fontWeight: 700,
               textAlign: 'center',
               color: CPJ.charcoal,
@@ -783,15 +774,13 @@ const Slide03Pola2Warna: Page = () => {
             <div
               style={{
                 flex: 1,
-                padding: '14px 22px',
-                borderRadius: 20,
-                background: guess === 'red' ? '#ECFDF5' : guess === 'yellow' ? '#FEF2F2' : '#FEF9C3',
-                border: `3px solid ${guess === 'red' ? CPJ.teal : guess === 'yellow' ? CPJ.coral : CPJ.sunny}`,
+                padding: '6px 12px',
                 ...rowCenter,
                 gap: 10,
                 fontFamily: 'var(--osd-font-display)',
-                fontSize: 26,
+                fontSize: 27,
                 fontWeight: 700,
+                color: guess === 'red' ? '#047857' : guess === 'yellow' ? '#B91C1C' : CPJ.charcoal,
               }}
             >
               {guess === 'red' && <CheckCircleSvg size={28} />}
@@ -904,13 +893,10 @@ const Slide04PolaBentuk: Page = () => {
             <TrainTrack width="98%" />
           </div>
 
-          {/* Bottom Sequence Strip */}
+          {/* Bottom Sequence Strip (tanpa kotak) */}
           <div
             style={{
-              padding: '14px 28px',
-              borderRadius: 22,
-              background: '#F3EEFF',
-              border: `3px solid ${CPJ.lavenderLight}`,
+              padding: '6px 14px',
               ...rowCenter,
               gap: 18,
             }}
@@ -967,13 +953,10 @@ const Slide05TebakGerbong: Page = () => {
             gap: 18,
           }}
         >
-          {/* Real Fruit Sequence Bar */}
+          {/* Real Fruit Sequence Strip (tanpa kotak-kotak mirip tombol) */}
           <div
             style={{
-              padding: '12px 16px',
-              borderRadius: 22,
-              background: '#F8FAFC',
-              border: `2.5px solid ${CPJ.skyLight}`,
+              padding: '8px 10px',
               ...rowCenter,
               gap: 12,
             }}
@@ -989,14 +972,10 @@ const Slide05TebakGerbong: Page = () => {
                   style={{
                     ...rowCenter,
                     gap: 8,
-                    padding: '6px 12px',
-                    borderRadius: 14,
-                    background: CPJ.white,
-                    border: `2.5px solid ${CPJ.charcoal}`,
                   }}
                 >
-                  <img src={item.img} alt={item.label} style={{ width: 42, height: 42, objectFit: 'contain' }} />
-                  <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 19, fontWeight: 700 }}>{item.label}</span>
+                  <img src={item.img} alt={item.label} style={{ width: 46, height: 46, objectFit: 'contain' }} />
+                  <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 21, fontWeight: 700 }}>{item.label}</span>
                 </div>
                 <ArrowBadgeSvg size={26} />
               </Fragment>
@@ -1113,19 +1092,23 @@ const Slide05TebakGerbong: Page = () => {
             </button>
           </div>
 
-          {/* Feedback Banner */}
+          {/* Feedback Text (tanpa kotak) */}
           <div
             style={{
               ...rowCenter,
               gap: 14,
-              padding: '14px 28px',
-              borderRadius: 22,
-              background: choice === 'A' ? '#ECFDF5' : choice === 'B' ? '#FEF2F2' : '#FEF9C3',
-              border: `3px solid ${choice === 'A' ? CPJ.teal : choice === 'B' ? CPJ.coral : CPJ.sunny}`,
+              padding: '6px 12px',
             }}
           >
             {choice === 'A' && <CheckCircleSvg size={30} />}
-            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700, color: CPJ.charcoal }}>
+            <span
+              style={{
+                fontFamily: 'var(--osd-font-display)',
+                fontSize: 29,
+                fontWeight: 700,
+                color: choice === 'A' ? '#047857' : choice === 'B' ? '#B91C1C' : CPJ.charcoal,
+              }}
+            >
               {choice === 'A'
                 ? 'BENAR! Habis Jeruk pasti Stroberi!'
                 : choice === 'B'
@@ -1175,15 +1158,12 @@ const Slide06Pola3Warna: Page = () => {
             gap: 20,
           }}
         >
-          {/* Clue Bar */}
+          {/* Clue Text (tanpa kotak) */}
           <div
             style={{
-              padding: '16px 24px',
-              borderRadius: 22,
-              background: '#FEF9C3',
-              border: `3px solid ${CPJ.sunny}`,
+              padding: '6px 12px',
               fontFamily: 'var(--osd-font-display)',
-              fontSize: 30,
+              fontSize: 31,
               fontWeight: 700,
               textAlign: 'center',
               color: CPJ.charcoal,
@@ -1271,15 +1251,13 @@ const Slide06Pola3Warna: Page = () => {
             <div
               style={{
                 flex: 1,
-                padding: '14px 20px',
-                borderRadius: 20,
-                background: answer === 'green' ? '#ECFDF5' : answer !== null ? '#FEF2F2' : '#FEF9C3',
-                border: `3px solid ${answer === 'green' ? CPJ.teal : answer !== null ? CPJ.coral : CPJ.sunny}`,
+                padding: '6px 12px',
                 ...rowCenter,
                 gap: 10,
                 fontFamily: 'var(--osd-font-display)',
-                fontSize: 25,
+                fontSize: 26,
                 fontWeight: 700,
+                color: answer === 'green' ? '#047857' : answer !== null ? '#B91C1C' : CPJ.charcoal,
               }}
             >
               {answer === 'green' && <CheckCircleSvg size={26} />}
@@ -1564,16 +1542,13 @@ const Slide07JurusDetektif: Page = () => {
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, flex: 1, justifyContent: 'flex-end' }}>
               <div
                 style={{
-                  padding: '10px 18px',
-                  borderRadius: 16,
-                  background: isSolved ? '#ECFDF5' : dropped === 'blue' ? '#FEF2F2' : '#FEF9C3',
-                  border: `2.5px solid ${isSolved ? CPJ.teal : dropped === 'blue' ? CPJ.coral : CPJ.sunny}`,
+                  padding: '6px 8px',
                   ...rowCenter,
                   gap: 8,
                   fontFamily: 'var(--osd-font-display)',
-                  fontSize: 22,
+                  fontSize: 23,
                   fontWeight: 700,
-                  color: CPJ.charcoal,
+                  color: isSolved ? '#047857' : dropped === 'blue' ? '#B91C1C' : CPJ.charcoal,
                 }}
               >
                 {isSolved && <CheckCircleSvg size={24} />}
@@ -1797,17 +1772,14 @@ const Slide08MisiKereta: Page = () => {
             </button>
           </div>
 
-          {/* Clue Strip for Active Level */}
+          {/* Clue Text (tanpa kotak) */}
           <div
             style={{
               position: 'relative',
               zIndex: 1,
-              padding: '12px 22px',
-              borderRadius: 20,
-              background: '#FEF9C3',
-              border: `2.5px solid ${CPJ.sunny}`,
+              padding: '4px 10px',
               fontFamily: 'var(--osd-font-display)',
-              fontSize: 26,
+              fontSize: 27,
               fontWeight: 700,
               textAlign: 'center',
               color: CPJ.charcoal,
@@ -1906,15 +1878,13 @@ const Slide08MisiKereta: Page = () => {
             <div
               style={{
                 flex: 1,
-                padding: '14px 20px',
-                borderRadius: 18,
-                background: isSolved ? '#ECFDF5' : '#FEF9C3',
-                border: `2.5px solid ${isSolved ? CPJ.teal : CPJ.charcoal}`,
+                padding: '6px 10px',
                 ...rowCenter,
                 gap: 8,
-                fontSize: 22,
-                fontWeight: 800,
-                color: CPJ.charcoal,
+                fontFamily: 'var(--osd-font-display)',
+                fontSize: 24,
+                fontWeight: 700,
+                color: isSolved ? '#047857' : CPJ.charcoal,
               }}
             >
               {isSolved && <CheckCircleSvg size={26} />}
