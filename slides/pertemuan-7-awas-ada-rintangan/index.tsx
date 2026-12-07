@@ -511,11 +511,8 @@ const ConnectedCodeWorkspace = ({
         </div>
         <div
           style={{
-            minHeight: Math.round(slotSize * 1.15) + 22,
-            padding: '12px 18px',
-            borderRadius: 22,
-            background: '#F8FAFC',
-            border: `2.5px solid ${status === 'win' ? CPJ.teal : status === 'hit' ? CPJ.coral : CPJ.charcoal}`,
+            minHeight: Math.round(slotSize * 1.15) + 12,
+            padding: '6px 0',
             ...row,
             justifyContent: 'center',
             alignItems: 'center',
@@ -570,14 +567,10 @@ const ConnectedCodeWorkspace = ({
         </div>
       </div>
 
-      {/* Feedback Banner & Action Buttons */}
+      {/* Feedback Text (clean, no box) & Action Buttons */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         <div
           style={{
-            padding: '12px 16px',
-            borderRadius: 16,
-            background: status === 'win' ? '#ECFDF5' : status === 'hit' ? '#FEF2F2' : '#FEF9C3',
-            border: `2.5px solid ${status === 'win' ? CPJ.teal : status === 'hit' ? CPJ.coral : CPJ.charcoal}`,
             fontFamily: 'var(--osd-font-display)',
             fontSize: 21,
             fontWeight: 700,
@@ -669,197 +662,100 @@ const ConnectedCodeWorkspace = ({
 };
 
 // ============================================================================
-// SLIDE 01 — Cover (Judul Lebih Besar & Menonjol + Batu & Kaktus Tanpa X/Kotak)
+// SLIDE 01 — Cover (Fokus Judul + Satu Kotak Kanan Tanpa Pemisah)
 // ============================================================================
-const Slide01Cover: Page = () => {
-  const previewCards = [
-    {
-      label: 'Batu & Kaktus',
-      borderColor: CPJ.coral,
-      visual: (
-        <div style={{ ...row, gap: 10 }}>
-          <RockPhoto size={58} />
-          <CactusPhoto size={62} />
-        </div>
-      ),
-    },
-    {
-      label: 'Belok Aman',
-      borderColor: CPJ.sky,
-      visual: (
-        <div style={{ ...row, justifyContent: 'center' }}>
-          <ScratchJrBlockImg dir="up" size={56} />
-          <div style={{ marginLeft: -10 }}>
-            <ScratchJrBlockImg dir="right" size={56} />
-          </div>
-        </div>
-      ),
-    },
-    {
-      label: 'Finis & Harta',
-      borderColor: CPJ.teal,
-      visual: (
-        <div style={{ ...row, gap: 8 }}>
-          <FlagPhoto size={58} />
-          <ChestPhoto size={58} />
-        </div>
-      ),
-    },
-  ];
-
-  return (
-    <CleanCanvas theme="cover">
-      <div
+const Slide01Cover: Page = () => (
+  <CleanCanvas theme="cover">
+    <div
+      style={{
+        ...abs(96, 112, 720, 860),
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+      }}
+    >
+      <h1
         style={{
-          ...abs(96, 112, 720, 860),
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          gap: 28,
+          margin: 0,
+          fontFamily: 'var(--osd-font-display)',
+          fontSize: 108,
+          fontWeight: 800,
+          lineHeight: 1.06,
+          letterSpacing: '-0.025em',
+          color: CPJ.charcoal,
+          textShadow: '0 4px 0 rgba(255,255,255,0.9)',
         }}
       >
-        <h1
+        Awas Ada
+        <br />
+        <span
           style={{
-            margin: 0,
-            fontFamily: 'var(--osd-font-display)',
-            fontSize: 98,
-            fontWeight: 800,
-            lineHeight: 1.06,
-            letterSpacing: '-0.025em',
-            color: CPJ.charcoal,
-            textShadow: '0 4px 0 rgba(255,255,255,0.9)',
+            display: 'inline-block',
+            marginTop: 10,
+            background: CPJ.sunnyBright,
+            padding: '4px 28px 12px',
+            borderRadius: 24,
+            border: `4.5px solid ${CPJ.charcoal}`,
+            boxShadow: '0 8px 0 rgba(30,30,44,0.16)',
           }}
         >
-          Awas Ada
-          <br />
-          <span
-            style={{
-              display: 'inline-block',
-              marginTop: 6,
-              background: CPJ.sunnyBright,
-              padding: '4px 26px 10px',
-              borderRadius: 24,
-              border: `4.5px solid ${CPJ.charcoal}`,
-              boxShadow: '0 8px 0 rgba(30,30,44,0.16)',
-            }}
-          >
-            Rintangan!
-          </span>
-        </h1>
+          Rintangan!
+        </span>
+      </h1>
+    </div>
 
-        <p
-          style={{
-            margin: 0,
-            fontFamily: 'var(--osd-font-display)',
-            fontSize: 34,
-            fontWeight: 700,
-            color: '#0F766E',
-            lineHeight: 1.3,
-          }}
-        >
-          Cari Jalan Aman Lewati Labirin
-        </p>
-
-        <div style={{ display: 'flex', gap: 18, marginTop: 4 }}>
-          {previewCards.map((item) => (
-            <div
-              key={item.label}
-              style={{
-                background: CPJ.white,
-                borderRadius: 24,
-                border: `4px solid ${item.borderColor}`,
-                boxShadow: CPJ.softShadow,
-                padding: 12,
-                width: 180,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                gap: 8,
-              }}
-            >
-              <div style={{ width: 146, height: 100, ...centerCol }}>{item.visual}</div>
-              <span
-                style={{
-                  fontFamily: 'var(--osd-font-display)',
-                  fontSize: 21,
-                  fontWeight: 700,
-                  color: CPJ.charcoal,
-                  textAlign: 'center',
-                }}
-              >
-                {item.label}
-              </span>
-            </div>
-          ))}
+    {/* Right Hero Preview (Satu Kotak Saja — tanpa kotak pemisah di dalam) */}
+    <WhiteBox
+      left={846}
+      top={156}
+      width={615}
+      height={750}
+      padding={32}
+      borderColor={CPJ.sunny}
+      style={{ borderRadius: 44, ...centerCol, justifyContent: 'space-between', gap: 20 }}
+    >
+      <div style={{ flex: 1, ...centerCol }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 152px)', gridTemplateRows: 'repeat(2, 146px)', gap: 16 }}>
+          <div style={{ borderRadius: 18, background: '#ECFDF5', border: `3px dashed ${CPJ.teal}`, ...centerCol }}>
+            <ScratchJrBlockImg dir="right" size={64} />
+          </div>
+          <div style={{ borderRadius: 18, background: '#ECFDF5', border: `3px dashed ${CPJ.teal}`, ...centerCol }}>
+            <ScratchJrBlockImg dir="right" size={64} />
+          </div>
+          <div style={{ borderRadius: 18, background: '#FEF9C3', border: `2.5px solid ${CPJ.charcoal}`, ...centerCol }}>
+            <FlagPhoto size={94} />
+          </div>
+          <div style={{ borderRadius: 18, background: '#EFF6FF', border: `2.5px solid ${CPJ.charcoal}`, ...centerCol }}>
+            <BikoTokenSvg size={86} />
+          </div>
+          <div style={{ borderRadius: 18, background: '#FEF2F2', border: `2.5px solid ${CPJ.charcoal}`, ...centerCol }}>
+            <RockPhoto size={92} />
+          </div>
+          <div style={{ borderRadius: 18, background: '#FEF2F2', border: `2.5px solid ${CPJ.charcoal}`, ...centerCol }}>
+            <CactusPhoto size={94} />
+          </div>
         </div>
       </div>
 
-      {/* Right Hero Preview (Batu & Kaktus bebas kotak & tanpa tanda X) */}
-      <WhiteBox
-        left={846}
-        top={156}
-        width={615}
-        height={750}
-        padding={32}
-        borderColor={CPJ.sunny}
-        style={{ borderRadius: 44, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 18 }}
+      {/* Bottom 4 ScratchJr Arrow Blocks (tanpa kotak pemisah) */}
+      <div
+        style={{
+          ...row,
+          justifyContent: 'center',
+          gap: 22,
+          paddingBottom: 6,
+        }}
       >
-        <div
-          style={{
-            flex: 1,
-            width: '100%',
-            borderRadius: 28,
-            background: 'linear-gradient(170deg, #FEF9C3 0%, #FFF7ED 55%, #ECFDF5 100%)',
-            border: `3.5px solid ${CPJ.charcoal}`,
-            padding: 20,
-            ...centerCol,
-          }}
-        >
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 146px)', gridTemplateRows: 'repeat(2, 138px)', gap: 14 }}>
-            <div style={{ borderRadius: 18, background: '#ECFDF5', border: `3px dashed ${CPJ.teal}`, ...centerCol }}>
-              <ScratchJrBlockImg dir="right" size={62} />
-            </div>
-            <div style={{ borderRadius: 18, background: '#ECFDF5', border: `3px dashed ${CPJ.teal}`, ...centerCol }}>
-              <ScratchJrBlockImg dir="right" size={62} />
-            </div>
-            <div style={{ borderRadius: 18, background: '#FEF9C3', border: `2.5px solid ${CPJ.charcoal}`, ...centerCol }}>
-              <FlagPhoto size={92} />
-            </div>
-            <div style={{ borderRadius: 18, background: '#EFF6FF', border: `2.5px solid ${CPJ.charcoal}`, ...centerCol }}>
-              <BikoTokenSvg size={84} />
-            </div>
-            <div style={{ borderRadius: 18, background: '#FEF2F2', border: `2.5px solid ${CPJ.charcoal}`, ...centerCol }}>
-              <RockPhoto size={90} />
-            </div>
-            <div style={{ borderRadius: 18, background: '#FEF2F2', border: `2.5px solid ${CPJ.charcoal}`, ...centerCol }}>
-              <CactusPhoto size={92} />
-            </div>
-          </div>
-        </div>
+        <ScratchJrBlockImg dir="up" size={68} />
+        <ScratchJrBlockImg dir="down" size={68} />
+        <ScratchJrBlockImg dir="left" size={68} />
+        <ScratchJrBlockImg dir="right" size={68} />
+      </div>
+    </WhiteBox>
 
-        {/* Bottom 4 ScratchJr Arrow Blocks Strip */}
-        <div
-          style={{
-            borderRadius: 22,
-            background: '#EFF6FF',
-            border: `2.5px solid ${CPJ.skyLight}`,
-            padding: '10px 16px',
-            ...row,
-            justifyContent: 'center',
-            gap: 20,
-          }}
-        >
-          <ScratchJrBlockImg dir="up" size={64} />
-          <ScratchJrBlockImg dir="down" size={64} />
-          <ScratchJrBlockImg dir="left" size={64} />
-          <ScratchJrBlockImg dir="right" size={64} />
-        </div>
-      </WhiteBox>
-
-      <BikoCorner pose="wave" alt="Biko menyapa" width={390} right={52} bottom={20} />
-    </CleanCanvas>
-  );
-};
+    <BikoCorner pose="wave" alt="Biko menyapa" width={390} right={52} bottom={20} />
+  </CleanCanvas>
+);
 
 // ============================================================================
 // SLIDE 02 — Rahasia #1: Susun & Jalankan Kode Hindari Batu & Kaktus!
@@ -904,9 +800,7 @@ const Slide02Rahasia: Page = () => {
           style={{
             width: '100%',
             height: '100%',
-            borderRadius: 24,
-            background: '#F8FAFC',
-            padding: 22,
+            padding: 16,
             display: 'grid',
             gridTemplateColumns: '454px 1fr',
             gap: 24,
@@ -1025,12 +919,8 @@ const Slide02Rahasia: Page = () => {
             {maze.showGuide && (
               <div
                 style={{
-                  padding: '8px 16px',
-                  borderRadius: 14,
-                  background: '#ECFDF5',
-                  border: `2.5px solid ${CPJ.teal}`,
                   fontFamily: 'var(--osd-font-display)',
-                  fontSize: 19,
+                  fontSize: 20,
                   fontWeight: 700,
                   color: '#047857',
                 }}
@@ -1124,9 +1014,7 @@ const Slide03Jurus: Page = () => {
           style={{
             width: '100%',
             height: '100%',
-            borderRadius: 24,
-            background: '#F8FAFC',
-            padding: 22,
+            padding: 16,
             display: 'grid',
             gridTemplateColumns: '544px 1fr',
             gap: 24,
@@ -1137,12 +1025,8 @@ const Slide03Jurus: Page = () => {
           <div style={{ ...centerCol, gap: 16 }}>
             <div
               style={{
-                padding: '8px 22px',
-                borderRadius: 16,
-                background: '#EFF6FF',
-                border: `2.5px solid ${CPJ.sky}`,
                 fontFamily: 'var(--osd-font-display)',
-                fontSize: 24,
+                fontSize: 26,
                 fontWeight: 700,
                 color: CPJ.charcoal,
               }}
@@ -1259,15 +1143,10 @@ const Slide03Jurus: Page = () => {
             </div>
           </div>
 
-          {/* Right: Simple Static Rule Cards (Bisa Lewat vs Jangan Tabrak) */}
-          <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 22 }}>
+          {/* Right: Clean Rule Summaries (no static boxes) */}
+          <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 36 }}>
             <div
               style={{
-                borderRadius: 26,
-                background: '#ECFDF5',
-                border: `3.5px solid ${CPJ.teal}`,
-                boxShadow: CPJ.softShadow,
-                padding: '22px 20px',
                 ...centerCol,
                 gap: 14,
               }}
@@ -1289,11 +1168,6 @@ const Slide03Jurus: Page = () => {
 
             <div
               style={{
-                borderRadius: 26,
-                background: '#FEF2F2',
-                border: `3.5px solid ${CPJ.coral}`,
-                boxShadow: CPJ.softShadow,
-                padding: '22px 20px',
                 ...centerCol,
                 gap: 14,
               }}
@@ -1368,9 +1242,7 @@ const Slide04Latihan1: Page = () => {
           style={{
             width: '100%',
             height: '100%',
-            borderRadius: 24,
-            background: '#F0FDF4',
-            padding: 22,
+            padding: 16,
             display: 'grid',
             gridTemplateColumns: '474px 1fr',
             gap: 24,
@@ -1536,13 +1408,10 @@ const Slide05AyoTebak: Page = () => {
             gap: 20,
           }}
         >
-          {/* Top 3x3 Mini Puzzle Map (Batu & Kaktus tanpa tanda X) */}
+          {/* Top 3x3 Mini Puzzle Map (clean, no outer boxes) */}
           <div
             style={{
-              background: '#FFFDF7',
-              borderRadius: 24,
-              border: `3px solid ${CPJ.charcoal}`,
-              padding: '16px 28px',
+              padding: '8px 16px',
               ...row,
               justifyContent: 'center',
               gap: 36,
@@ -1554,10 +1423,6 @@ const Slide05AyoTebak: Page = () => {
                 gridTemplateColumns: 'repeat(3, 114px)',
                 gridTemplateRows: 'repeat(3, 74px)',
                 gap: 8,
-                background: '#F8FAFC',
-                padding: 12,
-                borderRadius: 20,
-                border: `2.5px solid ${CPJ.charcoal}`,
               }}
             >
               {[0, 1, 2].map((r) =>
@@ -1665,13 +1530,10 @@ const Slide05AyoTebak: Page = () => {
             </button>
           </div>
 
-          {/* Feedback Strip */}
+          {/* Feedback Text (clean, no box) */}
           <div
             style={{
-              padding: '14px 24px',
-              borderRadius: 20,
-              background: choice === 'up' ? '#ECFDF5' : choice === 'down' ? '#FEF2F2' : '#FEF9C3',
-              border: `3px solid ${choice === 'up' ? CPJ.teal : choice === 'down' ? CPJ.coral : CPJ.charcoal}`,
+              padding: '8px 16px',
               ...row,
               justifyContent: 'center',
               gap: 12,
@@ -1752,9 +1614,7 @@ const Slide06Latihan2: Page = () => {
           style={{
             width: '100%',
             height: '100%',
-            borderRadius: 24,
-            background: '#F8FAFC',
-            padding: 22,
+            padding: 16,
             display: 'grid',
             gridTemplateColumns: '454px 1fr',
             gap: 24,
@@ -1930,9 +1790,7 @@ const Slide07MisiPraktik: Page = () => {
           style={{
             width: '100%',
             height: '100%',
-            borderRadius: 24,
-            background: '#F0FDF4',
-            padding: 20,
+            padding: 14,
             display: 'grid',
             gridTemplateColumns: '390px 1fr',
             gap: 24,
@@ -2070,47 +1928,35 @@ const Slide08Lencana: Page = () => (
           width: '100%',
           height: '100%',
           minHeight: 0,
-          ...centerCol,
+          display: 'grid',
+          gridTemplateRows: 'minmax(0, 1fr) auto',
+          justifyItems: 'center',
+          alignItems: 'center',
+          gap: 16,
         }}
       >
-        <div
+        <img
+          src={imgPenjelajah}
+          alt="Anak-anak penjelajah membaca peta labirin"
           style={{
             width: '74%',
-            height: '94%',
-            minHeight: 0,
-            borderRadius: 30,
-            background: 'linear-gradient(180deg, #FEF9C3 0%, #ECFDF5 100%)',
-            border: `4px solid ${CPJ.sunny}`,
-            boxShadow: CPJ.softShadow,
-            padding: 18,
-            display: 'grid',
-            gridTemplateRows: 'minmax(0, 1fr) auto',
-            justifyItems: 'center',
-            gap: 14,
-            overflow: 'hidden',
+            height: '100%',
+            maxHeight: '100%',
+            objectFit: 'cover',
+            objectPosition: 'center 15%',
+            borderRadius: 24,
+            display: 'block',
+          }}
+        />
+        <div
+          style={{
+            fontFamily: 'var(--osd-font-display)',
+            fontSize: 32,
+            fontWeight: 700,
+            color: CPJ.charcoal,
           }}
         >
-          <div style={{ position: 'relative', width: '100%', height: '100%', minHeight: 0, borderRadius: 22, overflow: 'hidden', background: CPJ.white }}>
-            <img
-              src={imgPenjelajah}
-              alt="Anak-anak penjelajah membaca peta labirin"
-              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 15%', display: 'block' }}
-            />
-          </div>
-          <div
-            style={{
-              padding: '10px 28px',
-              borderRadius: 18,
-              background: CPJ.white,
-              border: `3px solid ${CPJ.charcoal}`,
-              fontFamily: 'var(--osd-font-display)',
-              fontSize: 28,
-              fontWeight: 700,
-              color: CPJ.charcoal,
-            }}
-          >
-            Lencana Penjelajah Labirin!
-          </div>
+          Lencana Penjelajah Labirin!
         </div>
       </div>
     }
