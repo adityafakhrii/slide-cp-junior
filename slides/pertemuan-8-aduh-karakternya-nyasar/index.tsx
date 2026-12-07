@@ -398,43 +398,10 @@ const actionBtnStyle = (bg: string, color = CPJ.white): CSSProperties => ({
 });
 
 // ============================================================================
-// SLIDE 01 — Cover (Judul Besar & Foto Asli Detektif Bug + Blok Nyambung)
+// SLIDE 01 — Cover (Fokus Judul + Detektif Bug & Blok Nyambung)
 // ============================================================================
 const Slide01Cover: Page = () => {
   useScopedStyles();
-
-  const previews = [
-    {
-      label: 'Cari Bug',
-      borderColor: CPJ.coral,
-      visual: (
-        <div style={{ ...row, gap: 10 }}>
-          <MagnifierPhoto size={60} />
-          <BugPhoto size={54} />
-        </div>
-      ),
-    },
-    {
-      label: 'Lepas & Buang',
-      borderColor: CPJ.sunny,
-      visual: (
-        <div style={{ ...row, gap: 8 }}>
-          <ScratchJrBlockImg dir="down" size={50} />
-          <TrashPhoto size={60} />
-        </div>
-      ),
-    },
-    {
-      label: 'Sambung Benar',
-      borderColor: CPJ.teal,
-      visual: (
-        <div style={{ ...row, gap: 10 }}>
-          <ScratchJrBlockImg dir="up" size={52} />
-          <StarPhoto size={54} />
-        </div>
-      ),
-    },
-  ];
 
   return (
     <CleanCanvas theme="cover">
@@ -444,14 +411,13 @@ const Slide01Cover: Page = () => {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'center',
-          gap: 28,
         }}
       >
         <h1
           style={{
             margin: 0,
             fontFamily: 'var(--osd-font-display)',
-            fontSize: 94,
+            fontSize: 106,
             fontWeight: 800,
             lineHeight: 1.06,
             letterSpacing: '-0.025em',
@@ -464,9 +430,9 @@ const Slide01Cover: Page = () => {
           <span
             style={{
               display: 'inline-block',
-              marginTop: 6,
+              marginTop: 10,
               background: CPJ.sunnyBright,
-              padding: '4px 28px 10px',
+              padding: '4px 30px 12px',
               borderRadius: 24,
               border: `4.5px solid ${CPJ.charcoal}`,
               boxShadow: '0 8px 0 rgba(30,30,44,0.16)',
@@ -475,52 +441,6 @@ const Slide01Cover: Page = () => {
             Nyasar!
           </span>
         </h1>
-
-        <p
-          style={{
-            margin: 0,
-            fontFamily: 'var(--osd-font-display)',
-            fontSize: 34,
-            fontWeight: 700,
-            color: '#0F766E',
-            lineHeight: 1.3,
-          }}
-        >
-          Cari &amp; Perbaiki Blok yang Salah
-        </p>
-
-        <div style={{ display: 'flex', gap: 18, marginTop: 4 }}>
-          {previews.map((item) => (
-            <div
-              key={item.label}
-              style={{
-                background: CPJ.white,
-                borderRadius: 24,
-                border: `4px solid ${item.borderColor}`,
-                boxShadow: CPJ.softShadow,
-                padding: 12,
-                width: 184,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                gap: 8,
-              }}
-            >
-              <div style={{ width: 150, height: 100, ...centerCol }}>{item.visual}</div>
-              <span
-                style={{
-                  fontFamily: 'var(--osd-font-display)',
-                  fontSize: 21,
-                  fontWeight: 700,
-                  color: CPJ.charcoal,
-                  textAlign: 'center',
-                }}
-              >
-                {item.label}
-              </span>
-            </div>
-          ))}
-        </div>
       </div>
 
       <WhiteBox
@@ -546,19 +466,15 @@ const Slide01Cover: Page = () => {
 
         <div
           style={{
-            padding: '12px 26px',
-            borderRadius: 20,
-            background: CORAL_SOFT,
-            border: `3px solid ${CPJ.coral}`,
             fontFamily: 'var(--osd-font-display)',
-            fontSize: 26,
+            fontSize: 27,
             fontWeight: 700,
             color: '#B91C1C',
             ...row,
             gap: 12,
           }}
         >
-          <BugPhoto size={40} />
+          <BugPhoto size={42} />
           <span>Tangkap Bug &amp; Debugging!</span>
         </div>
       </WhiteBox>
@@ -733,9 +649,7 @@ const Slide03JurusDebugging: Page = () => {
           {/* Step 1: Cari Blok Bug */}
           <div
             style={{
-              borderRadius: 28,
-              background: SKY_SOFT,
-              padding: '26px 18px',
+              padding: '22px 14px',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
@@ -777,9 +691,9 @@ const Slide03JurusDebugging: Page = () => {
           {/* Step 2: Lepas & Buang */}
           <div
             style={{
-              borderRadius: 28,
-              background: CORAL_SOFT,
-              padding: '26px 18px',
+              borderLeft: '3px dashed #CBD5E1',
+              borderRight: '3px dashed #CBD5E1',
+              padding: '22px 14px',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
@@ -828,9 +742,7 @@ const Slide03JurusDebugging: Page = () => {
           {/* Step 3: Sambung Blok Benar */}
           <div
             style={{
-              borderRadius: 28,
-              background: TEAL_SOFT,
-              padding: '26px 18px',
+              padding: '22px 14px',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
@@ -930,9 +842,7 @@ const Slide04Kasus1: Page = () => {
               ...row,
               justifyContent: 'center',
               gap: 18,
-              background: '#F8FAFC',
-              padding: '24px 18px',
-              borderRadius: 24,
+              padding: '16px 10px',
             }}
           >
             <div style={{ width: 185, height: 200, borderRadius: 22, background: SKY_SOFT, border: `2.5px solid ${CPJ.charcoal}`, ...centerCol, gap: 6 }}>
@@ -990,13 +900,10 @@ const Slide04Kasus1: Page = () => {
             )}
           </div>
 
-          {/* Connected ScratchJr Code Bar (no boxes around blocks) */}
+          {/* Connected ScratchJr Code Bar (no boxes) */}
           <div
             style={{
-              padding: '14px 26px',
-              borderRadius: 22,
-              background: fixed ? TEAL_SOFT : CORAL_SOFT,
-              border: `2.5px solid ${fixed ? CPJ.teal : CPJ.coral}`,
+              padding: '8px 12px',
               ...row,
               justifyContent: 'space-between',
             }}
@@ -1052,15 +959,13 @@ const Slide05AyoTebak: Page = () => {
       }
       visual={
         <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 18 }}>
-          {/* Top Map + Connected Code Sequence (clear non-button layout) */}
+          {/* Top Map + Connected Code Sequence (clean, no outer box) */}
           <div
             style={{
               ...row,
               justifyContent: 'center',
               gap: 38,
-              padding: '14px 24px',
-              borderRadius: 22,
-              background: '#F8FAFC',
+              padding: '8px 12px',
             }}
           >
             <div
@@ -1156,16 +1061,14 @@ const Slide05AyoTebak: Page = () => {
             </button>
           </div>
 
-          {/* Bottom Feedback */}
+          {/* Bottom Feedback (clean borderless text) */}
           <div
             style={{
-              padding: '13px 24px',
-              borderRadius: 18,
-              background: choice === 'b2' ? TEAL_SOFT : choice === 'b1' ? CORAL_SOFT : SUNNY_SOFT,
-              border: `2.5px solid ${choice === 'b2' ? CPJ.teal : choice === 'b1' ? CPJ.coral : CPJ.sunny}`,
+              padding: '8px 12px',
               fontFamily: 'var(--osd-font-display)',
               fontSize: 24,
               fontWeight: 700,
+              color: choice === 'b2' ? '#047857' : choice === 'b1' ? '#B91C1C' : CPJ.charcoal,
               ...row,
               justifyContent: 'center',
               gap: 10,
@@ -1237,9 +1140,7 @@ const Slide06Kasus2: Page = () => {
               gap: 32,
               justifyContent: 'center',
               alignItems: 'center',
-              background: '#F8FAFC',
-              borderRadius: 24,
-              padding: 18,
+              padding: 12,
             }}
           >
             <div
@@ -1324,10 +1225,7 @@ const Slide06Kasus2: Page = () => {
 
           <div
             style={{
-              padding: '12px 20px',
-              borderRadius: 18,
-              background: fixed ? TEAL_SOFT : CORAL_SOFT,
-              border: `2.5px solid ${fixed ? CPJ.teal : CPJ.coral}`,
+              padding: '8px 12px',
               fontFamily: 'var(--osd-font-display)',
               fontSize: 24,
               fontWeight: 700,
@@ -1384,9 +1282,7 @@ const Slide07Tips: Page = () => {
         >
           <div
             style={{
-              background: TEAL_SOFT,
-              borderRadius: 28,
-              padding: '28px 24px',
+              padding: '24px 20px',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
@@ -1417,9 +1313,8 @@ const Slide07Tips: Page = () => {
 
           <div
             style={{
-              background: CORAL_SOFT,
-              borderRadius: 28,
-              padding: '28px 24px',
+              borderLeft: '3px dashed #CBD5E1',
+              padding: '24px 20px',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
@@ -1644,9 +1539,7 @@ const Slide08MisiPraktik: Page = () => {
           {/* Left 3x3 Grid */}
           <div
             style={{
-              background: '#F0FDF4',
-              borderRadius: 24,
-              padding: 16,
+              padding: 8,
               ...centerCol,
             }}
           >
@@ -1728,11 +1621,8 @@ const Slide08MisiPraktik: Page = () => {
               {/* Box-Free Connected Slots Track */}
               <div
                 style={{
-                  minHeight: 132,
-                  padding: '14px 20px',
-                  borderRadius: 22,
-                  background: '#F8FAFC',
-                  border: `2.5px solid ${status === 'win' ? CPJ.teal : CPJ.charcoal}`,
+                  minHeight: 120,
+                  padding: '8px 0',
                   ...row,
                   justifyContent: 'center',
                   alignItems: 'center',
@@ -1813,13 +1703,10 @@ const Slide08MisiPraktik: Page = () => {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               <div
                 style={{
-                  padding: '12px 16px',
-                  borderRadius: 16,
-                  background: status === 'win' ? TEAL_SOFT : status === 'bug' ? CORAL_SOFT : SUNNY_SOFT,
-                  border: `2.5px solid ${status === 'win' ? CPJ.teal : status === 'bug' ? CPJ.coral : CPJ.sunny}`,
                   fontFamily: 'var(--osd-font-display)',
-                  fontSize: 21,
+                  fontSize: 22,
                   fontWeight: 700,
+                  color: status === 'win' ? '#047857' : status === 'bug' ? '#B91C1C' : CPJ.charcoal,
                   ...row,
                   justifyContent: 'center',
                   gap: 10,
@@ -1882,45 +1769,40 @@ const Slide09Lencana: Page = () => (
       </>
     }
     visual={
-      <div style={{ width: '100%', height: '100%', minHeight: 0, ...centerCol }}>
-        <div
+      <div
+        style={{
+          width: '100%',
+          height: '100%',
+          minHeight: 0,
+          display: 'grid',
+          gridTemplateRows: 'minmax(0, 1fr) auto',
+          justifyItems: 'center',
+          alignItems: 'center',
+          gap: 16,
+        }}
+      >
+        <img
+          src={imgAnakJuara}
+          alt="Anak detektif kode meraih piala dan medali"
           style={{
             width: '61%',
-            height: '94%',
-            minHeight: 0,
-            borderRadius: 30,
-            background: 'linear-gradient(180deg, #FEF9C3 0%, #ECFDF5 100%)',
-            border: `4px solid ${CPJ.sunny}`,
-            boxShadow: CPJ.softShadow,
-            padding: 18,
-            display: 'grid',
-            gridTemplateRows: 'minmax(0, 1fr) auto',
-            justifyItems: 'center',
-            gap: 14,
-            overflow: 'hidden',
+            height: '100%',
+            maxHeight: '100%',
+            objectFit: 'cover',
+            objectPosition: 'center top',
+            borderRadius: 24,
+            display: 'block',
+          }}
+        />
+        <div
+          style={{
+            fontFamily: 'var(--osd-font-display)',
+            fontSize: 32,
+            fontWeight: 700,
+            color: CPJ.charcoal,
           }}
         >
-          <div style={{ position: 'relative', width: '100%', height: '100%', minHeight: 0, borderRadius: 22, overflow: 'hidden', background: CPJ.white }}>
-            <img
-              src={imgAnakJuara}
-              alt="Anak detektif kode meraih piala dan medali"
-              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', display: 'block' }}
-            />
-          </div>
-          <div
-            style={{
-              padding: '10px 28px',
-              borderRadius: 18,
-              background: CPJ.white,
-              border: `3px solid ${CPJ.charcoal}`,
-              fontFamily: 'var(--osd-font-display)',
-              fontSize: 28,
-              fontWeight: 700,
-              color: CPJ.charcoal,
-            }}
-          >
-            Lencana Detektif Bug!
-          </div>
+          Lencana Detektif Bug!
         </div>
       </div>
     }
