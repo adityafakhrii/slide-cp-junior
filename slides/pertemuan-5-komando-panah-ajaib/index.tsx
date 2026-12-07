@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState, type CSSProperties, type DragEvent } from 'react';
 import type { Page, SlideMeta } from '@open-slide/core';
 import {
+  abs,
+  BikoCorner,
   CLEAN_DESIGN,
   CLEAN_TRANSITION,
+  CleanCanvas,
   CPJ,
-  CoverSlide,
   Highlight,
   InlineHighlight,
   StandardSlide,
+  WhiteBox,
 } from '../../components/CleanSlideKit';
 import imgPenjelajahPeta from '../../Gambar/Ai generation.jpg';
 import imgAnakKompas from '../../Gambar/Summer Camp (Natural) Website Template _ WIX.jpg';
@@ -16,7 +19,7 @@ import imgNaikTangga from '../../assets/pertemuan-5/naik-tangga.jpg';
 import imgTurunTangga from '../../assets/pertemuan-5/turun-tangga.jpg';
 import imgTanganKiri from '../../assets/pertemuan-5/tangan-kiri.jpg';
 import imgTanganKanan from '../../assets/pertemuan-5/tangan-kanan.jpg';
-import imgAnakLencana from '../../assets/pertemuan-5/anak-lencana.jpg';
+import imgAnakJuaraP5 from '../../Gambar/download (89).jpg';
 import imgArrowUp from '../../assets/pertemuan-5/arrow-up.png';
 import imgArrowDown from '../../assets/pertemuan-5/arrow-down.png';
 import imgArrowLeft from '../../assets/pertemuan-5/arrow-left.png';
@@ -225,52 +228,57 @@ const StepArrowConnector = ({ color = CPJ.charcoal, size = 32 }: { color?: strin
 );
 
 // ============================================================================
-// SLIDE 01 — Cover (Foto Petualang Peta + Blok Panah ScratchJr + Kompas)
+// SLIDE 01 — Cover (Fokus Judul + Foto Petualang & Ikon Panah Tanpa Kotak)
 // ============================================================================
 const Slide01Cover: Page = () => (
-  <CoverSlide
-    title={
-      <>
+  <CleanCanvas theme="cover">
+    <div
+      style={{
+        ...abs(96, 120, 680, 840),
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+      }}
+    >
+      <h1
+        style={{
+          margin: 0,
+          fontFamily: 'var(--osd-font-display)',
+          fontSize: 108,
+          fontWeight: 800,
+          lineHeight: 1.08,
+          letterSpacing: '-0.025em',
+          color: CPJ.charcoal,
+          textShadow: '0 4px 0 rgba(255,255,255,0.9)',
+        }}
+      >
         Komando
         <br />
-        <Highlight color={CPJ.sunnyBright}>Panah Ajaib!</Highlight>
-      </>
-    }
-    subtitle="Petualangan Arah Atas, Bawah, Kiri & Kanan"
-    previews={[
-      {
-        label: 'Atas & Bawah',
-        borderColor: CPJ.sky,
-        visual: (
-          <div style={{ ...row, gap: 10 }}>
-            <ScratchJrBlockImg dir="up" size={54} />
-            <ScratchJrBlockImg dir="down" size={54} />
-          </div>
-        ),
-      },
-      {
-        label: 'Kiri & Kanan',
-        borderColor: CPJ.teal,
-        visual: (
-          <div style={{ ...row, gap: 10 }}>
-            <ScratchJrBlockImg dir="left" size={54} />
-            <ScratchJrBlockImg dir="right" size={54} />
-          </div>
-        ),
-      },
-      {
-        label: 'Kompas Arah',
-        borderColor: CPJ.sunny,
-        visual: (
-          <img
-            src={imgKompasAnak}
-            alt="Tangan menunjuk kompas arah"
-            style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 10 }}
-          />
-        ),
-      },
-    ]}
-    heroVisual={
+        <span
+          style={{
+            display: 'inline-block',
+            marginTop: 10,
+            background: CPJ.sunnyBright,
+            padding: '4px 26px 10px',
+            borderRadius: 24,
+            border: `4.5px solid ${CPJ.charcoal}`,
+            boxShadow: '0 8px 0 rgba(30,30,44,0.16)',
+          }}
+        >
+          Panah Ajaib!
+        </span>
+      </h1>
+    </div>
+
+    <WhiteBox
+      left={816}
+      top={165}
+      width={635}
+      height={740}
+      padding={28}
+      borderColor={CPJ.sunny}
+      style={{ borderRadius: 44, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+    >
       <div
         style={{
           position: 'relative',
@@ -309,27 +317,18 @@ const Slide01Cover: Page = () => (
           />
         </div>
 
-        {/* 4 ScratchJr Arrow Blocks Strip */}
-        <div
-          style={{
-            borderRadius: 22,
-            background: '#EFF6FF',
-            border: `2.5px solid ${CPJ.skyLight}`,
-            padding: '10px 16px',
-            ...row,
-            justifyContent: 'center',
-            gap: 18,
-          }}
-        >
-          <ScratchJrBlockImg dir="up" size={62} />
-          <ScratchJrBlockImg dir="down" size={62} />
-          <ScratchJrBlockImg dir="left" size={62} />
-          <ScratchJrBlockImg dir="right" size={62} />
+        {/* 4 ScratchJr Arrow Icons directly without outer box */}
+        <div style={{ padding: '4px 8px', ...row, justifyContent: 'center', gap: 20 }}>
+          <ScratchJrBlockImg dir="up" size={66} />
+          <ScratchJrBlockImg dir="down" size={66} />
+          <ScratchJrBlockImg dir="left" size={66} />
+          <ScratchJrBlockImg dir="right" size={66} />
         </div>
       </div>
-    }
-    mascot="wave"
-  />
+    </WhiteBox>
+
+    <BikoCorner pose="wave" alt="Biko menyapa" width={365} right={48} bottom={20} />
+  </CleanCanvas>
 );
 
 // ============================================================================
@@ -788,18 +787,9 @@ const Slide05TebakArah: Page = () => {
             gap: 20,
           }}
         >
-          {/* Clear Tile Grid Map (Same Visual Language as Slide 6) */}
-          <div
-            style={{
-              background: 'linear-gradient(180deg, #EFF6FF 0%, #FFFDF7 100%)',
-              borderRadius: 24,
-              border: `3px solid ${CPJ.charcoal}`,
-              padding: '18px 24px',
-              ...centerCol,
-              gap: 10,
-            }}
-          >
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 188px)', gap: 14 }}>
+          {/* Clear Tile Grid Map directly without outer white box */}
+          <div style={{ ...centerCol, padding: '8px 0' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 198px)', gap: 16 }}>
               {[0, 1, 2].map((col) => {
                 const isBikoHere = bikoCol === col;
                 const isStar = col === 2;
@@ -893,18 +883,15 @@ const Slide05TebakArah: Page = () => {
             </button>
           </div>
 
-          {/* Feedback Strip */}
+          {/* Feedback Text (tanpa kotak kuning) */}
           <div
             style={{
-              padding: '14px 24px',
-              borderRadius: 20,
-              background: choice === 'right' ? '#ECFDF5' : choice === 'left' ? '#FEF2F2' : '#FEF9C3',
-              border: `3px solid ${choice === 'right' ? CPJ.teal : choice === 'left' ? CPJ.coral : CPJ.charcoal}`,
+              padding: '6px 12px',
               ...row,
               justifyContent: 'center',
               gap: 12,
               fontFamily: 'var(--osd-font-display)',
-              fontSize: 27,
+              fontSize: 28,
               fontWeight: 700,
               color: choice === 'right' ? '#047857' : choice === 'left' ? '#B91C1C' : CPJ.charcoal,
             }}
@@ -938,7 +925,7 @@ const Slide05TebakArah: Page = () => {
 // SLIDE 06 — Peta Kotak 2D (Grid 3x3 + Blok Panah ScratchJr)
 // ============================================================================
 const Slide06PetaKotak: Page = () => {
-  const [step, setStep] = useState<0 | 1 | 2>(2);
+  const [step, setStep] = useState<0 | 1 | 2>(0);
   const bikoIndex = step === 0 ? 6 : step === 1 ? 7 : 4;
 
   return (
@@ -979,8 +966,28 @@ const Slide06PetaKotak: Page = () => {
                     border: `3.5px solid ${isBikoHere ? CPJ.teal : CPJ.charcoal}`,
                     boxShadow: isBikoHere ? `0 0 0 5px ${CPJ.sunnyBright}` : undefined,
                     ...centerCol,
+                    position: 'relative',
                   }}
                 >
+                  {idx === 6 && (
+                    <span
+                      style={{
+                        position: 'absolute',
+                        top: 8,
+                        left: 10,
+                        padding: '2px 10px',
+                        borderRadius: 8,
+                        background: '#DBEAFE',
+                        border: `1.5px solid ${CPJ.sky}`,
+                        fontFamily: 'var(--osd-font-display)',
+                        fontSize: 13,
+                        fontWeight: 700,
+                        color: '#1D4ED8',
+                      }}
+                    >
+                      Start
+                    </span>
+                  )}
                   {isBikoHere ? (
                     isStar ? (
                       <div style={{ ...row, gap: 6 }}>
@@ -1062,7 +1069,6 @@ const PUZZLE_PIECES: { id: 'right' | 'up'; num: number; label: string; color: st
 ];
 
 const Slide07JurusKomando: Page = () => {
-  const [stepCount, setStepCount] = useState<1 | 2>(1);
   const [slots, setSlots] = useState<[('right' | 'up') | null, ('right' | 'up') | null]>([null, null]);
 
   const placePiece = (piece: 'right' | 'up', targetIdx?: 0 | 1) => {
@@ -1121,7 +1127,7 @@ const Slide07JurusKomando: Page = () => {
             gap: 24,
           }}
         >
-          {/* Card 1: Count steps + real compass pointing */}
+          {/* Card 1: Real compass pointing (tanpa 3 kotak di bawah) */}
           <div
             style={{
               height: '100%',
@@ -1131,9 +1137,9 @@ const Slide07JurusKomando: Page = () => {
               border: `3px solid ${CPJ.skyLight}`,
               padding: 20,
               display: 'grid',
-              gridTemplateRows: 'auto minmax(0, 1fr) auto auto',
+              gridTemplateRows: 'auto minmax(0, 1fr)',
               justifyItems: 'center',
-              gap: 12,
+              gap: 14,
               overflow: 'hidden',
             }}
           >
@@ -1159,42 +1165,9 @@ const Slide07JurusKomando: Page = () => {
                 style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
               />
             </div>
-
-            <div style={{ ...row, gap: 10 }}>
-              <div style={{ width: 72, height: 72, borderRadius: 16, background: '#EFF6FF', border: `3px solid ${CPJ.charcoal}`, ...centerCol }}>
-                <BikoTokenSvg size={44} />
-              </div>
-              <StepArrowConnector color={CPJ.sky} size={22} />
-              {([1, 2] as const).map((n) => (
-                <button
-                  key={n}
-                  type="button"
-                  className="cpj-card-btn"
-                  onClick={() => setStepCount(n)}
-                  style={{
-                    width: 72,
-                    height: 72,
-                    borderRadius: 16,
-                    background: stepCount === n ? CPJ.sunnyBright : CPJ.white,
-                    border: `3px solid ${CPJ.charcoal}`,
-                    boxShadow: stepCount === n ? `0 0 0 4px ${CPJ.sky}` : CPJ.softShadow,
-                    fontFamily: 'var(--osd-font-display)',
-                    fontSize: 32,
-                    fontWeight: 700,
-                    ...centerCol,
-                  }}
-                >
-                  {n}
-                </button>
-              ))}
-            </div>
-
-            <span style={{ fontSize: 21, fontWeight: 700, color: CPJ.muted }}>
-              Tunjuk pelan-pelan: Langkah {stepCount}
-            </span>
           </div>
 
-          {/* Card 2: Interactive Snap Puzzle Workspace */}
+          {/* Card 2: Interactive Snap Puzzle Workspace (tanpa kotak putih atas & kotak kuning bawah) */}
           <div
             style={{
               height: '100%',
@@ -1234,12 +1207,12 @@ const Slide07JurusKomando: Page = () => {
               )}
             </div>
 
-            {/* Draggable / Clickable Pieces Tray */}
+            {/* Draggable / Clickable Bare Pieces Tray */}
             <div style={{ width: '100%', ...centerCol, gap: 8 }}>
               <span style={{ fontSize: 18, fontWeight: 800, color: CPJ.muted }}>
                 Geser atau klik blok 1 &amp; 2 di bawah:
               </span>
-              <div style={{ ...row, gap: 16 }}>
+              <div style={{ ...row, gap: 22 }}>
                 {PUZZLE_PIECES.map((piece) => {
                   const used = slots[0] === piece.id || slots[1] === piece.id;
                   return (
@@ -1251,21 +1224,19 @@ const Slide07JurusKomando: Page = () => {
                       onDragStart={(e) => e.dataTransfer.setData('text/plain', piece.id)}
                       onClick={() => placePiece(piece.id)}
                       style={{
-                        padding: '10px 18px',
-                        borderRadius: 18,
-                        background: used ? '#E2E8F0' : CPJ.white,
-                        opacity: used ? 0.55 : 1,
-                        border: `3px solid ${piece.color}`,
-                        boxShadow: used ? 'none' : CPJ.softShadow,
+                        padding: 4,
+                        background: 'transparent',
+                        border: 'none',
+                        opacity: used ? 0.45 : 1,
                         ...row,
-                        gap: 10,
+                        gap: 8,
                         fontFamily: 'var(--osd-font-display)',
                         fontSize: 22,
                         fontWeight: 700,
                         color: CPJ.charcoal,
                       }}
                     >
-                      <ScratchJrBlockImg dir={piece.id} size={58} />
+                      <ScratchJrBlockImg dir={piece.id} size={74} />
                       <span>{piece.label}</span>
                     </button>
                   );
@@ -1273,16 +1244,13 @@ const Slide07JurusKomando: Page = () => {
               </div>
             </div>
 
-            {/* Puzzle Snap Track where Block 1 & Block 2 physically lock together */}
+            {/* Puzzle Snap Track (tanpa kotak putih) */}
             <div
               style={{
                 width: '100%',
                 height: '100%',
                 minHeight: 0,
-                background: CPJ.white,
-                borderRadius: 24,
-                border: `3px solid ${isPerfectOrder ? CPJ.teal : CPJ.charcoal}`,
-                padding: 16,
+                padding: 12,
                 ...centerCol,
                 gap: 8,
               }}
@@ -1290,7 +1258,7 @@ const Slide07JurusKomando: Page = () => {
               <div style={{ ...row, justifyContent: 'center', alignItems: 'center' }}>
                 {([0, 1] as const).map((slotIdx) => {
                   const placed = slots[slotIdx];
-                  const interlockMargin = slotIdx === 1 && slots[0] && slots[1] ? -16 : slotIdx === 1 ? 12 : 0;
+                  const interlockMargin = slotIdx === 1 && slots[0] && slots[1] ? -18 : slotIdx === 1 ? 14 : 0;
                   return (
                     <button
                       key={slotIdx}
@@ -1302,11 +1270,11 @@ const Slide07JurusKomando: Page = () => {
                       aria-label={`Slot puzzle ${slotIdx + 1}`}
                       style={{
                         marginLeft: interlockMargin,
-                        padding: placed ? 4 : '12px 18px',
+                        padding: placed ? 0 : '12px 18px',
                         minWidth: placed ? undefined : 124,
                         height: placed ? undefined : 112,
                         borderRadius: 20,
-                        background: placed ? 'transparent' : '#F8FAFC',
+                        background: placed ? 'transparent' : 'rgba(255,255,255,0.6)',
                         border: placed ? 'none' : `3.5px dashed #94A3B8`,
                         ...centerCol,
                         fontFamily: 'var(--osd-font-display)',
@@ -1317,7 +1285,7 @@ const Slide07JurusKomando: Page = () => {
                       }}
                     >
                       {placed ? (
-                        <ScratchJrBlockImg dir={placed} size={108} />
+                        <ScratchJrBlockImg dir={placed} size={114} />
                       ) : (
                         <span>Blok {slotIdx + 1}</span>
                       )}
@@ -1327,21 +1295,18 @@ const Slide07JurusKomando: Page = () => {
               </div>
             </div>
 
-            {/* Feedback Banner */}
+            {/* Feedback Text (tanpa kotak kuning) */}
             <div
               style={{
                 width: '100%',
-                padding: '11px 16px',
-                borderRadius: 16,
-                background: isPerfectOrder ? '#ECFDF5' : bothPlaced ? '#FEF2F2' : '#FEF9C3',
-                border: `2.5px solid ${isPerfectOrder ? CPJ.teal : bothPlaced ? CPJ.coral : CPJ.sunny}`,
+                padding: '6px 10px',
                 ...row,
                 justifyContent: 'center',
                 gap: 8,
                 fontFamily: 'var(--osd-font-display)',
-                fontSize: 21,
+                fontSize: 22,
                 fontWeight: 700,
-                color: CPJ.charcoal,
+                color: isPerfectOrder ? '#047857' : bothPlaced ? '#B91C1C' : CPJ.charcoal,
               }}
             >
               {isPerfectOrder && <CheckBadgeSvg size={22} />}
@@ -1647,13 +1612,11 @@ const Slide08MisiAmbilBintang: Page = () => {
                 style={{
                   ...row,
                   gap: 10,
-                  padding: '13px 20px',
-                  borderRadius: 18,
-                  background: status === 'won' ? '#ECFDF5' : status === 'oops' || status === 'rock' ? '#FEF2F2' : '#FEF9C3',
-                  border: `2.5px solid ${status === 'won' ? CPJ.teal : status === 'oops' || status === 'rock' ? CPJ.coral : CPJ.charcoal}`,
+                  padding: '6px 8px',
                   fontFamily: 'var(--osd-font-display)',
-                  fontSize: 22,
+                  fontSize: 24,
                   fontWeight: 700,
+                  color: status === 'won' ? '#047857' : status === 'oops' || status === 'rock' ? '#B91C1C' : CPJ.charcoal,
                 }}
               >
                 {status === 'won' && <CheckBadgeSvg size={24} />}
@@ -1772,36 +1735,33 @@ const Slide09Lencana: Page = () => (
               minHeight: 0,
               borderRadius: 22,
               overflow: 'hidden',
-              background: '#0F4C3A',
+              background: CPJ.white,
             }}
           >
             <img
-              src={imgAnakLencana}
-              alt="Anak laki-laki memakai medali lencana juara"
+              src={imgAnakJuaraP5}
+              alt="Anak gembira memegang piala emas juara"
               style={{
                 position: 'absolute',
                 inset: 0,
                 width: '100%',
                 height: '100%',
-                objectFit: 'contain',
+                objectFit: 'cover',
+                objectPosition: 'center 25%',
                 display: 'block',
               }}
             />
           </div>
-          <div
+          <span
             style={{
-              padding: '10px 28px',
-              borderRadius: 18,
-              background: CPJ.white,
-              border: `3px solid ${CPJ.charcoal}`,
               fontFamily: 'var(--osd-font-display)',
-              fontSize: 30,
+              fontSize: 32,
               fontWeight: 700,
               color: CPJ.charcoal,
             }}
           >
             Lencana Komandan Arah!
-          </div>
+          </span>
         </div>
       </div>
     }
