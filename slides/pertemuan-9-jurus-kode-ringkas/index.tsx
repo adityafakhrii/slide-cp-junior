@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useId, useRef, useState, type CSSProperties } from 'react';
+import { Fragment, useEffect, useId, useRef, useState, type CSSProperties, type DragEvent } from 'react';
 import type { Page, SlideMeta } from '@open-slide/core';
 import {
   CLEAN_DESIGN,
@@ -11,7 +11,6 @@ import {
 } from '../../components/CleanSlideKit';
 
 import imgSlide21 from '../../Gambar/slide 2.1.png';
-import imgSlide22 from '../../Gambar/slide 2.2.png';
 import imgSlide3 from '../../Gambar/slide 3.png';
 import imgSlide4 from '../../Gambar/slide 4.png';
 import imgSlide51 from '../../Gambar/slide 5.1.png';
@@ -618,95 +617,6 @@ const Slide01Cover: Page = () => (
 );
 
 // ============================================================================
-// SLIDE 02 — Misi Hari Ini (Uses slide 2.1.png & slide 2.2.png)
-// ============================================================================
-const Slide02Misi: Page = () => (
-  <StandardSlide
-    theme="skyMint"
-    title={
-      <>
-        Apa <Highlight color={CPJ.skyLight}>Misi Kita</Highlight> Hari Ini?
-      </>
-    }
-    visual={
-      <div
-        style={{
-          width: '100%',
-          height: '100%',
-          display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          gap: 32,
-          alignItems: 'stretch',
-        }}
-      >
-        <div
-          style={{
-            padding: '18px 16px',
-            ...centerCol,
-            justifyContent: 'space-between',
-          }}
-        >
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700, color: '#1D4ED8' }}>
-            1. Kenali Blok Ulangi
-          </span>
-          <ScratchImageFrame
-            src={imgSlide21}
-            alt="Blok Repeat 3 di ScratchJr"
-            caption="Blok oranye memeluk panah kanan"
-            imgStyle={{ width: 380, height: 220 }}
-            style={{ width: '100%' }}
-          />
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 23, fontWeight: 700, color: CPJ.charcoal, textAlign: 'center' }}>
-            Pelukan oranye + angka
-          </span>
-        </div>
-
-        <div
-          style={{
-            borderLeft: '3px dashed #CBD5E1',
-            padding: '18px 16px 18px 32px',
-            ...centerCol,
-            justifyContent: 'space-between',
-          }}
-        >
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700, color: '#047857' }}>
-            2. Ubah Jadi Ringkas
-          </span>
-          <div
-            style={{
-              width: '100%',
-              ...centerCol,
-              gap: 12,
-            }}
-          >
-            <img src={imgSlide22} alt="3 blok panah kanan berderet" style={{ width: '100%', maxWidth: 360, height: 110, objectFit: 'contain' }} />
-            <div style={{ ...row, gap: 8, fontSize: 19, fontWeight: 800, color: '#047857' }}>
-              <SimpleArrowSvg dir="down" size={24} color="#047857" />
-              <span>Diringkas jadi 1 blok:</span>
-            </div>
-            <img src={imgSlide21} alt="1 blok Repeat 3" style={{ width: '100%', maxWidth: 320, height: 120, objectFit: 'contain' }} />
-          </div>
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 23, fontWeight: 700, color: CPJ.charcoal, textAlign: 'center' }}>
-            Hasil gerak tetap sama!
-          </span>
-        </div>
-      </div>
-    }
-    descTitle="Misi Hari Ini:"
-    bullets={[
-      <>
-        Kenali <InlineHighlight>Blok Ulangi</InlineHighlight> oranye
-      </>,
-      <>
-        Ringkas kode <InlineHighlight color={CPJ.tealLight}>3 langkah</InlineHighlight>
-      </>,
-    ]}
-    mascot="point-left"
-    mascotAlt="Biko menunjuk misi hari ini"
-  />
-);
-
-// ============================================================================
 // SLIDE 03 — Wah, Kodenya Kepanjangan! (Uses slide 3.png + Interactive Track)
 // ============================================================================
 const Slide03Masalah: Page = () => {
@@ -744,8 +654,7 @@ const Slide03Masalah: Page = () => {
           <ScratchImageFrame
             src={imgSlide3}
             alt="Tampilan ScratchJr tema luar angkasa dengan 5 blok panah kanan"
-            caption="Di ScratchJr: 5 blok panah kanan disusun berderet"
-            imgStyle={{ width: '100%', height: 340, objectFit: 'contain' }}
+            imgStyle={{ width: '100%', height: 350, objectFit: 'contain' }}
             style={{ width: '100%' }}
           />
 
@@ -854,110 +763,102 @@ const Slide04BlokUlangi: Page = () => {
         </>
       }
       visual={
-        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 18 }}>
-          <ScratchImageFrame
-            src={imgSlide4}
-            alt="Blok Repeat 4 dan keypad angka di ScratchJr"
-            caption="Ketuk angka pada Blok Oranye lalu pilih angka di keypad ScratchJr"
-            imgStyle={{ width: '100%', height: 225, objectFit: 'contain' }}
-            style={{ width: '100%' }}
-          />
-
+        <div
+          style={{
+            width: '100%',
+            height: '100%',
+            display: 'grid',
+            gridTemplateColumns: '340px 1fr',
+            gap: 28,
+            padding: '12px 0',
+            alignItems: 'center',
+          }}
+        >
           <div
             style={{
-              flex: 1,
-              display: 'grid',
-              gridTemplateColumns: '320px 1fr',
+              height: '100%',
+              padding: 12,
+              ...centerCol,
               gap: 22,
-              padding: '8px 0',
-              alignItems: 'center',
             }}
           >
+            <RepeatHugBlock count={count} dir={demoDir} scale={1.36} onCountClick={() => setCount((c) => (c >= 8 ? 1 : c + 1))} />
             <div
               style={{
-                height: '100%',
-                padding: 12,
-                ...centerCol,
-                gap: 16,
+                fontFamily: 'var(--osd-font-display)',
+                fontSize: 26,
+                fontWeight: 700,
+                color: CPJ.charcoal,
+                textAlign: 'center',
               }}
             >
-              <RepeatHugBlock count={count} dir={demoDir} scale={1.15} />
-              <div
-                style={{
-                  fontFamily: 'var(--osd-font-display)',
-                  fontSize: 22,
-                  fontWeight: 700,
-                  color: CPJ.charcoal,
-                }}
-              >
-                Jalan {DIR_META[demoDir].label} {count} kali
+              Jalan {DIR_META[demoDir].label} {count} kali
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-around', height: '100%', gap: 16 }}>
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 27, fontWeight: 700 }}>
+              Atur Angka &amp; Arah Blok Ulangi:
+            </span>
+
+            <div style={{ ...row, gap: 18, flexWrap: 'wrap' }}>
+              <div style={{ ...row, gap: 12 }}>
+                <button
+                  type="button"
+                  className="cpj-card-btn"
+                  onClick={() => setCount((c) => Math.max(1, c - 1))}
+                  style={{ ...actionBtnStyle(CPJ.coral), width: 54, height: 54, padding: 0, fontSize: 30 }}
+                  aria-label="Kurangi angka ulangi"
+                >
+                  -
+                </button>
+                <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700, minWidth: 84, textAlign: 'center' }}>
+                  {count} Kali
+                </span>
+                <button
+                  type="button"
+                  className="cpj-card-btn"
+                  onClick={() => setCount((c) => Math.min(8, c + 1))}
+                  style={{ ...actionBtnStyle(CPJ.teal), width: 54, height: 54, padding: 0, fontSize: 30 }}
+                  aria-label="Tambah angka ulangi"
+                >
+                  +
+                </button>
+              </div>
+
+              <div style={{ width: 2, height: 48, background: CARD_BORDER }} />
+
+              <div style={{ ...row, gap: 10 }}>
+                {DIR_ORDER.map((d) => (
+                  <LoopArrowBlock
+                    key={d}
+                    dir={d}
+                    size={60}
+                    active={demoDir === d}
+                    labelText={DIR_META[d].label}
+                    onClick={() => setDemoDir(d)}
+                  />
+                ))}
               </div>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', height: '100%', gap: 12 }}>
-              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 23, fontWeight: 700 }}>
-                Coba Ubah Angka &amp; Arah:
+            <div
+              style={{
+                padding: '8px 0',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 10,
+              }}
+            >
+              <span style={{ fontSize: 21, fontWeight: 800, color: '#0369A1' }}>
+                Sama dengan {count} blok {DIR_META[demoDir].label} berderet:
               </span>
-
-              <div style={{ ...row, gap: 14, flexWrap: 'wrap' }}>
-                <div style={{ ...row, gap: 10 }}>
-                  <button
-                    type="button"
-                    className="cpj-card-btn"
-                    onClick={() => setCount((c) => Math.max(1, c - 1))}
-                    style={{ ...actionBtnStyle(CPJ.coral), width: 48, height: 48, padding: 0, fontSize: 28 }}
-                    aria-label="Kurangi angka ulangi"
-                  >
-                    -
-                  </button>
-                  <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, minWidth: 72, textAlign: 'center' }}>
-                    {count} Kali
-                  </span>
-                  <button
-                    type="button"
-                    className="cpj-card-btn"
-                    onClick={() => setCount((c) => Math.min(8, c + 1))}
-                    style={{ ...actionBtnStyle(CPJ.teal), width: 48, height: 48, padding: 0, fontSize: 28 }}
-                    aria-label="Tambah angka ulangi"
-                  >
-                    +
-                  </button>
-                </div>
-
-                <div style={{ width: 2, height: 42, background: CARD_BORDER }} />
-
-                <div style={{ ...row, gap: 8 }}>
-                  {DIR_ORDER.map((d) => (
-                    <LoopArrowBlock
-                      key={d}
-                      dir={d}
-                      size={52}
-                      active={demoDir === d}
-                      labelText={DIR_META[d].label}
-                      onClick={() => setDemoDir(d)}
-                    />
-                  ))}
-                </div>
-              </div>
-
-              <div
-                style={{
-                  padding: '8px 0',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 8,
-                }}
-              >
-                <span style={{ fontSize: 17, fontWeight: 800, color: '#0369A1' }}>
-                  Sama dengan {count} blok {DIR_META[demoDir].label} berderet:
-                </span>
-                <div style={{ ...row, flexWrap: 'wrap' }}>
-                  {Array.from({ length: count }).map((_, i) => (
-                    <div key={i} style={{ marginLeft: i === 0 ? 0 : -8 }}>
-                      <LoopArrowBlock dir={demoDir} size={46} />
-                    </div>
-                  ))}
-                </div>
+              <div style={{ ...row, flexWrap: 'wrap' }}>
+                {Array.from({ length: count }).map((_, i) => (
+                  <div key={i} style={{ marginLeft: i === 0 ? 0 : -10 }}>
+                    <LoopArrowBlock dir={demoDir} size={58} />
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -996,37 +897,67 @@ const Slide05SulapKode: Page = () => {
         </>
       }
       visual={
-        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 16 }}>
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 18 }}>
           <div
             style={{
-              padding: '12px 8px',
+              flex: 1,
               display: 'grid',
-              gridTemplateColumns: '340px 1fr',
+              gridTemplateColumns: '1fr auto 1fr',
               gap: 24,
               alignItems: 'center',
             }}
           >
-            <div>
-              <span style={{ fontSize: 17, fontWeight: 800, color: '#B91C1C', letterSpacing: '0.05em' }}>
+            {/* Left: Kode Lama (Panjang) */}
+            <div style={{ ...centerCol, gap: 18, padding: '8px 12px', textAlign: 'center' }}>
+              <span style={{ fontSize: 18, fontWeight: 800, color: '#B91C1C', letterSpacing: '0.05em' }}>
                 KODE LAMA (PANJANG)
               </span>
-              <h4 style={{ margin: '6px 0 8px', fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700 }}>
+              <h4 style={{ margin: 0, fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700 }}>
                 5 Panah Berderet
               </h4>
-              <span style={{ fontSize: 21, fontWeight: 700, color: CPJ.muted }}>
+              <ScratchImageFrame
+                src={imgSlide52}
+                alt="5 blok panah kanan berderet di ScratchJr"
+                imgStyle={{ width: '100%', height: 185, objectFit: 'contain' }}
+              />
+              <span style={{ fontSize: 22, fontWeight: 700, color: CPJ.muted }}>
                 Menyusun 5 blok bikin penuh!
               </span>
             </div>
 
-            <ScratchImageFrame
-              src={imgSlide52}
-              alt="5 blok panah kanan berderet di ScratchJr"
-              imgStyle={{ width: '100%', height: 155, objectFit: 'contain' }}
-            />
+            {/* Vertical Divider */}
+            <div style={{ width: 0, height: '82%', borderLeft: '3.5px dashed #CBD5E1' }} />
+
+            {/* Right: Kode Baru (Ringkas!) */}
+            <div
+              style={{
+                ...centerCol,
+                gap: 18,
+                padding: '8px 12px',
+                textAlign: 'center',
+                opacity: transformed ? 1 : 0.42,
+                transition: 'opacity 220ms ease',
+              }}
+            >
+              <span style={{ fontSize: 18, fontWeight: 800, color: '#047857', letterSpacing: '0.05em' }}>
+                KODE BARU (RINGKAS!)
+              </span>
+              <h4 style={{ margin: 0, fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700 }}>
+                Cuma 1 Blok Ulangi 5
+              </h4>
+              <ScratchImageFrame
+                src={imgSlide51}
+                alt="1 blok Repeat 5 memeluk blok panah kanan di ScratchJr"
+                imgStyle={{ width: '100%', height: 185, objectFit: 'contain' }}
+              />
+              <span style={{ fontSize: 22, fontWeight: 700, color: CPJ.muted }}>
+                Tetap maju 5 langkah kanan!
+              </span>
+            </div>
           </div>
 
           <div style={{ ...row, justifyContent: 'center', gap: 18 }}>
-            <MagicWandSvg size={48} />
+            <MagicWandSvg size={44} />
             <button
               type="button"
               className="cpj-card-btn"
@@ -1035,37 +966,7 @@ const Slide05SulapKode: Page = () => {
             >
               <span>{transformed ? 'Kode Ringkas Aktif! (Bandingkan)' : 'Sulap Jadi Kode Ringkas!'}</span>
             </button>
-            <MagicWandSvg size={48} />
-          </div>
-
-          <div
-            style={{
-              padding: '12px 8px',
-              display: 'grid',
-              gridTemplateColumns: '340px 1fr',
-              gap: 24,
-              alignItems: 'center',
-              opacity: transformed ? 1 : 0.42,
-              transition: 'opacity 220ms ease',
-            }}
-          >
-            <div>
-              <span style={{ fontSize: 17, fontWeight: 800, color: '#047857', letterSpacing: '0.05em' }}>
-                KODE BARU (RINGKAS!)
-              </span>
-              <h4 style={{ margin: '6px 0 8px', fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700 }}>
-                Cuma 1 Blok Ulangi 5
-              </h4>
-              <span style={{ fontSize: 21, fontWeight: 700, color: CPJ.muted }}>
-                Tetap maju 5 langkah kanan!
-              </span>
-            </div>
-
-            <ScratchImageFrame
-              src={imgSlide51}
-              alt="1 blok Repeat 5 memeluk blok panah kanan di ScratchJr"
-              imgStyle={{ width: '100%', height: 165, objectFit: 'contain' }}
-            />
+            <MagicWandSvg size={44} />
           </div>
         </div>
       }
@@ -1230,10 +1131,16 @@ const Slide06AyoTebak: Page = () => {
 };
 
 // ============================================================================
-// SLIDE 07 — Jurus Gabungan: Ulangi & Belok! (Reuses slide 2.1.png)
+// SLIDE 07 — Jurus Gabungan: Ulangi & Belok! (Interaktif Drag & Drop / Klik)
 // ============================================================================
+type GabungPiece = 'repeat3' | 'up';
+
 const Slide07UlangiBelok: Page = () => {
+  const [slots, setSlots] = useState<(GabungPiece | null)[]>([null, null]);
   const [step, setStep] = useState(0);
+  const [activeSlot, setActiveSlot] = useState<number | null>(null);
+  const [feedback, setFeedback] = useState<string>('Tarik atau klik blok untuk menyusun urutan!');
+  const [status, setStatus] = useState<'idle' | 'running' | 'win' | 'oops'>('idle');
   const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -1242,16 +1149,80 @@ const Slide07UlangiBelok: Page = () => {
     };
   }, []);
 
-  const replay = () => {
-    if (timerRef.current) window.clearTimeout(timerRef.current);
+  const placePiece = (piece: GabungPiece, targetIdx?: number) => {
+    if (status === 'running') return;
+    setSlots((prev) => {
+      const next = [...prev];
+      const existing = next.indexOf(piece);
+      if (existing !== -1) next[existing] = null;
+      if (targetIdx !== undefined) {
+        next[targetIdx] = piece;
+      } else {
+        const emptyIdx = next.findIndex((s) => s === null);
+        if (emptyIdx !== -1) next[emptyIdx] = piece;
+      }
+      return next;
+    });
     setStep(0);
-    const tick = (s: number) => {
-      timerRef.current = window.setTimeout(() => {
-        setStep(s);
-        if (s < 4) tick(s + 1);
-      }, 420);
-    };
-    tick(1);
+    setActiveSlot(null);
+    setStatus('idle');
+    setFeedback('Siap! Klik "Jalankan Kode!" untuk mencoba.');
+  };
+
+  const clearSlot = (idx: number) => {
+    if (status === 'running') return;
+    setSlots((prev) => {
+      const next = [...prev];
+      next[idx] = null;
+      return next;
+    });
+    setStep(0);
+    setActiveSlot(null);
+    setStatus('idle');
+    setFeedback('Tarik atau klik blok untuk menyusun urutan!');
+  };
+
+  const handleDropSlot = (idx: number) => (e: DragEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    const piece = e.dataTransfer.getData('text/plain') as GabungPiece;
+    if (piece === 'repeat3' || piece === 'up') {
+      placePiece(piece, idx);
+    }
+  };
+
+  const runCode = () => {
+    if (status === 'running') return;
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+
+    if (!slots[0] || !slots[1]) {
+      setStatus('oops');
+      setFeedback('Susun dulu 2 blok ke kotak urutan!');
+      return;
+    }
+
+    setStep(0);
+    setStatus('running');
+
+    if (slots[0] === 'repeat3' && slots[1] === 'up') {
+      setFeedback('Ulangi 3 kali kanan, lalu belok atas...');
+      const tick = (s: number) => {
+        timerRef.current = window.setTimeout(() => {
+          setStep(s);
+          setActiveSlot(s <= 3 ? 0 : 1);
+          if (s < 4) {
+            tick(s + 1);
+          } else {
+            setStatus('win');
+            setFeedback('Belok Atas selesai — Dapat Harta!');
+          }
+        }, 420);
+      };
+      tick(1);
+    } else {
+      setActiveSlot(0);
+      setStatus('oops');
+      setFeedback('Ups! Belok Atas dulu menabrak batu! Susun Ulangi 3 dulu ya.');
+    }
   };
 
   const coords: [number, number][] = [
@@ -1272,107 +1243,192 @@ const Slide07UlangiBelok: Page = () => {
         </>
       }
       visual={
-        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 14 }}>
-          <div style={{ ...row, justifyContent: 'space-between' }}>
-            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 27, fontWeight: 700 }}>
-              Peta Labirin 4x3 (Jalur Huruf L)
-            </span>
-            <button
-              type="button"
-              className="cpj-card-btn"
-              onClick={replay}
-              style={actionBtnStyle(CPJ.teal)}
+        <div style={{ width: '100%', height: '100%', display: 'grid', gridTemplateColumns: '460px 1fr', gap: 24, alignItems: 'center' }}>
+          {/* Left: 4x3 Maze Map */}
+          <div style={{ ...centerCol, gap: 12 }}>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(4, 108px)',
+                gridTemplateRows: 'repeat(3, 108px)',
+                gap: 8,
+                justifyContent: 'center',
+                alignContent: 'center',
+              }}
             >
-              <span>Jalankan Kode!</span>
-            </button>
-          </div>
+              {[0, 1, 2].map((r) =>
+                [0, 1, 2, 3].map((c) => {
+                  const isBikoHere = br === r && bc === c;
+                  const isChest = r === 1 && c === 3;
+                  const isLPath = r === 2 || (r === 1 && c === 3);
+                  const isWall = !isLPath;
 
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(4, 152px)',
-              gridTemplateRows: 'repeat(3, 122px)',
-              gap: 10,
-              justifyContent: 'center',
-              alignContent: 'center',
-              padding: 8,
-            }}
-          >
-            {[0, 1, 2].map((r) =>
-              [0, 1, 2, 3].map((c) => {
-                const isBikoHere = br === r && bc === c;
-                const isChest = r === 1 && c === 3;
-                const isLPath = r === 2 || (r === 1 && c === 3);
-                const isWall = !isLPath;
-
-                return (
-                  <div
-                    key={`${r}-${c}`}
-                    style={{
-                      borderRadius: 16,
-                      background: isWall ? '#E2E8F0' : isChest ? SUNNY_SOFT : CPJ.white,
-                      border: isLPath ? `2.5px dashed ${CPJ.teal}` : `2px solid ${CPJ.charcoal}`,
-                      ...centerCol,
-                      position: 'relative',
-                    }}
-                  >
-                    {isWall && <RockSvg size={58} />}
-                    {isChest && !isBikoHere && <ChestSvg size={70} />}
-                    {!isBikoHere && r === 2 && (c === 1 || c === 2 || c === 3) && (
-                      <SimpleArrowSvg dir={c === 3 ? 'up' : 'right'} size={28} color="#047857" />
-                    )}
-                    {isBikoHere && (
-                      <div style={centerCol}>
-                        <BikoTokenSvg size={74} />
-                        {step === 4 && (
-                          <span
-                            style={{
-                              position: 'absolute',
-                              top: -8,
-                              right: -8,
-                              padding: '2px 10px',
-                              borderRadius: 99,
-                              background: CPJ.sunny,
-                              border: `2px solid ${CPJ.charcoal}`,
-                              fontFamily: 'var(--osd-font-display)',
-                              fontSize: 14,
-                              fontWeight: 700,
-                            }}
-                          >
-                            DAPAT!
-                          </span>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                );
-              }),
-            )}
-          </div>
-
-          <div
-            style={{
-              padding: '8px 0',
-              ...row,
-              justifyContent: 'space-between',
-              gap: 16,
-            }}
-          >
-            <div style={{ ...row, gap: 14 }}>
-              <ScratchImageFrame
-                src={imgSlide21}
-                alt="Blok Repeat 3 memeluk panah kanan"
-                imgStyle={{ width: 200, height: 90 }}
-              />
-              <span style={{ fontSize: 28, fontWeight: 800, color: CPJ.charcoal }}>+</span>
-              <LoopArrowBlock dir="up" size={76} active={step === 4} labelText="Belok Atas" />
+                  return (
+                    <div
+                      key={`${r}-${c}`}
+                      style={{
+                        borderRadius: 16,
+                        background: isWall ? '#E2E8F0' : isChest ? SUNNY_SOFT : CPJ.white,
+                        border: isLPath ? `2.5px dashed ${CPJ.teal}` : `2px solid ${CPJ.charcoal}`,
+                        ...centerCol,
+                        position: 'relative',
+                      }}
+                    >
+                      {isWall && <RockSvg size={50} />}
+                      {isChest && !isBikoHere && <ChestSvg size={60} />}
+                      {!isBikoHere && r === 2 && (c === 1 || c === 2 || c === 3) && (
+                        <SimpleArrowSvg dir={c === 3 ? 'up' : 'right'} size={24} color="#047857" />
+                      )}
+                      {isBikoHere && (
+                        <div style={centerCol}>
+                          <BikoTokenSvg size={66} tired={status === 'oops'} />
+                          {step === 4 && (
+                            <span
+                              style={{
+                                position: 'absolute',
+                                top: -8,
+                                right: -8,
+                                padding: '2px 10px',
+                                borderRadius: 99,
+                                background: CPJ.sunny,
+                                border: `2px solid ${CPJ.charcoal}`,
+                                fontFamily: 'var(--osd-font-display)',
+                                fontSize: 13,
+                                fontWeight: 700,
+                              }}
+                            >
+                              DAPAT!
+                            </span>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  );
+                }),
+              )}
             </div>
 
-            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 21, fontWeight: 700, color: step === 4 ? '#047857' : CPJ.muted, textAlign: 'right' }}>
-              {step === 0 && 'Ulangi 3 kali kanan, lalu belok atas!'}
-              {step >= 1 && step <= 3 && `Jalan Kanan ke-${step} dari 3`}
-              {step === 4 && 'Belok Atas selesai — Dapat Harta!'}
-            </span>
+            <div
+              style={{
+                fontFamily: 'var(--osd-font-display)',
+                fontSize: 20,
+                fontWeight: 700,
+                color: status === 'win' ? '#047857' : status === 'oops' ? '#B91C1C' : CPJ.charcoal,
+                textAlign: 'center',
+              }}
+            >
+              {feedback}
+            </div>
+          </div>
+
+          {/* Right: Enlarged Interactive Drag & Drop Builder */}
+          <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '10px 0' }}>
+            <div>
+              <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 23, fontWeight: 700, marginBottom: 10 }}>
+                Pilih atau Tarik Blok:
+              </div>
+              <div style={{ ...row, gap: 22, alignItems: 'center' }}>
+                <button
+                  type="button"
+                  draggable
+                  className="cpj-card-btn"
+                  onDragStart={(e) => e.dataTransfer.setData('text/plain', 'repeat3')}
+                  onClick={() => placePiece('repeat3')}
+                  style={{ background: 'transparent', border: 'none', padding: 0, cursor: 'grab', opacity: slots.includes('repeat3') ? 0.45 : 1 }}
+                  aria-label="Blok Ulangi 3 kali kanan"
+                >
+                  <RepeatHugBlock count={3} dir="right" scale={1.06} />
+                </button>
+
+                <button
+                  type="button"
+                  draggable
+                  className="cpj-card-btn"
+                  onDragStart={(e) => e.dataTransfer.setData('text/plain', 'up')}
+                  onClick={() => placePiece('up')}
+                  style={{ background: 'transparent', border: 'none', padding: 0, cursor: 'grab', opacity: slots.includes('up') ? 0.45 : 1 }}
+                  aria-label="Blok Belok Atas"
+                >
+                  <LoopArrowBlock dir="up" size={102} stepNum={1} labelText="Belok Atas" />
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, color: CPJ.muted, marginBottom: 10 }}>
+                Susun Urutan Kode (Klik untuk Hapus):
+              </div>
+              <div style={{ ...row, alignItems: 'center', minHeight: 130 }}>
+                {slots.map((piece, idx) => {
+                  const prevFilled = idx > 0 && slots[0] !== null && piece !== null;
+                  const isActive = activeSlot === idx;
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      className="cpj-card-btn"
+                      onDragOver={(e) => e.preventDefault()}
+                      onDrop={handleDropSlot(idx)}
+                      onClick={() => clearSlot(idx)}
+                      style={{
+                        padding: 0,
+                        marginLeft: prevFilled ? -16 : idx > 0 ? 14 : 0,
+                        zIndex: isActive ? 20 : slots.length - idx,
+                        width: piece ? 'auto' : idx === 0 ? 220 : 120,
+                        height: piece ? 'auto' : 112,
+                        borderRadius: piece ? 0 : 20,
+                        background: piece ? 'transparent' : 'rgba(255,255,255,0.65)',
+                        border: piece ? 'none' : '3.5px dashed #94A3B8',
+                        transform: isActive ? 'scale(1.06) translateY(-3px)' : 'none',
+                        filter: isActive ? 'drop-shadow(0 0 10px #FDE047)' : 'none',
+                        transition: 'transform 0.18s ease, filter 0.18s ease',
+                        ...centerCol,
+                        fontFamily: 'var(--osd-font-display)',
+                        fontSize: 26,
+                        fontWeight: 700,
+                        color: CPJ.muted,
+                      }}
+                    >
+                      {piece === 'repeat3' ? (
+                        <RepeatHugBlock count={3} dir="right" scale={1.08} />
+                      ) : piece === 'up' ? (
+                        <LoopArrowBlock dir="up" size={104} stepNum={1} />
+                      ) : (
+                        `Blok ${idx + 1}`
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div style={{ ...row, gap: 14 }}>
+              <button
+                type="button"
+                className="cpj-card-btn"
+                onClick={runCode}
+                style={{ ...actionBtnStyle(CPJ.teal), flex: 1, fontSize: 24, padding: '13px 20px' }}
+              >
+                <PlayTriangleSvg size={20} />
+                <span>{status === 'running' ? 'Berjalan...' : 'Jalankan Kode!'}</span>
+              </button>
+              <button
+                type="button"
+                className="cpj-card-btn"
+                onClick={() => {
+                  if (timerRef.current) window.clearTimeout(timerRef.current);
+                  setSlots([null, null]);
+                  setStep(0);
+                  setActiveSlot(null);
+                  setStatus('idle');
+                  setFeedback('Tarik atau klik blok untuk menyusun urutan!');
+                }}
+                style={{ ...actionBtnStyle(CPJ.white, CPJ.charcoal), fontSize: 22, padding: '13px 22px' }}
+              >
+                <ResetIconSvg size={20} />
+                <span>Reset</span>
+              </button>
+            </div>
           </div>
         </div>
       }
@@ -1502,15 +1558,15 @@ const Slide08Tips: Page = () => (
 );
 
 // ============================================================================
-// SLIDE 09 — Misi Praktik: Labirin Kode Ringkas! (Reuses slide 4.png)
+// SLIDE 09 — Misi Praktik: Labirin Kode Ringkas! (Blok Panah & Repeat Interaktif)
 // ============================================================================
 const Slide09MisiPraktik: Page = () => {
   const [repeatCount, setRepeatCount] = useState(2);
-  const [loopDir, setLoopDir] = useState<Dir>('right');
-  const [turnDir, setTurnDir] = useState<Dir>('up');
+  const [loopDir, setLoopDir] = useState<Dir | null>('right');
+  const [turnDir, setTurnDir] = useState<Dir | null>('up');
   const [bikoPos, setBikoPos] = useState<[number, number]>([2, 0]);
   const [status, setStatus] = useState<'idle' | 'running' | 'win' | 'oops'>('idle');
-  const [message, setMessage] = useState('Hitung kotak lurusnya, lalu atur angka di Blok Ulangi!');
+  const [message, setMessage] = useState('Tarik atau klik blok panah untuk menyusun kode ulangi & belok!');
   const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -1526,11 +1582,30 @@ const Slide09MisiPraktik: Page = () => {
     setTurnDir('up');
     setBikoPos([2, 0]);
     setStatus('idle');
-    setMessage('Hitung kotak lurusnya, lalu atur angka di Blok Ulangi!');
+    setMessage('Tarik atau klik blok panah untuk menyusun kode ulangi & belok!');
+  };
+
+  const assignArrow = (d: Dir) => {
+    if (status === 'running') return;
+    if (!loopDir) {
+      setLoopDir(d);
+    } else if (!turnDir) {
+      setTurnDir(d);
+    } else {
+      setTurnDir(d);
+    }
+    setStatus('idle');
+    setBikoPos([2, 0]);
+    setMessage('Blok terpasang! Klik "Jalan!" atau ubah angkanya.');
   };
 
   const runMaze = () => {
     if (status === 'running') return;
+    if (!loopDir || !turnDir) {
+      setStatus('oops');
+      setMessage('Pasang dulu panah di Blok Ulangi dan Blok Belok!');
+      return;
+    }
     if (timerRef.current) window.clearTimeout(timerRef.current);
     setStatus('running');
     setBikoPos([2, 0]);
@@ -1600,171 +1675,188 @@ const Slide09MisiPraktik: Page = () => {
             height: '100%',
             display: 'grid',
             gridTemplateColumns: '485px 1fr',
-            gap: 22,
-            alignItems: 'stretch',
+            gap: 24,
+            alignItems: 'center',
           }}
         >
-          {/* Left: 4x3 Maze + Keypad Guide */}
-          <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 14 }}>
+          {/* Left: 4x3 Maze */}
+          <div style={{ ...centerCol }}>
             <div
               style={{
-                padding: 6,
-                ...centerCol,
-                flex: 1,
+                display: 'grid',
+                gridTemplateColumns: 'repeat(4, 112px)',
+                gridTemplateRows: 'repeat(3, 134px)',
+                gap: 8,
               }}
             >
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(4, 106px)',
-                  gridTemplateRows: 'repeat(3, 128px)',
-                  gap: 8,
-                }}
-              >
-                {[0, 1, 2].map((r) =>
-                  [0, 1, 2, 3].map((c) => {
-                    const hasBiko = bikoPos[0] === r && bikoPos[1] === c;
-                    const isChest = r === 1 && c === 3;
-                    const isPath = r === 2 || isChest;
-                    const isWall = !isPath;
+              {[0, 1, 2].map((r) =>
+                [0, 1, 2, 3].map((c) => {
+                  const hasBiko = bikoPos[0] === r && bikoPos[1] === c;
+                  const isChest = r === 1 && c === 3;
+                  const isPath = r === 2 || isChest;
+                  const isWall = !isPath;
 
-                    return (
-                      <div
-                        key={`${r}-${c}`}
-                        style={{
-                          borderRadius: 16,
-                          background: isWall ? '#E2E8F0' : isChest ? SUNNY_SOFT : CPJ.white,
-                          border: hasBiko ? `3.5px solid ${CPJ.sky}` : `2px solid ${CPJ.charcoal}`,
-                          ...centerCol,
-                        }}
-                      >
-                        {isWall && <RockSvg size={54} />}
-                        {isChest && !hasBiko && <ChestSvg size={64} />}
-                        {hasBiko && (
-                          <BikoTokenSvg
-                            size={74}
-                            tired={status === 'oops'}
-                            style={{ animation: status === 'win' ? 'cpj-hop 1s ease-in-out infinite' : undefined }}
-                          />
-                        )}
-                        {r === 2 && c === 0 && !hasBiko && (
-                          <span style={{ fontSize: 15, fontWeight: 800, color: CPJ.muted }}>START</span>
-                        )}
-                      </div>
-                    );
-                  }),
-                )}
-              </div>
-            </div>
-
-            <ScratchImageFrame
-              src={imgSlide4}
-              alt="Keypad angka ScratchJr"
-              caption="Ingat di ScratchJr: ketuk angka lalu pilih di keypad"
-              imgStyle={{ width: '100%', height: 112, objectFit: 'contain' }}
-            />
-          </div>
-
-          {/* Right Controls */}
-          <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 10 }}>
-            <div>
-              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, display: 'block', marginBottom: 8 }}>
-                Susunan Kode ScratchJr:
-              </span>
-              <div
-                style={{
-                  ...row,
-                  justifyContent: 'center',
-                  padding: '6px 0',
-                }}
-              >
-                <RepeatHugBlock
-                  count={repeatCount}
-                  dir={loopDir}
-                  scale={0.84}
-                  onCountClick={() => setRepeatCount((c) => (c >= 4 ? 1 : c + 1))}
-                />
-                <div style={{ marginLeft: -12, marginTop: -8 }}>
-                  <LoopArrowBlock dir={turnDir} size={72} active={status === 'running'} />
-                </div>
-              </div>
-            </div>
-
-            <div style={{ ...row, justifyContent: 'space-between', gap: 12 }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 18, fontWeight: 700 }}>
-                  1. Angka Ulangi:
-                </span>
-                <div style={{ ...row, gap: 8 }}>
-                  {[1, 2, 3, 4].map((num) => (
-                    <button
-                      key={num}
-                      type="button"
-                      className="cpj-card-btn"
-                      onClick={() => {
-                        setRepeatCount(num);
-                        setStatus('idle');
-                        setBikoPos([2, 0]);
-                      }}
+                  return (
+                    <div
+                      key={`${r}-${c}`}
                       style={{
-                        width: 46,
-                        height: 46,
-                        borderRadius: 13,
-                        background: repeatCount === num ? CPJ.sunny : CPJ.white,
-                        border: `2.5px solid ${CPJ.charcoal}`,
-                        boxShadow: repeatCount === num ? `0 0 0 3px ${CPJ.charcoal}` : CPJ.softShadow,
-                        fontFamily: 'var(--osd-font-display)',
-                        fontSize: 22,
-                        fontWeight: 700,
+                        borderRadius: 16,
+                        background: isWall ? '#E2E8F0' : isChest ? SUNNY_SOFT : CPJ.white,
+                        border: hasBiko ? `3.5px solid ${CPJ.sky}` : `2px solid ${CPJ.charcoal}`,
+                        ...centerCol,
                       }}
                     >
-                      {num}
-                    </button>
-                  ))}
-                </div>
-              </div>
+                      {isWall && <RockSvg size={56} />}
+                      {isChest && !hasBiko && <ChestSvg size={68} />}
+                      {hasBiko && (
+                        <BikoTokenSvg
+                          size={78}
+                          tired={status === 'oops'}
+                          style={{ animation: status === 'win' ? 'cpj-hop 1s ease-in-out infinite' : undefined }}
+                        />
+                      )}
+                      {r === 2 && c === 0 && !hasBiko && (
+                        <span style={{ fontSize: 15, fontWeight: 800, color: CPJ.muted }}>START</span>
+                      )}
+                    </div>
+                  );
+                }),
+              )}
+            </div>
+          </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 18, fontWeight: 700 }}>
-                  2. Arah Ulangi:
-                </span>
-                <div style={{ ...row, gap: 6 }}>
-                  {DIR_ORDER.map((d) => (
-                    <LoopArrowBlock
-                      key={d}
-                      dir={d}
-                      size={46}
-                      active={loopDir === d}
-                      labelText={DIR_META[d].label}
-                      onClick={() => {
-                        setLoopDir(d);
-                        setStatus('idle');
-                        setBikoPos([2, 0]);
-                      }}
-                    />
-                  ))}
+          {/* Right: Interactive Arrow & Repeat Blocks (no numbered steps, no ScratchJr screenshot) */}
+          <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '10px 0' }}>
+            <div>
+              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 23, fontWeight: 700, display: 'block', marginBottom: 10 }}>
+                Susunan Kode (Tarik atau Klik Blok):
+              </span>
+              <div style={{ ...row, justifyContent: 'center', alignItems: 'center', minHeight: 132 }}>
+                <div
+                  onDragOver={(e) => e.preventDefault()}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    const dir = e.dataTransfer.getData('text/plain') as Dir;
+                    if (DIR_META[dir]) {
+                      setLoopDir(dir);
+                      setStatus('idle');
+                      setBikoPos([2, 0]);
+                    }
+                  }}
+                  onClick={() => {
+                    if (loopDir) {
+                      setLoopDir(null);
+                      setStatus('idle');
+                      setBikoPos([2, 0]);
+                    }
+                  }}
+                  style={{ cursor: 'pointer' }}
+                  title="Klik angka untuk ubah, atau klik blok untuk lepas/pasang panah"
+                >
+                  <RepeatHugBlock
+                    count={repeatCount}
+                    dir={loopDir ?? 'right'}
+                    detached={!loopDir}
+                    scale={1.04}
+                    onCountClick={() => setRepeatCount((c) => (c >= 4 ? 1 : c + 1))}
+                  />
                 </div>
+
+                <button
+                  type="button"
+                  className="cpj-card-btn"
+                  onDragOver={(e) => e.preventDefault()}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    const dir = e.dataTransfer.getData('text/plain') as Dir;
+                    if (DIR_META[dir]) {
+                      setTurnDir(dir);
+                      setStatus('idle');
+                      setBikoPos([2, 0]);
+                    }
+                  }}
+                  onClick={() => {
+                    setTurnDir(null);
+                    setStatus('idle');
+                    setBikoPos([2, 0]);
+                  }}
+                  style={{
+                    marginLeft: -16,
+                    marginTop: -10,
+                    padding: 0,
+                    width: turnDir ? 'auto' : 98,
+                    height: turnDir ? 'auto' : 90,
+                    borderRadius: turnDir ? 0 : 18,
+                    background: turnDir ? 'transparent' : 'rgba(255,255,255,0.65)',
+                    border: turnDir ? 'none' : '3.5px dashed #94A3B8',
+                    ...centerCol,
+                    fontFamily: 'var(--osd-font-display)',
+                    fontSize: 18,
+                    fontWeight: 700,
+                    color: CPJ.muted,
+                  }}
+                  title="Klik untuk melepas blok belok"
+                >
+                  {turnDir ? (
+                    <LoopArrowBlock dir={turnDir} size={90} active={status === 'running'} />
+                  ) : (
+                    'Belok'
+                  )}
+                </button>
               </div>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 18, fontWeight: 700 }}>
-                3. Blok Belok Setelah Ulangi:
+            <div style={{ ...row, justifyContent: 'center', gap: 14 }}>
+              <button
+                type="button"
+                className="cpj-card-btn"
+                onClick={() => {
+                  setRepeatCount((c) => Math.max(1, c - 1));
+                  setStatus('idle');
+                  setBikoPos([2, 0]);
+                }}
+                style={{ ...actionBtnStyle(CPJ.coral), width: 48, height: 48, padding: 0, fontSize: 28 }}
+                aria-label="Kurangi angka ulangi"
+              >
+                -
+              </button>
+              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700, minWidth: 98, textAlign: 'center' }}>
+                Ulangi {repeatCount}×
               </span>
-              <div style={{ ...row, gap: 10 }}>
+              <button
+                type="button"
+                className="cpj-card-btn"
+                onClick={() => {
+                  setRepeatCount((c) => Math.min(4, c + 1));
+                  setStatus('idle');
+                  setBikoPos([2, 0]);
+                }}
+                style={{ ...actionBtnStyle(CPJ.teal), width: 48, height: 48, padding: 0, fontSize: 28 }}
+                aria-label="Tambah angka ulangi"
+              >
+                +
+              </button>
+            </div>
+
+            <div>
+              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, display: 'block', marginBottom: 8 }}>
+                Tarik atau Klik Blok Panah:
+              </span>
+              <div style={{ ...row, justifyContent: 'center', gap: 16 }}>
                 {DIR_ORDER.map((d) => (
-                  <LoopArrowBlock
+                  <div
                     key={d}
-                    dir={d}
-                    size={46}
-                    active={turnDir === d}
-                    labelText={DIR_META[d].label}
-                    onClick={() => {
-                      setTurnDir(d);
-                      setStatus('idle');
-                      setBikoPos([2, 0]);
-                    }}
-                  />
+                    draggable
+                    onDragStart={(e) => e.dataTransfer.setData('text/plain', d)}
+                    style={{ cursor: 'grab' }}
+                  >
+                    <LoopArrowBlock
+                      dir={d}
+                      size={66}
+                      labelText={DIR_META[d].label}
+                      onClick={() => assignArrow(d)}
+                    />
+                  </div>
                 ))}
               </div>
             </div>
@@ -1894,10 +1986,6 @@ export const notes: (string | undefined)[] = [
   `Halo Code Explorer cilik! Di Pertemuan 9 hari ini, Biko punya jurus baru bernama Blok Ulangi (Repeat)!
 Kita bisa membuat kode panah yang panjang menjadi super pendek dan ringkas!`,
 
-  `Ada dua misi kita hari ini:
-1. Mengenal Blok Ulangi (Repeat) yang berbentuk seperti pelukan oranye.
-2. Mengubah kode panjang 3 langkah menjadi 1 blok super ringkas!`,
-
   `Masalah Coder: Di ScratchJr tema luar angkasa, karakter harus jalan 5 langkah lurus ke kanan menuju Bintang.
 Kalau kita menyusun 5 blok panah kanan satu per satu, tangan kita capek dan layarnya penuh!`,
 
@@ -1931,7 +2019,6 @@ export const meta: SlideMeta = {
 
 export default [
   Slide01Cover,
-  Slide02Misi,
   Slide03Masalah,
   Slide04BlokUlangi,
   Slide05SulapKode,
