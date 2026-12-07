@@ -12,12 +12,10 @@ import {
   StandardSlide,
   WhiteBox,
 } from '../../components/CleanSlideKit';
-import imgMouse from '../../Gambar/mouse wireles.jpg';
 import imgQuickMouse from '../../Gambar/Quick Online Mouse Test to Spot Broken or Stuck___.jpg';
 import imgTrackpad from '../../Gambar/trackpad laptop.jpg';
 import imgBalloonPop from '../../Gambar/Balloon Pop Frenzy.jpg';
 import imgRedCursor from '../../Gambar/Red cute cursor.jpg';
-import imgHandMouseTop from '../../Gambar/Left-Handed School Supplies for Kids.jpg';
 import imgGrabMouse from '../../Gambar/grabbing a mouse.jpg';
 import imgMacTrackpad from '../../Gambar/How to Right-Click on Your Mac.jpg';
 import imgKidCoding from '../../Gambar/“Another destination, another piece of peace_”.jpg';
@@ -103,46 +101,45 @@ const CheckCircleSvg = ({ size = 30, color = CPJ.teal }: { size?: number; color?
 // ============================================================================
 const Slide01Cover: Page = () => (
   <CleanCanvas theme="cover">
-    {/* Left Column: Oversized Hero Title & Clear Subtitle */}
+    {/* Left Column: Oversized Hero Title Only */}
     <div
       style={{
-        ...abs(96, 140, 660, 800),
+        ...abs(96, 130, 660, 820),
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',
-        gap: 34,
       }}
     >
       <h1
         style={{
           margin: 0,
           fontFamily: 'var(--osd-font-display)',
-          fontSize: 112,
-          fontWeight: 700,
-          lineHeight: 1.08,
+          fontSize: 124,
+          fontWeight: 800,
+          lineHeight: 1.06,
           letterSpacing: '-0.025em',
           color: CPJ.charcoal,
+          textShadow: '0 4px 0 rgba(255,255,255,0.9)',
         }}
       >
         Misi
         <br />
         Pecahkan
         <br />
-        <Highlight color={CPJ.sunnyBright}>Balon</Highlight>
+        <span
+          style={{
+            display: 'inline-block',
+            marginTop: 8,
+            background: CPJ.sunnyBright,
+            padding: '4px 30px 12px',
+            borderRadius: 26,
+            border: `4.5px solid ${CPJ.charcoal}`,
+            boxShadow: '0 8px 0 rgba(30,30,44,0.16)',
+          }}
+        >
+          Balon!
+        </span>
       </h1>
-
-      <p
-        style={{
-          margin: 0,
-          fontFamily: 'var(--osd-font-display)',
-          fontSize: 38,
-          fontWeight: 700,
-          color: '#0F766E',
-          lineHeight: 1.32,
-        }}
-      >
-        Tangkas Klik Mouse &amp; Jaga Mata Sehat
-      </p>
     </div>
 
     {/* Center-Right Hero Card with Generous Gap to Biko */}
@@ -217,9 +214,9 @@ const BALLOON_TARGETS = [
 
 const Slide02Kursor: Page = () => {
   const stageRef = useRef<HTMLDivElement>(null);
-  const [targetIdx, setTargetIdx] = useState(0);
+  const [targetIdx, setTargetIdx] = useState<number | null>(null);
   const [pointerPos, setPointerPos] = useState<{ x: number; y: number } | null>(null);
-  const currentTarget = BALLOON_TARGETS[targetIdx];
+  const currentTarget = targetIdx !== null ? BALLOON_TARGETS[targetIdx] : null;
 
   const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
     const rect = stageRef.current?.getBoundingClientRect();
@@ -233,8 +230,8 @@ const Slide02Kursor: Page = () => {
     });
   };
 
-  const cursorLeft = pointerPos ? pointerPos.x - 16 : currentTarget.left - 34;
-  const cursorTop = pointerPos ? pointerPos.y - 12 : currentTarget.top + 48;
+  const cursorLeft = pointerPos ? pointerPos.x - 16 : currentTarget ? currentTarget.left - 34 : 210;
+  const cursorTop = pointerPos ? pointerPos.y - 12 : currentTarget ? currentTarget.top + 48 : 420;
 
   return (
     <StandardSlide
@@ -271,34 +268,10 @@ const Slide02Kursor: Page = () => {
             />
           </svg>
 
-          {/* Real Mouse Photo Card at Bottom-Left */}
-          <div
-            style={{
-              position: 'absolute',
-              left: 38,
-              bottom: 96,
-              background: CPJ.white,
-              borderRadius: 24,
-              border: `3px solid ${CPJ.skyLight}`,
-              boxShadow: CPJ.softShadow,
-              padding: '14px 18px',
-              ...centerCol,
-              gap: 8,
-            }}
-          >
-            <img
-              src={imgHandMouseTop}
-              alt="Tangan menggerakkan mouse"
-              style={{ width: 175, height: 150, objectFit: 'contain' }}
-            />
-            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, color: CPJ.charcoal }}>
-              Geser Pelan
-            </span>
-          </div>
-
-          {/* Clickable Plain Balloons (Tanpa Bintang) */}
+          {/* Clickable Plain Balloons (Balon merah bertanda "Klik" di awal) */}
           {BALLOON_TARGETS.map((item, idx) => {
             const active = idx === targetIdx;
+            const showInitialKlik = targetIdx === null && idx === 0;
             return (
               <button
                 key={item.id}
@@ -316,12 +289,12 @@ const Slide02Kursor: Page = () => {
                   background: 'transparent',
                   border: 'none',
                   padding: 0,
-                  transform: active ? 'scale(1.1)' : 'scale(0.95)',
-                  opacity: active ? 1 : 0.85,
+                  transform: active ? 'scale(1.1)' : showInitialKlik ? 'scale(1.03)' : 'scale(0.95)',
+                  opacity: active || showInitialKlik || targetIdx === null ? 1 : 0.85,
                 }}
               >
                 <BalloonSvg color={item.color} width={128} />
-                {active && (
+                {(active || showInitialKlik) && (
                   <div
                     style={{
                       position: 'absolute',
@@ -329,15 +302,15 @@ const Slide02Kursor: Page = () => {
                       right: -18,
                       padding: '5px 14px',
                       borderRadius: 99,
-                      background: CPJ.sunnyBright,
+                      background: active ? CPJ.teal : CPJ.sunnyBright,
                       border: `2.5px solid ${CPJ.charcoal}`,
                       fontFamily: 'var(--osd-font-display)',
                       fontSize: 19,
                       fontWeight: 700,
-                      color: CPJ.charcoal,
+                      color: active ? CPJ.white : CPJ.charcoal,
                     }}
                   >
-                    Pas!
+                    {active ? 'Pas!' : 'Klik'}
                   </div>
                 )}
               </button>
@@ -366,19 +339,16 @@ const Slide02Kursor: Page = () => {
           <div
             style={{
               position: 'absolute',
-              left: 32,
+              left: 34,
               bottom: 24,
-              padding: '10px 22px',
-              borderRadius: 16,
-              background: CPJ.white,
-              border: `2.5px solid ${CPJ.sunny}`,
               fontFamily: 'var(--osd-font-display)',
-              fontSize: 22,
+              fontSize: 24,
               fontWeight: 700,
               color: CPJ.charcoal,
+              pointerEvents: 'none',
             }}
           >
-            Geser di area ini atau klik balonnya!
+            Geser mouse atau klik balonnya!
           </div>
         </div>
       }
@@ -555,13 +525,11 @@ const Slide03KlikMouse: Page = () => {
 
             <div
               style={{
-                padding: '10px 24px',
-                borderRadius: 16,
-                background: CPJ.sunnyBright,
-                border: `2.5px solid ${CPJ.charcoal}`,
+                padding: '6px 10px',
                 fontFamily: 'var(--osd-font-display)',
-                fontSize: 23,
+                fontSize: 25,
                 fontWeight: 700,
+                color: CPJ.charcoal,
                 textAlign: 'center',
               }}
             >
@@ -731,12 +699,9 @@ const Slide04KlikTrackpad: Page = () => {
 
             <div
               style={{
-                padding: '10px 22px',
-                borderRadius: 16,
-                background: '#ECFDF5',
-                border: `2.5px solid ${CPJ.teal}`,
+                padding: '6px 10px',
                 fontFamily: 'var(--osd-font-display)',
-                fontSize: 22,
+                fontSize: 24,
                 fontWeight: 700,
                 color: CPJ.charcoal,
                 textAlign: 'center',
@@ -910,26 +875,25 @@ const Slide05TebakTombol: Page = () => {
             </button>
           </div>
 
-          {/* Bottom Feedback Banner */}
+          {/* Bottom Feedback Text (tanpa kotak kuning & gambar mouse kecil) */}
           <div
             style={{
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              gap: 18,
-              padding: '14px 26px',
-              borderRadius: 22,
-              background: choice === 'left' ? '#ECFDF5' : choice === 'right' ? '#FEF2F2' : '#FEF9C3',
-              border: `3px solid ${choice === 'left' ? CPJ.teal : choice === 'right' ? CPJ.coral : CPJ.sunny}`,
+              gap: 14,
+              padding: '6px 12px',
             }}
           >
-            <img
-              src={imgMouse}
-              alt="Mouse wireless asli"
-              style={{ width: 56, height: 56, objectFit: 'contain', borderRadius: 12, background: CPJ.white, padding: 4 }}
-            />
             {choice === 'left' && <CheckCircleSvg size={32} color={CPJ.teal} />}
-            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 29, fontWeight: 700, color: CPJ.charcoal }}>
+            <span
+              style={{
+                fontFamily: 'var(--osd-font-display)',
+                fontSize: 30,
+                fontWeight: 700,
+                color: choice === 'left' ? '#047857' : choice === 'right' ? '#B91C1C' : CPJ.charcoal,
+              }}
+            >
               {choice === 'left'
                 ? 'BENAR! Itu Tombol Kiri!'
                 : choice === 'right'
@@ -1314,34 +1278,21 @@ const Slide08MisiBalon: Page = () => {
             gap: 18,
           }}
         >
-          {/* Top Row: Score + Real Reference + Reset */}
+          {/* Top Row: Score + Reset */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-              <div
-                style={{
-                  padding: '10px 22px',
-                  borderRadius: 16,
-                  background: '#FEF9C3',
-                  border: `2.5px solid ${CPJ.sunny}`,
-                  fontFamily: 'var(--osd-font-display)',
-                  fontSize: 26,
-                  fontWeight: 700,
-                  color: CPJ.charcoal,
-                }}
-              >
-                Balon Pecah: {score} / {balloons.length}
-              </div>
-              <img
-                src={imgBalloonPop}
-                alt="Contoh balon pecah"
-                style={{
-                  width: 96,
-                  height: 54,
-                  objectFit: 'cover',
-                  borderRadius: 14,
-                  border: `2.5px solid ${CPJ.skyLight}`,
-                }}
-              />
+            <div
+              style={{
+                padding: '10px 22px',
+                borderRadius: 16,
+                background: '#FEF9C3',
+                border: `2.5px solid ${CPJ.sunny}`,
+                fontFamily: 'var(--osd-font-display)',
+                fontSize: 26,
+                fontWeight: 700,
+                color: CPJ.charcoal,
+              }}
+            >
+              Balon Pecah: {score} / {balloons.length}
             </div>
 
             <button
@@ -1464,16 +1415,14 @@ const Slide08MisiBalon: Page = () => {
             <div
               style={{
                 position: 'absolute',
-                left: 24,
+                left: 28,
                 bottom: 20,
-                padding: '10px 22px',
-                borderRadius: 16,
-                background: score === balloons.length ? '#ECFDF5' : CPJ.white,
-                border: `2.5px solid ${score === balloons.length ? CPJ.teal : CPJ.sunny}`,
                 fontFamily: 'var(--osd-font-display)',
-                fontSize: 22,
+                fontSize: 25,
                 fontWeight: 700,
-                color: CPJ.charcoal,
+                color: score === balloons.length ? '#047857' : CPJ.charcoal,
+                textShadow: '0 2px 6px rgba(255,255,255,0.9)',
+                pointerEvents: 'none',
               }}
             >
               {score === balloons.length ? 'Menang semua! Klik Ulang untuk main lagi!' : 'Arahkan panah & klik semua balon!'}
