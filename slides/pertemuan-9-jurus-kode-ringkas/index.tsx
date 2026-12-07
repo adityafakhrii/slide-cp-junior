@@ -1412,10 +1412,11 @@ const Slide07UlangiBelok: Page = () => {
               <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, color: CPJ.muted, marginBottom: 10 }}>
                 Susun Urutan Kode (Klik untuk Hapus):
               </div>
-              <div style={{ ...row, alignItems: 'center', minHeight: 130 }}>
+              <div style={{ ...row, alignItems: 'flex-start', minHeight: 142 }}>
                 {slots.map((piece, idx) => {
                   const prevFilled = idx > 0 && slots[0] !== null && piece !== null;
                   const isActive = activeSlot === idx;
+                  const overlapPx = slots[0] === 'repeat3' ? -42 : -26;
                   return (
                     <button
                       key={idx}
@@ -1426,16 +1427,16 @@ const Slide07UlangiBelok: Page = () => {
                       onClick={() => clearSlot(idx)}
                       style={{
                         padding: 0,
-                        marginLeft: prevFilled ? -16 : idx > 0 ? 14 : 0,
+                        marginLeft: prevFilled ? overlapPx : idx > 0 ? 14 : 0,
                         zIndex: isActive ? 20 : slots.length - idx,
-                        width: piece ? 'auto' : idx === 0 ? 220 : 120,
-                        height: piece ? 'auto' : 112,
+                        width: piece ? 'auto' : idx === 0 ? 248 : 136,
+                        height: piece ? 'auto' : 126,
                         borderRadius: piece ? 0 : 20,
                         background: piece ? 'transparent' : 'rgba(255,255,255,0.65)',
                         border: piece ? 'none' : '3.5px dashed #94A3B8',
                         transform: isActive ? 'scale(1.06) translateY(-3px)' : 'none',
                         filter: isActive ? 'drop-shadow(0 0 10px #FDE047)' : 'none',
-                        transition: 'transform 0.18s ease, filter 0.18s ease',
+                        transition: 'transform 0.18s ease, filter 0.18s ease, margin-left 0.18s ease',
                         ...centerCol,
                         fontFamily: 'var(--osd-font-display)',
                         fontSize: 26,
@@ -1444,9 +1445,9 @@ const Slide07UlangiBelok: Page = () => {
                       }}
                     >
                       {piece === 'repeat3' ? (
-                        <RepeatHugBlock count={3} dir="right" scale={1.08} />
+                        <RepeatHugBlock count={3} dir="right" scale={1.15} />
                       ) : piece === 'up' ? (
-                        <LoopArrowBlock dir="up" size={104} stepNum={1} />
+                        <LoopArrowBlock dir="up" size={136} stepNum={1} />
                       ) : (
                         `Blok ${idx + 1}`
                       )}
@@ -1787,8 +1788,8 @@ const Slide09MisiPraktik: Page = () => {
 
           {/* Right: Clean Row of Separated Blocks (Up/Down/Left/Right + Repeat) + Interactive Connected Track */}
           <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '14px 0' }}>
-            {/* Separated Blocks in One Neat Row */}
-            <div style={{ ...row, justifyContent: 'center', gap: 14, alignItems: 'center' }}>
+            {/* Separated Blocks in One Neat Row (Enlarged) */}
+            <div style={{ ...row, justifyContent: 'center', gap: 12, alignItems: 'center' }}>
               {paletteDirs.map((d) => (
                 <div
                   key={d}
@@ -1798,7 +1799,7 @@ const Slide09MisiPraktik: Page = () => {
                 >
                   <LoopArrowBlock
                     dir={d}
-                    size={64}
+                    size={82}
                     labelText={DIR_META[d].label}
                     onClick={() => assignPiece(d)}
                   />
@@ -1820,12 +1821,12 @@ const Slide09MisiPraktik: Page = () => {
                 }}
                 aria-label="Blok Ulangi"
               >
-                <RepeatHugBlock count={repeatCount} detached scale={0.78} />
+                <RepeatHugBlock count={repeatCount} detached scale={0.88} />
               </button>
             </div>
 
-            {/* Interactive Connect / Detach Workspace */}
-            <div style={{ ...row, justifyContent: 'center', alignItems: 'center', minHeight: 148 }}>
+            {/* Interactive Connect / Detach Workspace (Flush Puzzle Interlock) */}
+            <div style={{ ...row, justifyContent: 'center', alignItems: 'flex-start', minHeight: 154 }}>
               <div
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={(e) => {
@@ -1856,15 +1857,17 @@ const Slide09MisiPraktik: Page = () => {
                   setMessage('');
                 }}
                 style={{
-                  width: hasRepeat ? 'auto' : 228,
-                  height: hasRepeat ? 'auto' : 118,
+                  position: 'relative',
+                  zIndex: 2,
+                  width: hasRepeat ? 'auto' : 254,
+                  height: hasRepeat ? 'auto' : 132,
                   borderRadius: hasRepeat ? 0 : 22,
                   background: hasRepeat ? 'transparent' : 'rgba(255,255,255,0.65)',
                   border: hasRepeat ? 'none' : '3.5px dashed #94A3B8',
                   cursor: hasRepeat ? 'pointer' : 'default',
                   ...centerCol,
                   fontFamily: 'var(--osd-font-display)',
-                  fontSize: 24,
+                  fontSize: 26,
                   fontWeight: 700,
                   color: CPJ.muted,
                 }}
@@ -1875,7 +1878,7 @@ const Slide09MisiPraktik: Page = () => {
                     count={repeatCount}
                     dir={loopDir ?? 'right'}
                     detached={!loopDir}
-                    scale={1.08}
+                    scale={1.2}
                     onCountClick={() => {
                       setRepeatCount((c) => (c >= 4 ? 1 : c + 1));
                       setStatus('idle');
@@ -1909,24 +1912,26 @@ const Slide09MisiPraktik: Page = () => {
                   setMessage('');
                 }}
                 style={{
-                  marginLeft: hasRepeat && turnDir ? -16 : 14,
-                  marginTop: hasRepeat && turnDir ? -10 : 0,
+                  position: 'relative',
+                  zIndex: 1,
+                  marginLeft: hasRepeat && turnDir ? -44 : 16,
                   padding: 0,
-                  width: turnDir ? 'auto' : 110,
-                  height: turnDir ? 'auto' : 104,
+                  width: turnDir ? 'auto' : 132,
+                  height: turnDir ? 'auto' : 132,
                   borderRadius: turnDir ? 0 : 20,
                   background: turnDir ? 'transparent' : 'rgba(255,255,255,0.65)',
                   border: turnDir ? 'none' : '3.5px dashed #94A3B8',
+                  transition: 'margin-left 0.18s ease',
                   ...centerCol,
                   fontFamily: 'var(--osd-font-display)',
-                  fontSize: 22,
+                  fontSize: 24,
                   fontWeight: 700,
                   color: CPJ.muted,
                 }}
                 title="Klik untuk melepas blok belok"
               >
                 {turnDir ? (
-                  <LoopArrowBlock dir={turnDir} size={96} active={status === 'running'} />
+                  <LoopArrowBlock dir={turnDir} size={142} active={status === 'running'} />
                 ) : (
                   'Belok'
                 )}
