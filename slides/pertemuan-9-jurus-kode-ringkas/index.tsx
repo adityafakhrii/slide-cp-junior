@@ -1,13 +1,16 @@
 import { Fragment, useEffect, useId, useRef, useState, type CSSProperties, type DragEvent } from 'react';
 import type { Page, SlideMeta } from '@open-slide/core';
 import {
+  BikoCorner,
   CLEAN_DESIGN,
   CLEAN_TRANSITION,
   CPJ,
-  CoverSlide,
+  CleanCanvas,
   Highlight,
   InlineHighlight,
   StandardSlide,
+  WhiteBox,
+  abs,
 } from '../../components/CleanSlideKit';
 
 import imgSlide21 from '../../Gambar/slide 2.1.png';
@@ -89,6 +92,19 @@ const SimpleArrowSvg = ({ dir, size = 28, color = CPJ.charcoal }: { dir: Dir; si
       strokeLinecap="round"
       strokeLinejoin="round"
     />
+  </svg>
+);
+
+const PlayTriangleSvg = ({ size = 20, color = CPJ.white }: { size?: number; color?: string }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" style={{ display: 'block', flexShrink: 0 }}>
+    <path d="M6 4 L20 12 L6 20 Z" fill={color} stroke={CPJ.charcoal} strokeWidth={2} strokeLinejoin="round" />
+  </svg>
+);
+
+const ResetIconSvg = ({ size = 20, color = CPJ.charcoal }: { size?: number; color?: string }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" style={{ display: 'block', flexShrink: 0 }}>
+    <path d="M4 12 A8 8 0 1 1 6.5 17.8" stroke={color} strokeWidth={2.8} strokeLinecap="round" />
+    <path d="M4 7 V12 H9" stroke={color} strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
@@ -582,38 +598,76 @@ const actionBtnStyle = (bg: string, color = CPJ.white): CSSProperties => ({
 });
 
 // ============================================================================
-// SLIDE 01 — Cover (Fokus Judul + Blok Ulangi ScratchJr)
+// SLIDE 01 — Cover (Fokus Judul Besar + Blok Ulangi ScratchJr)
 // ============================================================================
 const Slide01Cover: Page = () => (
-  <CoverSlide
-    title={
-      <>
-        Jurus
+  <CleanCanvas theme="cover">
+    <div
+      style={{
+        ...abs(96, 112, 720, 860),
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+      }}
+    >
+      <h1
+        style={{
+          margin: 0,
+          fontFamily: 'var(--osd-font-display)',
+          fontSize: 106,
+          fontWeight: 800,
+          lineHeight: 1.06,
+          letterSpacing: '-0.025em',
+          color: CPJ.charcoal,
+          textShadow: '0 4px 0 rgba(255,255,255,0.9)',
+        }}
+      >
+        Jurus Kode
         <br />
-        <Highlight color={CPJ.sunnyBright}>Kode Ringkas!</Highlight>
-      </>
-    }
-    heroVisual={
-      <div style={{ ...centerCol, gap: 24, width: '100%', height: '100%' }}>
-        <ScratchImageFrame
-          src={imgSlide4}
-          alt="Blok Repeat 4 dengan keypad angka di ScratchJr"
-          caption="Blok Ulangi & Keypad Angka di ScratchJr"
-          imgStyle={{ maxHeight: 240 }}
-          style={{ width: '100%' }}
-        />
+        <span
+          style={{
+            display: 'inline-block',
+            marginTop: 10,
+            background: CPJ.sunnyBright,
+            padding: '4px 30px 12px',
+            borderRadius: 24,
+            border: `4.5px solid ${CPJ.charcoal}`,
+            boxShadow: '0 8px 0 rgba(30,30,44,0.16)',
+          }}
+        >
+          Ringkas!
+        </span>
+      </h1>
+    </div>
 
-        <ScratchImageFrame
-          src={imgSlide21}
-          alt="Blok Repeat 3 memeluk blok panah kanan"
-          caption="Pelukan Oranye: Ulangi Gerak Kanan 3 Kali"
-          imgStyle={{ maxHeight: 210 }}
-          style={{ width: '92%' }}
-        />
-      </div>
-    }
-    mascot="wave"
-  />
+    <WhiteBox
+      left={846}
+      top={156}
+      width={615}
+      height={750}
+      padding={34}
+      borderColor={CPJ.sunny}
+      style={{ borderRadius: 44, ...centerCol, justifyContent: 'space-around', gap: 20 }}
+    >
+      <ScratchImageFrame
+        src={imgSlide4}
+        alt="Blok Repeat 4 dengan keypad angka di ScratchJr"
+        caption="Blok Ulangi & Keypad Angka di ScratchJr"
+        imgStyle={{ maxHeight: 240 }}
+        style={{ width: '100%' }}
+      />
+
+      <ScratchImageFrame
+        src={imgSlide21}
+        alt="Blok Repeat 3 memeluk blok panah kanan"
+        caption="Pelukan Oranye: Ulangi Gerak Kanan 3 Kali"
+        imgStyle={{ maxHeight: 210 }}
+        style={{ width: '92%' }}
+      />
+    </WhiteBox>
+
+    <BikoCorner pose="wave" alt="Biko menyapa" width={390} right={52} bottom={20} />
+  </CleanCanvas>
 );
 
 // ============================================================================
