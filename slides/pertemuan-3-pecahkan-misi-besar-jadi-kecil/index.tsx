@@ -1,13 +1,16 @@
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type DragEvent, type PointerEvent } from 'react';
 import type { Page, SlideMeta } from '@open-slide/core';
 import {
+  abs,
+  BikoCorner,
   CLEAN_DESIGN,
   CLEAN_TRANSITION,
+  CleanCanvas,
   CPJ,
-  CoverSlide,
   Highlight,
   InlineHighlight,
   StandardSlide,
+  WhiteBox,
 } from '../../components/CleanSlideKit';
 import imgSiapkanSikat from "../../Gambar/Dentist goes viral after sharing 3 occasions when you shouldn't brush your teeth — USA TODAY.jpg";
 import imgGosokGigi from '../../assets/pertemuan-3/gosok-gigi.jpg';
@@ -16,7 +19,6 @@ import imgAmbilRoti from '../../Gambar/Download Slice of White Bread isolated on
 import imgOlesSelai from '../../assets/pertemuan-3/oles-selai.jpg';
 import imgTutupRoti from '../../Gambar/23 Things Every Kid Had in Their Lunchbox in the 1970s (Some Are Gone Forever!).jpg';
 import imgPuzzleKids from '../../Gambar/Princess and Unicorn Puzzle - 72 Pieces Jigsaw Puzzle for Kids.jpg';
-import imgPuzzleTop from '../../Gambar/Customized Family Puzzle_ A Fun Activity for Parents (and a Chance to Test Your Patience) 🧩.jpg';
 import imgQuickMouse from '../../Gambar/Quick Online Mouse Test to Spot Broken or Stuck___.jpg';
 import imgRedCursor from '../../Gambar/Red cute cursor.jpg';
 import imgTrophyKid from '../../Gambar/download (89).jpg';
@@ -112,60 +114,64 @@ const StepNumberBadge = ({
 );
 
 // ============================================================================
-// SLIDE 01 — Sampul Pertemuan 3 (Gaya Pertemuan 1 + 100% Foto Asli)
+// SLIDE 01 — Sampul Pertemuan 3 (Judul Menonjol Tanpa Kotak Kiri / 1-2-3 Kanan)
 // ============================================================================
 const Slide01Cover: Page = () => (
-  <CoverSlide
-    title={
-      <>
-        Pecahkan <Highlight color={CPJ.sunnyBright}>Misi Besar</Highlight>
+  <CleanCanvas theme="cover">
+    <div
+      style={{
+        ...abs(96, 120, 680, 840),
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+      }}
+    >
+      <h1
+        style={{
+          margin: 0,
+          fontFamily: 'var(--osd-font-display)',
+          fontSize: 108,
+          fontWeight: 800,
+          lineHeight: 1.08,
+          letterSpacing: '-0.025em',
+          color: CPJ.charcoal,
+          textShadow: '0 4px 0 rgba(255,255,255,0.9)',
+        }}
+      >
+        Pecahkan
+        <br />
+        <span
+          style={{
+            display: 'inline-block',
+            margin: '8px 0',
+            background: CPJ.sunnyBright,
+            padding: '4px 26px 10px',
+            borderRadius: 24,
+            border: `4.5px solid ${CPJ.charcoal}`,
+            boxShadow: '0 8px 0 rgba(30,30,44,0.16)',
+          }}
+        >
+          Misi Besar
+        </span>
         <br />
         Jadi Kecil!
-      </>
-    }
-    subtitle="Susun Urutan Sikat Gigi & Buat Roti di Layar"
-    previews={[
-      {
-        label: 'Puzzle',
-        borderColor: CPJ.coral,
-        visual: (
-          <img
-            src={imgPuzzleTop}
-            alt="Anak-anak menyusun puzzle warna-warni"
-            style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 10 }}
-          />
-        ),
-      },
-      {
-        label: 'Sikat Gigi',
-        borderColor: CPJ.sky,
-        visual: (
-          <img
-            src={imgSiapkanSikat}
-            alt="Menyiapkan sikat gigi dan pasta"
-            style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 10 }}
-          />
-        ),
-      },
-      {
-        label: 'Buat Roti',
-        borderColor: CPJ.teal,
-        visual: (
-          <img
-            src={imgOlesSelai}
-            alt="Roti tawar dioles selai cokelat"
-            style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: 10 }}
-          />
-        ),
-      },
-    ]}
-    heroVisual={
+      </h1>
+    </div>
+
+    <WhiteBox
+      left={816}
+      top={190}
+      width={635}
+      height={680}
+      padding={26}
+      borderColor={CPJ.sunny}
+      style={{ borderRadius: 44, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+    >
       <div
         style={{
           position: 'relative',
           width: '100%',
           height: '100%',
-          minHeight: 0,
           borderRadius: 28,
           overflow: 'hidden',
           border: `3px solid ${CPJ.tealLight}`,
@@ -185,187 +191,12 @@ const Slide01Cover: Page = () => (
             display: 'block',
           }}
         />
-        <div
-          style={{
-            position: 'absolute',
-            left: 20,
-            right: 20,
-            bottom: 20,
-            padding: '12px 20px',
-            borderRadius: 18,
-            background: 'rgba(255, 255, 255, 0.94)',
-            border: `2.5px solid ${CPJ.charcoal}`,
-            boxShadow: CPJ.softShadow,
-            ...rowCenter,
-            gap: 12,
-          }}
-        >
-          <StepNumberBadge num={1} color={CPJ.sky} size={40} />
-          <ArrowBadgeSvg size={26} />
-          <StepNumberBadge num={2} color={CPJ.sunny} size={40} />
-          <ArrowBadgeSvg size={26} />
-          <StepNumberBadge num={3} color={CPJ.teal} size={40} />
-        </div>
       </div>
-    }
-    mascot="wave"
-  />
+    </WhiteBox>
+
+    <BikoCorner pose="wave" alt="Biko menyapa" width={365} right={48} bottom={20} />
+  </CleanCanvas>
 );
-
-// ============================================================================
-// SLIDE 02 — Rahasia Coder: Pecah Misi Besar Jadi Langkah Kecil! (Interaktif)
-// ============================================================================
-const SPLIT_STEPS = [
-  { n: 1, color: CPJ.sky, text: 'Siapkan', img: imgSiapkanSikat, alt: 'Siapkan sikat dan pasta gigi' },
-  { n: 2, color: CPJ.sunny, text: 'Gosok', img: imgGosokGigi, alt: 'Gosok gigi berbusa' },
-  { n: 3, color: CPJ.teal, text: 'Bilas', img: imgKumurAir, alt: 'Bilas bersih dengan air' },
-] as const;
-
-const Slide02PecahMisi: Page = () => {
-  const [split, setSplit] = useState(true);
-
-  return (
-    <StandardSlide
-      theme="sunnySky"
-      title={
-        <>
-          <Highlight color={CPJ.sunnyBright}>Pecah Misi</Highlight> Jadi Kecil!
-        </>
-      }
-      visual={
-        <div
-          style={{
-            width: '100%',
-            height: '100%',
-            minHeight: 0,
-            borderRadius: 26,
-            background: 'linear-gradient(180deg, #FEF9C3 0%, #ECFDF5 100%)',
-            border: `2.5px solid ${CPJ.sunnyLight}`,
-            padding: 24,
-            display: 'grid',
-            gridTemplateRows: 'auto minmax(0, 1fr) auto',
-            justifyItems: 'center',
-            gap: 18,
-          }}
-        >
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700, color: CPJ.charcoal }}>
-            {split ? 'Dipecah Jadi 3 Langkah Kecil:' : '1 Misi Besar Masih Utuh:'}
-          </span>
-
-          {!split ? (
-            <div
-              style={{
-                width: '100%',
-                maxWidth: 680,
-                height: '100%',
-                minHeight: 0,
-                borderRadius: 26,
-                background: CPJ.white,
-                border: `4px solid ${CPJ.coral}`,
-                boxShadow: CPJ.softShadow,
-                padding: 16,
-                display: 'grid',
-                gridTemplateRows: 'minmax(0, 1fr) auto',
-                justifyItems: 'center',
-                gap: 12,
-                overflow: 'hidden',
-              }}
-            >
-              <div style={{ position: 'relative', width: '100%', height: '100%', minHeight: 0, borderRadius: 18, overflow: 'hidden' }}>
-                <img
-                  src={imgPuzzleTop}
-                  alt="Puzzle besar dengan banyak kepingan"
-                  style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                />
-              </div>
-              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700, color: CPJ.coral }}>
-                Banyak Sekali! Mulai dari Mana?
-              </span>
-            </div>
-          ) : (
-            <div
-              style={{
-                width: '100%',
-                height: '100%',
-                minHeight: 0,
-                display: 'grid',
-                gridTemplateColumns: '1fr auto 1fr auto 1fr',
-                gap: 14,
-                alignItems: 'center',
-              }}
-            >
-              {SPLIT_STEPS.map((item, idx) => (
-                <Fragment key={item.n}>
-                  <div
-                    style={{
-                      height: '92%',
-                      minHeight: 0,
-                      borderRadius: 24,
-                      background: CPJ.white,
-                      border: `3.5px solid ${item.color}`,
-                      boxShadow: CPJ.softShadow,
-                      padding: 14,
-                      display: 'grid',
-                      gridTemplateRows: 'auto minmax(0, 1fr) auto',
-                      justifyItems: 'center',
-                      gap: 12,
-                      overflow: 'hidden',
-                    }}
-                  >
-                    <StepNumberBadge num={item.n} color={item.color} size={50} />
-                    <div style={{ position: 'relative', width: '100%', height: '100%', minHeight: 0, borderRadius: 16, overflow: 'hidden' }}>
-                      <img
-                        src={item.img}
-                        alt={item.alt}
-                        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 25%', display: 'block' }}
-                      />
-                    </div>
-                    <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 27, fontWeight: 700, color: CPJ.charcoal }}>
-                      {item.text}
-                    </span>
-                  </div>
-                  {idx < 2 && <ArrowBadgeSvg size={38} />}
-                </Fragment>
-              ))}
-            </div>
-          )}
-
-          <button
-            type="button"
-            className="cpj-card-btn"
-            onClick={() => setSplit((s) => !s)}
-            style={{
-              padding: '12px 32px',
-              borderRadius: 18,
-              background: split ? CPJ.sunnyBright : CPJ.teal,
-              color: split ? CPJ.charcoal : CPJ.white,
-              border: `3px solid ${CPJ.charcoal}`,
-              boxShadow: CPJ.softShadow,
-              fontFamily: 'var(--osd-font-display)',
-              fontSize: 25,
-              fontWeight: 700,
-            }}
-          >
-            {split ? 'Lihat Misi Utuh' : 'Pecah Jadi 3 Langkah!'}
-          </button>
-        </div>
-      }
-      descTitle="Rahasia Coder:"
-      bullets={[
-        <>
-          Misi besar terasa <InlineHighlight color="#FEE2E2">sulit</InlineHighlight>
-        </>,
-        <>
-          Pecah jadi <InlineHighlight color={CPJ.tealLight}>langkah kecil</InlineHighlight>
-        </>,
-        <>
-          Mulai dari <InlineHighlight>nomor 1</InlineHighlight> dulu
-        </>,
-      ]}
-      mascot="point-left"
-    />
-  );
-};
 
 // ============================================================================
 // SLIDE 03 — Jurus Baru: Drag & Drop Interaktif (Tekan & Geser Roti Sampai Pas!)
@@ -457,29 +288,39 @@ const Slide03DragDrop: Page = () => {
             gap: 18,
           }}
         >
-          {/* Top Live Step Indicators */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16 }}>
-            {DRAG_STEPS.map((st) => {
+          {/* Top Live Step Indicators (tanpa kotak menyerupai tombol) */}
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-around', padding: '4px 8px' }}>
+            {DRAG_STEPS.map((st, idx) => {
               const active = activePhase === st.num;
               return (
-                <div
-                  key={st.num}
-                  style={{
-                    borderRadius: 20,
-                    background: active ? st.soft : CPJ.white,
-                    border: `3px solid ${active ? st.color : '#CBD5E1'}`,
-                    boxShadow: active ? `0 0 0 3px ${st.color}, ${CPJ.softShadow}` : 'none',
-                    padding: '10px 14px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 12,
-                  }}
-                >
-                  <StepNumberBadge num={st.num} color={st.color} size={42} />
-                  <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, color: CPJ.charcoal }}>
-                    {st.title}
-                  </span>
-                </div>
+                <Fragment key={st.num}>
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 10,
+                      opacity: active ? 1 : 0.65,
+                      transform: active ? 'scale(1.06)' : undefined,
+                      transition: 'opacity 160ms ease, transform 160ms ease',
+                    }}
+                  >
+                    <StepNumberBadge num={st.num} color={st.color} size={42} />
+                    <span
+                      style={{
+                        fontFamily: 'var(--osd-font-display)',
+                        fontSize: 24,
+                        fontWeight: 700,
+                        color: CPJ.charcoal,
+                        textDecoration: active ? 'underline' : undefined,
+                        textDecorationThickness: '4px',
+                        textUnderlineOffset: '6px',
+                      }}
+                    >
+                      {st.title}
+                    </span>
+                  </div>
+                  {idx < 2 && <ArrowBadgeSvg size={28} />}
+                </Fragment>
               );
             })}
           </div>
@@ -547,20 +388,15 @@ const Slide03DragDrop: Page = () => {
               )}
             </div>
 
-            {/* Small Compact Mouse Hint Badge at Bottom-Left */}
+            {/* Small Unboxed Mouse Hint at Bottom-Left */}
             <div
               style={{
                 position: 'absolute',
-                left: 18,
+                left: 20,
                 bottom: 16,
                 display: 'flex',
                 alignItems: 'center',
                 gap: 10,
-                padding: '8px 14px',
-                borderRadius: 16,
-                background: CPJ.white,
-                border: `2.5px solid ${CPJ.skyLight}`,
-                boxShadow: CPJ.softShadow,
                 pointerEvents: 'none',
               }}
             >
@@ -569,7 +405,9 @@ const Slide03DragDrop: Page = () => {
                 alt="Jari menahan tombol kiri mouse"
                 style={{ width: 64, height: 48, objectFit: 'cover', borderRadius: 10 }}
               />
-              <span style={{ fontSize: 18, fontWeight: 800, color: CPJ.charcoal }}>Tahan klik kiri</span>
+              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 20, fontWeight: 700, color: CPJ.charcoal }}>
+                Tahan klik kiri
+              </span>
             </div>
 
             {/* Draggable Compact Bread Photo Card */}
@@ -624,22 +462,18 @@ const Slide03DragDrop: Page = () => {
             </button>
           </div>
 
-          {/* Bottom Feedback Banner & Reset Button */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
+          {/* Bottom Unboxed Feedback Text & Reset Button */}
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: '4px 6px' }}>
             <div
               style={{
                 flex: 1,
-                padding: '12px 22px',
-                borderRadius: 18,
-                background: placed ? '#ECFDF5' : missed ? '#FEF2F2' : '#FEF9C3',
-                border: `2.5px solid ${placed ? CPJ.teal : missed ? CPJ.coral : CPJ.sunny}`,
                 display: 'flex',
                 alignItems: 'center',
                 gap: 12,
                 fontFamily: 'var(--osd-font-display)',
-                fontSize: 23,
+                fontSize: 25,
                 fontWeight: 700,
-                color: CPJ.charcoal,
+                color: placed ? '#047857' : missed ? '#B91C1C' : CPJ.charcoal,
               }}
             >
               {placed && <CheckCircleSvg size={28} />}
@@ -797,15 +631,13 @@ const Slide04SikatGigi: Page = () => {
           <div
             style={{
               justifySelf: 'center',
-              padding: '12px 28px',
-              borderRadius: 18,
-              background: '#FEF9C3',
-              border: `2.5px solid ${CPJ.sunny}`,
+              padding: '4px 8px',
               ...rowCenter,
               gap: 12,
               fontFamily: 'var(--osd-font-display)',
-              fontSize: 25,
+              fontSize: 26,
               fontWeight: 700,
+              color: CPJ.charcoal,
             }}
           >
             <span>Klik gambar: Urutan 1</span>
@@ -955,14 +787,18 @@ const Slide05TebakUrutan: Page = () => {
             style={{
               ...rowCenter,
               gap: 14,
-              padding: '16px 28px',
-              borderRadius: 22,
-              background: choice === 'B' ? '#ECFDF5' : choice === 'A' ? '#FEF2F2' : '#FEF9C3',
-              border: `3px solid ${choice === 'B' ? CPJ.teal : choice === 'A' ? CPJ.coral : CPJ.sunny}`,
+              padding: '6px 12px',
             }}
           >
             {choice === 'B' && <CheckCircleSvg size={32} />}
-            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700, color: CPJ.charcoal }}>
+            <span
+              style={{
+                fontFamily: 'var(--osd-font-display)',
+                fontSize: 30,
+                fontWeight: 700,
+                color: choice === 'B' ? '#047857' : choice === 'A' ? '#B91C1C' : CPJ.charcoal,
+              }}
+            >
               {choice === 'B'
                 ? 'BENAR! Siapkan Sikat dulu!'
                 : choice === 'A'
@@ -1091,12 +927,9 @@ const Slide06BuatRoti: Page = () => {
           <div
             style={{
               justifySelf: 'center',
-              padding: '12px 28px',
-              borderRadius: 18,
-              background: '#ECFDF5',
-              border: `2.5px solid ${CPJ.tealLight}`,
+              padding: '4px 8px',
               fontFamily: 'var(--osd-font-display)',
-              fontSize: 24,
+              fontSize: 25,
               fontWeight: 700,
               color: CPJ.charcoal,
             }}
@@ -1431,14 +1264,10 @@ const Slide07MisiPuzzle: Page = () => {
               {remainingItems.length === 0 && (
                 <div
                   style={{
-                    padding: '10px 20px',
-                    borderRadius: 16,
-                    background: '#ECFDF5',
-                    border: `2.5px solid ${CPJ.teal}`,
                     ...rowCenter,
                     gap: 8,
                     fontFamily: 'var(--osd-font-display)',
-                    fontSize: 22,
+                    fontSize: 23,
                     fontWeight: 700,
                     color: '#047857',
                   }}
@@ -1451,13 +1280,10 @@ const Slide07MisiPuzzle: Page = () => {
 
             <div
               style={{
-                padding: '12px 20px',
-                borderRadius: 16,
-                background: completed ? '#ECFDF5' : feedback.done ? '#EFF6FF' : '#FEF9C3',
-                border: `2.5px solid ${completed ? CPJ.teal : CPJ.charcoal}`,
-                fontSize: 20,
-                fontWeight: 800,
-                color: CPJ.charcoal,
+                fontFamily: 'var(--osd-font-display)',
+                fontSize: 22,
+                fontWeight: 700,
+                color: completed ? '#047857' : feedback.done ? '#1D4ED8' : CPJ.charcoal,
               }}
             >
               {feedback.text}
@@ -1529,10 +1355,7 @@ const Slide08Lencana: Page = () => (
 // ============================================================================
 export const notes: (string | undefined)[] = [
   `Halo Code Explorer cilik! Di Pertemuan 3 hari ini, Biko membawa misi seru: Pecahkan Misi Besar Jadi Kecil!
-Kita akan belajar jurus Drag & Drop dan menyusun urutan Sikat Gigi serta Buat Roti.`,
-
-  `Ini Rahasia Coder #1: Kalau ada misi besar yang terasa sulit, jangan bingung!
-Pecah menjadi langkah-langkah kecil bernomor 1, 2, 3 supaya gampang dikerjakan! Coba klik tombol untuk melihat perbedaannya.`,
+Kalau misi besar terasa sulit, pecah jadi langkah kecil bernomor 1, 2, 3 supaya gampang disusun! Hari ini kita akan belajar Drag & Drop serta urutan Sikat Gigi & Buat Roti.`,
 
   `Bagaimana cara jurus Drag & Drop?
 1. Klik & Tahan tombol kiri (jangan dilepas dulu ya!).
@@ -1566,7 +1389,6 @@ export const meta: SlideMeta = {
 
 export default [
   Slide01Cover,
-  Slide02PecahMisi,
   Slide03DragDrop,
   Slide04SikatGigi,
   Slide05TebakUrutan,
