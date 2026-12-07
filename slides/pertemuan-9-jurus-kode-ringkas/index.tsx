@@ -97,9 +97,9 @@ const ScratchImageFrame = ({
   src,
   alt,
   caption,
-  bg = CPJ.white,
-  borderColor = CARD_BORDER,
-  padding = 12,
+  bg = 'transparent',
+  borderColor = 'transparent',
+  padding = 0,
   imgStyle,
   style,
 }: {
@@ -116,8 +116,8 @@ const ScratchImageFrame = ({
     style={{
       margin: 0,
       background: bg,
-      borderRadius: 20,
-      border: `2.5px solid ${borderColor}`,
+      borderRadius: 16,
+      border: borderColor === 'transparent' ? 'none' : `2.5px solid ${borderColor}`,
       padding,
       display: 'flex',
       flexDirection: 'column',
@@ -583,7 +583,7 @@ const actionBtnStyle = (bg: string, color = CPJ.white): CSSProperties => ({
 });
 
 // ============================================================================
-// SLIDE 01 — Cover
+// SLIDE 01 — Cover (Fokus Judul + Blok Ulangi ScratchJr)
 // ============================================================================
 const Slide01Cover: Page = () => (
   <CoverSlide
@@ -594,33 +594,13 @@ const Slide01Cover: Page = () => (
         <Highlight color={CPJ.sunnyBright}>Kode Ringkas!</Highlight>
       </>
     }
-    subtitle="Mengenal Blok Ulangi (Repeat) di ScratchJr"
-    previews={[
-      {
-        label: 'Blok Ulangi',
-        borderColor: CPJ.sunny,
-        visual: <img src={imgSlide21} alt="Blok Repeat 3 di ScratchJr" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />,
-      },
-      {
-        label: 'Keypad',
-        borderColor: CPJ.sky,
-        visual: <img src={imgSlide4} alt="Keypad angka di ScratchJr" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />,
-      },
-      {
-        label: 'Ringkas!',
-        borderColor: CPJ.teal,
-        visual: <img src={imgSlide51} alt="Blok Repeat 5 di ScratchJr" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />,
-      },
-    ]}
     heroVisual={
       <div style={{ ...centerCol, gap: 24, width: '100%', height: '100%' }}>
         <ScratchImageFrame
           src={imgSlide4}
           alt="Blok Repeat 4 dengan keypad angka di ScratchJr"
           caption="Blok Ulangi & Keypad Angka di ScratchJr"
-          borderColor={CPJ.sunny}
-          padding={14}
-          imgStyle={{ maxHeight: 220 }}
+          imgStyle={{ maxHeight: 240 }}
           style={{ width: '100%' }}
         />
 
@@ -628,9 +608,7 @@ const Slide01Cover: Page = () => (
           src={imgSlide21}
           alt="Blok Repeat 3 memeluk blok panah kanan"
           caption="Pelukan Oranye: Ulangi Gerak Kanan 3 Kali"
-          borderColor={CPJ.sky}
-          padding={14}
-          imgStyle={{ maxHeight: 195 }}
+          imgStyle={{ maxHeight: 210 }}
           style={{ width: '92%' }}
         />
       </div>
@@ -663,10 +641,7 @@ const Slide02Misi: Page = () => (
       >
         <div
           style={{
-            background: SKY_SOFT,
-            borderRadius: 28,
-            border: `3px solid ${CPJ.skyLight}`,
-            padding: 26,
+            padding: '18px 16px',
             ...centerCol,
             justifyContent: 'space-between',
           }}
@@ -678,8 +653,6 @@ const Slide02Misi: Page = () => (
             src={imgSlide21}
             alt="Blok Repeat 3 di ScratchJr"
             caption="Blok oranye memeluk panah kanan"
-            borderColor={CPJ.sky}
-            padding={16}
             imgStyle={{ width: 380, height: 220 }}
             style={{ width: '100%' }}
           />
@@ -690,10 +663,8 @@ const Slide02Misi: Page = () => (
 
         <div
           style={{
-            background: TEAL_SOFT,
-            borderRadius: 28,
-            border: `3px solid ${CPJ.tealLight}`,
-            padding: 26,
+            borderLeft: '3px dashed #CBD5E1',
+            padding: '18px 16px 18px 32px',
             ...centerCol,
             justifyContent: 'space-between',
           }}
@@ -704,10 +675,6 @@ const Slide02Misi: Page = () => (
           <div
             style={{
               width: '100%',
-              background: CPJ.white,
-              borderRadius: 20,
-              border: `2.5px solid ${CPJ.teal}`,
-              padding: 16,
               ...centerCol,
               gap: 12,
             }}
@@ -778,19 +745,13 @@ const Slide03Masalah: Page = () => {
             src={imgSlide3}
             alt="Tampilan ScratchJr tema luar angkasa dengan 5 blok panah kanan"
             caption="Di ScratchJr: 5 blok panah kanan disusun berderet"
-            bg={SPACE_DARK}
-            borderColor={CPJ.charcoal}
-            padding={12}
             imgStyle={{ width: '100%', height: 340, objectFit: 'contain' }}
             style={{ width: '100%' }}
           />
 
           <div
             style={{
-              background: '#F8FAFC',
-              borderRadius: 22,
-              border: `2.5px solid ${CARD_BORDER}`,
-              padding: '16px 20px',
+              padding: '8px 4px',
               display: 'flex',
               flexDirection: 'column',
               gap: 12,
@@ -898,9 +859,6 @@ const Slide04BlokUlangi: Page = () => {
             src={imgSlide4}
             alt="Blok Repeat 4 dan keypad angka di ScratchJr"
             caption="Ketuk angka pada Blok Oranye lalu pilih angka di keypad ScratchJr"
-            bg="#F8FAFC"
-            borderColor={CPJ.sunny}
-            padding={12}
             imgStyle={{ width: '100%', height: 225, objectFit: 'contain' }}
             style={{ width: '100%' }}
           />
@@ -911,20 +869,14 @@ const Slide04BlokUlangi: Page = () => {
               display: 'grid',
               gridTemplateColumns: '320px 1fr',
               gap: 22,
-              background: '#F8FAFC',
-              borderRadius: 24,
-              border: `2.5px solid ${CARD_BORDER}`,
-              padding: 20,
+              padding: '8px 0',
               alignItems: 'center',
             }}
           >
             <div
               style={{
                 height: '100%',
-                background: CPJ.white,
-                borderRadius: 20,
-                border: `2.5px solid ${CARD_BORDER}`,
-                padding: 16,
+                padding: 12,
                 ...centerCol,
                 gap: 16,
               }}
@@ -932,13 +884,10 @@ const Slide04BlokUlangi: Page = () => {
               <RepeatHugBlock count={count} dir={demoDir} scale={1.15} />
               <div
                 style={{
-                  padding: '8px 18px',
-                  borderRadius: 12,
-                  background: SUNNY_SOFT,
-                  border: `2px solid ${CPJ.sunny}`,
                   fontFamily: 'var(--osd-font-display)',
                   fontSize: 22,
                   fontWeight: 700,
+                  color: CPJ.charcoal,
                 }}
               >
                 Jalan {DIR_META[demoDir].label} {count} kali
@@ -993,10 +942,7 @@ const Slide04BlokUlangi: Page = () => {
 
               <div
                 style={{
-                  background: SKY_SOFT,
-                  borderRadius: 16,
-                  border: `2px solid ${CPJ.sky}`,
-                  padding: '12px 16px',
+                  padding: '8px 0',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: 8,
@@ -1053,10 +999,7 @@ const Slide05SulapKode: Page = () => {
         <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 16 }}>
           <div
             style={{
-              background: CORAL_SOFT,
-              borderRadius: 24,
-              border: `3px solid ${CPJ.coralLight}`,
-              padding: 22,
+              padding: '12px 8px',
               display: 'grid',
               gridTemplateColumns: '340px 1fr',
               gap: 24,
@@ -1078,8 +1021,6 @@ const Slide05SulapKode: Page = () => {
             <ScratchImageFrame
               src={imgSlide52}
               alt="5 blok panah kanan berderet di ScratchJr"
-              borderColor={CPJ.coral}
-              padding={12}
               imgStyle={{ width: '100%', height: 155, objectFit: 'contain' }}
             />
           </div>
@@ -1099,16 +1040,13 @@ const Slide05SulapKode: Page = () => {
 
           <div
             style={{
-              background: transformed ? TEAL_SOFT : '#F8FAFC',
-              borderRadius: 24,
-              border: `3px solid ${transformed ? CPJ.teal : CARD_BORDER}`,
-              padding: 22,
+              padding: '12px 8px',
               display: 'grid',
               gridTemplateColumns: '340px 1fr',
               gap: 24,
               alignItems: 'center',
               opacity: transformed ? 1 : 0.42,
-              transition: 'opacity 220ms ease, background 220ms ease',
+              transition: 'opacity 220ms ease',
             }}
           >
             <div>
@@ -1126,8 +1064,6 @@ const Slide05SulapKode: Page = () => {
             <ScratchImageFrame
               src={imgSlide51}
               alt="1 blok Repeat 5 memeluk blok panah kanan di ScratchJr"
-              borderColor={CPJ.teal}
-              padding={12}
               imgStyle={{ width: '100%', height: 165, objectFit: 'contain' }}
             />
           </div>
@@ -1167,10 +1103,7 @@ const Slide06AyoTebak: Page = () => {
         <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 18 }}>
           <div
             style={{
-              background: '#F8FAFC',
-              borderRadius: 22,
-              border: `2.5px solid ${CARD_BORDER}`,
-              padding: '16px 20px',
+              padding: '8px 0',
               ...centerCol,
               gap: 12,
             }}
@@ -1227,8 +1160,6 @@ const Slide06AyoTebak: Page = () => {
               <ScratchImageFrame
                 src={imgSlide61}
                 alt="Blok Repeat 2 di ScratchJr"
-                borderColor={CARD_BORDER}
-                padding={12}
                 imgStyle={{ width: 320, height: 155 }}
               />
               <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700, color: CPJ.charcoal }}>
@@ -1256,8 +1187,6 @@ const Slide06AyoTebak: Page = () => {
               <ScratchImageFrame
                 src={imgSlide62}
                 alt="Blok Repeat 3 di ScratchJr"
-                borderColor={CARD_BORDER}
-                padding={12}
                 imgStyle={{ width: 320, height: 155 }}
               />
               <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700, color: CPJ.charcoal }}>
@@ -1268,13 +1197,11 @@ const Slide06AyoTebak: Page = () => {
 
           <div
             style={{
-              padding: '14px 24px',
-              borderRadius: 18,
-              background: choice === 3 ? TEAL_SOFT : choice === 2 ? CORAL_SOFT : SUNNY_SOFT,
-              border: `2.5px solid ${choice === 3 ? CPJ.teal : choice === 2 ? CPJ.coral : CPJ.sunny}`,
+              padding: '8px 12px',
               fontFamily: 'var(--osd-font-display)',
               fontSize: 24,
               fontWeight: 700,
+              color: choice === 3 ? '#047857' : choice === 2 ? '#B91C1C' : CPJ.charcoal,
               textAlign: 'center',
             }}
           >
@@ -1368,10 +1295,7 @@ const Slide07UlangiBelok: Page = () => {
               gap: 10,
               justifyContent: 'center',
               alignContent: 'center',
-              background: '#F0FDF4',
-              padding: 16,
-              borderRadius: 22,
-              border: `2.5px solid ${CPJ.teal}`,
+              padding: 8,
             }}
           >
             {[0, 1, 2].map((r) =>
@@ -1428,10 +1352,7 @@ const Slide07UlangiBelok: Page = () => {
 
           <div
             style={{
-              background: SKY_SOFT,
-              borderRadius: 20,
-              border: `2.5px solid ${CPJ.sky}`,
-              padding: '12px 22px',
+              padding: '8px 0',
               ...row,
               justifyContent: 'space-between',
               gap: 16,
@@ -1441,8 +1362,6 @@ const Slide07UlangiBelok: Page = () => {
               <ScratchImageFrame
                 src={imgSlide21}
                 alt="Blok Repeat 3 memeluk panah kanan"
-                borderColor={CPJ.orange}
-                padding={8}
                 imgStyle={{ width: 200, height: 90 }}
               />
               <span style={{ fontSize: 28, fontWeight: 800, color: CPJ.charcoal }}>+</span>
@@ -1497,10 +1416,7 @@ const Slide08Tips: Page = () => (
       >
         <div
           style={{
-            background: TEAL_SOFT,
-            borderRadius: 28,
-            border: `3.5px solid ${CPJ.teal}`,
-            padding: 26,
+            padding: '16px 12px',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'space-between',
@@ -1514,16 +1430,14 @@ const Slide08Tips: Page = () => (
             src={imgSlide21}
             alt="Contoh benar Blok Repeat 3 memeluk blok kanan di ScratchJr"
             caption="Panah rapi di dalam pelukan & angka pas"
-            borderColor={CPJ.teal}
-            padding={14}
             imgStyle={{ width: 340, height: 175 }}
             style={{ width: '100%' }}
           />
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10, width: '100%' }}>
-            <div style={{ background: CPJ.white, borderRadius: 16, padding: '12px 18px', fontSize: 22, fontWeight: 700 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10, width: '100%', textAlign: 'center' }}>
+            <div style={{ fontSize: 22, fontWeight: 700 }}>
               <InlineHighlight color={CPJ.tealLight}>Hitung langkah</InlineHighlight> lurus dulu
             </div>
-            <div style={{ background: CPJ.white, borderRadius: 16, padding: '12px 18px', fontSize: 22, fontWeight: 700 }}>
+            <div style={{ fontSize: 22, fontWeight: 700 }}>
               Taruh panah <InlineHighlight>di dalam pelukan</InlineHighlight>
             </div>
           </div>
@@ -1531,10 +1445,8 @@ const Slide08Tips: Page = () => (
 
         <div
           style={{
-            background: CORAL_SOFT,
-            borderRadius: 28,
-            border: `3.5px solid ${CPJ.coral}`,
-            padding: 26,
+            borderLeft: '3px dashed #CBD5E1',
+            padding: '16px 12px 16px 32px',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'space-between',
@@ -1547,10 +1459,7 @@ const Slide08Tips: Page = () => (
           <div
             style={{
               width: '100%',
-              background: CPJ.white,
-              borderRadius: 20,
-              border: `2.5px solid ${CPJ.coral}`,
-              padding: '22px 16px',
+              padding: '12px 8px',
               ...centerCol,
               gap: 14,
             }}
@@ -1564,11 +1473,11 @@ const Slide08Tips: Page = () => (
               <RockSvg size={56} />
             </div>
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10, width: '100%' }}>
-            <div style={{ background: CPJ.white, borderRadius: 16, padding: '12px 18px', fontSize: 22, fontWeight: 700 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10, width: '100%', textAlign: 'center' }}>
+            <div style={{ fontSize: 22, fontWeight: 700 }}>
               Angka <InlineHighlight color={CPJ.coralLight}>kebesaran</InlineHighlight> menabrak!
             </div>
-            <div style={{ background: CPJ.white, borderRadius: 16, padding: '12px 18px', fontSize: 22, fontWeight: 700 }}>
+            <div style={{ fontSize: 22, fontWeight: 700 }}>
               Jangan panah <InlineHighlight color={CPJ.coralLight}>terlepas di luar</InlineHighlight>
             </div>
           </div>
@@ -1699,10 +1608,7 @@ const Slide09MisiPraktik: Page = () => {
           <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 14 }}>
             <div
               style={{
-                background: '#F0FDF4',
-                borderRadius: 22,
-                border: `2.5px solid ${CPJ.teal}`,
-                padding: 14,
+                padding: 6,
                 ...centerCol,
                 flex: 1,
               }}
@@ -1755,8 +1661,6 @@ const Slide09MisiPraktik: Page = () => {
               src={imgSlide4}
               alt="Keypad angka ScratchJr"
               caption="Ingat di ScratchJr: ketuk angka lalu pilih di keypad"
-              borderColor={CPJ.sunny}
-              padding={10}
               imgStyle={{ width: '100%', height: 112, objectFit: 'contain' }}
             />
           </div>
@@ -1771,10 +1675,7 @@ const Slide09MisiPraktik: Page = () => {
                 style={{
                   ...row,
                   justifyContent: 'center',
-                  padding: '12px 16px',
-                  borderRadius: 18,
-                  background: '#F8FAFC',
-                  border: `2.5px solid ${CARD_BORDER}`,
+                  padding: '6px 0',
                 }}
               >
                 <RepeatHugBlock
@@ -1871,13 +1772,10 @@ const Slide09MisiPraktik: Page = () => {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div
                 style={{
-                  padding: '10px 14px',
-                  borderRadius: 14,
-                  background: status === 'win' ? TEAL_SOFT : status === 'oops' ? CORAL_SOFT : SUNNY_SOFT,
-                  border: `2.5px solid ${status === 'win' ? CPJ.teal : status === 'oops' ? CPJ.coral : CPJ.sunny}`,
                   fontFamily: 'var(--osd-font-display)',
                   fontSize: 20,
                   fontWeight: 700,
+                  color: status === 'win' ? '#047857' : status === 'oops' ? '#B91C1C' : CPJ.charcoal,
                   textAlign: 'center',
                 }}
               >
@@ -1955,13 +1853,10 @@ const Slide10Lencana: Page = () => (
 
         <div
           style={{
-            padding: '12px 28px',
-            borderRadius: 20,
-            background: SUNNY_SOFT,
-            border: `3px solid ${CPJ.sunny}`,
             fontFamily: 'var(--osd-font-display)',
-            fontSize: 30,
+            fontSize: 32,
             fontWeight: 700,
+            color: CPJ.charcoal,
           }}
         >
           Lencana Master Blok Ulangi
@@ -1971,9 +1866,6 @@ const Slide10Lencana: Page = () => (
           src={imgSlide51}
           alt="Blok Repeat 5 di ScratchJr"
           caption="Blok andalanmu untuk kode super ringkas!"
-          bg={TEAL_SOFT}
-          borderColor={CPJ.teal}
-          padding={14}
           imgStyle={{ width: 320, height: 145 }}
         />
       </div>
