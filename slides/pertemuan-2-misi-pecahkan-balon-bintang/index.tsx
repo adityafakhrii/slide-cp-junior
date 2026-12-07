@@ -395,60 +395,36 @@ const Slide03KlikMouse: Page = () => {
             alignItems: 'stretch',
           }}
         >
-          {/* Left: Real Top-Down Hand on Mouse + Counter */}
+          {/* Left: Real Top-Down Hand on Mouse + Merged Click Counter */}
           <div
             style={{
+              width: '100%',
               height: '100%',
               minHeight: 0,
+              borderRadius: 26,
+              background: '#F8FAFC',
+              border: `3px solid ${CPJ.tealLight}`,
+              padding: 18,
               display: 'grid',
               gridTemplateRows: 'minmax(0, 1fr) auto',
-              gap: 16,
+              justifyItems: 'center',
+              gap: 12,
+              overflow: 'hidden',
             }}
           >
-            <div
-              style={{
-                width: '100%',
-                height: '100%',
-                minHeight: 0,
-                borderRadius: 26,
-                background: '#F8FAFC',
-                border: `3px solid ${CPJ.tealLight}`,
-                padding: 16,
-                display: 'grid',
-                gridTemplateRows: 'minmax(0, 1fr) auto',
-                justifyItems: 'center',
-                gap: 10,
-                overflow: 'hidden',
-              }}
-            >
-              <div style={{ position: 'relative', width: '100%', height: '100%', minHeight: 0, borderRadius: 18, overflow: 'hidden' }}>
-                <img
-                  src={imgGrabMouse}
-                  alt="Tangan memegang mouse dari atas"
-                  style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                />
-              </div>
-              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 25, fontWeight: 700, color: CPJ.charcoal }}>
+            <div style={{ position: 'relative', width: '100%', height: '100%', minHeight: 0, borderRadius: 18, overflow: 'hidden' }}>
+              <img
+                src={imgGrabMouse}
+                alt="Tangan memegang mouse dari atas"
+                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+              />
+            </div>
+            <div style={{ ...centerCol, gap: 4 }}>
+              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700, color: CPJ.charcoal }}>
                 Jari Telunjuk di Kiri
               </span>
-            </div>
-
-            <div
-              style={{
-                width: '100%',
-                borderRadius: 22,
-                background: '#FEF9C3',
-                border: `3px solid ${CPJ.sunny}`,
-                padding: '12px 20px',
-                ...centerCol,
-                gap: 2,
-              }}
-            >
-              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 36, fontWeight: 700, color: CPJ.coral, lineHeight: 1.05 }}>
-                KLIK!
-              </span>
-              <span style={{ fontSize: 22, fontWeight: 800, color: CPJ.charcoal }}>
-                Sudah dicoba: <span style={{ color: CPJ.teal }}>{clicks}x</span>
+              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 23, fontWeight: 700, color: CPJ.coral }}>
+                KLIK! <span style={{ color: CPJ.charcoal }}>Sudah dicoba: <span style={{ color: CPJ.teal }}>{clicks}x</span></span>
               </span>
             </div>
           </div>
