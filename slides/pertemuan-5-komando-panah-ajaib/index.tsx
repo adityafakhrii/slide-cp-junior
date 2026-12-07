@@ -1552,16 +1552,36 @@ const Slide08MisiAmbilBintang: Page = () => {
               <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 25, fontWeight: 700, marginBottom: 12 }}>
                 1. Pilih Blok Panah ScratchJr:
               </div>
-              <div style={{ ...row, gap: 14 }}>
+              <div style={{ ...row, gap: 18 }}>
                 {(['up', 'down', 'left', 'right'] as Dir[]).map((d) => (
-                  <ScratchJrCommandCard
+                  <button
                     key={d}
-                    dir={d}
-                    size={114}
+                    type="button"
+                    className="cpj-card-btn"
                     draggable
                     onDragStart={(e) => e.dataTransfer.setData('text/plain', d)}
                     onClick={() => addCommand(d)}
-                  />
+                    style={{
+                      background: 'transparent',
+                      border: 'none',
+                      padding: 4,
+                      cursor: 'pointer',
+                      ...centerCol,
+                      gap: 6,
+                    }}
+                  >
+                    <ScratchJrBlockImg dir={d} size={96} />
+                    <span
+                      style={{
+                        fontFamily: 'var(--osd-font-display)',
+                        fontSize: 19,
+                        fontWeight: 700,
+                        color: DIR_META[d].color,
+                      }}
+                    >
+                      {DIR_META[d].label}
+                    </span>
+                  </button>
                 ))}
               </div>
             </div>
@@ -1570,9 +1590,11 @@ const Slide08MisiAmbilBintang: Page = () => {
               <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 23, fontWeight: 700, color: CPJ.muted, marginBottom: 12 }}>
                 2. Urutan Perintah (Klik untuk Hapus):
               </div>
-              <div style={{ ...row, gap: 16 }}>
+              <div style={{ ...row, alignItems: 'center', minHeight: 120 }}>
                 {commands.map((cmd, idx) => {
                   const isActiveSlot = activeSlot === idx;
+                  const prevFilled = idx > 0 && commands[idx - 1] !== null;
+                  const interlockMargin = cmd && prevFilled ? -18 : idx > 0 ? 12 : 0;
                   return (
                     <button
                       key={idx}
@@ -1582,17 +1604,17 @@ const Slide08MisiAmbilBintang: Page = () => {
                       onDrop={(e) => handleDropSlot(e, idx)}
                       onClick={() => clearSlot(idx)}
                       style={{
-                        width: 146,
-                        height: 124,
-                        borderRadius: 24,
-                        background: isActiveSlot ? '#FEF9C3' : cmd ? '#EFF6FF' : CPJ.white,
-                        border: isActiveSlot
-                          ? `4px solid ${CPJ.charcoal}`
-                          : cmd
-                            ? `3.5px solid ${DIR_META[cmd].color}`
-                            : `3.5px dashed #94A3B8`,
-                        boxShadow: isActiveSlot ? `0 0 0 5px ${CPJ.sunnyBright}, ${CPJ.softShadow}` : cmd ? CPJ.softShadow : 'none',
-                        transform: isActiveSlot ? 'scale(1.06)' : 'none',
+                        width: cmd ? 'auto' : 96,
+                        height: cmd ? 'auto' : 104,
+                        padding: 0,
+                        marginLeft: interlockMargin,
+                        zIndex: isActiveSlot ? 20 : commands.length - idx,
+                        borderRadius: cmd ? 0 : 20,
+                        background: cmd ? 'transparent' : 'rgba(255,255,255,0.65)',
+                        border: cmd ? 'none' : '3.5px dashed #94A3B8',
+                        transform: isActiveSlot ? 'scale(1.1) translateY(-3px)' : 'none',
+                        filter: isActiveSlot ? 'drop-shadow(0 0 10px #FDE047)' : 'none',
+                        transition: 'transform 0.18s ease, filter 0.18s ease',
                         ...centerCol,
                         fontFamily: 'var(--osd-font-display)',
                         fontSize: 32,
@@ -1600,7 +1622,7 @@ const Slide08MisiAmbilBintang: Page = () => {
                         color: CPJ.muted,
                       }}
                     >
-                      {cmd ? <ScratchJrBlockImg dir={cmd} size={88} /> : idx + 1}
+                      {cmd ? <ScratchJrBlockImg dir={cmd} size={108} /> : idx + 1}
                     </button>
                   );
                 })}
