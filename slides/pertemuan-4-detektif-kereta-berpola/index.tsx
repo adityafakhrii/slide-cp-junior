@@ -512,10 +512,7 @@ const PATTERN_SEQ = [
   { img: imgPisang, label: 'Pisang', accent: CPJ.sunny },
 ];
 
-const Slide02ApaItuPola: Page = () => {
-  const [groupHighlight, setGroupHighlight] = useState(true);
-
-  return (
+const Slide02ApaItuPola: Page = () => (
     <StandardSlide
       theme="sunnySky"
       title={
@@ -534,7 +531,7 @@ const Slide02ApaItuPola: Page = () => {
             border: `2.5px solid ${CPJ.sunnyLight}`,
             padding: 24,
             display: 'grid',
-            gridTemplateRows: 'auto minmax(0, 1fr) auto',
+            gridTemplateRows: 'auto minmax(0, 1fr)',
             justifyItems: 'center',
             gap: 18,
           }}
@@ -574,7 +571,7 @@ const Slide02ApaItuPola: Page = () => {
             }}
           >
             {PATTERN_SEQ.map((item, i) => {
-              const pairBorder = groupHighlight ? (i < 2 ? CPJ.teal : CPJ.coral) : CPJ.charcoal;
+              const pairBorder = i < 2 ? CPJ.teal : CPJ.coral;
               return (
                 <div
                   key={i}
@@ -607,25 +604,6 @@ const Slide02ApaItuPola: Page = () => {
               );
             })}
           </div>
-
-          <button
-            type="button"
-            className="cpj-card-btn"
-            onClick={() => setGroupHighlight((v) => !v)}
-            style={{
-              padding: '12px 30px',
-              borderRadius: 18,
-              background: groupHighlight ? CPJ.sunnyBright : CPJ.teal,
-              color: groupHighlight ? CPJ.charcoal : CPJ.white,
-              border: `3px solid ${CPJ.charcoal}`,
-              boxShadow: CPJ.softShadow,
-              fontFamily: 'var(--osd-font-display)',
-              fontSize: 25,
-              fontWeight: 700,
-            }}
-          >
-            {groupHighlight ? 'Pola Terlihat Jelas!' : 'Sorot Urutan Berulang'}
-          </button>
         </div>
       }
       descTitle="Arti Pola:"
@@ -641,8 +619,7 @@ const Slide02ApaItuPola: Page = () => {
       mascot="detective"
       mascotAlt="Biko Detektif"
     />
-  );
-};
+);
 
 // ============================================================================
 // SLIDE 03 — Detektif Warna: Pola 2 Warna (Kepala Kereta Baru + Gerbong Besar)
