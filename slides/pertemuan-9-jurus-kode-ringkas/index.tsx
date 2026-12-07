@@ -614,9 +614,9 @@ const Slide01Cover: Page = () => (
         style={{
           margin: 0,
           fontFamily: 'var(--osd-font-display)',
-          fontSize: 106,
+          fontSize: 120,
           fontWeight: 800,
-          lineHeight: 1.06,
+          lineHeight: 1.04,
           letterSpacing: '-0.025em',
           color: CPJ.charcoal,
           textShadow: '0 4px 0 rgba(255,255,255,0.9)',
@@ -1612,15 +1612,16 @@ const Slide08Tips: Page = () => (
 );
 
 // ============================================================================
-// SLIDE 09 — Misi Praktik: Labirin Kode Ringkas! (Blok Panah & Repeat Interaktif)
+// SLIDE 09 — Misi Praktik: Labirin Kode Ringkas! (Blok Panah & Repeat Terpisah -> Disambung)
 // ============================================================================
 const Slide09MisiPraktik: Page = () => {
-  const [repeatCount, setRepeatCount] = useState(2);
-  const [loopDir, setLoopDir] = useState<Dir | null>('right');
-  const [turnDir, setTurnDir] = useState<Dir | null>('up');
+  const [hasRepeat, setHasRepeat] = useState(false);
+  const [repeatCount, setRepeatCount] = useState(3);
+  const [loopDir, setLoopDir] = useState<Dir | null>(null);
+  const [turnDir, setTurnDir] = useState<Dir | null>(null);
   const [bikoPos, setBikoPos] = useState<[number, number]>([2, 0]);
   const [status, setStatus] = useState<'idle' | 'running' | 'win' | 'oops'>('idle');
-  const [message, setMessage] = useState('Tarik atau klik blok panah untuk menyusun kode ulangi & belok!');
+  const [message, setMessage] = useState('');
   const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -1631,39 +1632,42 @@ const Slide09MisiPraktik: Page = () => {
 
   const resetGame = () => {
     if (timerRef.current) window.clearTimeout(timerRef.current);
-    setRepeatCount(2);
-    setLoopDir('right');
-    setTurnDir('up');
+    setHasRepeat(false);
+    setRepeatCount(3);
+    setLoopDir(null);
+    setTurnDir(null);
     setBikoPos([2, 0]);
     setStatus('idle');
-    setMessage('Tarik atau klik blok panah untuk menyusun kode ulangi & belok!');
+    setMessage('');
   };
 
-  const assignArrow = (d: Dir) => {
+  const assignPiece = (piece: 'repeat' | Dir) => {
     if (status === 'running') return;
-    if (!loopDir) {
-      setLoopDir(d);
-    } else if (!turnDir) {
-      setTurnDir(d);
+    if (piece === 'repeat') {
+      setHasRepeat(true);
+    } else if (!hasRepeat) {
+      setTurnDir(piece);
+    } else if (!loopDir) {
+      setLoopDir(piece);
     } else {
-      setTurnDir(d);
+      setTurnDir(piece);
     }
     setStatus('idle');
     setBikoPos([2, 0]);
-    setMessage('Blok terpasang! Klik "Jalan!" atau ubah angkanya.');
+    setMessage('');
   };
 
   const runMaze = () => {
     if (status === 'running') return;
-    if (!loopDir || !turnDir) {
+    if (!hasRepeat || !loopDir || !turnDir) {
       setStatus('oops');
-      setMessage('Pasang dulu panah di Blok Ulangi dan Blok Belok!');
+      setMessage('Susun dulu Blok Ulangi, panah di dalamnya, dan panah belok!');
       return;
     }
     if (timerRef.current) window.clearTimeout(timerRef.current);
     setStatus('running');
     setBikoPos([2, 0]);
-    setMessage('Menjalankan Blok Ulangi...');
+    setMessage('');
 
     const commands: Dir[] = [...Array(repeatCount).fill(loopDir), turnDir];
     const walls = new Set(['0,0', '0,1', '0,2', '0,3', '1,0', '1,1', '1,2']);
@@ -1674,10 +1678,10 @@ const Slide09MisiPraktik: Page = () => {
       if (i >= commands.length) {
         if (r === 1 && c === 3) {
           setStatus('win');
-          setMessage('Hore! Kode ringkas berhasil dapat Harta Karun!');
+          setMessage('Hore! Dapat Harta Karun!');
         } else {
           setStatus('oops');
-          setMessage('Belum sampai! Coba cek lagi angka ulangannya.');
+          setMessage('Belum sampai! Cek lagi angka atau arahnya.');
         }
         return;
       }
@@ -1690,13 +1694,13 @@ const Slide09MisiPraktik: Page = () => {
 
       if (r < 0 || r > 2 || c < 0 || c > 3) {
         setStatus('oops');
-        setMessage('Kelewatan! Angka di Blok Ulangi terlalu besar!');
+        setMessage('Kelewatan! Angka terlalu besar.');
         return;
       }
 
       if (walls.has(`${r},${c}`)) {
         setStatus('oops');
-        setMessage('Ups! Menabrak batu! Cek arah beloknya.');
+        setMessage('Nabrak batu! Cek arah beloknya.');
         return;
       }
 
@@ -1704,7 +1708,7 @@ const Slide09MisiPraktik: Page = () => {
 
       if (r === 1 && c === 3) {
         setStatus('win');
-        setMessage('Yeay! Kode pendek sukses mencapai Harta Karun!');
+        setMessage('Hore! Dapat Harta Karun!');
         return;
       }
 
@@ -1713,6 +1717,8 @@ const Slide09MisiPraktik: Page = () => {
 
     timerRef.current = window.setTimeout(() => stepNext(0), 260);
   };
+
+  const paletteDirs: Dir[] = ['up', 'down', 'left', 'right'];
 
   return (
     <StandardSlide
@@ -1779,154 +1785,169 @@ const Slide09MisiPraktik: Page = () => {
             </div>
           </div>
 
-          {/* Right: Interactive Arrow & Repeat Blocks (no numbered steps, no ScratchJr screenshot) */}
-          <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '10px 0' }}>
-            <div>
-              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 23, fontWeight: 700, display: 'block', marginBottom: 10 }}>
-                Susunan Kode (Tarik atau Klik Blok):
-              </span>
-              <div style={{ ...row, justifyContent: 'center', alignItems: 'center', minHeight: 132 }}>
+          {/* Right: Clean Row of Separated Blocks (Up/Down/Left/Right + Repeat) + Interactive Connected Track */}
+          <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '14px 0' }}>
+            {/* Separated Blocks in One Neat Row */}
+            <div style={{ ...row, justifyContent: 'center', gap: 14, alignItems: 'center' }}>
+              {paletteDirs.map((d) => (
                 <div
-                  onDragOver={(e) => e.preventDefault()}
-                  onDrop={(e) => {
-                    e.preventDefault();
-                    const dir = e.dataTransfer.getData('text/plain') as Dir;
-                    if (DIR_META[dir]) {
-                      setLoopDir(dir);
-                      setStatus('idle');
-                      setBikoPos([2, 0]);
-                    }
-                  }}
-                  onClick={() => {
-                    if (loopDir) {
-                      setLoopDir(null);
-                      setStatus('idle');
-                      setBikoPos([2, 0]);
-                    }
-                  }}
-                  style={{ cursor: 'pointer' }}
-                  title="Klik angka untuk ubah, atau klik blok untuk lepas/pasang panah"
+                  key={d}
+                  draggable
+                  onDragStart={(e) => e.dataTransfer.setData('text/plain', d)}
+                  style={{ cursor: 'grab' }}
                 >
+                  <LoopArrowBlock
+                    dir={d}
+                    size={64}
+                    labelText={DIR_META[d].label}
+                    onClick={() => assignPiece(d)}
+                  />
+                </div>
+              ))}
+
+              <button
+                type="button"
+                draggable
+                className="cpj-card-btn"
+                onDragStart={(e) => e.dataTransfer.setData('text/plain', 'repeat')}
+                onClick={() => assignPiece('repeat')}
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  padding: 0,
+                  cursor: 'grab',
+                  opacity: hasRepeat ? 0.45 : 1,
+                }}
+                aria-label="Blok Ulangi"
+              >
+                <RepeatHugBlock count={repeatCount} detached scale={0.78} />
+              </button>
+            </div>
+
+            {/* Interactive Connect / Detach Workspace */}
+            <div style={{ ...row, justifyContent: 'center', alignItems: 'center', minHeight: 148 }}>
+              <div
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  const payload = e.dataTransfer.getData('text/plain');
+                  if (payload === 'repeat') {
+                    setHasRepeat(true);
+                    setStatus('idle');
+                    setBikoPos([2, 0]);
+                    setMessage('');
+                  } else if (DIR_META[payload as Dir]) {
+                    setHasRepeat(true);
+                    setLoopDir(payload as Dir);
+                    setStatus('idle');
+                    setBikoPos([2, 0]);
+                    setMessage('');
+                  }
+                }}
+                onClick={() => {
+                  if (!hasRepeat) return;
+                  if (loopDir) {
+                    setLoopDir(null);
+                  } else {
+                    setHasRepeat(false);
+                  }
+                  setStatus('idle');
+                  setBikoPos([2, 0]);
+                  setMessage('');
+                }}
+                style={{
+                  width: hasRepeat ? 'auto' : 228,
+                  height: hasRepeat ? 'auto' : 118,
+                  borderRadius: hasRepeat ? 0 : 22,
+                  background: hasRepeat ? 'transparent' : 'rgba(255,255,255,0.65)',
+                  border: hasRepeat ? 'none' : '3.5px dashed #94A3B8',
+                  cursor: hasRepeat ? 'pointer' : 'default',
+                  ...centerCol,
+                  fontFamily: 'var(--osd-font-display)',
+                  fontSize: 24,
+                  fontWeight: 700,
+                  color: CPJ.muted,
+                }}
+                title={hasRepeat ? 'Klik angka untuk ubah, klik blok untuk lepas' : 'Tarik Blok Ulangi ke sini'}
+              >
+                {hasRepeat ? (
                   <RepeatHugBlock
                     count={repeatCount}
                     dir={loopDir ?? 'right'}
                     detached={!loopDir}
-                    scale={1.04}
-                    onCountClick={() => setRepeatCount((c) => (c >= 4 ? 1 : c + 1))}
-                  />
-                </div>
-
-                <button
-                  type="button"
-                  className="cpj-card-btn"
-                  onDragOver={(e) => e.preventDefault()}
-                  onDrop={(e) => {
-                    e.preventDefault();
-                    const dir = e.dataTransfer.getData('text/plain') as Dir;
-                    if (DIR_META[dir]) {
-                      setTurnDir(dir);
+                    scale={1.08}
+                    onCountClick={() => {
+                      setRepeatCount((c) => (c >= 4 ? 1 : c + 1));
                       setStatus('idle');
                       setBikoPos([2, 0]);
-                    }
-                  }}
-                  onClick={() => {
-                    setTurnDir(null);
+                    }}
+                  />
+                ) : (
+                  'Ulangi'
+                )}
+              </div>
+
+              <button
+                type="button"
+                className="cpj-card-btn"
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  const dir = e.dataTransfer.getData('text/plain') as Dir;
+                  if (DIR_META[dir]) {
+                    setTurnDir(dir);
                     setStatus('idle');
                     setBikoPos([2, 0]);
-                  }}
-                  style={{
-                    marginLeft: -16,
-                    marginTop: -10,
-                    padding: 0,
-                    width: turnDir ? 'auto' : 98,
-                    height: turnDir ? 'auto' : 90,
-                    borderRadius: turnDir ? 0 : 18,
-                    background: turnDir ? 'transparent' : 'rgba(255,255,255,0.65)',
-                    border: turnDir ? 'none' : '3.5px dashed #94A3B8',
-                    ...centerCol,
-                    fontFamily: 'var(--osd-font-display)',
-                    fontSize: 18,
-                    fontWeight: 700,
-                    color: CPJ.muted,
-                  }}
-                  title="Klik untuk melepas blok belok"
-                >
-                  {turnDir ? (
-                    <LoopArrowBlock dir={turnDir} size={90} active={status === 'running'} />
-                  ) : (
-                    'Belok'
-                  )}
-                </button>
-              </div>
-            </div>
-
-            <div style={{ ...row, justifyContent: 'center', gap: 14 }}>
-              <button
-                type="button"
-                className="cpj-card-btn"
+                    setMessage('');
+                  }
+                }}
                 onClick={() => {
-                  setRepeatCount((c) => Math.max(1, c - 1));
+                  if (!turnDir) return;
+                  setTurnDir(null);
                   setStatus('idle');
                   setBikoPos([2, 0]);
+                  setMessage('');
                 }}
-                style={{ ...actionBtnStyle(CPJ.coral), width: 48, height: 48, padding: 0, fontSize: 28 }}
-                aria-label="Kurangi angka ulangi"
-              >
-                -
-              </button>
-              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700, minWidth: 98, textAlign: 'center' }}>
-                Ulangi {repeatCount}×
-              </span>
-              <button
-                type="button"
-                className="cpj-card-btn"
-                onClick={() => {
-                  setRepeatCount((c) => Math.min(4, c + 1));
-                  setStatus('idle');
-                  setBikoPos([2, 0]);
-                }}
-                style={{ ...actionBtnStyle(CPJ.teal), width: 48, height: 48, padding: 0, fontSize: 28 }}
-                aria-label="Tambah angka ulangi"
-              >
-                +
-              </button>
-            </div>
-
-            <div>
-              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, display: 'block', marginBottom: 8 }}>
-                Tarik atau Klik Blok Panah:
-              </span>
-              <div style={{ ...row, justifyContent: 'center', gap: 16 }}>
-                {DIR_ORDER.map((d) => (
-                  <div
-                    key={d}
-                    draggable
-                    onDragStart={(e) => e.dataTransfer.setData('text/plain', d)}
-                    style={{ cursor: 'grab' }}
-                  >
-                    <LoopArrowBlock
-                      dir={d}
-                      size={66}
-                      labelText={DIR_META[d].label}
-                      onClick={() => assignArrow(d)}
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <div
                 style={{
+                  marginLeft: hasRepeat && turnDir ? -16 : 14,
+                  marginTop: hasRepeat && turnDir ? -10 : 0,
+                  padding: 0,
+                  width: turnDir ? 'auto' : 110,
+                  height: turnDir ? 'auto' : 104,
+                  borderRadius: turnDir ? 0 : 20,
+                  background: turnDir ? 'transparent' : 'rgba(255,255,255,0.65)',
+                  border: turnDir ? 'none' : '3.5px dashed #94A3B8',
+                  ...centerCol,
                   fontFamily: 'var(--osd-font-display)',
-                  fontSize: 20,
+                  fontSize: 22,
                   fontWeight: 700,
-                  color: status === 'win' ? '#047857' : status === 'oops' ? '#B91C1C' : CPJ.charcoal,
-                  textAlign: 'center',
+                  color: CPJ.muted,
                 }}
+                title="Klik untuk melepas blok belok"
               >
-                {message}
-              </div>
+                {turnDir ? (
+                  <LoopArrowBlock dir={turnDir} size={96} active={status === 'running'} />
+                ) : (
+                  'Belok'
+                )}
+              </button>
+            </div>
+
+            {/* Minimal Controls */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              {message && (
+                <div
+                  style={{
+                    fontFamily: 'var(--osd-font-display)',
+                    fontSize: 21,
+                    fontWeight: 700,
+                    color: status === 'win' ? '#047857' : status === 'oops' ? '#B91C1C' : CPJ.charcoal,
+                    textAlign: 'center',
+                  }}
+                >
+                  {message}
+                </div>
+              )}
 
               <div style={{ ...row, gap: 12 }}>
                 <button
@@ -1935,7 +1956,8 @@ const Slide09MisiPraktik: Page = () => {
                   onClick={runMaze}
                   style={{ ...actionBtnStyle(CPJ.teal), flex: 1, fontSize: 24, padding: '12px 18px' }}
                 >
-                  <span>Jalan!</span>
+                  <PlayTriangleSvg size={20} />
+                  <span>{status === 'running' ? 'Berjalan...' : 'Jalan!'}</span>
                 </button>
                 <button
                   type="button"
@@ -1943,6 +1965,7 @@ const Slide09MisiPraktik: Page = () => {
                   onClick={resetGame}
                   style={{ ...actionBtnStyle(CPJ.white, CPJ.charcoal), fontSize: 22, padding: '12px 20px' }}
                 >
+                  <ResetIconSvg size={20} />
                   <span>Reset</span>
                 </button>
               </div>
