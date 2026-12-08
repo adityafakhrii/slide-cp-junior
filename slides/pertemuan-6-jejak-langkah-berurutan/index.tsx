@@ -1,13 +1,16 @@
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type DragEvent } from 'react';
 import type { Page, SlideMeta } from '@open-slide/core';
 import {
+  BikoCorner,
   CLEAN_DESIGN,
   CLEAN_TRANSITION,
   CPJ,
-  CoverSlide,
+  CleanCanvas,
   Highlight,
   InlineHighlight,
   StandardSlide,
+  WhiteBox,
+  abs,
 } from '../../components/CleanSlideKit';
 import imgKelinci from '../../assets/pertemuan-6/kelinci.png';
 import imgWortel from '../../assets/pertemuan-6/wortel.png';
@@ -169,86 +172,115 @@ const NumberBadge = ({ num, size = 28 }: { num: number; size?: number }) => (
 );
 
 // ============================================================================
-// SLIDE 01 — Cover (Kelinci & Jejak Kaki Kelinci + Blok Panah Tanpa Kotak)
+// SLIDE 01 — Cover (Fokus Judul Besar + Kelinci & Jejak Kaki + Blok Panah)
 // ============================================================================
 const Slide01Cover: Page = () => (
-  <CoverSlide
-    title={
-      <>
-        Jejak Langkah
-        <br />
-        <Highlight color={CPJ.sunnyBright}>Berurutan!</Highlight>
-      </>
-    }
-    heroVisual={
-      <div
+  <CleanCanvas theme="cover">
+    <div
+      style={{
+        ...abs(96, 112, 720, 860),
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+      }}
+    >
+      <h1
         style={{
-          position: 'relative',
-          width: '100%',
-          height: '100%',
-          minHeight: 0,
-          ...centerCol,
-          gap: 24,
+          margin: 0,
+          fontFamily: 'var(--osd-font-display)',
+          fontSize: 112,
+          fontWeight: 800,
+          lineHeight: 1.05,
+          letterSpacing: '-0.025em',
+          color: CPJ.charcoal,
+          textShadow: '0 4px 0 rgba(255,255,255,0.9)',
         }}
       >
-        {/* Rabbit + Footprints Showcase (clean, no outer box) */}
-        <div style={{ ...row, justifyContent: 'center', gap: 22 }}>
-          <img
-            src={imgKelinciCover}
-            alt="Kelinci lucu"
-            draggable={false}
-            style={{
-              width: 240,
-              height: 240,
-              objectFit: 'contain',
-              borderRadius: 28,
-              display: 'block',
-              animation: 'cpj-hop 2.4s ease-in-out infinite',
-            }}
-          />
-          <StepArrowConnector color={CPJ.teal} size={44} />
-          <img
-            src={imgJejakKelinci}
-            alt="Jejak kaki kelinci"
-            draggable={false}
-            style={{
-              width: 240,
-              height: 240,
-              objectFit: 'contain',
-              borderRadius: 28,
-              display: 'block',
-            }}
-          />
-        </div>
-
-        {/* Bare Interlocking ScratchJr Sequence */}
-        <div style={{ ...row, justifyContent: 'center' }}>
-          <ScratchJrBlockImg dir="right" size={86} />
-          <div style={{ marginLeft: -15 }}>
-            <ScratchJrBlockImg dir="right" size={86} />
-          </div>
-          <div style={{ marginLeft: -15 }}>
-            <ScratchJrBlockImg dir="up" size={86} />
-          </div>
-        </div>
-
-        {/* Bare 4 ScratchJr Arrow Icons (No Box) */}
-        <div
+        Jejak Langkah
+        <br />
+        <span
           style={{
-            ...row,
-            justifyContent: 'center',
-            gap: 22,
+            display: 'inline-block',
+            marginTop: 10,
+            background: CPJ.sunnyBright,
+            padding: '4px 30px 12px',
+            borderRadius: 24,
+            border: `4.5px solid ${CPJ.charcoal}`,
+            boxShadow: '0 8px 0 rgba(30,30,44,0.16)',
           }}
         >
-          <ScratchJrBlockImg dir="up" size={68} />
-          <ScratchJrBlockImg dir="down" size={68} />
-          <ScratchJrBlockImg dir="left" size={68} />
-          <ScratchJrBlockImg dir="right" size={68} />
+          Berurutan!
+        </span>
+      </h1>
+    </div>
+
+    <WhiteBox
+      left={846}
+      top={156}
+      width={615}
+      height={750}
+      padding={32}
+      borderColor={CPJ.sunny}
+      style={{ borderRadius: 44, ...centerCol, gap: 24 }}
+    >
+      {/* Rabbit + Footprints Showcase (clean, no outer box) */}
+      <div style={{ ...row, justifyContent: 'center', gap: 22 }}>
+        <img
+          src={imgKelinciCover}
+          alt="Kelinci lucu"
+          draggable={false}
+          style={{
+            width: 240,
+            height: 240,
+            objectFit: 'contain',
+            borderRadius: 28,
+            display: 'block',
+            animation: 'cpj-hop 2.4s ease-in-out infinite',
+          }}
+        />
+        <StepArrowConnector color={CPJ.teal} size={44} />
+        <img
+          src={imgJejakKelinci}
+          alt="Jejak kaki kelinci"
+          draggable={false}
+          style={{
+            width: 240,
+            height: 240,
+            objectFit: 'contain',
+            borderRadius: 28,
+            display: 'block',
+          }}
+        />
+      </div>
+
+      {/* Bare Interlocking ScratchJr Sequence */}
+      <div style={{ ...row, justifyContent: 'center' }}>
+        <ScratchJrBlockImg dir="right" size={86} />
+        <div style={{ marginLeft: -15 }}>
+          <ScratchJrBlockImg dir="right" size={86} />
+        </div>
+        <div style={{ marginLeft: -15 }}>
+          <ScratchJrBlockImg dir="up" size={86} />
         </div>
       </div>
-    }
-    mascot="wave"
-  />
+
+      {/* Bare 4 ScratchJr Arrow Icons (No Box) */}
+      <div
+        style={{
+          ...row,
+          justifyContent: 'center',
+          gap: 22,
+        }}
+      >
+        <ScratchJrBlockImg dir="up" size={68} />
+        <ScratchJrBlockImg dir="down" size={68} />
+        <ScratchJrBlockImg dir="left" size={68} />
+        <ScratchJrBlockImg dir="right" size={68} />
+      </div>
+    </WhiteBox>
+
+    <BikoCorner pose="wave" alt="Biko menyapa" width={390} right={52} bottom={20} />
+  </CleanCanvas>
 );
 
 // ============================================================================
