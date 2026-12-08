@@ -1,21 +1,21 @@
 import { Fragment, useEffect, useRef, useState, type CSSProperties } from 'react';
 import type { Page, SlideMeta } from '@open-slide/core';
-import { useIsActivePage } from '@open-slide/core';
 import {
   CleanCanvas,
-  CoverSlide,
   StandardSlide,
-  SlideHeading,
   Highlight,
   InlineHighlight,
   WhiteBox,
-  BulletList,
   BikoCorner,
   CLEAN_DESIGN,
   CLEAN_TRANSITION,
   CPJ,
   abs,
 } from '../../components/CleanSlideKit';
+import imgP12Full from '../../Gambar/pekan 12/P-12.png';
+import imgP12TopFlag from '../../Gambar/pekan 12/P-12_00.png';
+import imgP12MotionBlocks from '../../Gambar/pekan 12/p-12_01.png';
+import imgAnakJuara from '../../Gambar/download (89).jpg';
 
 export const design = CLEAN_DESIGN;
 export const transition = CLEAN_TRANSITION;
@@ -338,67 +338,73 @@ const ScratchJrJigsawBlock = ({
 };
 
 // ============================================================================
-// SLIDE 01 — Sampul Pertemuan
+// SLIDE 01 — Sampul Pertemuan (Fokus Judul Besar + Gambar Asli ScratchJr)
 // ============================================================================
 const Slide01Cover: Page = () => (
-  <CoverSlide
-    title={
-      <>
+  <CleanCanvas theme="cover">
+    <div
+      style={{
+        ...abs(96, 112, 720, 860),
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+      }}
+    >
+      <h1
+        style={{
+          margin: 0,
+          fontFamily: 'var(--osd-font-display)',
+          fontSize: 94,
+          fontWeight: 800,
+          lineHeight: 1.06,
+          letterSpacing: '-0.025em',
+          color: CPJ.charcoal,
+          textShadow: '0 4px 0 rgba(255,255,255,0.9)',
+        }}
+      >
         Satu, Dua, Tiga,
         <br />
-        <Highlight color={CPJ.sunnyBright}>Jalan!</Highlight>
-      </>
-    }
-    subtitle="Bendera Hijau & Blok Panah Maju-Mundur"
-    previews={[
-      {
-        label: 'Mulai',
-        borderColor: CPJ.sunny,
-        visual: <ScratchJrJigsawBlock kind="green-flag" scale={0.72} />,
-      },
-      {
-        label: 'Maju',
-        borderColor: CPJ.sky,
-        visual: <ScratchJrJigsawBlock kind="move-right" stepNum={3} scale={0.62} />,
-      },
-      {
-        label: 'Mundur',
-        borderColor: CPJ.teal,
-        visual: <ScratchJrJigsawBlock kind="move-left" stepNum={2} scale={0.62} />,
-      },
-    ]}
-    heroVisual={
-      <div style={{ width: '100%', height: '100%', ...centerCol, gap: 22 }}>
-        <div
+        <span
           style={{
-            width: 500,
-            height: 360,
-            borderRadius: 28,
-            border: `3.5px solid ${CPJ.charcoal}`,
-            position: 'relative',
-            overflow: 'hidden',
+            display: 'inline-block',
+            marginTop: 10,
+            background: CPJ.sunnyBright,
+            padding: '4px 28px 12px',
+            borderRadius: 24,
+            border: `4.5px solid ${CPJ.charcoal}`,
+            boxShadow: '0 8px 0 rgba(30,30,44,0.16)',
           }}
         >
-          <PlaygroundBackdropSvg width="100%" height="100%" />
-          <div style={{ position: 'absolute', left: 95, bottom: 32, ...row, gap: 20 }}>
-            <span style={{ width: 16, height: 16, borderRadius: 99, background: CPJ.white, border: `2px solid ${CPJ.charcoal}` }} />
-            <span style={{ width: 16, height: 16, borderRadius: 99, background: CPJ.white, border: `2px solid ${CPJ.charcoal}` }} />
-            <span style={{ width: 16, height: 16, borderRadius: 99, background: CPJ.sunny, border: `2px solid ${CPJ.charcoal}` }} />
-          </div>
-          <div style={{ position: 'absolute', right: 65, bottom: 26 }}>
-            <TicCatSvg size={190} waving />
-          </div>
-        </div>
-        <div style={{ ...row, gap: 4 }}>
-          <ScratchJrJigsawBlock kind="green-flag" scale={0.85} />
-          <div style={{ marginLeft: -10 }}>
-            <ScratchJrJigsawBlock kind="move-right" stepNum={3} scale={0.85} />
-          </div>
-        </div>
-      </div>
-    }
-    mascot="wave"
-  />
+          Jalan!
+        </span>
+      </h1>
+    </div>
+
+    <WhiteBox
+      left={846}
+      top={156}
+      width={615}
+      height={750}
+      padding={26}
+      borderColor={CPJ.sunny}
+      style={{ borderRadius: 44, ...centerCol }}
+    >
+      <img
+        src={imgP12Full}
+        alt="Tampilan layar ScratchJr dengan blok Bendera Hijau dan Panah Maju Mundur"
+        draggable={false}
+        style={{
+          width: '100%',
+          height: '100%',
+          objectFit: 'contain',
+          borderRadius: 24,
+          display: 'block',
+        }}
+      />
+    </WhiteBox>
+
+    <BikoCorner pose="wave" alt="Biko menyapa" width={390} right={52} bottom={20} />
+  </CleanCanvas>
 );
 
 // ============================================================================
@@ -445,7 +451,16 @@ const Slide02Misi: Page = () => {
             >
               MISI 1
             </span>
-            <ScratchJrJigsawBlock kind="green-flag" scale={1.45} />
+            <img
+              src={imgP12TopFlag}
+              alt="Tombol Bendera Hijau di ScratchJr"
+              style={{
+                width: '86%',
+                height: 210,
+                objectFit: 'contain',
+                borderRadius: 20,
+              }}
+            />
             <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700, color: CPJ.charcoal }}>
               Kenali Bendera Hijau
             </div>
@@ -479,10 +494,16 @@ const Slide02Misi: Page = () => {
             >
               MISI 2
             </span>
-            <div style={{ ...row, gap: 14, alignItems: 'center' }}>
-              <ScratchJrJigsawBlock kind="move-right" stepNum={3} scale={1.08} />
-              <ScratchJrJigsawBlock kind="move-left" stepNum={2} scale={1.08} />
-            </div>
+            <img
+              src={imgP12MotionBlocks}
+              alt="Blok Panah Maju dan Mundur di ScratchJr"
+              style={{
+                width: '94%',
+                height: 210,
+                objectFit: 'contain',
+                borderRadius: 20,
+              }}
+            />
             <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700, color: CPJ.charcoal }}>
               Jalan Maju &amp; Mundur
             </div>
@@ -519,55 +540,29 @@ const Slide03BenderaHijau: Page = () => {
         </>
       }
       visual={
-        <div style={{ width: '100%', height: '100%', ...centerCol, justifyContent: 'space-between' }}>
+        <div style={{ width: '100%', height: '100%', ...centerCol, justifyContent: 'space-between', gap: 18 }}>
           <div
             style={{
-              padding: '10px 26px',
-              borderRadius: 99,
-              background: '#FEF9C3',
-              border: `2.5px solid ${CPJ.charcoal}`,
               fontFamily: 'var(--osd-font-display)',
-              fontSize: 25,
+              fontSize: 26,
               fontWeight: 700,
+              color: CPJ.charcoal,
             }}
           >
-            Klik Blok Kuning di bawah!
+            {triggered ? 'Bendera Hijau diklik — Pertunjukan kode dimulai!' : 'Lihat tombol Bendera Hijau di ScratchJr!'}
           </div>
 
-          <div
-            style={{
-              padding: '38px 50px',
-              borderRadius: 34,
-              background: triggered ? '#ECFDF5' : '#F8FAFC',
-              border: `4px dashed ${triggered ? CPJ.teal : CPJ.sunny}`,
-              ...row,
-              gap: 28,
-            }}
-          >
-            <ScratchJrJigsawBlock
-              kind="green-flag"
-              scale={1.85}
-              highlightRightNotch
-              onClick={() => setTriggered((t) => !t)}
-            />
-            <div
+          <div style={{ width: '100%', flex: 1, ...centerCol }}>
+            <img
+              src={triggered ? imgP12Full : imgP12TopFlag}
+              alt={triggered ? 'Layar ScratchJr saat Bendera Hijau dijalankan' : 'Tombol Bendera Hijau ScratchJr'}
               style={{
-                width: 175,
-                height: 170,
-                borderRadius: 24,
-                border: `3.5px dashed ${CPJ.sky}`,
-                background: '#EFF6FF',
-                ...centerCol,
-                gap: 10,
-                padding: 12,
-                textAlign: 'center',
+                width: '100%',
+                maxHeight: 430,
+                objectFit: 'contain',
+                borderRadius: 22,
               }}
-            >
-              <IconPuzzle size={52} />
-              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, color: '#1E40AF' }}>
-                Tempel di Sini!
-              </span>
-            </div>
+            />
           </div>
 
           <button
@@ -624,169 +619,184 @@ const Slide04MajuMundur: Page = () => {
         </>
       }
       visual={
-        <div style={{ width: '100%', height: '100%', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28 }}>
-          {/* Maju */}
-          <div
-            style={{
-              borderRadius: 28,
-              background: '#EFF6FF',
-              border: `3px solid ${CPJ.charcoal}`,
-              padding: 24,
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-            }}
-          >
-            <div style={{ ...row, gap: 16 }}>
-              <ScratchJrJigsawBlock kind="move-right" stepNum={1} scale={0.95} />
-              <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700 }}>
-                Panah Kanan = Maju
-              </div>
-            </div>
-
-            <div
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', gap: 18 }}>
+          <div style={{ ...centerCol }}>
+            <img
+              src={imgP12MotionBlocks}
+              alt="Blok Panah Biru Maju dan Mundur di ScratchJr"
               style={{
                 width: '100%',
-                height: 220,
-                borderRadius: 22,
-                background: CPJ.white,
-                border: `3px solid ${CPJ.charcoal}`,
-                position: 'relative',
-                overflow: 'hidden',
-              }}
-            >
-              <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 60, background: '#86EFAC', borderTop: `3px solid ${CPJ.charcoal}` }} />
-              {[0, 1, 2, 3].map((i) => (
-                <div
-                  key={i}
-                  style={{
-                    position: 'absolute',
-                    left: 34 + i * 95,
-                    bottom: 16,
-                    width: 34,
-                    height: 22,
-                    borderRadius: 99,
-                    background: i <= rightStep ? CPJ.sunny : CPJ.white,
-                    border: `2px solid ${CPJ.charcoal}`,
-                  }}
-                />
-              ))}
-              <div
-                style={{
-                  position: 'absolute',
-                  left: 12 + rightStep * 95,
-                  bottom: 34,
-                  transition: 'left 300ms cubic-bezier(0.22, 1, 0.36, 1)',
-                }}
-              >
-                <TicCatSvg size={125} waving={rightStep === 3} />
-              </div>
-            </div>
-
-            <button
-              type="button"
-              className="cpj-card-btn"
-              onClick={() => setRightStep((s) => (s >= 3 ? 0 : s + 1))}
-              style={{
-                padding: '12px 26px',
+                maxHeight: 175,
+                objectFit: 'contain',
                 borderRadius: 18,
-                background: CPJ.sky,
-                color: CPJ.white,
-                border: `2.5px solid ${CPJ.charcoal}`,
-                boxShadow: `0 4px 0 ${CPJ.charcoal}`,
-                fontFamily: 'var(--osd-font-display)',
-                fontSize: 22,
-                fontWeight: 700,
-                ...row,
-                gap: 8,
               }}
-            >
-              <IconArrowRight size={24} color={CPJ.white} />
-              <span>Coba Maju ({rightStep})</span>
-            </button>
+            />
           </div>
 
-          {/* Mundur */}
-          <div
-            style={{
-              borderRadius: 28,
-              background: '#ECFDF5',
-              border: `3px solid ${CPJ.charcoal}`,
-              padding: 24,
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-            }}
-          >
-            <div style={{ ...row, gap: 16 }}>
-              <ScratchJrJigsawBlock kind="move-left" stepNum={1} scale={0.95} />
-              <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700 }}>
-                Panah Kiri = Mundur
-              </div>
-            </div>
-
+          <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28 }}>
+            {/* Maju */}
             <div
               style={{
-                width: '100%',
-                height: 220,
-                borderRadius: 22,
-                background: CPJ.white,
+                borderRadius: 28,
+                background: '#EFF6FF',
                 border: `3px solid ${CPJ.charcoal}`,
-                position: 'relative',
-                overflow: 'hidden',
+                padding: 20,
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                alignItems: 'center',
               }}
             >
-              <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 60, background: '#86EFAC', borderTop: `3px solid ${CPJ.charcoal}` }} />
-              {[0, 1, 2, 3].map((i) => (
-                <div
-                  key={i}
-                  style={{
-                    position: 'absolute',
-                    left: 34 + i * 95,
-                    bottom: 16,
-                    width: 34,
-                    height: 22,
-                    borderRadius: 99,
-                    background: 3 - i <= leftStep ? CPJ.sunny : CPJ.white,
-                    border: `2px solid ${CPJ.charcoal}`,
-                  }}
-                />
-              ))}
+              <div style={{ ...row, gap: 12 }}>
+                <IconArrowRight size={30} color={CPJ.sky} />
+                <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700 }}>
+                  Panah Kanan = Maju
+                </div>
+              </div>
+
               <div
                 style={{
-                  position: 'absolute',
-                  left: 295 - leftStep * 95,
-                  bottom: 34,
-                  transition: 'left 300ms cubic-bezier(0.22, 1, 0.36, 1)',
+                  width: '100%',
+                  height: 175,
+                  borderRadius: 22,
+                  background: CPJ.white,
+                  border: `3px solid ${CPJ.charcoal}`,
+                  position: 'relative',
+                  overflow: 'hidden',
                 }}
               >
-                <TicCatSvg size={125} facingLeft waving={leftStep === 3} />
+                <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 52, background: '#86EFAC', borderTop: `3px solid ${CPJ.charcoal}` }} />
+                {[0, 1, 2, 3].map((i) => (
+                  <div
+                    key={i}
+                    style={{
+                      position: 'absolute',
+                      left: 34 + i * 95,
+                      bottom: 14,
+                      width: 34,
+                      height: 20,
+                      borderRadius: 99,
+                      background: i <= rightStep ? CPJ.sunny : CPJ.white,
+                      border: `2px solid ${CPJ.charcoal}`,
+                    }}
+                  />
+                ))}
+                <div
+                  style={{
+                    position: 'absolute',
+                    left: 12 + rightStep * 95,
+                    bottom: 26,
+                    transition: 'left 300ms cubic-bezier(0.22, 1, 0.36, 1)',
+                  }}
+                >
+                  <TicCatSvg size={110} waving={rightStep === 3} />
+                </div>
               </div>
+
+              <button
+                type="button"
+                className="cpj-card-btn"
+                onClick={() => setRightStep((s) => (s >= 3 ? 0 : s + 1))}
+                style={{
+                  padding: '10px 24px',
+                  borderRadius: 18,
+                  background: CPJ.sky,
+                  color: CPJ.white,
+                  border: `2.5px solid ${CPJ.charcoal}`,
+                  boxShadow: `0 4px 0 ${CPJ.charcoal}`,
+                  fontFamily: 'var(--osd-font-display)',
+                  fontSize: 22,
+                  fontWeight: 700,
+                  ...row,
+                  gap: 8,
+                }}
+              >
+                <IconArrowRight size={24} color={CPJ.white} />
+                <span>Coba Maju ({rightStep})</span>
+              </button>
             </div>
 
-            <button
-              type="button"
-              className="cpj-card-btn"
-              onClick={() => setLeftStep((s) => (s >= 3 ? 0 : s + 1))}
+            {/* Mundur */}
+            <div
               style={{
-                padding: '12px 26px',
-                borderRadius: 18,
-                background: CPJ.teal,
-                color: CPJ.white,
-                border: `2.5px solid ${CPJ.charcoal}`,
-                boxShadow: `0 4px 0 ${CPJ.charcoal}`,
-                fontFamily: 'var(--osd-font-display)',
-                fontSize: 22,
-                fontWeight: 700,
-                ...row,
-                gap: 8,
+                borderRadius: 28,
+                background: '#ECFDF5',
+                border: `3px solid ${CPJ.charcoal}`,
+                padding: 20,
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                alignItems: 'center',
               }}
             >
-              <IconArrowLeft size={24} />
-              <span>Coba Mundur ({leftStep})</span>
-            </button>
+              <div style={{ ...row, gap: 12 }}>
+                <IconArrowLeft size={30} color={CPJ.teal} />
+                <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700 }}>
+                  Panah Kiri = Mundur
+                </div>
+              </div>
+
+              <div
+                style={{
+                  width: '100%',
+                  height: 175,
+                  borderRadius: 22,
+                  background: CPJ.white,
+                  border: `3px solid ${CPJ.charcoal}`,
+                  position: 'relative',
+                  overflow: 'hidden',
+                }}
+              >
+                <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 52, background: '#86EFAC', borderTop: `3px solid ${CPJ.charcoal}` }} />
+                {[0, 1, 2, 3].map((i) => (
+                  <div
+                    key={i}
+                    style={{
+                      position: 'absolute',
+                      left: 34 + i * 95,
+                      bottom: 14,
+                      width: 34,
+                      height: 20,
+                      borderRadius: 99,
+                      background: 3 - i <= leftStep ? CPJ.sunny : CPJ.white,
+                      border: `2px solid ${CPJ.charcoal}`,
+                    }}
+                  />
+                ))}
+                <div
+                  style={{
+                    position: 'absolute',
+                    left: 295 - leftStep * 95,
+                    bottom: 26,
+                    transition: 'left 300ms cubic-bezier(0.22, 1, 0.36, 1)',
+                  }}
+                >
+                  <TicCatSvg size={110} facingLeft waving={leftStep === 3} />
+                </div>
+              </div>
+
+              <button
+                type="button"
+                className="cpj-card-btn"
+                onClick={() => setLeftStep((s) => (s >= 3 ? 0 : s + 1))}
+                style={{
+                  padding: '10px 24px',
+                  borderRadius: 18,
+                  background: CPJ.teal,
+                  color: CPJ.white,
+                  border: `2.5px solid ${CPJ.charcoal}`,
+                  boxShadow: `0 4px 0 ${CPJ.charcoal}`,
+                  fontFamily: 'var(--osd-font-display)',
+                  fontSize: 22,
+                  fontWeight: 700,
+                  ...row,
+                  gap: 8,
+                }}
+              >
+                <IconArrowLeft size={24} />
+                <span>Coba Mundur ({leftStep})</span>
+              </button>
+            </div>
           </div>
         </div>
       }
@@ -823,24 +833,23 @@ const Slide05AngkaAjaib: Page = () => {
         <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 24 }}>
           <div style={{ ...row, justifyContent: 'space-around', alignItems: 'center' }}>
             <div style={{ ...centerCol, gap: 10 }}>
-              <ScratchJrJigsawBlock
-                kind="move-right"
-                stepNum={num}
-                scale={1.5}
-                highlightNumber
-                onNumberClick={() => setNum((n) => (n >= 5 ? 1 : n + 1))}
+              <img
+                src={imgP12MotionBlocks}
+                alt="Angka langkah di bawah blok panah ScratchJr"
+                style={{
+                  width: 470,
+                  height: 175,
+                  objectFit: 'contain',
+                  borderRadius: 18,
+                }}
               />
               <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, color: '#92400E' }}>
-                Ketuk Angka Bawah!
+                Angka di bawah blok menunjukkan jumlah langkah!
               </span>
             </div>
 
             <div
               style={{
-                padding: '24px 28px',
-                borderRadius: 26,
-                background: '#F8FAFC',
-                border: `3px solid ${CPJ.charcoal}`,
                 ...centerCol,
                 gap: 16,
               }}
@@ -954,37 +963,18 @@ const Slide06AyoTebak: Page = () => {
         </>
       }
       visual={
-        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 20 }}>
-          {/* Equation */}
-          <div
-            style={{
-              height: 145,
-              borderRadius: 24,
-              background: '#F8FAFC',
-              border: `3px solid ${CPJ.charcoal}`,
-              ...row,
-              justifyContent: 'center',
-              gap: 18,
-            }}
-          >
-            {choice === 'A' ? (
-              <ScratchJrJigsawBlock kind="green-flag" scale={0.9} />
-            ) : (
-              <div
-                style={{
-                  width: 120,
-                  height: 100,
-                  borderRadius: 20,
-                  background: '#FEF9C3',
-                  border: `3.5px dashed ${CPJ.coral}`,
-                  ...centerCol,
-                }}
-              >
-                <IconQuestion size={54} />
-              </div>
-            )}
-            <IconArrowRight size={36} />
-            <ScratchJrJigsawBlock kind="move-right" stepNum={3} scale={0.9} />
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 18 }}>
+          <div style={{ ...centerCol }}>
+            <img
+              src={imgP12MotionBlocks}
+              alt="Susunan blok di area kode ScratchJr"
+              style={{
+                width: '72%',
+                maxHeight: 155,
+                objectFit: 'contain',
+                borderRadius: 18,
+              }}
+            />
           </div>
 
           {/* 2 Choices */}
@@ -998,7 +988,7 @@ const Slide06AyoTebak: Page = () => {
                 background: choice === 'A' ? '#ECFDF5' : CPJ.white,
                 border: `4px solid ${choice === 'A' ? CPJ.teal : CPJ.charcoal}`,
                 boxShadow: choice === 'A' ? `0 0 0 6px ${CPJ.teal}` : `0 6px 0 ${CPJ.charcoal}`,
-                padding: 24,
+                padding: 20,
                 ...centerCol,
                 justifyContent: 'space-between',
               }}
@@ -1016,7 +1006,11 @@ const Slide06AyoTebak: Page = () => {
               >
                 PILIHAN A
               </span>
-              <ScratchJrJigsawBlock kind="green-flag" scale={1.2} />
+              <img
+                src={imgP12TopFlag}
+                alt="Bendera Hijau"
+                style={{ width: '82%', height: 145, objectFit: 'contain', borderRadius: 14 }}
+              />
               <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700 }}>Bendera Hijau</span>
             </button>
 
@@ -1033,7 +1027,7 @@ const Slide06AyoTebak: Page = () => {
                 background: choice === 'B' ? '#FEF2F2' : CPJ.white,
                 border: `4px solid ${choice === 'B' ? CPJ.coral : CPJ.charcoal}`,
                 boxShadow: `0 6px 0 ${CPJ.charcoal}`,
-                padding: 24,
+                padding: 20,
                 ...centerCol,
                 justifyContent: 'space-between',
                 animation: choice === 'B' ? 'cpj12-shake 380ms ease' : undefined,
@@ -1052,23 +1046,25 @@ const Slide06AyoTebak: Page = () => {
               >
                 PILIHAN B
               </span>
-              <ScratchJrJigsawBlock kind="move-left" stepNum={1} scale={1.1} />
+              <img
+                src={imgP12MotionBlocks}
+                alt="Blok Panah Biru"
+                style={{ width: '92%', height: 145, objectFit: 'contain', borderRadius: 14 }}
+              />
               <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700 }}>Panah Mundur</span>
             </button>
           </div>
 
           <div
             style={{
-              padding: '16px 24px',
-              borderRadius: 20,
-              background: choice === 'A' ? '#ECFDF5' : choice === 'B' ? '#FEF2F2' : '#FEF9C3',
-              border: `3px solid ${CPJ.charcoal}`,
+              padding: '8px 18px',
               ...row,
               justifyContent: 'center',
               gap: 12,
               fontFamily: 'var(--osd-font-display)',
               fontSize: 25,
               fontWeight: 700,
+              color: choice === 'A' ? '#047857' : choice === 'B' ? '#B91C1C' : CPJ.charcoal,
             }}
           >
             {choice === 'A' && <IconCheck size={30} />}
@@ -1170,87 +1166,25 @@ const Slide07RangkaiKode: Page = () => {
           <div
             style={{
               flex: 1,
-              borderRadius: 24,
-              background: '#F8FAFC',
-              border: `3px solid ${CPJ.charcoal}`,
-              padding: 22,
-              display: 'grid',
-              gridTemplateColumns: '0.95fr 1.15fr',
-              gap: 24,
-              alignItems: 'center',
+              ...centerCol,
             }}
           >
-            <div style={{ ...centerCol, gap: 14 }}>
-              <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 23, fontWeight: 700, color: CPJ.muted }}>
-                Area Kode:
-              </div>
-              <div
-                style={{
-                  padding: '24px 28px',
-                  borderRadius: 22,
-                  background: CPJ.white,
-                  border: `3px solid ${CPJ.charcoal}`,
-                  ...row,
-                  justifyContent: 'center',
-                  gap: 2,
-                  minHeight: 165,
-                }}
-              >
-                <ScratchJrJigsawBlock kind="green-flag" scale={1.05} />
-                {stageStep >= 2 && <ScratchJrJigsawBlock kind="move-right" stepNum={3} scale={1.05} />}
-              </div>
-            </div>
-
-            <div
+            <img
+              src={stageStep === 1 ? imgP12TopFlag : stageStep === 2 ? imgP12MotionBlocks : imgP12Full}
+              alt={
+                stageStep === 1
+                  ? 'Pasang blok Bendera Hijau'
+                  : stageStep === 2
+                    ? 'Tempel blok Panah Maju dan Mundur'
+                    : 'Klik Bendera Hijau untuk menjalankan Kucing Tic'
+              }
               style={{
-                height: '100%',
+                width: '100%',
+                maxHeight: 430,
+                objectFit: 'contain',
                 borderRadius: 22,
-                border: `3px solid ${CPJ.charcoal}`,
-                position: 'relative',
-                overflow: 'hidden',
               }}
-            >
-              <PlaygroundBackdropSvg width="100%" height="100%" />
-              <button
-                type="button"
-                className="cpj-card-btn"
-                onClick={() => {
-                  setStageStep(3);
-                  setCatWalked((w) => !w);
-                }}
-                style={{
-                  position: 'absolute',
-                  top: 14,
-                  right: 16,
-                  padding: '10px 20px',
-                  borderRadius: 16,
-                  background: CPJ.white,
-                  border: `3px solid ${CPJ.teal}`,
-                  boxShadow: `0 4px 0 ${CPJ.charcoal}`,
-                  ...row,
-                  gap: 8,
-                  fontFamily: 'var(--osd-font-display)',
-                  fontSize: 20,
-                  fontWeight: 700,
-                  zIndex: 3,
-                }}
-              >
-                <IconFlag size={24} />
-                <span>{catWalked ? 'Ulangi!' : 'Klik Jalan!'}</span>
-              </button>
-              <div
-                style={{
-                  position: 'absolute',
-                  left: catWalked ? '68%' : '22%',
-                  top: '62%',
-                  transform: 'translate(-50%, -50%)',
-                  transition: 'left 550ms cubic-bezier(0.22, 1, 0.36, 1)',
-                  zIndex: 2,
-                }}
-              >
-                <TicCatSvg size={140} waving={catWalked} />
-              </div>
-            </div>
+            />
           </div>
         </div>
       }
@@ -1304,35 +1238,21 @@ const Slide08TipsJagoan: Page = () => (
             </span>
           </div>
 
-          <div
-            style={{
-              padding: 22,
-              borderRadius: 22,
-              background: CPJ.white,
-              border: `3px solid ${CPJ.charcoal}`,
-              ...centerCol,
-              gap: 14,
-            }}
-          >
-            <div style={{ ...row, gap: 0 }}>
-              <ScratchJrJigsawBlock kind="green-flag" scale={0.92} />
-              <div style={{ marginLeft: -12 }}>
-                <ScratchJrJigsawBlock kind="move-right" stepNum={3} scale={0.92} />
-              </div>
-            </div>
-            <TicCatSvg size={120} waving />
+          <div style={{ ...centerCol }}>
+            <img
+              src={imgP12MotionBlocks}
+              alt="Blok ditempel rapat ke Bendera Hijau"
+              style={{ width: '96%', height: 270, objectFit: 'contain', borderRadius: 18 }}
+            />
           </div>
 
           <div
             style={{
-              padding: '16px 20px',
-              borderRadius: 18,
-              background: CPJ.white,
-              border: `2.5px solid ${CPJ.charcoal}`,
               fontFamily: 'var(--osd-font-display)',
-              fontSize: 24,
+              fontSize: 26,
               fontWeight: 700,
               textAlign: 'center',
+              color: '#065F46',
             }}
           >
             Tempel Rapat ke Bendera Hijau!
@@ -1358,33 +1278,21 @@ const Slide08TipsJagoan: Page = () => (
             </span>
           </div>
 
-          <div
-            style={{
-              padding: 22,
-              borderRadius: 22,
-              background: CPJ.white,
-              border: `3px solid ${CPJ.charcoal}`,
-              ...centerCol,
-              gap: 14,
-            }}
-          >
-            <div style={{ ...row, gap: 28 }}>
-              <ScratchJrJigsawBlock kind="green-flag" scale={0.85} />
-              <ScratchJrJigsawBlock kind="move-right" stepNum={3} scale={0.85} />
-            </div>
-            <TicCatSvg size={120} confused />
+          <div style={{ ...centerCol }}>
+            <img
+              src={imgP12Full}
+              alt="Pastikan blok tidak terpisah dari Bendera Hijau"
+              style={{ width: '96%', height: 270, objectFit: 'contain', borderRadius: 18 }}
+            />
           </div>
 
           <div
             style={{
-              padding: '16px 20px',
-              borderRadius: 18,
-              background: CPJ.white,
-              border: `2.5px solid ${CPJ.charcoal}`,
               fontFamily: 'var(--osd-font-display)',
-              fontSize: 24,
+              fontSize: 26,
               fontWeight: 700,
               textAlign: 'center',
+              color: '#991B1B',
             }}
           >
             Blok Terpisah tidak bisa jalan!
@@ -1527,34 +1435,29 @@ const Slide09MisiPraktik: Page = () => {
 
           <div
             style={{
-              height: 160,
-              borderRadius: 22,
-              background: '#F8FAFC',
-              border: `3px solid ${CPJ.charcoal}`,
-              padding: '0 24px',
               ...row,
               justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: 20,
             }}
           >
-            <div style={{ ...row, gap: 4 }}>
-              <ScratchJrJigsawBlock kind="green-flag" scale={0.9} />
-              <div style={{ marginLeft: -10, outline: seqStep >= 1 && seqStep <= 3 ? `4px solid ${CPJ.sunny}` : 'none', borderRadius: 16 }}>
-                <ScratchJrJigsawBlock kind="move-right" stepNum={3} scale={0.9} />
-              </div>
-              <div style={{ marginLeft: -10, outline: seqStep >= 4 ? `4px solid ${CPJ.teal}` : 'none', borderRadius: 16 }}>
-                <ScratchJrJigsawBlock kind="move-left" stepNum={2} scale={0.9} />
-              </div>
-            </div>
+            <img
+              src={imgP12MotionBlocks}
+              alt="Susunan blok Bendera Hijau, Maju, dan Mundur"
+              style={{
+                height: 155,
+                maxWidth: '68%',
+                objectFit: 'contain',
+                borderRadius: 18,
+              }}
+            />
 
             <div
               style={{
-                padding: '12px 22px',
-                borderRadius: 18,
-                background: seqStep === 5 ? '#ECFDF5' : '#FEF9C3',
-                border: `2.5px solid ${CPJ.charcoal}`,
                 fontFamily: 'var(--osd-font-display)',
-                fontSize: 22,
+                fontSize: 24,
                 fontWeight: 700,
+                color: seqStep === 5 ? '#047857' : CPJ.charcoal,
               }}
             >
               {seqStep === 0 && 'Siap di Kotak 1!'}
@@ -1584,8 +1487,6 @@ const Slide09MisiPraktik: Page = () => {
 // SLIDE 10 — Lencana Juara Pertemuan 12
 // ============================================================================
 const Slide10Lencana: Page = () => {
-  const live = useIsActivePage();
-
   return (
     <StandardSlide
       theme="celebrate"
@@ -1602,38 +1503,34 @@ const Slide10Lencana: Page = () => {
             ...centerCol,
             justifyContent: 'space-around',
             textAlign: 'center',
+            gap: 20,
           }}
         >
-          <div style={{ ...row, gap: 36, alignItems: 'center' }}>
-            <div style={{ animation: live ? 'cpj-hop 2.4s ease-in-out infinite' : undefined }}>
-              <svg width={260} height={260} viewBox="0 0 260 260" fill="none">
-                <path d="M84 14 L112 96 H148 L176 14 Z" fill={CPJ.coral} stroke={CPJ.charcoal} strokeWidth={5} strokeLinejoin="round" />
-                <path d="M104 14 L130 90 L156 14" fill={CPJ.sky} stroke={CPJ.charcoal} strokeWidth={4} strokeLinejoin="round" />
-                <circle cx="130" cy="150" r="92" fill={CPJ.sunny} stroke={CPJ.charcoal} strokeWidth={6} />
-                <circle cx="130" cy="150" r="74" fill="#FEF3C7" stroke={CPJ.charcoal} strokeWidth={4} />
-                <rect x="92" y="106" width="8" height="82" rx="4" fill={CPJ.white} stroke={CPJ.charcoal} strokeWidth={3.5} />
-                <circle cx="96" cy="103" r="5" fill={CPJ.teal} stroke={CPJ.charcoal} strokeWidth={2.5} />
-                <path
-                  d="M100 110 C124 102, 146 122, 174 112 L166 152 C142 160, 122 144, 100 150 Z"
-                  fill={CPJ.teal}
-                  stroke={CPJ.charcoal}
-                  strokeWidth={4}
-                  strokeLinejoin="round"
-                />
-                <path d="M132 168 L136 177 L146 178 L138 184 L140 194 L132 189 L124 194 L126 184 L118 178 L128 177 Z" fill={CPJ.sky} stroke={CPJ.charcoal} strokeWidth={2.4} />
-                <path d="M164 162 L167 169 L174 170 L168 175 L170 182 L164 178 L158 182 L160 175 L154 170 L161 169 Z" fill={CPJ.orange} stroke={CPJ.charcoal} strokeWidth={2.2} />
-              </svg>
-            </div>
-            <TicCatSvg size={220} waving />
+          <div style={{ ...row, gap: 36, alignItems: 'center', justifyContent: 'center', width: '100%' }}>
+            <img
+              src={imgAnakJuara}
+              alt="Anak hebat berhasil menyelesaikan misi ScratchJr"
+              style={{
+                width: 360,
+                height: 360,
+                objectFit: 'cover',
+                borderRadius: 28,
+              }}
+            />
+            <img
+              src={imgP12Full}
+              alt="Layar ScratchJr dengan blok Bendera Hijau dan Panah"
+              style={{
+                width: 480,
+                height: 360,
+                objectFit: 'contain',
+                borderRadius: 24,
+              }}
+            />
           </div>
 
           <div
             style={{
-              padding: '16px 38px',
-              borderRadius: 99,
-              background: CPJ.sunnyBright,
-              border: `3.5px solid ${CPJ.charcoal}`,
-              boxShadow: CPJ.softShadow,
               fontFamily: 'var(--osd-font-display)',
               fontSize: 34,
               fontWeight: 700,
