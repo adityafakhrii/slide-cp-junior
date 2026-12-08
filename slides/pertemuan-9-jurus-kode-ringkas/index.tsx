@@ -708,7 +708,7 @@ const Slide03Masalah: Page = () => {
           <ScratchImageFrame
             src={imgSlide3}
             alt="Tampilan ScratchJr tema luar angkasa dengan 5 blok panah kanan"
-            imgStyle={{ width: '100%', height: 350, objectFit: 'contain' }}
+            imgStyle={{ width: '100%', height: 310, objectFit: 'contain' }}
             style={{ width: '100%' }}
           />
 
@@ -777,8 +777,8 @@ const Slide03Masalah: Page = () => {
 
             <div style={{ ...row, justifyContent: 'center' }}>
               {[1, 2, 3, 4, 5].map((n) => (
-                <div key={n} style={{ marginLeft: n === 1 ? 0 : -8 }}>
-                  <LoopArrowBlock dir="right" size={48} stepNum={1} active={step === n} />
+                <div key={n} style={{ marginLeft: n === 1 ? 0 : -11 }}>
+                  <LoopArrowBlock dir="right" size={68} stepNum={1} active={step === n} />
                 </div>
               ))}
             </div>
@@ -909,8 +909,8 @@ const Slide04BlokUlangi: Page = () => {
               </span>
               <div style={{ ...row, flexWrap: 'wrap' }}>
                 {Array.from({ length: count }).map((_, i) => (
-                  <div key={i} style={{ marginLeft: i === 0 ? 0 : -10 }}>
-                    <LoopArrowBlock dir={demoDir} size={58} />
+                  <div key={i} style={{ marginLeft: i === 0 ? 0 : -13 }}>
+                    <LoopArrowBlock dir={demoDir} size={76} />
                   </div>
                 ))}
               </div>
@@ -940,7 +940,7 @@ const Slide04BlokUlangi: Page = () => {
 // SLIDE 05 — Sulap Kode: 5 Langkah Panjang vs Ringkas! (Uses slide 5.2 & 5.1)
 // ============================================================================
 const Slide05SulapKode: Page = () => {
-  const [transformed, setTransformed] = useState(true);
+  const [transformed, setTransformed] = useState(false);
 
   return (
     <StandardSlide
@@ -989,8 +989,9 @@ const Slide05SulapKode: Page = () => {
                 gap: 18,
                 padding: '8px 12px',
                 textAlign: 'center',
-                opacity: transformed ? 1 : 0.42,
-                transition: 'opacity 220ms ease',
+                opacity: transformed ? 1 : 0.25,
+                filter: transformed ? 'none' : 'grayscale(0.45) brightness(0.86)',
+                transition: 'opacity 220ms ease, filter 220ms ease',
               }}
             >
               <span style={{ fontSize: 18, fontWeight: 800, color: '#047857', letterSpacing: '0.05em' }}>
@@ -1018,7 +1019,7 @@ const Slide05SulapKode: Page = () => {
               onClick={() => setTransformed((t) => !t)}
               style={{ ...actionBtnStyle(CPJ.lavender), padding: '12px 28px', fontSize: 23 }}
             >
-              <span>{transformed ? 'Kode Ringkas Aktif! (Bandingkan)' : 'Sulap Jadi Kode Ringkas!'}</span>
+              <span>{transformed ? 'Sembunyikan Perbandingan' : 'Bandingkan Kode Ringkas!'}</span>
             </button>
             <MagicWandSvg size={44} />
           </div>
@@ -1735,8 +1736,8 @@ const Slide09MisiPraktik: Page = () => {
             width: '100%',
             height: '100%',
             display: 'grid',
-            gridTemplateColumns: '485px 1fr',
-            gap: 24,
+            gridTemplateColumns: '420px 1fr',
+            gap: 20,
             alignItems: 'center',
           }}
         >
@@ -1745,8 +1746,8 @@ const Slide09MisiPraktik: Page = () => {
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(4, 112px)',
-                gridTemplateRows: 'repeat(3, 134px)',
+                gridTemplateColumns: 'repeat(4, 98px)',
+                gridTemplateRows: 'repeat(3, 120px)',
                 gap: 8,
               }}
             >
@@ -1767,17 +1768,17 @@ const Slide09MisiPraktik: Page = () => {
                         ...centerCol,
                       }}
                     >
-                      {isWall && <RockSvg size={56} />}
-                      {isChest && !hasBiko && <ChestSvg size={68} />}
+                      {isWall && <RockSvg size={50} />}
+                      {isChest && !hasBiko && <ChestSvg size={60} />}
                       {hasBiko && (
                         <BikoTokenSvg
-                          size={78}
+                          size={70}
                           tired={status === 'oops'}
                           style={{ animation: status === 'win' ? 'cpj-hop 1s ease-in-out infinite' : undefined }}
                         />
                       )}
                       {r === 2 && c === 0 && !hasBiko && (
-                        <span style={{ fontSize: 15, fontWeight: 800, color: CPJ.muted }}>START</span>
+                        <span style={{ fontSize: 14, fontWeight: 800, color: CPJ.muted }}>START</span>
                       )}
                     </div>
                   );
@@ -1786,25 +1787,26 @@ const Slide09MisiPraktik: Page = () => {
             </div>
           </div>
 
-          {/* Right: Clean Row of Separated Blocks (Up/Down/Left/Right + Repeat) + Interactive Connected Track */}
-          <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '14px 0' }}>
-            {/* Separated Blocks in One Neat Row (Enlarged) */}
-            <div style={{ ...row, justifyContent: 'center', gap: 12, alignItems: 'center' }}>
-              {paletteDirs.map((d) => (
-                <div
-                  key={d}
-                  draggable
-                  onDragStart={(e) => e.dataTransfer.setData('text/plain', d)}
-                  style={{ cursor: 'grab' }}
-                >
-                  <LoopArrowBlock
-                    dir={d}
-                    size={82}
-                    labelText={DIR_META[d].label}
-                    onClick={() => assignPiece(d)}
-                  />
-                </div>
-              ))}
+          {/* Right: Enlarged Separated Blocks (2 neat rows, no clipping) + Interactive Connected Track */}
+          <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '8px 0' }}>
+            <div style={{ ...centerCol, gap: 14 }}>
+              <div style={{ ...row, justifyContent: 'center', gap: 20, alignItems: 'center' }}>
+                {paletteDirs.map((d) => (
+                  <div
+                    key={d}
+                    draggable
+                    onDragStart={(e) => e.dataTransfer.setData('text/plain', d)}
+                    style={{ cursor: 'grab' }}
+                  >
+                    <LoopArrowBlock
+                      dir={d}
+                      size={90}
+                      labelText={DIR_META[d].label}
+                      onClick={() => assignPiece(d)}
+                    />
+                  </div>
+                ))}
+              </div>
 
               <button
                 type="button"
@@ -1821,12 +1823,12 @@ const Slide09MisiPraktik: Page = () => {
                 }}
                 aria-label="Blok Ulangi"
               >
-                <RepeatHugBlock count={repeatCount} detached scale={0.88} />
+                <RepeatHugBlock count={repeatCount} detached scale={1.08} />
               </button>
             </div>
 
             {/* Interactive Connect / Detach Workspace (Flush Puzzle Interlock) */}
-            <div style={{ ...row, justifyContent: 'center', alignItems: 'flex-start', minHeight: 154 }}>
+            <div style={{ ...row, justifyContent: 'center', alignItems: 'flex-start', minHeight: 142 }}>
               <div
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={(e) => {
@@ -1859,8 +1861,8 @@ const Slide09MisiPraktik: Page = () => {
                 style={{
                   position: 'relative',
                   zIndex: 2,
-                  width: hasRepeat ? 'auto' : 254,
-                  height: hasRepeat ? 'auto' : 132,
+                  width: hasRepeat ? 'auto' : 248,
+                  height: hasRepeat ? 'auto' : 126,
                   borderRadius: hasRepeat ? 0 : 22,
                   background: hasRepeat ? 'transparent' : 'rgba(255,255,255,0.65)',
                   border: hasRepeat ? 'none' : '3.5px dashed #94A3B8',
@@ -1878,7 +1880,7 @@ const Slide09MisiPraktik: Page = () => {
                     count={repeatCount}
                     dir={loopDir ?? 'right'}
                     detached={!loopDir}
-                    scale={1.2}
+                    scale={1.15}
                     onCountClick={() => {
                       setRepeatCount((c) => (c >= 4 ? 1 : c + 1));
                       setStatus('idle');
@@ -1914,10 +1916,10 @@ const Slide09MisiPraktik: Page = () => {
                 style={{
                   position: 'relative',
                   zIndex: 1,
-                  marginLeft: hasRepeat && turnDir ? -44 : 16,
+                  marginLeft: hasRepeat && turnDir ? -42 : 14,
                   padding: 0,
-                  width: turnDir ? 'auto' : 132,
-                  height: turnDir ? 'auto' : 132,
+                  width: turnDir ? 'auto' : 126,
+                  height: turnDir ? 'auto' : 126,
                   borderRadius: turnDir ? 0 : 20,
                   background: turnDir ? 'transparent' : 'rgba(255,255,255,0.65)',
                   border: turnDir ? 'none' : '3.5px dashed #94A3B8',
@@ -1931,7 +1933,7 @@ const Slide09MisiPraktik: Page = () => {
                 title="Klik untuk melepas blok belok"
               >
                 {turnDir ? (
-                  <LoopArrowBlock dir={turnDir} size={142} active={status === 'running'} />
+                  <LoopArrowBlock dir={turnDir} size={136} active={status === 'running'} />
                 ) : (
                   'Belok'
                 )}
