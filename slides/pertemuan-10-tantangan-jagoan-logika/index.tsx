@@ -1,14 +1,32 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { Page, SlideMeta } from '@open-slide/core';
 import {
+  BikoCorner,
   CLEAN_DESIGN,
   CLEAN_TRANSITION,
   CPJ,
-  CoverSlide,
+  CleanCanvas,
   Highlight,
   InlineHighlight,
   StandardSlide,
+  WhiteBox,
+  abs,
 } from '../../components/CleanSlideKit';
+import imgArrowUp from '../../assets/pertemuan-5/arrow-up.png';
+import imgArrowDown from '../../assets/pertemuan-5/arrow-down.png';
+import imgArrowLeft from '../../assets/pertemuan-5/arrow-left.png';
+import imgArrowRight from '../../assets/pertemuan-5/arrow-right.png';
+import imgBatu from '../../assets/pertemuan-6/batu.png';
+import imgKaktus from '../../assets/pertemuan-7/kaktus.png';
+import imgPetiHarta from '../../assets/pertemuan-7/peti-harta.png';
+import imgStar from '../../assets/pertemuan-8/bintang.png';
+import imgMagnifier from '../../assets/pertemuan-8/kaca-pembesar.png';
+import imgSlide21 from '../../Gambar/slide 2.1.png';
+import imgSlide4 from '../../Gambar/slide 4.png';
+import imgSlide51 from '../../Gambar/slide 5.1.png';
+import imgLaptop from '../../Gambar/laptop.png';
+import imgAnakJuara from '../../Gambar/download (89).jpg';
+import imgMedali from '../../Gambar/Ifanlandor 3-Pack Sports Medals Set Polished Metal, Multi-Color Assorted for Awards, Decoration, and Recognition, Multicolor.jpg';
 
 // ============================================================================
 // Scoped Keyframes (only those needed by interactive visuals)
@@ -56,12 +74,66 @@ const centerCol: CSSProperties = {
 // ============================================================================
 type Dir = 'up' | 'down' | 'left' | 'right';
 
-const DIR_META: Record<Dir, { label: string; color: string; rot: number }> = {
-  up: { label: 'Atas', color: CPJ.teal, rot: -90 },
-  down: { label: 'Bawah', color: CPJ.coral, rot: 90 },
-  left: { label: 'Kiri', color: CPJ.sunny, rot: 180 },
-  right: { label: 'Kanan', color: CPJ.sky, rot: 0 },
+const DIR_META: Record<Dir, { label: string; color: string; rot: number; img: string }> = {
+  up: { label: 'Atas', color: CPJ.teal, rot: -90, img: imgArrowUp },
+  down: { label: 'Bawah', color: CPJ.coral, rot: 90, img: imgArrowDown },
+  left: { label: 'Kiri', color: CPJ.sunny, rot: 180, img: imgArrowLeft },
+  right: { label: 'Kanan', color: CPJ.sky, rot: 0, img: imgArrowRight },
 };
+
+const ScratchJrBlockImg = ({ dir, size = 76, active = false, style }: { dir: Dir; size?: number; active?: boolean; style?: CSSProperties }) => (
+  <img
+    src={DIR_META[dir].img}
+    alt={`Blok panah ScratchJr ${DIR_META[dir].label}`}
+    draggable={false}
+    style={{
+      width: size,
+      height: Math.round(size * 1.07),
+      objectFit: 'contain',
+      display: 'block',
+      flexShrink: 0,
+      filter: active
+        ? 'drop-shadow(0 0 10px #FDE047) drop-shadow(0 3px 5px rgba(15,23,42,0.18))'
+        : 'drop-shadow(0 3px 5px rgba(15,23,42,0.16))',
+      transform: active ? 'scale(1.08)' : undefined,
+      transition: 'transform 160ms ease, filter 160ms ease',
+      ...style,
+    }}
+  />
+);
+
+const ConnectedScratchJrChain = ({ dirs, size = 74 }: { dirs: Dir[]; size?: number }) => {
+  const overlap = Math.round(size * 0.17);
+  return (
+    <div style={{ ...row, alignItems: 'center', justifyContent: 'center' }}>
+      {dirs.map((d, idx) => (
+        <div key={`${d}-${idx}`} style={{ marginLeft: idx > 0 ? -overlap : 0, zIndex: dirs.length - idx }}>
+          <ScratchJrBlockImg dir={d} size={size} />
+        </div>
+      ))}
+    </div>
+  );
+};
+
+const RockPhoto = ({ size = 64 }: { size?: number }) => (
+  <img src={imgBatu} alt="Batu rintangan" draggable={false} style={{ width: size, height: Math.round(size * 0.72), objectFit: 'contain', display: 'block', filter: 'drop-shadow(0 3px 4px rgba(15,23,42,0.18))' }} />
+);
+
+const CactusPhoto = ({ size = 64 }: { size?: number }) => (
+  <img src={imgKaktus} alt="Kaktus berduri" draggable={false} style={{ width: Math.round(size * 0.68), height: size, objectFit: 'contain', display: 'block', filter: 'drop-shadow(0 3px 4px rgba(15,23,42,0.16))' }} />
+);
+
+const ChestPhoto = ({ size = 68 }: { size?: number }) => (
+  <img src={imgPetiHarta} alt="Peti harta karun" draggable={false} style={{ width: size, height: Math.round(size * 0.93), objectFit: 'contain', display: 'block', filter: 'drop-shadow(0 3px 5px rgba(15,23,42,0.2))' }} />
+);
+
+const StarPhoto = ({ size = 64 }: { size?: number }) => (
+  <img src={imgStar} alt="Bintang emas" draggable={false} style={{ width: size, height: size, objectFit: 'contain', display: 'block', filter: 'drop-shadow(0 3px 5px rgba(15,23,42,0.18))' }} />
+);
+
+const MagnifierPhoto = ({ size = 68 }: { size?: number }) => (
+  <img src={imgMagnifier} alt="Kaca pembesar" draggable={false} style={{ width: Math.round(size * 0.85), height: size, objectFit: 'contain', display: 'block', filter: 'drop-shadow(0 3px 5px rgba(15,23,42,0.18))' }} />
+);
 
 const SimpleArrowSvg = ({ dir, size = 28, color = CPJ.charcoal }: { dir: Dir; size?: number; color?: string }) => (
   <svg
@@ -378,154 +450,97 @@ const actionBtnStyle = (bg: string, color = CPJ.white): CSSProperties => ({
 });
 
 // ============================================================================
-// SLIDE 01 — Cover
+// SLIDE 01 — Cover (Fokus Judul Besar + Gambar Asli & Blok Kode ScratchJr)
 // ============================================================================
 const Slide01Cover: Page = () => (
-  <CoverSlide
-    title={
-      <>
-        Tantangan
-        <br />
-        <Highlight color={CPJ.sunnyBright}>Jagoan Logika!</Highlight>
-      </>
-    }
-    subtitle="Misi Mandiri Urutan & Arah di Laptop"
-    previews={[
-      { label: 'Arah', borderColor: CPJ.sky, visual: <HeroArrowBlock dir="right" size={64} /> },
-      { label: 'Ulangi', borderColor: CPJ.sunny, visual: <RepeatHugBlock count={3} dir="right" scale={0.62} /> },
-      { label: 'Juara', borderColor: CPJ.teal, visual: <TrophySvg size={72} /> },
-    ]}
-    heroVisual={
-      <div style={{ ...centerCol, gap: 26, width: '100%', height: '100%' }}>
-        <div
-          style={{
-            background: CPJ.white,
-            borderRadius: 28,
-            border: `3px solid ${CPJ.skyLight}`,
-            boxShadow: CPJ.softShadow,
-            padding: '20px 26px',
-            ...centerCol,
-            gap: 14,
-          }}
-        >
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700, color: CPJ.muted }}>
-            Peta Petualangan:
-          </span>
-          <div style={{ ...row, gap: 16 }}>
-            <HeroArrowBlock dir="right" size={70} showRightTab />
-            <HeroArrowBlock dir="up" size={70} showRightTab />
-            <HeroArrowBlock dir="right" size={70} />
-            <StarSvg size={64} />
-          </div>
-        </div>
-
-        <div style={{ ...row, gap: 28, alignItems: 'center' }}>
-          <BikoHeroToken size={156} />
-          <TrophySvg size={130} />
-        </div>
-
-        <div
-          style={{
-            padding: '12px 26px',
-            borderRadius: 18,
-            background: SUNNY_SOFT,
-            border: `2.5px solid ${CPJ.sunny}`,
-            fontFamily: 'var(--osd-font-display)',
-            fontSize: 26,
-            fontWeight: 700,
-            color: CPJ.charcoal,
-          }}
-        >
-          Gabung Semua Jurus Codingmu!
-        </div>
-      </div>
-    }
-    mascot="wave"
-  />
-);
-
-// ============================================================================
-// SLIDE 02 — Misi Hari Ini
-// ============================================================================
-const Slide02Misi: Page = () => (
-  <StandardSlide
-    theme="skyMint"
-    title={
-      <>
-        Apa <Highlight color={CPJ.skyLight}>Misi Kita</Highlight> Hari Ini?
-      </>
-    }
-    visual={
-      <div
+  <CleanCanvas theme="cover">
+    <div
+      style={{
+        ...abs(96, 112, 720, 860),
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+      }}
+    >
+      <h1
         style={{
-          width: '100%',
-          height: '100%',
-          display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          gap: 32,
-          alignItems: 'stretch',
+          margin: 0,
+          fontFamily: 'var(--osd-font-display)',
+          fontSize: 112,
+          fontWeight: 800,
+          lineHeight: 1.05,
+          letterSpacing: '-0.025em',
+          color: CPJ.charcoal,
+          textShadow: '0 4px 0 rgba(255,255,255,0.9)',
         }}
       >
-        <div
+        Tantangan
+        <br />
+        <span
           style={{
-            background: SKY_SOFT,
-            borderRadius: 28,
-            border: `3px solid ${CPJ.skyLight}`,
-            padding: 28,
-            ...centerCol,
-            justifyContent: 'space-between',
+            display: 'inline-block',
+            marginTop: 10,
+            background: CPJ.sunnyBright,
+            padding: '4px 30px 12px',
+            borderRadius: 24,
+            border: `4.5px solid ${CPJ.charcoal}`,
+            boxShadow: '0 8px 0 rgba(30,30,44,0.16)',
           }}
         >
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700, color: '#1D4ED8' }}>
-            1. Gabung Jurus Logika
-          </span>
-          <div style={{ background: CPJ.white, borderRadius: 22, border: `2.5px solid ${CPJ.sky}`, padding: '28px 26px', ...row, gap: 20 }}>
-            <HeroArrowBlock dir="right" size={78} showRightTab />
-            <RepeatHugBlock count={3} dir="right" scale={0.82} />
-          </div>
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 23, fontWeight: 700, textAlign: 'center' }}>
-            Arah + Urutan + Blok Ulangi
-          </span>
-        </div>
+          Jagoan Logika!
+        </span>
+      </h1>
+    </div>
 
-        <div
-          style={{
-            background: TEAL_SOFT,
-            borderRadius: 28,
-            border: `3px solid ${CPJ.tealLight}`,
-            padding: 28,
-            ...centerCol,
-            justifyContent: 'space-between',
-          }}
-        >
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700, color: '#047857' }}>
-            2. Main Sendiri di Laptop
-          </span>
-          <div style={{ background: CPJ.white, borderRadius: 22, border: `2.5px solid ${CPJ.teal}`, padding: '26px 34px', ...centerCol }}>
-            <LaptopCodeSvg size={210} />
-          </div>
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 23, fontWeight: 700, textAlign: 'center' }}>
-            Susun blok sendiri sampai finis!
-          </span>
-        </div>
+    <WhiteBox
+      left={846}
+      top={156}
+      width={615}
+      height={750}
+      padding={34}
+      borderColor={CPJ.sunny}
+      style={{ borderRadius: 44, ...centerCol, justifyContent: 'space-around', gap: 20 }}
+    >
+      <div style={{ ...row, gap: 16, alignItems: 'center' }}>
+        <ConnectedScratchJrChain dirs={['right', 'up', 'right']} size={84} />
+        <StarPhoto size={74} />
       </div>
-    }
-    descTitle="Misi Hari Ini:"
-    bullets={[
-      <>
-        Gabung <InlineHighlight>arah &amp; ulangi</InlineHighlight>
-      </>,
-      <>
-        Main <InlineHighlight color={CPJ.tealLight}>sendiri</InlineHighlight> di laptop
-      </>,
-    ]}
-    mascot="laptop"
-    mascotAlt="Biko bersama laptop"
-  />
+
+      <div style={{ ...row, gap: 24, alignItems: 'center' }}>
+        <BikoHeroToken size={156} />
+        <img
+          src={imgMedali}
+          alt="Medali juara Jagoan Logika"
+          draggable={false}
+          style={{
+            width: 196,
+            height: 156,
+            objectFit: 'contain',
+            borderRadius: 22,
+            display: 'block',
+          }}
+        />
+      </div>
+
+      <img
+        src={imgSlide21}
+        alt="Blok Repeat 3 memeluk panah kanan di ScratchJr"
+        draggable={false}
+        style={{
+          width: 340,
+          height: 135,
+          objectFit: 'contain',
+          display: 'block',
+        }}
+      />
+    </WhiteBox>
+
+    <BikoCorner pose="wave" alt="Biko menyapa" width={390} right={52} bottom={20} />
+  </CleanCanvas>
 );
 
 // ============================================================================
-// SLIDE 03 — Bekal Petualangan: 4 Jurus Hebatmu!
+// SLIDE 03 — Bekal Petualangan: 4 Jurus Hebatmu! (Aset Asli & Blok Terhubung)
 // ============================================================================
 const Slide03BekalPetualangan: Page = () => {
   const [selected, setSelected] = useState<number>(0);
@@ -546,21 +561,16 @@ const Slide03BekalPetualangan: Page = () => {
       color: CPJ.sky,
       soft: SKY_SOFT,
       tip: 'Ingat arah langkah di peta!',
-      icon: <HeroArrowBlock dir="right" size={62} />,
+      icon: <ScratchJrBlockImg dir="right" size={72} />,
     },
     {
       key: 'urutan',
       label: '2. Urutan Rapi',
-      desc: 'Susun blok dari awal',
+      desc: 'Susun blok berurutan & terhubung',
       color: CPJ.sunny,
       soft: SUNNY_SOFT,
-      tip: 'Tempel blok satu per satu!',
-      icon: (
-        <div style={{ ...row, gap: 10 }}>
-          <HeroArrowBlock dir="right" size={56} showRightTab />
-          <HeroArrowBlock dir="up" size={56} />
-        </div>
-      ),
+      tip: 'Tempel blok satu per satu sampai menyatu!',
+      icon: <ConnectedScratchJrChain dirs={['right', 'up', 'right']} size={60} />,
     },
     {
       key: 'ulangi',
@@ -569,7 +579,14 @@ const Slide03BekalPetualangan: Page = () => {
       color: CPJ.teal,
       soft: TEAL_SOFT,
       tip: 'Pakai Ulangi biar kode pendek!',
-      icon: <RepeatHugBlock count={3} dir="right" scale={0.62} />,
+      icon: (
+        <img
+          src={imgSlide21}
+          alt="Blok Repeat 3 di ScratchJr"
+          draggable={false}
+          style={{ width: 174, height: 94, objectFit: 'contain', display: 'block' }}
+        />
+      ),
     },
     {
       key: 'debug',
@@ -578,7 +595,7 @@ const Slide03BekalPetualangan: Page = () => {
       color: CPJ.coral,
       soft: CORAL_SOFT,
       tip: 'Salah itu biasa, ayo perbaiki!',
-      icon: <MagnifierSvg size={64} />,
+      icon: <MagnifierPhoto size={72} />,
     },
   ];
 
@@ -636,13 +653,11 @@ const Slide03BekalPetualangan: Page = () => {
 
           <div
             style={{
-              padding: '14px 24px',
-              borderRadius: 18,
-              background: SUNNY_SOFT,
-              border: `2.5px solid ${CPJ.sunny}`,
+              padding: '8px 12px',
               fontFamily: 'var(--osd-font-display)',
-              fontSize: 25,
+              fontSize: 26,
               fontWeight: 700,
+              color: CPJ.charcoal,
               textAlign: 'center',
             }}
           >
@@ -662,7 +677,7 @@ const Slide03BekalPetualangan: Page = () => {
 };
 
 // ============================================================================
-// SLIDE 04 — Cara Main Sendiri di Laptop
+// SLIDE 04 — Cara Main Sendiri di Laptop (Aset Asli + Tekan Run/Jalan)
 // ============================================================================
 const Slide04JurusMandiri: Page = () => {
   const [step, setStep] = useState(0);
@@ -681,7 +696,7 @@ const Slide04JurusMandiri: Page = () => {
       desc: 'Cari jalan aman',
       color: CPJ.sky,
       soft: SKY_SOFT,
-      visual: <EyeMapSvg size={72} />,
+      visual: <MagnifierPhoto size={86} />,
     },
     {
       num: '2',
@@ -689,20 +704,15 @@ const Slide04JurusMandiri: Page = () => {
       desc: 'Rangkai arah & ulangi',
       color: CPJ.sunny,
       soft: SUNNY_SOFT,
-      visual: (
-        <div style={{ ...row, gap: 10 }}>
-          <HeroArrowBlock dir="right" size={56} showRightTab />
-          <HeroArrowBlock dir="up" size={56} />
-        </div>
-      ),
+      visual: <ConnectedScratchJrChain dirs={['right', 'up']} size={76} />,
     },
     {
       num: '3',
-      title: 'Tekan Jalan',
+      title: 'Tekan Run / Jalan',
       desc: 'Cek sampai Finis',
       color: CPJ.teal,
       soft: TEAL_SOFT,
-      visual: <PlayTriangleSvg size={72} />,
+      visual: <PlayTriangleSvg size={82} />,
     },
   ];
 
@@ -715,7 +725,7 @@ const Slide04JurusMandiri: Page = () => {
         </>
       }
       visual={
-        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 22 }}>
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 20 }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 22, flex: 1 }}>
             {steps.map((s, idx) => {
               const active = step === idx;
@@ -747,20 +757,10 @@ const Slide04JurusMandiri: Page = () => {
                     LANGKAH {s.num}
                   </span>
 
-                  <div
-                    style={{
-                      padding: '18px 24px',
-                      borderRadius: 20,
-                      background: CPJ.white,
-                      border: `2.5px solid ${s.color}`,
-                      ...centerCol,
-                    }}
-                  >
-                    {s.visual}
-                  </div>
+                  <div style={{ ...centerCol, minHeight: 96 }}>{s.visual}</div>
 
                   <div style={{ ...centerCol, gap: 6 }}>
-                    <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700, color: CPJ.charcoal }}>
+                    <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700, color: CPJ.charcoal, textAlign: 'center' }}>
                       {s.title}
                     </span>
                     <span style={{ fontSize: 20, fontWeight: 700, color: CPJ.muted }}>{s.desc}</span>
@@ -774,10 +774,7 @@ const Slide04JurusMandiri: Page = () => {
             style={{
               ...row,
               justifyContent: 'space-between',
-              padding: '16px 26px',
-              borderRadius: 20,
-              background: '#F8FAFC',
-              border: `2.5px solid ${CARD_BORDER}`,
+              padding: '6px 12px',
             }}
           >
             <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
@@ -788,7 +785,12 @@ const Slide04JurusMandiri: Page = () => {
                 Gerakkan mouse pelan dan ikuti 3 langkah satu per satu.
               </span>
             </div>
-            <LaptopCodeSvg size={115} />
+            <img
+              src={imgLaptop}
+              alt="Laptop untuk bermain logika"
+              draggable={false}
+              style={{ width: 150, height: 105, objectFit: 'contain', display: 'block' }}
+            />
           </div>
         </div>
       }
@@ -801,7 +803,7 @@ const Slide04JurusMandiri: Page = () => {
           2. <InlineHighlight>Susun blok</InlineHighlight> rapi
         </>,
         <>
-          3. <InlineHighlight color={CPJ.tealLight}>Tekan Jalan</InlineHighlight>
+          3. <InlineHighlight color={CPJ.tealLight}>Tekan Run / Jalan</InlineHighlight>
         </>,
       ]}
       mascot="laptop"
@@ -876,10 +878,7 @@ const Slide05Pemanasan1: Page = () => {
               gap: 10,
               justifyContent: 'center',
               alignContent: 'center',
-              background: SKY_SOFT,
-              padding: 16,
-              borderRadius: 22,
-              border: `2.5px solid ${CPJ.sky}`,
+              padding: 8,
             }}
           >
             {[0, 1, 2].map((r) =>
@@ -900,8 +899,8 @@ const Slide05Pemanasan1: Page = () => {
                       position: 'relative',
                     }}
                   >
-                    {isPalm && <PalmTreeSvg size={72} />}
-                    {isStar && !isBikoHere && <StarSvg size={70} />}
+                    {isPalm && <CactusPhoto size={72} />}
+                    {isStar && !isBikoHere && <StarPhoto size={70} />}
                     {isBikoHere && (
                       <div style={centerCol}>
                         <BikoHeroToken size={78} />
@@ -933,18 +932,20 @@ const Slide05Pemanasan1: Page = () => {
 
           <div
             style={{
-              background: SUNNY_SOFT,
-              borderRadius: 20,
-              border: `2.5px solid ${CPJ.sunny}`,
-              padding: '12px 22px',
+              padding: '8px 12px',
               ...row,
               justifyContent: 'space-between',
               gap: 16,
             }}
           >
             <div style={{ ...row, gap: 14 }}>
-              <RepeatHugBlock count={3} dir="right" scale={0.74} showRightTab />
-              <HeroArrowBlock dir="up" size={68} active={step === 4} />
+              <img
+                src={imgSlide21}
+                alt="Blok Repeat 3 memeluk panah kanan"
+                draggable={false}
+                style={{ width: 210, height: 96, objectFit: 'contain', display: 'block' }}
+              />
+              <ScratchJrBlockImg dir="up" size={78} active={step === 4} />
             </div>
 
             <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, color: step === 4 ? '#047857' : CPJ.muted, textAlign: 'right' }}>
@@ -994,10 +995,7 @@ const Slide06AyoTebak: Page = () => {
               ...row,
               justifyContent: 'center',
               gap: 36,
-              padding: '16px 24px',
-              borderRadius: 22,
-              background: '#F8FAFC',
-              border: `2.5px solid ${CARD_BORDER}`,
+              padding: '8px 12px',
             }}
           >
             <div
@@ -1035,8 +1033,8 @@ const Slide06AyoTebak: Page = () => {
                       }}
                     >
                       {isBikoStart && <BikoHeroToken size={44} />}
-                      {isRock && <RockSvg size={44} />}
-                      {isStar && choice !== 'B' && <StarSvg size={44} />}
+                      {isRock && <RockPhoto size={46} />}
+                      {isStar && choice !== 'B' && <StarPhoto size={44} />}
                       {isStar && choice === 'B' && <BikoHeroToken size={44} />}
                       {choice === 'B' && isSafeUp && <SimpleArrowSvg dir="up" size={22} color="#047857" />}
                       {choice === 'B' && isSafeMid && <SimpleArrowSvg dir="right" size={22} color="#047857" />}
@@ -1078,11 +1076,7 @@ const Slide06AyoTebak: Page = () => {
               <span style={{ fontSize: 18, fontWeight: 800, color: '#B91C1C', letterSpacing: '0.05em' }}>
                 PILIHAN A
               </span>
-              <div style={{ ...row, gap: 14 }}>
-                <HeroArrowBlock dir="right" size={78} showRightTab />
-                <HeroArrowBlock dir="right" size={78} showRightTab />
-                <HeroArrowBlock dir="up" size={78} />
-              </div>
+              <ConnectedScratchJrChain dirs={['right', 'right', 'up']} size={84} />
               <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700, color: CPJ.charcoal }}>
                 {choice === 'A' ? 'Nabrak batu di kanan!' : 'Kanan, Kanan, Atas'}
               </span>
@@ -1105,11 +1099,7 @@ const Slide06AyoTebak: Page = () => {
               <span style={{ fontSize: 18, fontWeight: 800, color: '#047857', letterSpacing: '0.05em' }}>
                 PILIHAN B
               </span>
-              <div style={{ ...row, gap: 14 }}>
-                <HeroArrowBlock dir="up" size={78} showRightTab />
-                <HeroArrowBlock dir="right" size={78} showRightTab />
-                <HeroArrowBlock dir="right" size={78} />
-              </div>
+              <ConnectedScratchJrChain dirs={['up', 'right', 'right']} size={84} />
               <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700, color: CPJ.charcoal }}>
                 {choice === 'B' ? 'Naik lalu belok kanan!' : 'Atas, Kanan, Kanan'}
               </span>
@@ -1118,13 +1108,11 @@ const Slide06AyoTebak: Page = () => {
 
           <div
             style={{
-              padding: '14px 24px',
-              borderRadius: 18,
-              background: choice === 'B' ? TEAL_SOFT : choice === 'A' ? CORAL_SOFT : SUNNY_SOFT,
-              border: `2.5px solid ${choice === 'B' ? CPJ.teal : choice === 'A' ? CPJ.coral : CPJ.sunny}`,
+              padding: '8px 12px',
               fontFamily: 'var(--osd-font-display)',
               fontSize: 24,
               fontWeight: 700,
+              color: choice === 'B' ? '#047857' : choice === 'A' ? '#B91C1C' : CPJ.charcoal,
               textAlign: 'center',
             }}
           >
@@ -1221,10 +1209,7 @@ const Slide07Pemanasan2: Page = () => {
               gap: 8,
               justifyContent: 'center',
               alignContent: 'center',
-              background: '#FFF7ED',
-              padding: 14,
-              borderRadius: 22,
-              border: `2.5px solid ${CPJ.orange}`,
+              padding: 8,
             }}
           >
             {[0, 1, 2, 3].map((r) =>
@@ -1245,9 +1230,9 @@ const Slide07Pemanasan2: Page = () => {
                       ...centerCol,
                     }}
                   >
-                    {isRock && <RockSvg size={56} />}
-                    {isCactus && <CactusSvg size={56} />}
-                    {isChest && !isBikoHere && <ChestSvg size={60} />}
+                    {isRock && <RockPhoto size={58} />}
+                    {isCactus && <CactusPhoto size={58} />}
+                    {isChest && !isBikoHere && <ChestPhoto size={60} />}
                     {isPath && !isBikoHere && !isChest && !(r === 3 && c === 0) && (
                       <span
                         aria-hidden
@@ -1269,23 +1254,15 @@ const Slide07Pemanasan2: Page = () => {
 
           <div
             style={{
-              background: SUNNY_SOFT,
-              borderRadius: 20,
-              border: `2.5px solid ${CPJ.sunny}`,
-              padding: '10px 20px',
+              padding: '8px 12px',
               ...row,
               justifyContent: 'space-between',
               gap: 12,
             }}
           >
-            <div style={{ ...row, gap: 10 }}>
-              <HeroArrowBlock dir="right" size={56} showRightTab />
-              <HeroArrowBlock dir="up" size={56} showRightTab />
-              <RepeatHugBlock count={2} dir="right" scale={0.62} showRightTab />
-              <RepeatHugBlock count={2} dir="up" scale={0.62} />
-            </div>
+            <ConnectedScratchJrChain dirs={['right', 'up', 'right', 'right', 'up', 'up']} size={66} />
 
-            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 20, fontWeight: 700, color: step === coords.length - 1 ? '#047857' : CPJ.muted, textAlign: 'right' }}>
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 21, fontWeight: 700, color: step === coords.length - 1 ? '#047857' : CPJ.muted, textAlign: 'right' }}>
               {step === coords.length - 1 ? 'Sampai di Peti Harta!' : 'Ikuti titik hijau aman!'}
             </span>
           </div>
@@ -1331,10 +1308,7 @@ const Slide08AturanMain: Page = () => (
       >
         <div
           style={{
-            background: TEAL_SOFT,
-            borderRadius: 28,
-            border: `3.5px solid ${CPJ.teal}`,
-            padding: 28,
+            padding: '20px 14px',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'space-between',
@@ -1344,14 +1318,17 @@ const Slide08AturanMain: Page = () => (
           <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 33, fontWeight: 700, color: '#047857' }}>
             BOLEH Dilakukan
           </span>
-          <div style={{ background: CPJ.white, borderRadius: 22, border: `2.5px solid ${CPJ.teal}`, padding: '24px 30px', ...centerCol }}>
-            <LaptopCodeSvg size={195} />
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10, width: '100%' }}>
-            <div style={{ background: CPJ.white, borderRadius: 16, padding: '12px 18px', fontSize: 22, fontWeight: 700 }}>
+          <img
+            src={imgLaptop}
+            alt="Laptop belajar coding mandiri"
+            draggable={false}
+            style={{ width: 220, height: 156, objectFit: 'contain', display: 'block' }}
+          />
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 12, width: '100%', textAlign: 'center' }}>
+            <div style={{ fontSize: 23, fontWeight: 700 }}>
               <InlineHighlight color={CPJ.tealLight}>Pikir &amp; coba</InlineHighlight> sendiri dulu
             </div>
-            <div style={{ background: CPJ.white, borderRadius: 16, padding: '12px 18px', fontSize: 22, fontWeight: 700 }}>
+            <div style={{ fontSize: 23, fontWeight: 700 }}>
               <InlineHighlight>Perbaiki kode</InlineHighlight> kalau salah
             </div>
           </div>
@@ -1359,10 +1336,8 @@ const Slide08AturanMain: Page = () => (
 
         <div
           style={{
-            background: CORAL_SOFT,
-            borderRadius: 28,
-            border: `3.5px solid ${CPJ.coral}`,
-            padding: 28,
+            borderLeft: '3px dashed #CBD5E1',
+            padding: '20px 14px 20px 32px',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'space-between',
@@ -1372,27 +1347,25 @@ const Slide08AturanMain: Page = () => (
           <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 33, fontWeight: 700, color: '#B91C1C' }}>
             JANGAN Dilakukan
           </span>
-          <div style={{ background: CPJ.white, borderRadius: 22, border: `2.5px solid ${CPJ.coral}`, padding: '20px 34px', ...centerCol }}>
-            <svg width={200} height={145} viewBox="0 0 210 155" fill="none">
-              <path
-                d="M44 114 C22 114, 14 90, 32 76 C28 50, 56 34, 80 48 C94 26, 134 28, 144 54 C172 52, 188 76, 174 98 C180 112, 162 116, 148 114 Z"
-                fill="#CBD5E1"
-                stroke={CPJ.charcoal}
-                strokeWidth={4.5}
-                strokeLinejoin="round"
-              />
-              <circle cx="84" cy="76" r="4.5" fill={CPJ.charcoal} />
-              <circle cx="118" cy="76" r="4.5" fill={CPJ.charcoal} />
-              <path d="M84 96 Q101 84 118 96" stroke={CPJ.charcoal} strokeWidth={4} strokeLinecap="round" />
-              <circle cx="164" cy="40" r="22" fill={CPJ.coral} stroke={CPJ.charcoal} strokeWidth={3.5} />
-              <path d="M155 31 L173 49 M173 31 L155 49" stroke={CPJ.white} strokeWidth={4.5} strokeLinecap="round" />
-            </svg>
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10, width: '100%' }}>
-            <div style={{ background: CPJ.white, borderRadius: 16, padding: '12px 18px', fontSize: 22, fontWeight: 700 }}>
+          <svg width={200} height={145} viewBox="0 0 210 155" fill="none">
+            <path
+              d="M44 114 C22 114, 14 90, 32 76 C28 50, 56 34, 80 48 C94 26, 134 28, 144 54 C172 52, 188 76, 174 98 C180 112, 162 116, 148 114 Z"
+              fill="#CBD5E1"
+              stroke={CPJ.charcoal}
+              strokeWidth={4.5}
+              strokeLinejoin="round"
+            />
+            <circle cx="84" cy="76" r="4.5" fill={CPJ.charcoal} />
+            <circle cx="118" cy="76" r="4.5" fill={CPJ.charcoal} />
+            <path d="M84 96 Q101 84 118 96" stroke={CPJ.charcoal} strokeWidth={4} strokeLinecap="round" />
+            <circle cx="164" cy="40" r="22" fill={CPJ.coral} stroke={CPJ.charcoal} strokeWidth={3.5} />
+            <path d="M155 31 L173 49 M173 31 L155 49" stroke={CPJ.white} strokeWidth={4.5} strokeLinecap="round" />
+          </svg>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 12, width: '100%', textAlign: 'center' }}>
+            <div style={{ fontSize: 23, fontWeight: 700 }}>
               <InlineHighlight color={CPJ.coralLight}>Minta dibuatkan</InlineHighlight> orang lain
             </div>
-            <div style={{ background: CPJ.white, borderRadius: 16, padding: '12px 18px', fontSize: 22, fontWeight: 700 }}>
+            <div style={{ fontSize: 23, fontWeight: 700 }}>
               <InlineHighlight color={CPJ.coralLight}>Menyerah cepat</InlineHighlight> saat nyasar
             </div>
           </div>
@@ -1438,12 +1411,7 @@ const Slide09TantanganUtama: Page = () => {
       color: CPJ.sky,
       soft: SKY_SOFT,
       hint: 'Level 1: Susun langkah dasar hindari batu!',
-      visual: (
-        <div style={{ ...row, gap: 10 }}>
-          <HeroArrowBlock dir="right" size={50} showRightTab />
-          <HeroArrowBlock dir="up" size={50} />
-        </div>
-      ),
+      visual: <ConnectedScratchJrChain dirs={['right', 'up']} size={68} />,
     },
     {
       num: 2,
@@ -1454,8 +1422,8 @@ const Slide09TantanganUtama: Page = () => {
       hint: 'Level 2: Cari blok salah lalu perbaiki!',
       visual: (
         <div style={{ ...row, gap: 10 }}>
-          <MagnifierSvg size={48} />
-          <HeroArrowBlock dir="up" size={50} />
+          <MagnifierPhoto size={58} />
+          <ScratchJrBlockImg dir="up" size={62} />
         </div>
       ),
     },
@@ -1466,14 +1434,15 @@ const Slide09TantanganUtama: Page = () => {
       color: CPJ.teal,
       soft: TEAL_SOFT,
       hint: 'Level 3: Gabung Blok Ulangi dan belok!',
-      visual: <RepeatHugBlock count={4} dir="right" scale={0.58} />,
+      visual: (
+        <img
+          src={imgSlide4}
+          alt="Blok Repeat 4 di ScratchJr"
+          draggable={false}
+          style={{ width: 190, height: 84, objectFit: 'contain', display: 'block' }}
+        />
+      ),
     },
-  ];
-
-  const stepCards = [
-    { num: '1', label: 'Buka misi', color: CPJ.sky, soft: SKY_SOFT },
-    { num: '2', label: 'Susun blok', color: CPJ.sunny, soft: SUNNY_SOFT },
-    { num: '3', label: 'Capai Finis', color: CPJ.teal, soft: TEAL_SOFT },
   ];
 
   return (
@@ -1485,44 +1454,7 @@ const Slide09TantanganUtama: Page = () => {
         </>
       }
       visual={
-        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 18 }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 18 }}>
-            {stepCards.map((sc) => (
-              <div
-                key={sc.num}
-                style={{
-                  background: sc.soft,
-                  borderRadius: 18,
-                  border: `2.5px solid ${sc.color}`,
-                  padding: '12px 16px',
-                  ...row,
-                  gap: 12,
-                }}
-              >
-                <span
-                  style={{
-                    width: 40,
-                    height: 40,
-                    borderRadius: 12,
-                    background: sc.color,
-                    color: sc.color === CPJ.sunny ? CPJ.charcoal : CPJ.white,
-                    border: `2px solid ${CPJ.charcoal}`,
-                    fontFamily: 'var(--osd-font-display)',
-                    fontSize: 22,
-                    fontWeight: 700,
-                    ...centerCol,
-                    flexShrink: 0,
-                  }}
-                >
-                  {sc.num}
-                </span>
-                <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 23, fontWeight: 700 }}>
-                  {sc.label}
-                </span>
-              </div>
-            ))}
-          </div>
-
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 22 }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 20, flex: 1 }}>
             {levels.map((lv) => {
               const active = activeLevel === lv.num;
@@ -1537,7 +1469,7 @@ const Slide09TantanganUtama: Page = () => {
                     background: lv.soft,
                     border: `3.5px solid ${active ? CPJ.charcoal : lv.color}`,
                     boxShadow: active ? `0 0 0 5px ${CPJ.sunny}` : CPJ.softShadow,
-                    padding: '22px 18px',
+                    padding: '24px 18px',
                     ...centerCol,
                     justifyContent: 'space-between',
                     gap: 12,
@@ -1556,26 +1488,16 @@ const Slide09TantanganUtama: Page = () => {
                   </span>
 
                   <div style={{ ...row, gap: 6 }}>
-                    <StarSvg size={32} />
-                    <StarSvg size={32} />
-                    <StarSvg size={32} />
+                    <StarPhoto size={38} />
+                    <StarPhoto size={38} />
+                    <StarPhoto size={38} />
                   </div>
 
-                  <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700, color: CPJ.charcoal }}>
+                  <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700, color: CPJ.charcoal }}>
                     {lv.subtitle}
                   </span>
 
-                  <div
-                    style={{
-                      padding: '12px 16px',
-                      borderRadius: 18,
-                      background: CPJ.white,
-                      border: `2.5px solid ${lv.color}`,
-                      ...centerCol,
-                    }}
-                  >
-                    {lv.visual}
-                  </div>
+                  <div style={{ ...centerCol, minHeight: 88 }}>{lv.visual}</div>
                 </button>
               );
             })}
@@ -1583,13 +1505,11 @@ const Slide09TantanganUtama: Page = () => {
 
           <div
             style={{
-              padding: '14px 24px',
-              borderRadius: 18,
-              background: TEAL_SOFT,
-              border: `2.5px solid ${CPJ.teal}`,
+              padding: '8px 12px',
               fontFamily: 'var(--osd-font-display)',
-              fontSize: 24,
+              fontSize: 25,
               fontWeight: 700,
+              color: CPJ.charcoal,
               textAlign: 'center',
             }}
           >
@@ -1625,34 +1545,48 @@ const Slide10Lencana: Page = () => (
       </>
     }
     visual={
-      <div style={{ ...centerCol, gap: 28, width: '100%', height: '100%' }}>
-        <div style={{ ...row, gap: 32, alignItems: 'center' }}>
-          <TrophySvg size={220} />
-          <svg width={240} height={240} viewBox="0 0 240 240" fill="none">
-            <path d="M74 16 L104 94 H136 L166 16 Z" fill={CPJ.coral} stroke={CPJ.charcoal} strokeWidth={5} strokeLinejoin="round" />
-            <path d="M94 16 L120 88 L146 16" fill={CPJ.sky} stroke={CPJ.charcoal} strokeWidth={4} strokeLinejoin="round" />
-            <circle cx="120" cy="140" r="82" fill={CPJ.sunny} stroke={CPJ.charcoal} strokeWidth={6} />
-            <circle cx="120" cy="140" r="64" fill="#FEF3C7" stroke={CPJ.charcoal} strokeWidth={4} />
-            <rect x="82" y="108" width="76" height="50" rx="10" fill={SKY_SOFT} stroke={CPJ.charcoal} strokeWidth={3.8} />
-            <path d="M72 162 H168 L160 172 H80 Z" fill={CPJ.white} stroke={CPJ.charcoal} strokeWidth={3.5} strokeLinejoin="round" />
-            <path
-              d="M120 116 L124 127 L136 128 L127 136 L129 148 L120 142 L111 148 L113 136 L104 128 L116 127 Z"
-              fill={CPJ.sunny}
-              stroke={CPJ.charcoal}
-              strokeWidth={2.5}
-            />
-          </svg>
+      <div
+        style={{
+          width: '100%',
+          height: '100%',
+          minHeight: 0,
+          display: 'grid',
+          gridTemplateRows: 'minmax(0, 1fr) auto auto',
+          justifyItems: 'center',
+          alignItems: 'center',
+          gap: 14,
+        }}
+      >
+        <div style={{ ...row, gap: 28, alignItems: 'center', height: '100%', minHeight: 0 }}>
+          <img
+            src={imgAnakJuara}
+            alt="Anak juara meraih piala emas"
+            style={{
+              height: '92%',
+              maxHeight: 420,
+              objectFit: 'contain',
+              borderRadius: 24,
+              display: 'block',
+            }}
+          />
+          <img
+            src={imgSlide51}
+            alt="Blok Repeat 5 di ScratchJr"
+            style={{
+              width: 260,
+              height: 150,
+              objectFit: 'contain',
+              display: 'block',
+            }}
+          />
         </div>
 
         <div
           style={{
-            padding: '14px 32px',
-            borderRadius: 20,
-            background: SUNNY_SOFT,
-            border: `3px solid ${CPJ.sunny}`,
             fontFamily: 'var(--osd-font-display)',
-            fontSize: 32,
+            fontSize: 34,
             fontWeight: 700,
+            color: CPJ.charcoal,
           }}
         >
           Lencana Jagoan Logika
@@ -1660,10 +1594,6 @@ const Slide10Lencana: Page = () => (
 
         <div
           style={{
-            padding: '14px 28px',
-            borderRadius: 20,
-            background: TEAL_SOFT,
-            border: `2.5px solid ${CPJ.teal}`,
             fontFamily: 'var(--osd-font-display)',
             fontSize: 26,
             fontWeight: 700,
@@ -1698,10 +1628,6 @@ export const notes: (string | undefined)[] = [
   `Selamat datang di Pertemuan 10 — Tantangan Jagoan Logika!
 Hari ini Biko memakai jubah superhero mini karena kalian siap menggabungkan semua jurus coding yang sudah dipelajari selama 10 pertemuan!`,
 
-  `Dua misi besar hari ini:
-1. Menggabungkan semua jurus logika (Arah, Urutan, Blok Ulangi, dan Debugging).
-2. Menyelesaikan misi petualangan secara mandiri di laptop masing-masing!`,
-
   `Ayo ingat kembali 4 Jurus Hebat kita:
 Arah panah, Urutan yang rapi, Blok Ulangi yang ringkas, dan Cek & Perbaiki (Debug)!`,
 
@@ -1735,7 +1661,6 @@ export const meta: SlideMeta = {
 
 export default [
   Slide01Cover,
-  Slide02Misi,
   Slide03BekalPetualangan,
   Slide04JurusMandiri,
   Slide05Pemanasan1,
