@@ -532,9 +532,9 @@ const Slide01Cover: Page = () => (
       top={156}
       width={615}
       height={750}
-      padding={30}
+      padding={26}
       borderColor={CPJ.sunny}
-      style={{ borderRadius: 44, ...centerCol, justifyContent: 'space-between', gap: 18 }}
+      style={{ borderRadius: 44, ...centerCol }}
     >
       <img
         src={imgAnakLogika}
@@ -542,26 +542,9 @@ const Slide01Cover: Page = () => (
         draggable={false}
         style={{
           width: '100%',
-          height: 350,
+          height: '100%',
           objectFit: 'cover',
           borderRadius: 28,
-          display: 'block',
-        }}
-      />
-
-      <div style={{ ...row, gap: 14, alignItems: 'center' }}>
-        <ConnectedScratchJrChain dirs={['right', 'up', 'right']} size={82} />
-        <StarPhoto size={72} />
-      </div>
-
-      <img
-        src={imgSlide21}
-        alt="Blok Repeat 3 memeluk panah kanan di ScratchJr"
-        draggable={false}
-        style={{
-          width: 320,
-          height: 126,
-          objectFit: 'contain',
           display: 'block',
         }}
       />
