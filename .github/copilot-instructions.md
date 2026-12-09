@@ -42,7 +42,7 @@ slide-cp-junior/
 ├── scripts/
 │   └── postbuild.js              # Script generator static routes & OG metadata per slide (/s/<slug>)
 ├── slides/
-│   ├── .folders.json             # Pengaturan folder sidebar (mengarsipkan pertemuan 11-52 ke folder "Arsip")
+│   ├── .folders.json             # Pengaturan folder sidebar (mengarsipkan pertemuan 33-52 ke folder "Arsip")
 │   ├── pertemuan-1-kenalan-sama-laptop-ajaibku/index.tsx
 │   ├── ...
 │   └── pertemuan-52-graduation-day-final-showcase/index.tsx
@@ -82,7 +82,7 @@ Berdasarkan iterasi revisi pada Pertemuan 6–13, gaya standar yang disepakati a
 3. **Slide Terakhir (Penutup / Lencana)**:
    - Menggunakan `StandardSlide theme="celebrate"` tanpa kotak pill/border luar di sekitar judul lencana, menampilkan foto anak (`Gambar/download (89).jpg`) bersama screenshot asli aplikasi materi pertemuan tersebut.
 4. **Pengarsipan Sidebar (`slides/.folders.json`)**:
-   - Seluruh pertemuan **11–52** dimasukkan ke folder sidebar **Arsip** (`id: "arsip"`, emoji `📦`), sementara Pertemuan 1–10 tampil di daftar utama.
+   - Seluruh pertemuan **33–52** dimasukkan ke folder sidebar **Arsip** (`id: "arsip"`, emoji `📦`), sementara Pertemuan 1–32 tampil di daftar utama.
 
 ---
 
@@ -90,7 +90,7 @@ Berdasarkan iterasi revisi pada Pertemuan 6–13, gaya standar yang disepakati a
 
 ### Sudah Selesai
 - **Pertemuan 1–10**: Sudah direvisi dengan layout bersih, judul cover besar, foto asli, dan interaktivitas (termasuk penyesuaian Pertemuan 6, 7, 8, 9, dan 10).
-- **Arsip Sidebar**: Seluruh slide Pertemuan 11–52 sudah diarsipkan ke menu `Arsip` melalui `slides/.folders.json`.
+- **Arsip Sidebar**: Seluruh slide Pertemuan 33–52 diarsipkan ke menu `Arsip` melalui `slides/.folders.json`, sedangkan Pertemuan 1–32 tampil di daftar utama.
 - **Pertemuan 11 (`pertemuan-11-selamat-datang-di-rumah-scratchjr`)**: Selesai menggunakan screenshot asli `Gambar/pekan 11/P-11_00.png` s.d. `P-11_06.png`, cover besar, dan slide penutup bersih.
 - **Pertemuan 12 (`pertemuan-12-satu-dua-tiga-jalan`)**: Selesai menggunakan screenshot asli `Gambar/pekan 12/P-12.png`, `P-12_00.png`, `p-12_01.png`, cover besar, dan slide penutup bersih.
 - **Pertemuan 13 (`pertemuan-13-awas-ada-batu`)**: Diperbarui menggunakan screenshot asli `Gambar/pekan 13/P-13.png`, `P-13_00.png`, `P-13_01.png`, cover besar, dan slide penutup bersih.
