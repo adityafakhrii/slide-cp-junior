@@ -13,12 +13,19 @@ import {
 } from '../../components/CleanSlideKit';
 import imgP12TopFlag from '../../Gambar/pekan 12/P-12_00.png';
 import imgP12MotionBlocks from '../../Gambar/pekan 12/p-12_01.png';
-import imgP12StagePark from '../../Gambar/pekan 12/Screenshot 2026-12-10 114719.png';
-import imgP12FlagRight1 from '../../Gambar/pekan 12/Screenshot 2026-12-10 115132.png';
-import imgP12FlagLeft1 from '../../Gambar/pekan 12/Screenshot 2026-12-10 115144.png';
-import imgP12FullWalkStart from '../../Gambar/pekan 12/Screenshot 2026-12-10 115648.png';
-import imgP12FullWalkEnd from '../../Gambar/pekan 12/Screenshot 2026-12-10 115733.png';
-import imgTicSolo from '../../Gambar/pekan 11/Screenshot 2026-12-10 110943.png';
+import imgStageParkFull from '../../Gambar/pekan 12/Screenshot 2026-12-10 114719.png';
+import imgFullGridRight1 from '../../Gambar/pekan 12/Screenshot 2026-12-10 115132.png';
+import imgFullGridLeft1 from '../../Gambar/pekan 12/Screenshot 2026-12-10 115144.png';
+import imgFullRunStep6 from '../../Gambar/pekan 12/Screenshot 2026-12-10 115648.png';
+import imgFullRunStep4 from '../../Gambar/pekan 12/Screenshot 2026-12-10 115733.png';
+import imgBlockFlagOnly from '../../Gambar/pekan 12/Screenshot 2026-12-10 120058.png';
+import imgPaletteFlag from '../../Gambar/pekan 12/Screenshot 2026-12-10 120118.png';
+import imgBlocksFlagRight1 from '../../Gambar/pekan 12/Screenshot 2026-12-10 120143.png';
+import imgPaletteFlagRight1 from '../../Gambar/pekan 12/Screenshot 2026-12-10 120156.png';
+import imgBlocksSnapped from '../../Gambar/pekan 12/Screenshot 2026-12-10 120547.png';
+import imgBlocksSeparated from '../../Gambar/pekan 12/Screenshot 2026-12-10 120556.png';
+import imgGridStageStart from '../../Gambar/pekan 12/Screenshot 2026-12-10 120754.png';
+import imgFullGridKeypad from '../../Gambar/pekan 12/Screenshot 2026-12-10 120836.png';
 import imgAnakJuara from '../../Gambar/download (89).jpg';
 
 export const design = CLEAN_DESIGN;
@@ -342,25 +349,21 @@ const ScratchJrJigsawBlock = ({
 };
 
 // ============================================================================
-// SLIDE 01 — Sampul Pertemuan (Judul di Atas + Stage Penuh Interaktif)
+// SLIDE 01 — Sampul Pertemuan (Judul di Tengah + Stage Penuh Interaktif)
 // ============================================================================
 const Slide01Cover: Page = () => {
   const [step, setStep] = useState(0);
-
-  const handleWalk = () => {
-    setStep((s) => (s >= 3 ? 0 : s + 1));
-  };
 
   return (
     <CleanCanvas theme="cover">
       <div
         style={{
-          ...abs(96, 98, 1728, 890),
+          ...abs(96, 86, 1728, 900),
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          gap: 26,
+          gap: 24,
         }}
       >
         <h1
@@ -392,24 +395,24 @@ const Slide01Cover: Page = () => {
         </h1>
 
         <div
-          onClick={handleWalk}
+          onClick={() => setStep((s) => (s >= 3 ? 0 : s + 1))}
           role="button"
           tabIndex={0}
           onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') handleWalk();
+            if (e.key === 'Enter' || e.key === ' ') setStep((s) => (s >= 3 ? 0 : s + 1));
           }}
           style={{
             position: 'relative',
             width: 960,
             height: 550,
-            borderRadius: 28,
+            borderRadius: 24,
             overflow: 'hidden',
             cursor: 'pointer',
             filter: 'drop-shadow(0 14px 28px rgba(30,30,44,0.14))',
           }}
         >
           <img
-            src={imgP12StagePark}
+            src={imgStageParkFull}
             alt="Stage penuh taman bermain ScratchJr"
             draggable={false}
             style={{
@@ -419,44 +422,43 @@ const Slide01Cover: Page = () => {
               display: 'block',
             }}
           />
-          {/* Interactive Tic walking 3 steps right */}
-          <img
-            src={imgTicSolo}
-            alt="Karakter Tic berjalan ke kanan"
-            draggable={false}
-            style={{
-              position: 'absolute',
-              left: 360 + step * 115,
-              bottom: 105,
-              width: 170,
-              height: 170,
-              objectFit: 'contain',
-              transition: 'left 380ms cubic-bezier(0.22, 1, 0.36, 1)',
-              pointerEvents: 'none',
-            }}
-          />
           <div
             style={{
               position: 'absolute',
-              bottom: 18,
-              left: '50%',
-              transform: 'translateX(-50%)',
-              padding: '10px 24px',
-              borderRadius: 99,
-              background: CPJ.sunnyBright,
-              border: `3px solid ${CPJ.charcoal}`,
-              fontFamily: 'var(--osd-font-display)',
-              fontSize: 22,
-              fontWeight: 700,
-              color: CPJ.charcoal,
+              left: 165 + step * 165,
+              bottom: 108,
+              transition: 'left 360ms cubic-bezier(0.22, 1, 0.36, 1)',
+              pointerEvents: 'none',
             }}
           >
-            {step === 0 ? 'Klik Stage: Jalan ke Kanan 3 Langkah!' : `Langkah ${step}/3 ke Kanan!`}
+            <TicCatSvg size={175} waving={step === 3} />
           </div>
         </div>
+
+        <button
+          type="button"
+          className="cpj-card-btn"
+          onClick={() => setStep((s) => (s >= 3 ? 0 : s + 1))}
+          style={{
+            padding: '12px 30px',
+            borderRadius: 18,
+            background: CPJ.teal,
+            color: CPJ.white,
+            border: `2.5px solid ${CPJ.charcoal}`,
+            boxShadow: `0 4px 0 ${CPJ.charcoal}`,
+            fontFamily: 'var(--osd-font-display)',
+            fontSize: 23,
+            fontWeight: 700,
+            ...row,
+            gap: 10,
+          }}
+        >
+          <IconArrowRight size={24} color={CPJ.white} />
+          <span>{step >= 3 ? 'Ulangi dari Awal (3/3)' : `Jalan ke Kanan (${step}/3 Langkah)`}</span>
+        </button>
       </div>
 
-      <BikoCorner pose="wave" alt="Biko menyapa" width={300} right={36} bottom={18} />
+      <BikoCorner pose="wave" alt="Biko menyapa" width={295} right={34} bottom={16} />
     </CleanCanvas>
   );
 };
@@ -490,7 +492,7 @@ const Slide03BenderaHijau: Page = () => {
 
           <div style={{ width: '100%', flex: 1, ...centerCol }}>
             <img
-              src={triggered ? imgP12FlagRight1 : imgP12TopFlag}
+              src={triggered ? imgFullGridRight1 : imgP12TopFlag}
               alt={triggered ? 'Layar penuh ScratchJr saat Bendera Hijau dijalankan' : 'Tombol Bendera Hijau ScratchJr'}
               style={{
                 width: '100%',
@@ -562,7 +564,7 @@ const Slide04MajuMundur: Page = () => {
               borderRadius: 28,
               background: '#EFF6FF',
               border: `3px solid ${CPJ.charcoal}`,
-              padding: 22,
+              padding: 20,
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
@@ -578,14 +580,9 @@ const Slide04MajuMundur: Page = () => {
             </div>
 
             <img
-              src={imgP12FlagRight1}
-              alt="Blok Panah Kanan untuk bergerak maju di ScratchJr"
-              style={{
-                width: '100%',
-                height: 330,
-                objectFit: 'contain',
-                borderRadius: 18,
-              }}
+              src={imgFullGridRight1}
+              alt="ScratchJr dengan blok Panah Kanan untuk Maju"
+              style={{ width: '100%', flex: 1, maxHeight: 330, objectFit: 'contain', borderRadius: 18 }}
             />
 
             <button
@@ -593,7 +590,7 @@ const Slide04MajuMundur: Page = () => {
               className="cpj-card-btn"
               onClick={() => setRightStep((s) => (s >= 3 ? 0 : s + 1))}
               style={{
-                padding: '12px 26px',
+                padding: '10px 24px',
                 borderRadius: 18,
                 background: CPJ.sky,
                 color: CPJ.white,
@@ -617,7 +614,7 @@ const Slide04MajuMundur: Page = () => {
               borderRadius: 28,
               background: '#ECFDF5',
               border: `3px solid ${CPJ.charcoal}`,
-              padding: 22,
+              padding: 20,
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
@@ -633,14 +630,9 @@ const Slide04MajuMundur: Page = () => {
             </div>
 
             <img
-              src={imgP12FlagLeft1}
-              alt="Blok Panah Kiri untuk bergerak mundur di ScratchJr"
-              style={{
-                width: '100%',
-                height: 330,
-                objectFit: 'contain',
-                borderRadius: 18,
-              }}
+              src={imgFullGridLeft1}
+              alt="ScratchJr dengan blok Panah Kiri untuk Mundur"
+              style={{ width: '100%', flex: 1, maxHeight: 330, objectFit: 'contain', borderRadius: 18 }}
             />
 
             <button
@@ -648,7 +640,7 @@ const Slide04MajuMundur: Page = () => {
               className="cpj-card-btn"
               onClick={() => setLeftStep((s) => (s >= 3 ? 0 : s + 1))}
               style={{
-                padding: '12px 26px',
+                padding: '10px 24px',
                 borderRadius: 18,
                 background: CPJ.teal,
                 color: CPJ.white,
@@ -689,10 +681,10 @@ const Slide05AngkaAjaib: Page = () => {
   const [num, setNum] = useState(3);
   const [facingLeft, setFacingLeft] = useState(false);
 
-  const handleSelectNum = (next: number) => {
-    if (next < num) setFacingLeft(true);
-    else if (next > num) setFacingLeft(false);
-    setNum(next);
+  const handleSelectNum = (n: number) => {
+    if (n < num) setFacingLeft(true);
+    else if (n > num) setFacingLeft(false);
+    setNum(n);
   };
 
   return (
@@ -760,10 +752,10 @@ const Slide05AngkaAjaib: Page = () => {
             </div>
           </div>
 
-          {/* Live Step Ruler */}
+          {/* Live Step Ruler on Real Grid Stage */}
           <div
             style={{
-              height: 245,
+              height: 250,
               borderRadius: 24,
               border: `3px solid ${CPJ.charcoal}`,
               position: 'relative',
@@ -771,10 +763,9 @@ const Slide05AngkaAjaib: Page = () => {
             }}
           >
             <img
-              src={imgP12StagePark}
-              alt="Latar taman bermain ScratchJr"
-              draggable={false}
-              style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+              src={imgGridStageStart}
+              alt="Stage grid ScratchJr"
+              style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 70%', display: 'block' }}
             />
             {[1, 2, 3, 4, 5].map((tile) => (
               <div
@@ -797,21 +788,16 @@ const Slide05AngkaAjaib: Page = () => {
                 {tile}
               </div>
             ))}
-            <img
-              src={imgTicSolo}
-              alt="Karakter Tic melangkah sesuai angka"
-              draggable={false}
+            <div
               style={{
                 position: 'absolute',
                 left: 42 + (num - 1) * 185,
-                bottom: 50,
-                width: 135,
-                height: 135,
-                objectFit: 'contain',
-                transform: facingLeft ? 'scaleX(-1)' : 'scaleX(1)',
-                transition: 'left 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms ease',
+                bottom: 46,
+                transition: 'left 320ms cubic-bezier(0.22, 1, 0.36, 1)',
               }}
-            />
+            >
+              <TicCatSvg size={140} facingLeft={facingLeft} waving />
+            </div>
           </div>
         </div>
       }
@@ -1053,26 +1039,35 @@ const Slide07RangkaiKode: Page = () => {
             }}
           >
             {stageStep === 1 ? (
-              <div style={{ width: '100%', display: 'grid', gridTemplateColumns: '0.8fr 1.2fr', gap: 20, alignItems: 'center' }}>
+              <div style={{ width: '100%', display: 'grid', gridTemplateColumns: '0.8fr 1.2fr', gap: 22, alignItems: 'center' }}>
                 <img
-                  src={imgP12TopFlag}
-                  alt="Tombol Bendera Hijau di toolbar atas"
-                  style={{ width: '100%', maxHeight: 350, objectFit: 'contain', borderRadius: 20 }}
+                  src={imgBlockFlagOnly}
+                  alt="Blok Bendera Hijau"
+                  style={{ width: '100%', maxHeight: 360, objectFit: 'contain', borderRadius: 20 }}
                 />
                 <img
-                  src={imgP12FlagRight1}
-                  alt="Blok Bendera Hijau di area kode ScratchJr"
-                  style={{ width: '100%', maxHeight: 400, objectFit: 'contain', borderRadius: 20 }}
+                  src={imgPaletteFlag}
+                  alt="Pasang blok Bendera Hijau di area kode"
+                  style={{ width: '100%', maxHeight: 360, objectFit: 'contain', borderRadius: 20 }}
+                />
+              </div>
+            ) : stageStep === 2 ? (
+              <div style={{ width: '100%', display: 'grid', gridTemplateColumns: '0.85fr 1.15fr', gap: 22, alignItems: 'center' }}>
+                <img
+                  src={imgBlocksFlagRight1}
+                  alt="2 blok kode Bendera Hijau dan Panah Kanan"
+                  style={{ width: '100%', maxHeight: 360, objectFit: 'contain', borderRadius: 20 }}
+                />
+                <img
+                  src={imgPaletteFlagRight1}
+                  alt="Tempel blok Panah Kanan di sebelah Bendera Hijau"
+                  style={{ width: '100%', maxHeight: 360, objectFit: 'contain', borderRadius: 20 }}
                 />
               </div>
             ) : (
               <img
-                src={stageStep === 2 ? imgP12FlagRight1 : imgP12FullWalkStart}
-                alt={
-                  stageStep === 2
-                    ? 'Blok Bendera Hijau dan Panah Kanan di ScratchJr'
-                    : 'Klik Bendera Hijau untuk menjalankan Kucing Tic'
-                }
+                src={imgFullGridRight1}
+                alt="Klik Bendera Hijau untuk menjalankan Kucing Tic"
                 style={{
                   width: '100%',
                   maxHeight: 430,
@@ -1136,8 +1131,8 @@ const Slide08TipsJagoan: Page = () => (
 
           <div style={{ ...centerCol }}>
             <img
-              src={imgP12FlagRight1}
-              alt="Blok Bendera Hijau dan Panah terpasang rapat"
+              src={imgBlocksSnapped}
+              alt="Blok terpasang rapat ke Bendera Hijau"
               style={{ width: '96%', height: 270, objectFit: 'contain', borderRadius: 18 }}
             />
           </div>
@@ -1174,16 +1169,11 @@ const Slide08TipsJagoan: Page = () => (
             </span>
           </div>
 
-          <div style={{ ...row, justifyContent: 'center', gap: 28 }}>
+          <div style={{ ...centerCol }}>
             <img
-              src={imgP12TopFlag}
-              alt="Blok Bendera Hijau terpisah"
-              style={{ width: '36%', height: 180, objectFit: 'contain', borderRadius: 16 }}
-            />
-            <img
-              src={imgP12MotionBlocks}
-              alt="Blok Panah terpisah dari Bendera Hijau"
-              style={{ width: '54%', height: 180, objectFit: 'contain', borderRadius: 16 }}
+              src={imgBlocksSeparated}
+              alt="Blok terpisah tidak tersambung ke Bendera Hijau"
+              style={{ width: '96%', height: 270, objectFit: 'contain', borderRadius: 18 }}
             />
           </div>
 
@@ -1223,9 +1213,7 @@ const Slide09MisiPraktik: Page = () => {
   const [playing, setPlaying] = useState(false);
   const timerRef = useRef<number | null>(null);
 
-  const positions = [1, 2, 3, 4, 3, 2];
-  const currentPos = positions[seqStep] ?? 1;
-  const facingLeft = seqStep >= 4;
+  const totalSteps = 5;
 
   const stopTimer = () => {
     if (timerRef.current !== null) {
@@ -1243,7 +1231,7 @@ const Slide09MisiPraktik: Page = () => {
     let idx = 0;
     timerRef.current = window.setInterval(() => {
       idx += 1;
-      if (idx >= positions.length) {
+      if (idx > totalSteps) {
         stopTimer();
         setPlaying(false);
         return;
@@ -1261,55 +1249,42 @@ const Slide09MisiPraktik: Page = () => {
         </>
       }
       visual={
-        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 16 }}>
-          <div
-            style={{
-              flex: 1,
-              position: 'relative',
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
-          >
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'center', gap: 16 }}>
+          <div style={{ width: '100%', flex: 1, ...centerCol }}>
             <img
-              src={seqStep >= 4 ? imgP12FullWalkEnd : imgP12FullWalkStart}
-              alt="Layar penuh ScratchJr dengan kode Maju 6 dan Mundur 2"
-              draggable={false}
+              src={seqStep === 0 ? imgFullGridKeypad : seqStep <= 3 ? imgFullRunStep6 : imgFullRunStep4}
+              alt="Tampilan penuh ScratchJr dengan kode Maju 6 dan Mundur 2"
               style={{
                 width: '100%',
-                maxHeight: 495,
+                maxHeight: 515,
                 objectFit: 'contain',
                 borderRadius: 20,
-              }}
-            />
-
-            {/* Animated Tic walking on the stage area */}
-            <img
-              src={imgTicSolo}
-              alt="Kucing Tic bergerak maju dan mundur"
-              draggable={false}
-              style={{
-                position: 'absolute',
-                left: 345 + (currentPos - 1) * 48,
-                top: 155,
-                width: 82,
-                height: 82,
-                objectFit: 'contain',
-                transform: facingLeft ? 'scaleX(-1)' : 'scaleX(1)',
-                transition: 'left 380ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms ease',
-                pointerEvents: 'none',
               }}
             />
           </div>
 
           <div
             style={{
+              width: '100%',
               ...row,
               justifyContent: 'space-between',
               alignItems: 'center',
               gap: 20,
             }}
           >
+            <div
+              style={{
+                fontFamily: 'var(--osd-font-display)',
+                fontSize: 25,
+                fontWeight: 700,
+                color: seqStep === 5 ? '#047857' : CPJ.charcoal,
+              }}
+            >
+              {seqStep === 0 && 'Siap di Kotak 1!'}
+              {seqStep >= 1 && seqStep <= 3 && `Maju ke kanan! (Langkah ${seqStep}/3)`}
+              {seqStep >= 4 && `Mundur ke kiri! (Langkah ${seqStep - 3}/2)`}
+            </div>
+
             <button
               type="button"
               className="cpj-card-btn"
@@ -1331,19 +1306,6 @@ const Slide09MisiPraktik: Page = () => {
               <IconFlag size={26} />
               <span>{playing ? 'Berjalan...' : 'Klik Bendera Hijau!'}</span>
             </button>
-
-            <div
-              style={{
-                fontFamily: 'var(--osd-font-display)',
-                fontSize: 24,
-                fontWeight: 700,
-                color: seqStep === 5 ? '#047857' : CPJ.charcoal,
-              }}
-            >
-              {seqStep === 0 && 'Siap di Kotak 1!'}
-              {seqStep >= 1 && seqStep <= 3 && `Maju langkah ke-${seqStep}!`}
-              {seqStep >= 4 && `Mundur langkah ke-${seqStep - 3}!`}
-            </div>
           </div>
         </div>
       }
