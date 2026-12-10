@@ -5,7 +5,6 @@ import {
   StandardSlide,
   Highlight,
   InlineHighlight,
-  WhiteBox,
   BikoCorner,
   CLEAN_DESIGN,
   CLEAN_TRANSITION,
@@ -14,11 +13,14 @@ import {
 } from '../../components/CleanSlideKit';
 import imgP11Full from '../../Gambar/pekan 11/P-11_00.png';
 import imgP11Chars from '../../Gambar/pekan 11/P-11_01.png';
-import imgP11Cats from '../../Gambar/pekan 11/P-11_02.png';
 import imgP11Palette from '../../Gambar/pekan 11/P-11_03.png';
 import imgP11Stage from '../../Gambar/pekan 11/P-11_04.png';
-import imgP11Toolbar from '../../Gambar/pekan 11/P-11_05.png';
 import imgP11Pages from '../../Gambar/pekan 11/P-11_06.png';
+import imgTicSolo from '../../Gambar/pekan 11/Screenshot 2026-12-10 110943.png';
+import imgIconBgAbc from '../../Gambar/pekan 11/Screenshot 2026-12-10 111413.png';
+import imgBgGalleryPark from '../../Gambar/pekan 11/Screenshot 2026-12-10 112802.png';
+import imgStageParkTic from '../../Gambar/pekan 11/Screenshot 2026-12-10 112852.png';
+import imgIconCheckCancel from '../../Gambar/pekan 11/Screenshot 2026-12-10 112954.png';
 import imgAnakJuara from '../../Gambar/download (89).jpg';
 
 export const design = CLEAN_DESIGN;
@@ -766,39 +768,40 @@ const ScratchJrWorkspace = ({
 };
 
 // ============================================================================
-// SLIDE 01 — Sampul Pertemuan (Fokus Judul Besar + Gambar Asli ScratchJr)
+// SLIDE 01 — Sampul Pertemuan (Judul di Atas + Gambar Besar di Bawah)
 // ============================================================================
 const Slide01Cover: Page = () => (
   <CleanCanvas theme="cover">
     <div
       style={{
-        ...abs(96, 112, 720, 860),
+        ...abs(96, 56, 1728, 960),
         display: 'flex',
         flexDirection: 'column',
-        justifyContent: 'center',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: 24,
       }}
     >
       <h1
         style={{
           margin: 0,
+          textAlign: 'center',
           fontFamily: 'var(--osd-font-display)',
-          fontSize: 94,
+          fontSize: 78,
           fontWeight: 800,
-          lineHeight: 1.06,
+          lineHeight: 1.12,
           letterSpacing: '-0.025em',
           color: CPJ.charcoal,
           textShadow: '0 4px 0 rgba(255,255,255,0.9)',
         }}
       >
-        Selamat Datang di
-        <br />
+        Selamat Datang di{' '}
         <span
           style={{
             display: 'inline-block',
-            marginTop: 10,
             background: CPJ.sunnyBright,
-            padding: '4px 28px 12px',
-            borderRadius: 24,
+            padding: '2px 26px 10px',
+            borderRadius: 22,
             border: `4.5px solid ${CPJ.charcoal}`,
             boxShadow: '0 8px 0 rgba(30,30,44,0.16)',
           }}
@@ -806,144 +809,24 @@ const Slide01Cover: Page = () => (
           Rumah ScratchJr!
         </span>
       </h1>
-    </div>
 
-    <WhiteBox
-      left={846}
-      top={156}
-      width={615}
-      height={750}
-      padding={26}
-      borderColor={CPJ.sunny}
-      style={{ borderRadius: 44, ...centerCol }}
-    >
       <img
         src={imgP11Full}
         alt="Tampilan layar aplikasi ScratchJr"
         draggable={false}
         style={{
-          width: '100%',
-          height: '100%',
+          width: 1180,
+          height: 670,
           objectFit: 'contain',
-          borderRadius: 24,
+          borderRadius: 28,
           display: 'block',
         }}
       />
-    </WhiteBox>
+    </div>
 
-    <BikoCorner pose="wave" alt="Biko menyapa" width={390} right={52} bottom={20} />
+    <BikoCorner pose="wave" alt="Biko menyapa" width={310} right={34} bottom={16} />
   </CleanCanvas>
 );
-
-// ============================================================================
-// SLIDE 02 — Misi Hari Ini
-// ============================================================================
-const Slide02Misi: Page = () => {
-  const [selected, setSelected] = useState<number>(0);
-
-  return (
-    <StandardSlide
-      theme="skyMint"
-      title={
-        <>
-          Apa <Highlight color={CPJ.skyLight}>Misi Kita</Highlight> Hari Ini?
-        </>
-      }
-      visual={
-        <div style={{ width: '100%', height: '100%', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32 }}>
-          <button
-            type="button"
-            className="cpj-card-btn"
-            onClick={() => setSelected(0)}
-            style={{
-              borderRadius: 28,
-              background: '#EFF6FF',
-              border: `3.5px solid ${selected === 0 ? CPJ.sky : CPJ.charcoal}`,
-              boxShadow: selected === 0 ? `0 0 0 6px ${CPJ.sunny}` : CPJ.softShadow,
-              padding: '28px 24px',
-              ...centerCol,
-              justifyContent: 'space-between',
-              textAlign: 'center',
-            }}
-          >
-            <span
-              style={{
-                padding: '6px 22px',
-                borderRadius: 99,
-                background: CPJ.sky,
-                color: CPJ.white,
-                fontFamily: 'var(--osd-font-display)',
-                fontSize: 24,
-                fontWeight: 700,
-              }}
-            >
-              MISI 1
-            </span>
-            <img
-              src={imgP11Full}
-              alt="Tampilan 4 bagian rumah ScratchJr"
-              draggable={false}
-              style={{ width: '100%', height: 240, objectFit: 'contain', borderRadius: 16, display: 'block' }}
-            />
-            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700, color: CPJ.charcoal }}>
-              Kenali 4 Bagian Rumah
-            </div>
-          </button>
-
-          <button
-            type="button"
-            className="cpj-card-btn"
-            onClick={() => setSelected(1)}
-            style={{
-              borderRadius: 28,
-              background: '#ECFDF5',
-              border: `3.5px solid ${selected === 1 ? CPJ.teal : CPJ.charcoal}`,
-              boxShadow: selected === 1 ? `0 0 0 6px ${CPJ.sunny}` : CPJ.softShadow,
-              padding: '28px 24px',
-              ...centerCol,
-              justifyContent: 'space-between',
-              textAlign: 'center',
-            }}
-          >
-            <span
-              style={{
-                padding: '6px 22px',
-                borderRadius: 99,
-                background: CPJ.teal,
-                color: CPJ.white,
-                fontFamily: 'var(--osd-font-display)',
-                fontSize: 24,
-                fontWeight: 700,
-              }}
-            >
-              MISI 2
-            </span>
-            <img
-              src={imgP11Stage}
-              alt="Panggung karakter di ScratchJr"
-              draggable={false}
-              style={{ width: '100%', height: 240, objectFit: 'contain', borderRadius: 16, display: 'block' }}
-            />
-            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700, color: CPJ.charcoal }}>
-              Ajak Karakter di Panggung!
-            </div>
-          </button>
-        </div>
-      }
-      descTitle="Misi Hari Ini:"
-      bullets={[
-        <>
-          Kenali <InlineHighlight color={CPJ.skyLight}>4 bagian</InlineHighlight> ScratchJr
-        </>,
-        <>
-          Kenali <InlineHighlight color={CPJ.tealLight}>panggung &amp; tombol</InlineHighlight>
-        </>,
-      ]}
-      mascot="point-left"
-      mascotAlt="Biko menunjuk misi hari ini"
-    />
-  );
-};
 
 // ============================================================================
 // SLIDE 03 — Tur Bagian #1: Panggung (Stage)
@@ -956,7 +839,7 @@ const Slide03Panggung: Page = () => {
       theme="sunnySky"
       title={
         <>
-          Ini Namanya <Highlight color={CPJ.sunnyBright}>Panggung</Highlight>
+          Ini Namanya <Highlight color={CPJ.sunnyBright}>Stage/Panggung</Highlight>
         </>
       }
       visual={
@@ -1051,13 +934,23 @@ const Slide04Karakter: Page = () => {
             </button>
           </div>
 
-          <div style={{ ...centerCol, gap: 16 }}>
+          <div style={{ ...centerCol, gap: 14 }}>
             <img
-              src={imgP11Stage}
-              alt="Karakter Tic di panggung ScratchJr"
+              src={imgTicSolo}
+              alt="Karakter Tic di ScratchJr"
               draggable={false}
-              style={{ width: '100%', height: 520, objectFit: 'contain', borderRadius: 24, display: 'block' }}
+              style={{ width: '100%', height: 470, objectFit: 'contain', borderRadius: 24, display: 'block' }}
             />
+            <div
+              style={{
+                fontFamily: 'var(--osd-font-display)',
+                fontSize: 34,
+                fontWeight: 800,
+                color: CPJ.charcoal,
+              }}
+            >
+              Ini namanya Tic!
+            </div>
           </div>
         </div>
       }
@@ -1088,26 +981,42 @@ const Slide05LatarTaman: Page = () => {
       theme="lavenderPeach"
       title={
         <>
-          Ganti <Highlight color={CPJ.lavenderLight}>Latar Taman</Highlight> Bermain!
+          Ganti <Highlight color={CPJ.lavenderLight}>Background</Highlight> Panggung!
         </>
       }
       visual={
-        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'center', gap: 18 }}>
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'center', gap: 16 }}>
+          <div style={{ position: 'relative', width: 320, height: 140, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <img
+              src={imgIconBgAbc}
+              alt="Ikon gambar pemandangan untuk ganti background"
+              draggable={false}
+              style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: 16, display: 'block' }}
+            />
+            <div
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                left: '4%',
+                top: '5%',
+                width: '47%',
+                height: '90%',
+                borderRadius: '50%',
+                border: `5px solid ${CPJ.coral}`,
+                boxShadow: '0 0 0 4px rgba(255,255,255,0.85)',
+                pointerEvents: 'none',
+              }}
+            />
+          </div>
           <img
-            src={imgP11Toolbar}
-            alt="Toolbar atas ScratchJr dengan ikon latar pemandangan"
+            src={showFull ? imgP11Full : imgStageParkTic}
+            alt="Panggung ScratchJr dengan latar belakang taman"
             draggable={false}
-            style={{ width: '100%', height: 150, objectFit: 'contain', borderRadius: 16, display: 'block' }}
-          />
-          <img
-            src={showFull ? imgP11Full : imgP11Stage}
-            alt="Panggung ScratchJr"
-            draggable={false}
-            style={{ width: '100%', height: 420, objectFit: 'contain', borderRadius: 20, display: 'block' }}
+            style={{ width: '100%', height: 430, objectFit: 'contain', borderRadius: 20, display: 'block' }}
           />
           <div style={{ width: '100%', ...row, justifyContent: 'space-between', gap: 16 }}>
-            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700, color: CPJ.charcoal }}>
-              {showFull ? 'Tampilan Layar Penuh ScratchJr' : 'Klik ikon Pemandangan di toolbar atas!'}
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 23, fontWeight: 700, color: CPJ.charcoal }}>
+              {showFull ? 'Tampilan Layar Penuh ScratchJr' : 'Tekan ikon gambar pemandangan yang dilingkari!'}
             </span>
             <button
               type="button"
@@ -1149,69 +1058,100 @@ const Slide05LatarTaman: Page = () => {
 // SLIDE 06 — Tur Bagian #4: Palet Blok & Area Kode
 // ============================================================================
 const Slide06PaletBlok: Page = () => {
-  const [focusPalette, setFocusPalette] = useState(false);
+  const [activePart, setActivePart] = useState<'palette' | 'blocks' | 'canvas'>('palette');
 
   return (
     <StandardSlide
       theme="roseSunny"
       title={
         <>
-          <Highlight color={CPJ.pinkLight}>Palet Blok</Highlight> &amp; Area Kode
+          <Highlight color={CPJ.pinkLight}>Pallete Blok</Highlight> &amp; Kanvas Blok
         </>
       }
       visual={
         <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: 18 }}>
-          <img
-            src={imgP11Cats}
-            alt="Tombol kategori blok ScratchJr"
-            style={{
-              width: '76%',
-              maxHeight: 110,
-              objectFit: 'contain',
-              borderRadius: 16,
-              opacity: focusPalette ? 0.65 : 1,
-              transition: 'opacity 0.25s ease',
-            }}
-          />
+          {/* Labels for Top Row */}
+          <div style={{ width: '100%', ...row, justifyContent: 'space-between', padding: '0 16px', gap: 16 }}>
+            <button
+              type="button"
+              className="cpj-card-btn"
+              onClick={() => setActivePart('palette')}
+              style={{
+                padding: '10px 24px',
+                borderRadius: 16,
+                background: activePart === 'palette' ? CPJ.sunnyBright : '#FEF9C3',
+                border: `3px solid ${CPJ.charcoal}`,
+                boxShadow: activePart === 'palette' ? `0 0 0 4px ${CPJ.sunny}` : `0 4px 0 ${CPJ.charcoal}`,
+                fontFamily: 'var(--osd-font-display)',
+                fontSize: 24,
+                fontWeight: 800,
+                color: CPJ.charcoal,
+              }}
+            >
+              ↓ Pallete blok (Kuning–Merah)
+            </button>
+
+            <button
+              type="button"
+              className="cpj-card-btn"
+              onClick={() => setActivePart('blocks')}
+              style={{
+                padding: '10px 24px',
+                borderRadius: 16,
+                background: activePart === 'blocks' ? CPJ.sky : '#EFF6FF',
+                color: activePart === 'blocks' ? CPJ.white : CPJ.charcoal,
+                border: `3px solid ${CPJ.charcoal}`,
+                boxShadow: activePart === 'blocks' ? `0 0 0 4px ${CPJ.sunny}` : `0 4px 0 ${CPJ.charcoal}`,
+                fontFamily: 'var(--osd-font-display)',
+                fontSize: 24,
+                fontWeight: 800,
+              }}
+            >
+              ↓ Blok Kode (Biru)
+            </button>
+          </div>
+
           <img
             src={imgP11Palette}
-            alt="Palet blok dan area kode ScratchJr"
+            alt="Pallete blok, Blok Kode, dan Kanvas blok ScratchJr"
             style={{
               width: '100%',
-              maxHeight: 400,
+              maxHeight: 450,
               objectFit: 'contain',
               borderRadius: 20,
-              opacity: focusPalette ? 1 : 0.88,
-              transition: 'opacity 0.25s ease',
             }}
           />
+
           <button
             type="button"
             className="cpj-card-btn"
-            onClick={() => setFocusPalette((v) => !v)}
+            onClick={() => setActivePart('canvas')}
             style={{
-              padding: '12px 30px',
-              borderRadius: 18,
-              background: CPJ.lavender,
-              color: CPJ.white,
-              border: `2.5px solid ${CPJ.charcoal}`,
-              boxShadow: `0 4px 0 ${CPJ.charcoal}`,
+              padding: '10px 28px',
+              borderRadius: 16,
+              background: activePart === 'canvas' ? CPJ.lavender : '#F3E8FF',
+              color: activePart === 'canvas' ? CPJ.white : CPJ.charcoal,
+              border: `3px solid ${CPJ.charcoal}`,
+              boxShadow: activePart === 'canvas' ? `0 0 0 4px ${CPJ.sunny}` : `0 4px 0 ${CPJ.charcoal}`,
               fontFamily: 'var(--osd-font-display)',
-              fontSize: 23,
-              fontWeight: 700,
+              fontSize: 24,
+              fontWeight: 800,
             }}
           >
-            {focusPalette ? 'Lihat Tombol Kategori Blok' : 'Fokus ke Palet & Area Kode!'}
+            ↑ Kanvas blok (Area putih sebelah gambar Tic)
           </button>
         </div>
       }
-      descTitle="Rak & Area Kode"
+      descTitle="Bagian Kode"
       bullets={[
         <>
-          <InlineHighlight color={CPJ.sunnyBright}>Palet Blok</InlineHighlight>: rak warna
+          <InlineHighlight color={CPJ.sunnyBright}>Pallete blok</InlineHighlight>: tombol warna
         </>,
         <>
-          <InlineHighlight color={CPJ.lavenderLight}>Area Kode</InlineHighlight>: tempat susun
+          <InlineHighlight color={CPJ.skyLight}>Blok Kode</InlineHighlight>: perintah biru
+        </>,
+        <>
+          <InlineHighlight color={CPJ.lavenderLight}>Kanvas blok</InlineHighlight>: area susun
         </>,
       ]}
       mascot="point-left"
@@ -1266,8 +1206,8 @@ const Slide07AyoTebak: Page = () => {
                 PILIHAN A
               </span>
               <img
-                src={imgP11Toolbar}
-                alt="Toolbar atas dengan tombol latar"
+                src={imgIconBgAbc}
+                alt="Ikon gambar pemandangan untuk ganti latar"
                 style={{ width: '92%', height: 150, objectFit: 'contain', borderRadius: 16 }}
               />
               <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 34, fontWeight: 700, color: CPJ.charcoal }}>
@@ -1375,115 +1315,99 @@ const Slide08CaraPasang: Page = () => {
         </>
       }
       visual={
-        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 24 }}>
-          <div style={{ ...row, justifyContent: 'space-between', gap: 14 }}>
-            {steps.map((s, idx) => {
-              const active = stepIdx === idx;
-              return (
-                <Fragment key={s.num}>
-                  <button
-                    type="button"
-                    className="cpj-card-btn"
-                    onClick={() => setStepIdx(idx as 0 | 1 | 2)}
-                    style={{
-                      flex: 1,
-                      height: 170,
-                      borderRadius: 24,
-                      background: s.soft,
-                      border: `3.5px solid ${CPJ.charcoal}`,
-                      boxShadow: active ? `0 0 0 6px ${CPJ.sunny}, 0 6px 0 ${CPJ.charcoal}` : `0 5px 0 ${CPJ.charcoal}`,
-                      padding: '18px 20px',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      justifyContent: 'space-between',
-                      alignItems: 'flex-start',
-                      textAlign: 'left',
-                    }}
-                  >
-                    <span
-                      style={{
-                        padding: '4px 16px',
-                        borderRadius: 99,
-                        background: s.color,
-                        color: s.color === CPJ.sunny ? CPJ.charcoal : CPJ.white,
-                        border: `2px solid ${CPJ.charcoal}`,
-                        fontFamily: 'var(--osd-font-display)',
-                        fontSize: 20,
-                        fontWeight: 700,
-                      }}
-                    >
-                      Langkah {s.num}
-                    </span>
-                    <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 27, fontWeight: 700, color: CPJ.charcoal }}>
-                      {s.label}
-                    </div>
-                  </button>
-                  {idx < 2 && <IconArrowRight size={28} />}
-                </Fragment>
-              );
-            })}
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'center', gap: 18 }}>
+          {/* 3-Step Flow separated by right arrows */}
+          <div style={{ width: '100%', ...row, justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+            <button
+              type="button"
+              className="cpj-card-btn"
+              onClick={() => setStepIdx(0)}
+              style={{
+                flex: 1,
+                border: 'none',
+                background: 'transparent',
+                ...centerCol,
+                gap: 10,
+                opacity: stepIdx === 0 ? 1 : 0.72,
+                transform: stepIdx === 0 ? 'scale(1.04)' : 'scale(1)',
+                transition: 'all 0.25s ease',
+              }}
+            >
+              <img
+                src={imgIconBgAbc}
+                alt="1. Klik ikon Gunung"
+                style={{ width: '100%', height: 145, objectFit: 'contain', borderRadius: 16 }}
+              />
+              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, color: CPJ.charcoal }}>
+                1. Klik Ikon Gunung
+              </span>
+            </button>
+
+            <IconArrowRight size={36} color={CPJ.charcoal} />
+
+            <button
+              type="button"
+              className="cpj-card-btn"
+              onClick={() => setStepIdx(1)}
+              style={{
+                flex: 1.15,
+                border: 'none',
+                background: 'transparent',
+                ...centerCol,
+                gap: 10,
+                opacity: stepIdx === 1 ? 1 : 0.72,
+                transform: stepIdx === 1 ? 'scale(1.04)' : 'scale(1)',
+                transition: 'all 0.25s ease',
+              }}
+            >
+              <img
+                src={imgBgGalleryPark}
+                alt="2. Pilih Taman Bermain"
+                style={{ width: '100%', height: 145, objectFit: 'contain', borderRadius: 16 }}
+              />
+              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, color: CPJ.charcoal }}>
+                2. Pilih Taman Bermain
+              </span>
+            </button>
+
+            <IconArrowRight size={36} color={CPJ.charcoal} />
+
+            <button
+              type="button"
+              className="cpj-card-btn"
+              onClick={() => setStepIdx(2)}
+              style={{
+                flex: 1,
+                border: 'none',
+                background: 'transparent',
+                ...centerCol,
+                gap: 10,
+                opacity: stepIdx === 2 ? 1 : 0.72,
+                transform: stepIdx === 2 ? 'scale(1.04)' : 'scale(1)',
+                transition: 'all 0.25s ease',
+              }}
+            >
+              <img
+                src={imgIconCheckCancel}
+                alt="3. Tekan Centang"
+                style={{ width: '100%', height: 145, objectFit: 'contain', borderRadius: 16 }}
+              />
+              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, color: CPJ.charcoal }}>
+                3. Tekan Centang
+              </span>
+            </button>
           </div>
 
-          {/* 3-Stage Preview */}
-          <div
-            style={{
-              flex: 1,
-              display: 'grid',
-              gridTemplateColumns: '1fr 1fr 1fr',
-              gap: 24,
-              alignItems: 'center',
-            }}
-          >
-            <div
-              style={{
-                ...centerCol,
-                gap: 16,
-                opacity: stepIdx === 0 ? 1 : 0.6,
-                transform: stepIdx === 0 ? 'scale(1.03)' : 'scale(1)',
-                transition: 'all 0.25s ease',
-              }}
-            >
-              <img
-                src={imgP11Toolbar}
-                alt="1. Buka Latar dari toolbar"
-                style={{ width: '100%', height: 220, objectFit: 'contain', borderRadius: 18 }}
-              />
-              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, color: CPJ.charcoal }}>1. Buka Latar</span>
-            </div>
-
-            <div
-              style={{
-                ...centerCol,
-                gap: 16,
-                opacity: stepIdx === 1 ? 1 : 0.6,
-                transform: stepIdx === 1 ? 'scale(1.03)' : 'scale(1)',
-                transition: 'all 0.25s ease',
-              }}
-            >
-              <img
-                src={imgP11Stage}
-                alt="2. Ketuk Taman di panggung"
-                style={{ width: '100%', height: 220, objectFit: 'contain', borderRadius: 18 }}
-              />
-              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, color: CPJ.charcoal }}>2. Ketuk Taman</span>
-            </div>
-
-            <div
-              style={{
-                ...centerCol,
-                gap: 16,
-                opacity: stepIdx === 2 ? 1 : 0.6,
-                transform: stepIdx === 2 ? 'scale(1.03)' : 'scale(1)',
-                transition: 'all 0.25s ease',
-              }}
-            >
-              <img
-                src={imgP11Full}
-                alt="3. Taman muncul di rumah ScratchJr"
-                style={{ width: '100%', height: 220, objectFit: 'contain', borderRadius: 18 }}
-              />
-              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, color: CPJ.charcoal }}>3. Taman Muncul!</span>
-            </div>
+          {/* Output below */}
+          <div style={{ width: '100%', flex: 1, ...centerCol, gap: 10 }}>
+            <img
+              src={imgStageParkTic}
+              alt="Output: Karakter Tic dengan latar belakang taman"
+              style={{ width: '100%', maxHeight: 360, objectFit: 'contain', borderRadius: 20 }}
+            />
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700, color: '#047857' }}>
+              Output: Kucing Tic di Taman Bermain!
+            </span>
           </div>
         </div>
       }
@@ -1578,13 +1502,13 @@ const Slide09MisiPraktik: Page = () => {
 
           <div style={{ width: '100%', flex: 1, ...centerCol }}>
             <img
-              src={missionStep === 1 ? imgP11Chars : missionStep === 2 ? imgP11Toolbar : imgP11Full}
+              src={missionStep === 1 ? imgP11Chars : missionStep === 2 ? imgBgGalleryPark : imgStageParkTic}
               alt={
                 missionStep === 1
                   ? 'Buka ScratchJr dan lihat karakter Tic'
                   : missionStep === 2
-                    ? 'Pilih latar dari toolbar atas'
-                    : 'Tampilan lengkap ScratchJr siap berkarya'
+                    ? 'Pilih latar Taman Bermain di galeri latar'
+                    : 'Karakter Tic berada di Taman Bermain'
               }
               style={{
                 width: '100%',
@@ -1659,25 +1583,15 @@ const Slide10Lencana: Page = () => {
             gap: 20,
           }}
         >
-          <div style={{ ...row, gap: 36, alignItems: 'center', justifyContent: 'center', width: '100%' }}>
+          <div style={{ ...centerCol, width: '100%' }}>
             <img
               src={imgAnakJuara}
               alt="Anak hebat berhasil menyelesaikan misi ScratchJr"
               style={{
-                width: 360,
-                height: 360,
+                width: 440,
+                height: 440,
                 objectFit: 'cover',
                 borderRadius: 28,
-              }}
-            />
-            <img
-              src={imgP11Full}
-              alt="Rumah ScratchJr"
-              style={{
-                width: 480,
-                height: 360,
-                objectFit: 'contain',
-                borderRadius: 24,
               }}
             />
           </div>
@@ -1717,11 +1631,7 @@ export const notes: (string | undefined)[] = [
   `Selamat datang di Pertemuan 11 — Selamat Datang di Rumah ScratchJr!
 Hari ini kita mulai masuk ke aplikasi coding sesungguhnya: ScratchJr! Kenalkan anak-anak pada Biko yang mengajak masuk melihat Kucing Tic di taman bermain.`,
 
-  `Dua misi seru kita hari ini:
-1. Mengenal 4 bagian utama rumah ScratchJr.
-2. Mengajak Kucing Tic bermain di Latar Taman Bermain!`,
-
-  `Tur #1 — Panggung (Stage):
+  `Tur #1 — Stage/Panggung:
 Tunjukkan kotak besar di tengah layar! Ini namanya Panggung, seperti panggung pertunjukan tempat Kucing Tic dan karakter lain tampil bergerak.`,
 
   `Tur #2 — Karakter (Kucing Tic):
@@ -1753,7 +1663,6 @@ export const meta: SlideMeta = {
 
 export default [
   Slide01Cover,
-  Slide02Misi,
   Slide03Panggung,
   Slide04Karakter,
   Slide05LatarTaman,
