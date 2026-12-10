@@ -21,6 +21,7 @@ import imgIconBgAbc from '../../Gambar/pekan 11/Screenshot 2026-12-10 111413.png
 import imgBgGalleryPark from '../../Gambar/pekan 11/Screenshot 2026-12-10 112802.png';
 import imgStageParkTic from '../../Gambar/pekan 11/Screenshot 2026-12-10 112852.png';
 import imgIconCheckCancel from '../../Gambar/pekan 11/Screenshot 2026-12-10 112954.png';
+import imgNewProject from '../../Gambar/pekan 11/Screenshot 2026-12-10 113805.png';
 import imgAnakJuara from '../../Gambar/download (89).jpg';
 
 export const design = CLEAN_DESIGN;
@@ -774,12 +775,12 @@ const Slide01Cover: Page = () => (
   <CleanCanvas theme="cover">
     <div
       style={{
-        ...abs(96, 56, 1728, 960),
+        ...abs(96, 108, 1728, 880),
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: 24,
+        justifyContent: 'center',
+        gap: 30,
       }}
     >
       <h1
@@ -787,7 +788,7 @@ const Slide01Cover: Page = () => (
           margin: 0,
           textAlign: 'center',
           fontFamily: 'var(--osd-font-display)',
-          fontSize: 78,
+          fontSize: 72,
           fontWeight: 800,
           lineHeight: 1.12,
           letterSpacing: '-0.025em',
@@ -800,7 +801,7 @@ const Slide01Cover: Page = () => (
           style={{
             display: 'inline-block',
             background: CPJ.sunnyBright,
-            padding: '2px 26px 10px',
+            padding: '2px 24px 10px',
             borderRadius: 22,
             border: `4.5px solid ${CPJ.charcoal}`,
             boxShadow: '0 8px 0 rgba(30,30,44,0.16)',
@@ -815,16 +816,17 @@ const Slide01Cover: Page = () => (
         alt="Tampilan layar aplikasi ScratchJr"
         draggable={false}
         style={{
-          width: 1180,
-          height: 670,
+          width: 1120,
+          height: 615,
           objectFit: 'contain',
-          borderRadius: 28,
+          borderRadius: 24,
+          filter: 'drop-shadow(0 14px 28px rgba(30,30,44,0.14))',
           display: 'block',
         }}
       />
     </div>
 
-    <BikoCorner pose="wave" alt="Biko menyapa" width={310} right={34} bottom={16} />
+    <BikoCorner pose="wave" alt="Biko menyapa" width={300} right={36} bottom={18} />
   </CleanCanvas>
 );
 
@@ -1502,10 +1504,10 @@ const Slide09MisiPraktik: Page = () => {
 
           <div style={{ width: '100%', flex: 1, ...centerCol }}>
             <img
-              src={missionStep === 1 ? imgP11Chars : missionStep === 2 ? imgBgGalleryPark : imgStageParkTic}
+              src={missionStep === 1 ? imgNewProject : missionStep === 2 ? imgBgGalleryPark : imgStageParkTic}
               alt={
                 missionStep === 1
-                  ? 'Buka ScratchJr dan lihat karakter Tic'
+                  ? 'Buka proyek baru dengan menekan ikon Plus (+)'
                   : missionStep === 2
                     ? 'Pilih latar Taman Bermain di galeri latar'
                     : 'Karakter Tic berada di Taman Bermain'
