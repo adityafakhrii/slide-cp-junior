@@ -5,17 +5,27 @@ import {
   StandardSlide,
   Highlight,
   InlineHighlight,
-  WhiteBox,
   BikoCorner,
   CLEAN_DESIGN,
   CLEAN_TRANSITION,
   CPJ,
   abs,
 } from '../../components/CleanSlideKit';
-import imgP13Full from '../../Gambar/pekan 13/P-13.png';
-import imgP13Stage from '../../Gambar/pekan 13/P-13_00.png';
-import imgP13Blocks from '../../Gambar/pekan 13/P-13_01.png';
-import imgAnakJuara from '../../Gambar/download (89).jpg';
+import imgCoverTicRock from '../../Gambar/pekan 12/Screenshot 2026-12-14 103133.png';
+import imgBlockHop2 from '../../Gambar/pekan 12/Screenshot 2026-12-14 103438.png';
+import imgStageJump1 from '../../Gambar/pekan 12/Screenshot 2026-12-14 104247.png';
+import imgStageJump2 from '../../Gambar/pekan 12/Screenshot 2026-12-14 104305.png';
+import imgStageJump3 from '../../Gambar/pekan 12/Screenshot 2026-12-14 104316.png';
+import imgBlockTurnRight from '../../Gambar/pekan 12/Screenshot 2026-12-14 104543.png';
+import imgBlockTurnLeft from '../../Gambar/pekan 12/Screenshot 2026-12-14 104559.png';
+import imgTicSpinRight from '../../Gambar/pekan 12/Screenshot 2026-12-14 104639.png';
+import imgTicSpinLeft from '../../Gambar/pekan 12/Screenshot 2026-12-14 104706.png';
+import imgComboPalette from '../../Gambar/pekan 12/Screenshot 2026-12-14 105351.png';
+import imgHop4Keypad from '../../Gambar/pekan 12/Screenshot 2026-12-14 110022.png';
+import imgHop6Keypad from '../../Gambar/pekan 12/Screenshot 2026-12-14 110132.png';
+import imgSmallRock from '../../Gambar/pekan 12/Screenshot 2026-12-14 110218.png';
+import imgBigRock from '../../Gambar/pekan 12/Screenshot 2026-12-14 110247.png';
+import imgBikoVictoryBadge from '../../assets/biko/biko-victory-badge.png';
 
 export const design = CLEAN_DESIGN;
 export const transition = CLEAN_TRANSITION;
@@ -342,33 +352,34 @@ const Slide01Cover: Page = () => (
   <CleanCanvas theme="cover">
     <div
       style={{
-        ...abs(96, 112, 720, 860),
+        ...abs(96, 86, 1728, 900),
         display: 'flex',
         flexDirection: 'column',
+        alignItems: 'center',
         justifyContent: 'center',
+        gap: 28,
       }}
     >
       <h1
         style={{
           margin: 0,
+          textAlign: 'center',
           fontFamily: 'var(--osd-font-display)',
-          fontSize: 94,
+          fontSize: 72,
           fontWeight: 800,
-          lineHeight: 1.06,
+          lineHeight: 1.12,
           letterSpacing: '-0.025em',
           color: CPJ.charcoal,
           textShadow: '0 4px 0 rgba(255,255,255,0.9)',
         }}
       >
-        Awas Ada
-        <br />
+        Awas Ada{' '}
         <span
           style={{
             display: 'inline-block',
-            marginTop: 10,
             background: CPJ.sunnyBright,
-            padding: '4px 28px 12px',
-            borderRadius: 24,
+            padding: '2px 24px 10px',
+            borderRadius: 22,
             border: `4.5px solid ${CPJ.charcoal}`,
             boxShadow: '0 8px 0 rgba(30,30,44,0.16)',
           }}
@@ -376,149 +387,31 @@ const Slide01Cover: Page = () => (
           Batu!
         </span>
       </h1>
-    </div>
 
-    <WhiteBox
-      left={846}
-      top={156}
-      width={615}
-      height={750}
-      padding={26}
-      borderColor={CPJ.sunny}
-      style={{ borderRadius: 44, ...centerCol }}
-    >
       <img
-        src={imgP13Full}
-        alt="Tampilan layar ScratchJr Kucing Tic melompati batu"
+        src={imgCoverTicRock}
+        alt="Kucing Tic berhadapan dengan batu di taman ScratchJr"
         draggable={false}
         style={{
-          width: '100%',
-          height: '100%',
+          width: 980,
+          height: 590,
           objectFit: 'contain',
           borderRadius: 24,
+          filter: 'drop-shadow(0 14px 28px rgba(30,30,44,0.14))',
           display: 'block',
         }}
       />
-    </WhiteBox>
+    </div>
 
-    <BikoCorner pose="wave" alt="Biko menyapa" width={390} right={52} bottom={20} />
+    <BikoCorner pose="wave" alt="Biko menyapa" width={295} right={34} bottom={16} />
   </CleanCanvas>
 );
-
-// ============================================================================
-// SLIDE 02 — Misi Hari Ini
-// ============================================================================
-const Slide02Misi: Page = () => {
-  const [selected, setSelected] = useState<number>(0);
-
-  return (
-    <StandardSlide
-      theme="skyMint"
-      title={
-        <>
-          Apa <Highlight color={CPJ.skyLight}>Misi Kita</Highlight> Hari Ini?
-        </>
-      }
-      visual={
-        <div style={{ width: '100%', height: '100%', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32 }}>
-          <button
-            type="button"
-            className="cpj-card-btn"
-            onClick={() => setSelected(0)}
-            style={{
-              borderRadius: 28,
-              background: '#EFF6FF',
-              border: `3.5px solid ${selected === 0 ? CPJ.sky : CPJ.charcoal}`,
-              boxShadow: selected === 0 ? `0 0 0 6px ${CPJ.sunny}` : CPJ.softShadow,
-              padding: '32px 24px',
-              ...centerCol,
-              justifyContent: 'space-between',
-              textAlign: 'center',
-            }}
-          >
-            <span
-              style={{
-                padding: '6px 22px',
-                borderRadius: 99,
-                background: CPJ.sky,
-                color: CPJ.white,
-                fontFamily: 'var(--osd-font-display)',
-                fontSize: 24,
-                fontWeight: 700,
-              }}
-            >
-              MISI 1
-            </span>
-            <img
-              src={imgP13Blocks}
-              alt="Blok Lompat dan Berputar di ScratchJr"
-              style={{ width: '94%', height: 215, objectFit: 'contain', borderRadius: 20 }}
-            />
-            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700, color: CPJ.charcoal }}>
-              Blok Lompat &amp; Berputar
-            </div>
-          </button>
-
-          <button
-            type="button"
-            className="cpj-card-btn"
-            onClick={() => setSelected(1)}
-            style={{
-              borderRadius: 28,
-              background: '#ECFDF5',
-              border: `3.5px solid ${selected === 1 ? CPJ.teal : CPJ.charcoal}`,
-              boxShadow: selected === 1 ? `0 0 0 6px ${CPJ.sunny}` : CPJ.softShadow,
-              padding: '32px 24px',
-              ...centerCol,
-              justifyContent: 'space-between',
-              textAlign: 'center',
-            }}
-          >
-            <span
-              style={{
-                padding: '6px 22px',
-                borderRadius: 99,
-                background: CPJ.teal,
-                color: CPJ.white,
-                fontFamily: 'var(--osd-font-display)',
-                fontSize: 24,
-                fontWeight: 700,
-              }}
-            >
-              MISI 2
-            </span>
-            <img
-              src={imgP13Stage}
-              alt="Kucing Tic melompati batu rintangan di panggung ScratchJr"
-              style={{ width: '92%', height: 215, objectFit: 'contain', borderRadius: 20 }}
-            />
-            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700, color: CPJ.charcoal }}>
-              Lewati Batu Rintangan!
-            </div>
-          </button>
-        </div>
-      }
-      descTitle="Misi Hari Ini:"
-      bullets={[
-        <>
-          Kenali blok <InlineHighlight color={CPJ.skyLight}>Lompat</InlineHighlight>
-        </>,
-        <>
-          Kenali blok <InlineHighlight color={CPJ.tealLight}>Berputar</InlineHighlight>
-        </>,
-        <>Lewati batu di taman!</>,
-      ]}
-      mascot="point-left"
-      mascotAlt="Biko menunjuk misi hari ini"
-    />
-  );
-};
 
 // ============================================================================
 // SLIDE 03 — Blok Biru Baru #1: Lompat (Jump)
 // ============================================================================
 const Slide03BlokLompat: Page = () => {
-  const [jumping, setJumping] = useState(false);
+  const [jumpStep, setJumpStep] = useState<0 | 1 | 2>(1);
 
   return (
     <StandardSlide
@@ -530,22 +423,20 @@ const Slide03BlokLompat: Page = () => {
       }
       visual={
         <div style={{ width: '100%', height: '100%', ...centerCol, justifyContent: 'space-between', gap: 18 }}>
-          <div style={{ width: '100%', flex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28, alignItems: 'center' }}>
+          <div style={{ width: '100%', flex: 1, display: 'grid', gridTemplateColumns: '0.75fr 1.25fr', gap: 28, alignItems: 'center' }}>
             <img
-              src={imgP13Blocks}
-              alt="Blok Lompat di kategori Gerakan Biru ScratchJr"
-              style={{ width: '100%', maxHeight: 400, objectFit: 'contain', borderRadius: 20 }}
+              src={imgBlockHop2}
+              alt="Blok biru Lompat di ScratchJr"
+              style={{ width: '100%', maxHeight: 280, objectFit: 'contain', borderRadius: 20 }}
             />
             <img
-              src={jumping ? imgP13Full : imgP13Stage}
-              alt="Kucing Tic melompat melewati batu di ScratchJr"
+              src={jumpStep === 0 ? imgStageJump1 : jumpStep === 1 ? imgStageJump2 : imgStageJump3}
+              alt="Kucing Tic melompati batu di ScratchJr"
               style={{
                 width: '100%',
-                maxHeight: 400,
+                maxHeight: 430,
                 objectFit: 'contain',
                 borderRadius: 20,
-                transform: jumping ? 'translateY(-14px)' : 'translateY(0)',
-                transition: 'transform 280ms ease',
               }}
             />
           </div>
@@ -553,10 +444,7 @@ const Slide03BlokLompat: Page = () => {
           <button
             type="button"
             className="cpj-card-btn"
-            onClick={() => {
-              setJumping(true);
-              window.setTimeout(() => setJumping(false), 620);
-            }}
+            onClick={() => setJumpStep((s) => (s === 2 ? 0 : ((s + 1) as 0 | 1 | 2)))}
             style={{
               padding: '14px 34px',
               borderRadius: 18,
@@ -569,7 +457,7 @@ const Slide03BlokLompat: Page = () => {
               fontWeight: 700,
             }}
           >
-            {jumping ? 'Hap! Kucing Tic Melompat!' : 'Klik untuk Coba Lompat!'}
+            {jumpStep === 0 ? '1. Siap di Depan Batu — Klik Lompat!' : jumpStep === 1 ? '2. Hap! Tic Melompati Batu!' : '3. Berhasil Mendarat! (Ulangi)'}
           </button>
         </div>
       }
@@ -592,7 +480,7 @@ const Slide03BlokLompat: Page = () => {
 // SLIDE 04 — Blok Biru Baru #2: Berputar (Turn)
 // ============================================================================
 const Slide04BlokBerputar: Page = () => {
-  const [spinDeg, setSpinDeg] = useState(0);
+  const [spinDir, setSpinDir] = useState<'right' | 'left'>('right');
 
   return (
     <StandardSlide
@@ -603,56 +491,63 @@ const Slide04BlokBerputar: Page = () => {
         </>
       }
       visual={
-        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 18 }}>
-          <div style={{ ...centerCol }}>
-            <img
-              src={imgP13Blocks}
-              alt="Blok Putar Kanan dan Putar Kiri di kategori Gerakan Biru"
-              style={{ width: '88%', maxHeight: 175, objectFit: 'contain', borderRadius: 18 }}
-            />
-          </div>
-
-          <div style={{ ...row, justifyContent: 'center', gap: 24 }}>
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 16 }}>
+          <div style={{ ...row, justifyContent: 'center', gap: 36, alignItems: 'center' }}>
             <button
               type="button"
               className="cpj-card-btn"
-              onClick={() => setSpinDeg((d) => d + 360)}
+              onClick={() => setSpinDir('right')}
               style={{
-                padding: '12px 28px',
-                borderRadius: 16,
-                background: CPJ.sky,
-                color: CPJ.white,
-                border: `2.5px solid ${CPJ.charcoal}`,
-                boxShadow: `0 4px 0 ${CPJ.charcoal}`,
-                fontFamily: 'var(--osd-font-display)',
-                fontSize: 22,
-                fontWeight: 700,
+                borderRadius: 22,
+                background: spinDir === 'right' ? '#EFF6FF' : CPJ.white,
+                border: `3.5px solid ${spinDir === 'right' ? CPJ.sky : CPJ.charcoal}`,
+                boxShadow: spinDir === 'right' ? `0 0 0 5px ${CPJ.sunny}` : `0 4px 0 ${CPJ.charcoal}`,
+                padding: '12px 24px',
+                ...centerCol,
+                gap: 8,
               }}
             >
-              Putar Kanan (12)
+              <img
+                src={imgBlockTurnRight}
+                alt="Blok Putar Kanan"
+                style={{ height: 115, width: 'auto', objectFit: 'contain' }}
+              />
+              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, color: CPJ.charcoal }}>
+                Putar Kanan
+              </span>
             </button>
+
             <button
               type="button"
               className="cpj-card-btn"
-              onClick={() => setSpinDeg((d) => d - 360)}
+              onClick={() => setSpinDir('left')}
               style={{
-                padding: '12px 28px',
-                borderRadius: 16,
-                background: CPJ.teal,
-                color: CPJ.white,
-                border: `2.5px solid ${CPJ.charcoal}`,
-                boxShadow: `0 4px 0 ${CPJ.charcoal}`,
-                fontFamily: 'var(--osd-font-display)',
-                fontSize: 22,
-                fontWeight: 700,
+                borderRadius: 22,
+                background: spinDir === 'left' ? '#ECFDF5' : CPJ.white,
+                border: `3.5px solid ${spinDir === 'left' ? CPJ.teal : CPJ.charcoal}`,
+                boxShadow: spinDir === 'left' ? `0 0 0 5px ${CPJ.sunny}` : `0 4px 0 ${CPJ.charcoal}`,
+                padding: '12px 24px',
+                ...centerCol,
+                gap: 8,
               }}
             >
-              Putar Kiri (12)
+              <img
+                src={imgBlockTurnLeft}
+                alt="Blok Putar Kiri"
+                style={{ height: 115, width: 'auto', objectFit: 'contain' }}
+              />
+              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, color: CPJ.charcoal }}>
+                Putar Kiri
+              </span>
             </button>
           </div>
 
           <div style={{ flex: 1, ...centerCol }}>
-            <TicCatSvg size={220} waving spinDeg={spinDeg} />
+            <img
+              src={spinDir === 'right' ? imgTicSpinRight : imgTicSpinLeft}
+              alt={spinDir === 'right' ? 'Kucing Tic berputar ke kanan' : 'Kucing Tic berputar ke kiri'}
+              style={{ width: '100%', maxHeight: 340, objectFit: 'contain', borderRadius: 20 }}
+            />
           </div>
         </div>
       }
@@ -750,7 +645,7 @@ const Slide05JurusKombinasi: Page = () => {
             }}
           >
             <img
-              src={activeStep === 2 ? imgP13Stage : imgP13Blocks}
+              src={activeStep === 1 ? imgComboPalette : activeStep === 2 ? imgStageJump2 : imgTicSpinRight}
               alt="Rangkaian kode Jalan, Lompat, dan Berputar di ScratchJr"
               style={{
                 width: '92%',
@@ -804,9 +699,9 @@ const Slide06AyoTebak: Page = () => {
         <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 18 }}>
           <div style={{ ...centerCol }}>
             <img
-              src={imgP13Stage}
+              src={imgCoverTicRock}
               alt="Kucing Tic berhadapan dengan batu di panggung ScratchJr"
-              style={{ width: '62%', maxHeight: 165, objectFit: 'contain', borderRadius: 18 }}
+              style={{ width: '58%', maxHeight: 165, objectFit: 'contain', borderRadius: 18 }}
             />
           </div>
 
@@ -829,9 +724,9 @@ const Slide06AyoTebak: Page = () => {
                 PILIHAN A
               </span>
               <img
-                src={imgP13Blocks}
-                alt="Blok Lompat di ScratchJr"
-                style={{ width: '92%', height: 145, objectFit: 'contain', borderRadius: 14 }}
+                src={imgBlockHop2}
+                alt="Satu blok biru Lompat"
+                style={{ width: '75%', height: 145, objectFit: 'contain', borderRadius: 14 }}
               />
               <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700 }}>Blok Lompat</span>
             </button>
@@ -859,9 +754,9 @@ const Slide06AyoTebak: Page = () => {
                 PILIHAN B
               </span>
               <img
-                src={imgP13Full}
-                alt="Blok Berputar di ScratchJr"
-                style={{ width: '92%', height: 145, objectFit: 'contain', borderRadius: 14 }}
+                src={imgBlockTurnRight}
+                alt="Satu blok biru Berputar"
+                style={{ width: '75%', height: 145, objectFit: 'contain', borderRadius: 14 }}
               />
               <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700 }}>Blok Berputar</span>
             </button>
@@ -929,24 +824,28 @@ const Slide07TinggiLompatan: Page = () => {
               background: '#EFF6FF',
               border: `3.5px solid ${CPJ.charcoal}`,
               boxShadow: selectedHeight === '2' ? `0 0 0 6px ${CPJ.sunny}, 0 6px 0 ${CPJ.charcoal}` : `0 6px 0 ${CPJ.sky}`,
-              padding: '18px 28px',
+              padding: '16px 24px',
               display: 'grid',
-              gridTemplateColumns: '1.1fr 0.9fr 1fr',
+              gridTemplateColumns: '1fr 0.85fr 1fr',
               alignItems: 'center',
-              gap: 20,
+              gap: 18,
               textAlign: 'left',
             }}
           >
             <img
-              src={imgP13Blocks}
-              alt="Angka lompatan di blok Lompat ScratchJr"
-              style={{ width: '100%', height: 150, objectFit: 'contain', borderRadius: 14 }}
+              src={imgHop4Keypad}
+              alt="Cara ubah angka lompat jadi 4 pada keypad ScratchJr"
+              style={{ width: '100%', height: 185, objectFit: 'contain', borderRadius: 14 }}
             />
             <div>
-              <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700 }}>Angka Kecil (2)</div>
-              <div style={{ fontSize: 21, fontWeight: 700, color: CPJ.muted }}>Lompat Pendek</div>
+              <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700 }}>Angka Kecil (4)</div>
+              <div style={{ fontSize: 21, fontWeight: 700, color: CPJ.muted }}>Untuk batu kecil</div>
             </div>
-            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 25, fontWeight: 700 }}>Untuk batu kecil</div>
+            <img
+              src={imgSmallRock}
+              alt="Batu berukuran kecil di taman ScratchJr"
+              style={{ width: '100%', height: 185, objectFit: 'contain', borderRadius: 14 }}
+            />
           </button>
 
           <button
@@ -959,24 +858,28 @@ const Slide07TinggiLompatan: Page = () => {
               background: '#ECFDF5',
               border: `3.5px solid ${CPJ.charcoal}`,
               boxShadow: selectedHeight === '5' ? `0 0 0 6px ${CPJ.sunny}, 0 6px 0 ${CPJ.charcoal}` : `0 6px 0 ${CPJ.teal}`,
-              padding: '18px 28px',
+              padding: '16px 24px',
               display: 'grid',
-              gridTemplateColumns: '1.1fr 0.9fr 1fr',
+              gridTemplateColumns: '1fr 0.85fr 1fr',
               alignItems: 'center',
-              gap: 20,
+              gap: 18,
               textAlign: 'left',
             }}
           >
             <img
-              src={imgP13Stage}
-              alt="Kucing Tic melompat tinggi melewati batu besar"
-              style={{ width: '100%', height: 165, objectFit: 'contain', borderRadius: 14 }}
+              src={imgHop6Keypad}
+              alt="Cara ubah angka lompat jadi 6 pada keypad ScratchJr"
+              style={{ width: '100%', height: 185, objectFit: 'contain', borderRadius: 14 }}
             />
             <div>
-              <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700 }}>Angka Besar (4–5)</div>
-              <div style={{ fontSize: 21, fontWeight: 700, color: CPJ.muted }}>Lompat Tinggi!</div>
+              <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700 }}>Angka Besar (6)</div>
+              <div style={{ fontSize: 21, fontWeight: 700, color: CPJ.muted }}>Untuk batu besar!</div>
             </div>
-            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 25, fontWeight: 700 }}>Lewati batu besar!</div>
+            <img
+              src={imgBigRock}
+              alt="Batu berukuran besar di taman ScratchJr"
+              style={{ width: '100%', height: 185, objectFit: 'contain', borderRadius: 14 }}
+            />
           </button>
         </div>
       }
@@ -1028,7 +931,7 @@ const Slide08TipsAksi: Page = () => (
 
           <div style={{ ...centerCol }}>
             <img
-              src={imgP13Stage}
+              src={imgStageJump2}
               alt="Kucing Tic melompat tinggi melewati batu"
               style={{ width: '96%', height: 270, objectFit: 'contain', borderRadius: 18 }}
             />
@@ -1067,8 +970,8 @@ const Slide08TipsAksi: Page = () => (
 
           <div style={{ ...centerCol }}>
             <img
-              src={imgP13Blocks}
-              alt="Perhatikan angka tinggi lompatan pada blok Lompat"
+              src={imgBigRock}
+              alt="Batu besar bisa tertabrak jika lompatan terlalu pendek"
               style={{ width: '96%', height: 270, objectFit: 'contain', borderRadius: 18 }}
             />
           </div>
@@ -1134,9 +1037,6 @@ const Slide09MisiPraktik: Page = () => {
     }, 650);
   };
 
-  const catLeft = phase === 0 ? 70 : phase === 1 ? 240 : phase === 2 ? 430 : 680;
-  const catBottom = phase === 2 ? 175 : 44;
-
   return (
     <StandardSlide
       theme="sunnySky"
@@ -1146,9 +1046,26 @@ const Slide09MisiPraktik: Page = () => {
         </>
       }
       visual={
-        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 18 }}>
-          <div style={{ flex: 1, borderRadius: 24, border: `3.5px solid ${CPJ.charcoal}`, position: 'relative', overflow: 'hidden' }}>
-            <PlaygroundBackdropSvg width="100%" height="100%" />
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 16 }}>
+          <div style={{ flex: 1, position: 'relative', ...centerCol }}>
+            <img
+              src={
+                phase === 0
+                  ? imgCoverTicRock
+                  : phase === 1
+                    ? imgStageJump1
+                    : phase === 2
+                      ? imgStageJump2
+                      : imgStageJump3
+              }
+              alt="Simulasi Kucing Tic melompati batu"
+              style={{
+                width: '100%',
+                maxHeight: 390,
+                objectFit: 'contain',
+                borderRadius: 20,
+              }}
+            />
 
             <button
               type="button"
@@ -1156,9 +1073,9 @@ const Slide09MisiPraktik: Page = () => {
               onClick={handlePlay}
               style={{
                 position: 'absolute',
-                top: 16,
-                right: 18,
-                padding: '12px 26px',
+                top: 12,
+                right: 16,
+                padding: '12px 24px',
                 borderRadius: 18,
                 background: CPJ.teal,
                 color: CPJ.white,
@@ -1167,30 +1084,13 @@ const Slide09MisiPraktik: Page = () => {
                 ...row,
                 gap: 10,
                 fontFamily: 'var(--osd-font-display)',
-                fontSize: 23,
+                fontSize: 22,
                 fontWeight: 700,
-                zIndex: 3,
               }}
             >
-              <IconFlag size={26} />
+              <IconFlag size={24} />
               <span>{playing ? 'Beraksi...' : 'Klik Bendera Hijau!'}</span>
             </button>
-
-            <div style={{ position: 'absolute', left: 430, bottom: 24, zIndex: 2 }}>
-              <RockBoulderSvg size={115} />
-            </div>
-
-            <div
-              style={{
-                position: 'absolute',
-                left: catLeft,
-                bottom: catBottom,
-                transition: 'left 450ms cubic-bezier(0.22, 1, 0.36, 1), bottom 360ms cubic-bezier(0.22, 1, 0.36, 1)',
-                zIndex: 3,
-              }}
-            >
-              <TicCatSvg size={140} waving={phase === 3} spinDeg={phase === 3 ? 360 : 0} />
-            </div>
           </div>
 
           <div
@@ -1202,11 +1102,11 @@ const Slide09MisiPraktik: Page = () => {
             }}
           >
             <img
-              src={imgP13Blocks}
-              alt="Susunan blok Bendera Hijau, Maju, Lompat, dan Jalan"
+              src={imgComboPalette}
+              alt="Susunan blok Bendera Hijau, Maju, Lompat, dan Berputar"
               style={{
                 height: 155,
-                maxWidth: '68%',
+                maxWidth: '72%',
                 objectFit: 'contain',
                 borderRadius: 18,
               }}
@@ -1223,7 +1123,7 @@ const Slide09MisiPraktik: Page = () => {
               {phase === 0 && 'Siap di Panggung!'}
               {phase === 1 && '1. Maju ke Batu!'}
               {phase === 2 && '2. Lompat Tinggi!'}
-              {phase === 3 && '3. Berputar! Berhasil!'}
+              {phase === 3 && '3. Berhasil Lewat!'}
             </div>
           </div>
         </div>
@@ -1267,25 +1167,14 @@ const Slide10Lencana: Page = () => {
             gap: 20,
           }}
         >
-          <div style={{ ...row, gap: 36, alignItems: 'center', justifyContent: 'center', width: '100%' }}>
+          <div style={{ ...centerCol, width: '100%' }}>
             <img
-              src={imgAnakJuara}
-              alt="Anak hebat berhasil menyelesaikan misi ScratchJr"
+              src={imgBikoVictoryBadge}
+              alt="Biko memakai lencana kemenangan dengan pose tangan mengangkat ke atas"
               style={{
-                width: 360,
-                height: 360,
-                objectFit: 'cover',
-                borderRadius: 28,
-              }}
-            />
-            <img
-              src={imgP13Full}
-              alt="Layar ScratchJr Kucing Tic melompati batu"
-              style={{
-                width: 480,
-                height: 360,
+                width: 440,
+                height: 460,
                 objectFit: 'contain',
-                borderRadius: 24,
               }}
             />
           </div>
@@ -1312,8 +1201,7 @@ const Slide10Lencana: Page = () => {
         </>,
         <>Siap petualangan baru!</>,
       ]}
-      mascot="jump"
-      mascotAlt="Biko melompat gembira"
+      mascot={null}
     />
   );
 };
@@ -1324,10 +1212,6 @@ const Slide10Lencana: Page = () => {
 export const notes: (string | undefined)[] = [
   `Selamat datang di Pertemuan 13 — Awas Ada Batu!
 Hari ini Kucing Tic harus melewati batu besar di taman bermain dengan kombinasi blok Jalan, Lompat, dan Berputar!`,
-
-  `Dua misi seru hari ini:
-1. Mengenal Blok Biru baru: Lompat dan Berputar!
-2. Menggabungkan blok untuk melewati batu rintangan di panggung ScratchJr!`,
 
   `Blok Biru Baru #1 — Blok Lompat (Jump):
 Bergambar panah melengkung naik-turun. Bikin karakter melompat ke atas lalu turun lagi, pas sekali untuk melompati batu!`,
@@ -1362,7 +1246,6 @@ export const meta: SlideMeta = {
 
 export default [
   Slide01Cover,
-  Slide02Misi,
   Slide03BlokLompat,
   Slide04BlokBerputar,
   Slide05JurusKombinasi,
