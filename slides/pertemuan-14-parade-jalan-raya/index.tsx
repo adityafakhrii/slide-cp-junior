@@ -338,13 +338,18 @@ const Slide03SiapkanMobil: Page = () => {
         </>
       }
       visual={
-        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'center', gap: 16 }}>
-          <div style={{ width: '100%', flex: 1, ...centerCol }}>
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'center', gap: 18 }}>
+          <div style={{ width: '100%', flex: 1, display: 'grid', gridTemplateColumns: '0.38fr 1fr', gap: 24, alignItems: 'center' }}>
+            <img
+              src={imgCharPanelCars}
+              alt="Panel pilih karakter Mobil Merah, Mobil Biru, dan tombol Plus"
+              onClick={() => setHasBlueCar((v) => !v)}
+              style={{ width: '100%', maxHeight: 410, objectFit: 'contain', borderRadius: 18, cursor: 'pointer' }}
+            />
             <img
               src={hasBlueCar ? imgCityCarsStage1 : imgCityCarsStage2}
               alt="Dua mobil berjejer rapi di panggung Jalan Raya"
-              onClick={() => setHasBlueCar((v) => !v)}
-              style={{ width: '100%', maxHeight: 370, objectFit: 'contain', borderRadius: 22, cursor: 'pointer' }}
+              style={{ width: '100%', maxHeight: 430, objectFit: 'contain', borderRadius: 22 }}
             />
           </div>
 
@@ -353,18 +358,21 @@ const Slide03SiapkanMobil: Page = () => {
             className="cpj-card-btn"
             onClick={() => setHasBlueCar((v) => !v)}
             style={{
-              border: 'none',
-              background: 'transparent',
-              padding: 0,
-              ...centerCol,
-              gap: 8,
+              padding: '12px 28px',
+              borderRadius: 18,
+              background: hasBlueCar ? CPJ.teal : CPJ.sky,
+              color: CPJ.white,
+              border: `2.5px solid ${CPJ.charcoal}`,
+              boxShadow: `0 4px 0 ${CPJ.charcoal}`,
+              fontFamily: 'var(--osd-font-display)',
+              fontSize: 22,
+              fontWeight: 700,
+              ...row,
+              gap: 10,
             }}
           >
-            <img
-              src={imgCharPanelCars}
-              alt="Panel pilih karakter Mobil Merah, Mobil Biru, dan tombol Plus"
-              style={{ height: 220, width: 'auto', objectFit: 'contain', borderRadius: 16 }}
-            />
+            {hasBlueCar ? <IconCheck size={24} /> : <IconPlusCircle size={24} />}
+            <span>{hasBlueCar ? '2 Mobil Tersusun Rapi! (Klik untuk Ganti)' : 'Pilih & Susun Karakter Mobil!'}</span>
           </button>
         </div>
       }
