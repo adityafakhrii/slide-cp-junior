@@ -13,9 +13,7 @@ import {
 } from '../../components/CleanSlideKit';
 import imgP12TopFlag from '../../Gambar/pekan 12/P-12_00.png';
 import imgP12MotionBlocks from '../../Gambar/pekan 12/p-12_01.png';
-import imgStageParkFull from '../../Gambar/pekan 12/Screenshot 2026-12-10 114719.png';
 import imgFullGridRight1 from '../../Gambar/pekan 12/Screenshot 2026-12-10 115132.png';
-import imgFullGridLeft1 from '../../Gambar/pekan 12/Screenshot 2026-12-10 115144.png';
 import imgFullRunStep6 from '../../Gambar/pekan 12/Screenshot 2026-12-10 115648.png';
 import imgFullRunStep4 from '../../Gambar/pekan 12/Screenshot 2026-12-10 115733.png';
 import imgBlockFlagOnly from '../../Gambar/pekan 12/Screenshot 2026-12-10 120058.png';
@@ -24,9 +22,13 @@ import imgBlocksFlagRight1 from '../../Gambar/pekan 12/Screenshot 2026-12-10 120
 import imgPaletteFlagRight1 from '../../Gambar/pekan 12/Screenshot 2026-12-10 120156.png';
 import imgBlocksSnapped from '../../Gambar/pekan 12/Screenshot 2026-12-10 120547.png';
 import imgBlocksSeparated from '../../Gambar/pekan 12/Screenshot 2026-12-10 120556.png';
-import imgGridStageStart from '../../Gambar/pekan 12/Screenshot 2026-12-10 120754.png';
 import imgFullGridKeypad from '../../Gambar/pekan 12/Screenshot 2026-12-10 120836.png';
-import imgAnakJuara from '../../Gambar/download (89).jpg';
+import imgTicPng from '../../assets/scratchjr/tic-character.png';
+import imgParkBgClean from '../../assets/scratchjr/park-bg-clean.png';
+import imgParkGridClean from '../../assets/scratchjr/park-grid-clean.png';
+import imgBlockMoveRight from '../../assets/scratchjr/block-move-right.png';
+import imgBlockMoveLeft from '../../assets/scratchjr/block-move-left.png';
+import imgBikoVictoryBadge from '../../assets/biko/biko-victory-badge.png';
 
 export const design = CLEAN_DESIGN;
 export const transition = CLEAN_TRANSITION;
@@ -412,7 +414,7 @@ const Slide01Cover: Page = () => {
           }}
         >
           <img
-            src={imgStageParkFull}
+            src={imgParkBgClean}
             alt="Stage penuh taman bermain ScratchJr"
             draggable={false}
             style={{
@@ -422,17 +424,21 @@ const Slide01Cover: Page = () => {
               display: 'block',
             }}
           />
-          <div
+          <img
+            src={imgTicPng}
+            alt="Karakter Tic"
+            draggable={false}
             style={{
               position: 'absolute',
               left: 165 + step * 165,
               bottom: 108,
+              height: 185,
+              width: 'auto',
+              objectFit: 'contain',
               transition: 'left 360ms cubic-bezier(0.22, 1, 0.36, 1)',
               pointerEvents: 'none',
             }}
-          >
-            <TicCatSvg size={175} waving={step === 3} />
-          </div>
+          />
         </div>
 
         <button
@@ -569,21 +575,49 @@ const Slide04MajuMundur: Page = () => {
               flexDirection: 'column',
               justifyContent: 'space-between',
               alignItems: 'center',
-              gap: 14,
+              gap: 12,
             }}
           >
-            <div style={{ ...row, gap: 12 }}>
-              <IconArrowRight size={30} color={CPJ.sky} />
+            <div style={{ ...row, gap: 14, alignItems: 'center' }}>
+              <img
+                src={imgBlockMoveRight}
+                alt="Blok biru Panah Kanan"
+                style={{ height: 112, width: 'auto', objectFit: 'contain', borderRadius: 12 }}
+              />
               <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700 }}>
                 Panah Kanan = Maju
               </div>
             </div>
 
-            <img
-              src={imgFullGridRight1}
-              alt="ScratchJr dengan blok Panah Kanan untuk Maju"
-              style={{ width: '100%', flex: 1, maxHeight: 330, objectFit: 'contain', borderRadius: 18 }}
-            />
+            <div
+              style={{
+                width: '100%',
+                height: 225,
+                borderRadius: 20,
+                border: `3px solid ${CPJ.charcoal}`,
+                position: 'relative',
+                overflow: 'hidden',
+              }}
+            >
+              <img
+                src={imgParkBgClean}
+                alt="Latar taman ScratchJr"
+                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+              />
+              <img
+                src={imgTicPng}
+                alt="Karakter Tic maju ke kanan"
+                style={{
+                  position: 'absolute',
+                  left: 36 + rightStep * 92,
+                  bottom: 24,
+                  height: 122,
+                  width: 'auto',
+                  objectFit: 'contain',
+                  transition: 'left 320ms cubic-bezier(0.22, 1, 0.36, 1)',
+                }}
+              />
+            </div>
 
             <button
               type="button"
@@ -619,21 +653,50 @@ const Slide04MajuMundur: Page = () => {
               flexDirection: 'column',
               justifyContent: 'space-between',
               alignItems: 'center',
-              gap: 14,
+              gap: 12,
             }}
           >
-            <div style={{ ...row, gap: 12 }}>
-              <IconArrowLeft size={30} color={CPJ.teal} />
+            <div style={{ ...row, gap: 14, alignItems: 'center' }}>
+              <img
+                src={imgBlockMoveLeft}
+                alt="Blok biru Panah Kiri"
+                style={{ height: 112, width: 'auto', objectFit: 'contain', borderRadius: 12 }}
+              />
               <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700 }}>
                 Panah Kiri = Mundur
               </div>
             </div>
 
-            <img
-              src={imgFullGridLeft1}
-              alt="ScratchJr dengan blok Panah Kiri untuk Mundur"
-              style={{ width: '100%', flex: 1, maxHeight: 330, objectFit: 'contain', borderRadius: 18 }}
-            />
+            <div
+              style={{
+                width: '100%',
+                height: 225,
+                borderRadius: 20,
+                border: `3px solid ${CPJ.charcoal}`,
+                position: 'relative',
+                overflow: 'hidden',
+              }}
+            >
+              <img
+                src={imgParkBgClean}
+                alt="Latar taman ScratchJr"
+                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+              />
+              <img
+                src={imgTicPng}
+                alt="Karakter Tic mundur ke kiri"
+                style={{
+                  position: 'absolute',
+                  left: 310 - leftStep * 92,
+                  bottom: 24,
+                  height: 122,
+                  width: 'auto',
+                  objectFit: 'contain',
+                  transform: 'scaleX(-1)',
+                  transition: 'left 320ms cubic-bezier(0.22, 1, 0.36, 1)',
+                }}
+              />
+            </div>
 
             <button
               type="button"
@@ -763,7 +826,7 @@ const Slide05AngkaAjaib: Page = () => {
             }}
           >
             <img
-              src={imgGridStageStart}
+              src={imgParkGridClean}
               alt="Stage grid ScratchJr"
               style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 70%', display: 'block' }}
             />
@@ -788,16 +851,20 @@ const Slide05AngkaAjaib: Page = () => {
                 {tile}
               </div>
             ))}
-            <div
+            <img
+              src={imgTicPng}
+              alt="Karakter Tic bergerak di grid"
               style={{
                 position: 'absolute',
-                left: 42 + (num - 1) * 185,
-                bottom: 46,
+                left: 62 + (num - 1) * 185,
+                bottom: 52,
+                height: 145,
+                width: 'auto',
+                objectFit: 'contain',
+                transform: facingLeft ? 'scaleX(-1)' : 'none',
                 transition: 'left 320ms cubic-bezier(0.22, 1, 0.36, 1)',
               }}
-            >
-              <TicCatSvg size={140} facingLeft={facingLeft} waving />
-            </div>
+            />
           </div>
         </div>
       }
@@ -876,8 +943,8 @@ const Slide06AyoTebak: Page = () => {
                 PILIHAN A
               </span>
               <img
-                src={imgP12TopFlag}
-                alt="Bendera Hijau"
+                src={imgBlockFlagOnly}
+                alt="Blok Bendera Hijau"
                 style={{ width: '82%', height: 145, objectFit: 'contain', borderRadius: 14 }}
               />
               <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700 }}>Bendera Hijau</span>
@@ -1350,13 +1417,12 @@ const Slide10Lencana: Page = () => {
         >
           <div style={{ ...centerCol, width: '100%' }}>
             <img
-              src={imgAnakJuara}
-              alt="Anak hebat berhasil menyelesaikan misi ScratchJr"
+              src={imgBikoVictoryBadge}
+              alt="Biko memakai lencana kemenangan dengan pose tangan mengangkat ke atas"
               style={{
                 width: 440,
-                height: 440,
-                objectFit: 'cover',
-                borderRadius: 28,
+                height: 460,
+                objectFit: 'contain',
               }}
             />
           </div>
@@ -1383,8 +1449,7 @@ const Slide10Lencana: Page = () => {
         </>,
         <>Siap petualangan baru!</>,
       ]}
-      mascot="jump"
-      mascotAlt="Biko melompat gembira"
+      mascot={null}
     />
   );
 };
