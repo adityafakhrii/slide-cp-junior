@@ -22,7 +22,7 @@ import imgBgGalleryPark from '../../Gambar/pekan 11/Screenshot 2026-12-10 112802
 import imgStageParkTic from '../../Gambar/pekan 11/Screenshot 2026-12-10 112852.png';
 import imgIconCheckCancel from '../../Gambar/pekan 11/Screenshot 2026-12-10 112954.png';
 import imgNewProject from '../../Gambar/pekan 11/Screenshot 2026-12-10 113805.png';
-import imgAnakJuara from '../../Gambar/download (89).jpg';
+import imgBikoVictoryBadge from '../../assets/biko/biko-victory-badge.png';
 
 export const design = CLEAN_DESIGN;
 export const transition = CLEAN_TRANSITION;
@@ -1587,13 +1587,12 @@ const Slide10Lencana: Page = () => {
         >
           <div style={{ ...centerCol, width: '100%' }}>
             <img
-              src={imgAnakJuara}
-              alt="Anak hebat berhasil menyelesaikan misi ScratchJr"
+              src={imgBikoVictoryBadge}
+              alt="Biko memakai lencana kemenangan dengan pose tangan mengangkat ke atas"
               style={{
                 width: 440,
-                height: 440,
-                objectFit: 'cover',
-                borderRadius: 28,
+                height: 460,
+                objectFit: 'contain',
               }}
             />
           </div>
