@@ -555,40 +555,19 @@ const Slide06Mengecil: Page = () => {
       }
       visual={
         <div style={{ width: '100%', height: '100%', ...centerCol, justifyContent: 'space-between', gap: 18 }}>
-          <div style={{ ...row, gap: 36, alignItems: 'center', width: '100%', justifyContent: 'center' }}>
-            <div
-              style={{
-                width: 560,
-                height: 360,
-                borderRadius: 24,
-                overflow: 'hidden',
-                border: `3.5px solid ${CPJ.charcoal}`,
-                boxShadow: CPJ.softShadow,
-                background: CPJ.white,
-              }}
-            >
-              <img
-                src={tiny ? imgStageRabbitTiny : imgStageRabbitBig}
-                alt={tiny ? 'Kelinci menjadi kecil' : 'Kelinci ukuran normal'}
-                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-              />
-            </div>
-
-            <button
-              type="button"
-              className="cpj-card-btn"
+          <div style={{ width: '100%', flex: 1, display: 'grid', gridTemplateColumns: '0.75fr 1.25fr', gap: 28, alignItems: 'center' }}>
+            <img
+              src={imgBlockShrink}
+              alt="Blok ungu Mengecil"
               onClick={() => setTiny((t) => !t)}
-              style={{
-                padding: 16,
-                borderRadius: 24,
-                background: CPJ.white,
-                border: `3.5px solid ${CPJ.charcoal}`,
-                boxShadow: `0 6px 0 ${CPJ.charcoal}`,
-                ...centerCol,
-              }}
-            >
-              <img src={imgBlockShrink} alt="Blok Mengecil" style={{ height: 150, objectFit: 'contain' }} />
-            </button>
+              style={{ width: '100%', maxHeight: 240, objectFit: 'contain', cursor: 'pointer' }}
+            />
+            <img
+              src={tiny ? imgStageRabbitTiny : imgStageRabbitBig}
+              alt={tiny ? 'Kelinci menjadi kecil' : 'Kelinci ukuran normal'}
+              onClick={() => setTiny((t) => !t)}
+              style={{ width: '100%', maxHeight: 420, objectFit: 'contain', borderRadius: 22, cursor: 'pointer' }}
+            />
           </div>
 
           <button
