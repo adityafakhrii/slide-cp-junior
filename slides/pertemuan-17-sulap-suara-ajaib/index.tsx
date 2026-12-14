@@ -11,7 +11,7 @@ import {
   CPJ,
   abs,
 } from '../../components/CleanSlideKit';
-import imgCoverGirlBedroom from '../../Gambar/pekan 17/Screenshot 2026-12-14 162314.png';
+import imgCoverGirlBedroom from '../../Gambar/pekan 17/Screenshot 2026-12-14 163935.png';
 import imgGreenPaletteBar from '../../Gambar/pekan 17/Screenshot 2026-12-14 162345.png';
 import imgSoundTray from '../../Gambar/pekan 17/Screenshot 2026-12-14 162359.png';
 import imgBlockPop from '../../Gambar/pekan 17/Screenshot 2026-12-14 162521.png';
@@ -19,8 +19,8 @@ import imgBlockMic from '../../Gambar/pekan 17/Screenshot 2026-12-14 162529.png'
 import imgRecordIdle from '../../Gambar/pekan 17/Screenshot 2026-12-14 162538.png';
 import imgRecordActive from '../../Gambar/pekan 17/Screenshot 2026-12-14 162551.png';
 import imgRecordDone from '../../Gambar/pekan 17/Screenshot 2026-12-14 162604.png';
-import imgCodeFlagPop from '../../Gambar/pekan 17/Screenshot 2026-12-14 162800.png';
-import imgCodeFlagMic from '../../Gambar/pekan 17/Screenshot 2026-12-14 162821.png';
+import imgCodeFlagPop from '../../Gambar/pekan 17/Screenshot 2026-12-14 164044.png';
+import imgCodeFlagMic from '../../Gambar/pekan 17/Screenshot 2026-12-14 164104.png';
 import imgBikoVictoryBadge from '../../assets/biko/biko-victory-badge.png';
 
 export const design = CLEAN_DESIGN;
