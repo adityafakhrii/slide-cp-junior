@@ -1,21 +1,25 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import type { Page, SlideMeta } from '@open-slide/core';
-import { useIsActivePage } from '@open-slide/core';
 import {
   CleanCanvas,
-  CoverSlide,
   StandardSlide,
-  SlideHeading,
   Highlight,
   InlineHighlight,
-  WhiteBox,
-  BulletList,
   BikoCorner,
   CLEAN_DESIGN,
   CLEAN_TRANSITION,
   CPJ,
   abs,
 } from '../../components/CleanSlideKit';
+import imgRabbitCursor from '../../Gambar/pekan 16/P-16_00.png';
+import imgStageRabbitShow from '../../Gambar/pekan 16/Screenshot 2026-12-14 151033.png';
+import imgStageRabbitHide from '../../Gambar/pekan 16/Screenshot 2026-12-14 151118.png';
+import imgBlockHide from '../../Gambar/pekan 16/Screenshot 2026-12-14 151129.png';
+import imgBlockShow from '../../Gambar/pekan 16/Screenshot 2026-12-14 151145.png';
+import imgBlockStartTap from '../../Gambar/pekan 16/Screenshot 2026-12-14 151547.png';
+import imgCodeCilukba from '../../Gambar/pekan 16/Screenshot 2026-12-14 160301.png';
+import imgCodeHideOnly from '../../Gambar/pekan 16/Screenshot 2026-12-14 160446.png';
+import imgBikoVictoryBadge from '../../assets/biko/biko-victory-badge.png';
 
 export const design = CLEAN_DESIGN;
 export const transition = CLEAN_TRANSITION;
@@ -345,162 +349,63 @@ const ScratchJrBlock = ({
 // ============================================================================
 // SLIDE 01 — Sampul Pertemuan
 // ============================================================================
-const Slide01Cover: Page = () => {
-  const [peeking, setPeeking] = useState(true);
+const Slide01Cover: Page = () => (
+  <CleanCanvas theme="cover">
+    <div
+      style={{
+        ...abs(96, 86, 1728, 900),
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 28,
+      }}
+    >
+      <h1
+        style={{
+          margin: 0,
+          textAlign: 'center',
+          fontFamily: 'var(--osd-font-display)',
+          fontSize: 72,
+          fontWeight: 800,
+          lineHeight: 1.12,
+          letterSpacing: '-0.025em',
+          color: CPJ.charcoal,
+          textShadow: '0 4px 0 rgba(255,255,255,0.9)',
+        }}
+      >
+        Cilukba{' '}
+        <span
+          style={{
+            display: 'inline-block',
+            background: CPJ.sunnyBright,
+            padding: '2px 24px 10px',
+            borderRadius: 22,
+            border: `4.5px solid ${CPJ.charcoal}`,
+            boxShadow: '0 8px 0 rgba(30,30,44,0.16)',
+          }}
+        >
+          Kelinci Ajaib!
+        </span>
+      </h1>
 
-  return (
-    <CoverSlide
-      title={
-        <>
-          Cilukba
-          <br />
-          <Highlight color={CPJ.sunnyBright}>Kelinci Ajaib!</Highlight>
-        </>
-      }
-      subtitle="Main Petak Umpet Pakai Sentuh, Hide & Show"
-      previews={[
-        {
-          label: 'Sentuh',
-          borderColor: CPJ.sunny,
-          visual: <ScratchJrBlock kind="start-tap" scale={0.72} />,
-        },
-        {
-          label: 'Sembunyi',
-          borderColor: CPJ.lavender,
-          visual: <ScratchJrBlock kind="hide" scale={0.72} />,
-        },
-        {
-          label: 'Muncul',
-          borderColor: CPJ.teal,
-          visual: <ScratchJrBlock kind="show" scale={0.72} />,
-        },
-      ]}
-      heroVisual={
-        <div style={{ width: '100%', height: '100%', ...centerCol, gap: 20 }}>
-          <button
-            type="button"
-            className="cpj-card-btn"
-            onClick={() => setPeeking((v) => !v)}
-            style={{
-              width: 500,
-              height: 390,
-              borderRadius: 28,
-              border: `3.5px solid ${CPJ.charcoal}`,
-              position: 'relative',
-              overflow: 'hidden',
-              padding: 0,
-            }}
-          >
-            <ParkBackdropSvg width="100%" height="100%" />
-            <div
-              style={{
-                position: 'absolute',
-                left: 165,
-                bottom: peeking ? 54 : -10,
-                opacity: peeking ? 1 : 0.25,
-                transform: peeking ? 'scale(1)' : 'scale(0.84)',
-                transition: 'all 320ms cubic-bezier(0.22, 1, 0.36, 1)',
-              }}
-            >
-              <WhiteRabbitSvg size={185} ghosted={!peeking} />
-            </div>
-            <div style={{ position: 'absolute', left: 150, bottom: -10, pointerEvents: 'none' }}>
-              <BushForegroundSvg width={215} />
-            </div>
-          </button>
-
-          <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700, color: CPJ.muted }}>
-            {peeking ? 'Klik Taman untuk Sembunyi!' : 'Klik Taman untuk Cilukba!'}
-          </span>
-        </div>
-      }
-      mascot="wave"
-    />
-  );
-};
-
-// ============================================================================
-// SLIDE 02 — Misi Hari Ini
-// ============================================================================
-const Slide02Misi: Page = () => {
-  const [selected, setSelected] = useState<number>(0);
-
-  return (
-    <StandardSlide
-      theme="skyMint"
-      title={
-        <>
-          Apa <Highlight color={CPJ.skyLight}>Misi Kita</Highlight> Hari Ini?
-        </>
-      }
-      visual={
-        <div style={{ width: '100%', height: '100%', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32 }}>
-          <button
-            type="button"
-            className="cpj-card-btn"
-            onClick={() => setSelected(0)}
-            style={{
-              borderRadius: 28,
-              background: '#FEF9C3',
-              border: `3.5px solid ${selected === 0 ? CPJ.sunny : CPJ.charcoal}`,
-              boxShadow: selected === 0 ? `0 0 0 6px ${CPJ.teal}` : CPJ.softShadow,
-              padding: '32px 24px',
-              ...centerCol,
-              justifyContent: 'space-between',
-              textAlign: 'center',
-            }}
-          >
-            <span style={{ padding: '6px 22px', borderRadius: 99, background: CPJ.sunny, color: CPJ.charcoal, fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700 }}>
-              MISI 1
-            </span>
-            <ScratchJrBlock kind="start-tap" scale={1.35} />
-            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700, color: CPJ.charcoal }}>
-              Sentuh Karakter (Tap)
-            </div>
-          </button>
-
-          <button
-            type="button"
-            className="cpj-card-btn"
-            onClick={() => setSelected(1)}
-            style={{
-              borderRadius: 28,
-              background: '#ECFDF5',
-              border: `3.5px solid ${selected === 1 ? CPJ.teal : CPJ.charcoal}`,
-              boxShadow: selected === 1 ? `0 0 0 6px ${CPJ.sunny}` : CPJ.softShadow,
-              padding: '32px 24px',
-              ...centerCol,
-              justifyContent: 'space-between',
-              textAlign: 'center',
-            }}
-          >
-            <span style={{ padding: '6px 22px', borderRadius: 99, background: CPJ.teal, color: CPJ.white, fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700 }}>
-              MISI 2
-            </span>
-            <div style={{ ...row, gap: 8 }}>
-              <ScratchJrBlock kind="hide" scale={1.15} />
-              <ScratchJrBlock kind="show" scale={1.15} />
-            </div>
-            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700, color: CPJ.charcoal }}>
-              Main Hide &amp; Show!
-            </div>
-          </button>
-        </div>
-      }
-      descTitle="Misi Hari Ini:"
-      bullets={[
-        <>
-          Kenali blok <InlineHighlight>Sentuh Karakter</InlineHighlight>
-        </>,
-        <>
-          Main pakai <InlineHighlight color={CPJ.lavenderLight}>Hide &amp; Show</InlineHighlight>
-        </>,
-      ]}
-      mascot="point-left"
-      mascotAlt="Biko menunjuk misi hari ini"
-    />
-  );
-};
+      <img
+        src={imgStageRabbitShow}
+        alt="Kelinci di taman ScratchJr"
+        draggable={false}
+        style={{
+          width: 980,
+          height: 590,
+          objectFit: 'contain',
+          borderRadius: 24,
+          filter: 'drop-shadow(0 14px 28px rgba(30,30,44,0.14))',
+          display: 'block',
+        }}
+      />
+    </div>
+    <BikoCorner pose="wave" />
+  </CleanCanvas>
+);
 
 // ============================================================================
 // SLIDE 03 — Blok Kuning Baru: Sentuh Karakter (Start on Tap)
@@ -519,7 +424,15 @@ const Slide03SentuhKarakter: Page = () => {
       visual={
         <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 20 }}>
           <div style={{ ...row, justifyContent: 'center', gap: 28 }}>
-            <ScratchJrBlock kind="start-tap" scale={1.45} activeGlow={tappedCount > 0} />
+            <img
+              src={imgBlockStartTap}
+              alt="Blok Sentuh Karakter"
+              style={{
+                height: 115,
+                objectFit: 'contain',
+                filter: tappedCount > 0 ? `drop-shadow(0 0 10px ${CPJ.sunny})` : undefined,
+              }}
+            />
             <div style={{ padding: '16px 28px', borderRadius: 22, background: '#FEF9C3', border: `3px solid ${CPJ.charcoal}` }}>
               <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700 }}>Sentuh Karakter</div>
               <div style={{ fontSize: 22, fontWeight: 700, color: CPJ.muted }}>(Start on Tap)</div>
@@ -537,20 +450,14 @@ const Slide03SentuhKarakter: Page = () => {
               position: 'relative',
               overflow: 'hidden',
               padding: 0,
+              background: CPJ.white,
             }}
           >
-            <ParkBackdropSvg width="100%" height="100%" />
-            <div
-              style={{
-                position: 'absolute',
-                left: '50%',
-                bottom: 24,
-                transform: `translateX(-50%) ${tappedCount % 2 === 1 ? 'translateY(-22px)' : ''}`,
-                transition: 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)',
-              }}
-            >
-              <WhiteRabbitSvg size={210} />
-            </div>
+            <img
+              src={imgRabbitCursor}
+              alt="Kelinci dengan kursor mengarah ke kelinci"
+              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+            />
             <div
               style={{
                 position: 'absolute',
@@ -600,18 +507,19 @@ const Slide04BlokSembunyi: Page = () => {
       visual={
         <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 20 }}>
           <div style={{ ...row, justifyContent: 'center', gap: 28 }}>
-            <ScratchJrBlock kind="hide" scale={1.45} />
+            <img src={imgBlockHide} alt="Blok Sembunyi (Hide)" style={{ height: 115, objectFit: 'contain' }} />
             <div style={{ padding: '16px 26px', borderRadius: 22, background: '#F3EEFF', border: `3px solid ${CPJ.lavender}` }}>
               <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700 }}>Garis Putus-Putus</div>
               <div style={{ fontSize: 22, fontWeight: 700, color: CPJ.muted }}>Artinya menghilang!</div>
             </div>
           </div>
 
-          <div style={{ flex: 1, borderRadius: 24, border: `3.5px solid ${CPJ.charcoal}`, position: 'relative', overflow: 'hidden' }}>
-            <ParkBackdropSvg width="100%" height="100%" />
-            <div style={{ position: 'absolute', left: '50%', bottom: 20, transform: 'translateX(-50%)' }}>
-              <WhiteRabbitSvg size={210} ghosted={isHidden} />
-            </div>
+          <div style={{ flex: 1, borderRadius: 24, border: `3.5px solid ${CPJ.charcoal}`, position: 'relative', overflow: 'hidden', background: CPJ.white }}>
+            <img
+              src={isHidden ? imgStageRabbitHide : imgStageRabbitShow}
+              alt={isHidden ? 'Taman dengan kelinci menghilang' : 'Taman dengan kelinci'}
+              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+            />
           </div>
 
           <button
@@ -651,7 +559,6 @@ const Slide04BlokSembunyi: Page = () => {
 // SLIDE 05 — Blok Ungu Baru #2: Muncul (Show)
 // ============================================================================
 const Slide05BlokMuncul: Page = () => {
-  const live = useIsActivePage();
   const [popped, setPopped] = useState(true);
 
   return (
@@ -665,28 +572,19 @@ const Slide05BlokMuncul: Page = () => {
       visual={
         <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 20 }}>
           <div style={{ ...row, justifyContent: 'center', gap: 28 }}>
-            <ScratchJrBlock kind="show" scale={1.45} />
+            <img src={imgBlockShow} alt="Blok Muncul (Show)" style={{ height: 115, objectFit: 'contain' }} />
             <div style={{ padding: '16px 26px', borderRadius: 22, background: '#ECFDF5', border: `3px solid ${CPJ.teal}` }}>
               <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700 }}>Siluet Putih Penuh</div>
               <div style={{ fontSize: 22, fontWeight: 700, color: CPJ.muted }}>Artinya tampil kembali!</div>
             </div>
           </div>
 
-          <div style={{ flex: 1, borderRadius: 24, border: `3.5px solid ${CPJ.charcoal}`, position: 'relative', overflow: 'hidden' }}>
-            <ParkBackdropSvg width="100%" height="100%" />
-            <div
-              style={{
-                position: 'absolute',
-                left: '50%',
-                bottom: popped ? 20 : -35,
-                transform: 'translateX(-50%)',
-                opacity: popped ? 1 : 0.2,
-                transition: 'all 320ms cubic-bezier(0.22, 1, 0.36, 1)',
-                animation: popped && live ? 'cpj-hop 2s ease-in-out infinite' : undefined,
-              }}
-            >
-              <WhiteRabbitSvg size={210} ghosted={!popped} />
-            </div>
+          <div style={{ flex: 1, borderRadius: 24, border: `3.5px solid ${CPJ.charcoal}`, position: 'relative', overflow: 'hidden', background: CPJ.white }}>
+            <img
+              src={popped ? imgStageRabbitShow : imgStageRabbitHide}
+              alt={popped ? 'Taman dengan kelinci muncul' : 'Taman dengan kelinci menghilang'}
+              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+            />
           </div>
 
           <button
@@ -757,7 +655,7 @@ const Slide06AyoTebak: Page = () => {
               <span style={{ padding: '6px 22px', borderRadius: 99, background: CPJ.sunnyBright, border: `2px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
                 PILIHAN A
               </span>
-              <ScratchJrBlock kind="hide" scale={1.45} />
+              <img src={imgBlockHide} alt="Blok Sembunyi (Hide)" style={{ height: 150, objectFit: 'contain' }} />
               <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700 }}>Sembunyi (Hide)</span>
             </button>
 
@@ -783,7 +681,7 @@ const Slide06AyoTebak: Page = () => {
               <span style={{ padding: '6px 22px', borderRadius: 99, background: '#F3EEFF', border: `2px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
                 PILIHAN B
               </span>
-              <ScratchJrBlock kind="show" scale={1.45} />
+              <img src={imgBlockShow} alt="Blok Muncul (Show)" style={{ height: 150, objectFit: 'contain' }} />
               <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700 }}>Muncul (Show)</span>
             </button>
           </div>
@@ -887,14 +785,40 @@ const Slide07JurusCilukba: Page = () => {
 
           <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, alignItems: 'center' }}>
             <div style={{ ...centerCol, gap: 20 }}>
-              <div style={{ padding: '24px 20px', borderRadius: 24, background: '#F8FAFC', border: `3px solid ${CPJ.charcoal}`, ...row }}>
-                <ScratchJrBlock kind="start-tap" scale={1.1} activeGlow={phase === 'tap'} />
-                <div style={{ marginLeft: -14 }}>
-                  <ScratchJrBlock kind="hide" scale={1.1} activeGlow={phase === 'hide'} />
-                </div>
-                <div style={{ marginLeft: -14 }}>
-                  <ScratchJrBlock kind="show" scale={1.1} activeGlow={phase === 'show'} />
-                </div>
+              <div style={{ padding: '20px 24px', borderRadius: 24, background: '#F8FAFC', border: `3px solid ${CPJ.charcoal}`, ...row, gap: 14 }}>
+                <img
+                  src={imgBlockStartTap}
+                  alt="Sentuh Karakter"
+                  style={{
+                    height: 92,
+                    objectFit: 'contain',
+                    filter: phase === 'tap' ? `drop-shadow(0 0 10px ${CPJ.sunny})` : undefined,
+                    transform: phase === 'tap' ? 'scale(1.08)' : 'scale(1)',
+                    transition: 'all 220ms ease',
+                  }}
+                />
+                <img
+                  src={imgBlockHide}
+                  alt="Sembunyi (Hide)"
+                  style={{
+                    height: 92,
+                    objectFit: 'contain',
+                    filter: phase === 'hide' ? `drop-shadow(0 0 10px ${CPJ.lavender})` : undefined,
+                    transform: phase === 'hide' ? 'scale(1.08)' : 'scale(1)',
+                    transition: 'all 220ms ease',
+                  }}
+                />
+                <img
+                  src={imgBlockShow}
+                  alt="Muncul (Show)"
+                  style={{
+                    height: 92,
+                    objectFit: 'contain',
+                    filter: phase === 'show' ? `drop-shadow(0 0 10px ${CPJ.teal})` : undefined,
+                    transform: phase === 'show' ? 'scale(1.08)' : 'scale(1)',
+                    transition: 'all 220ms ease',
+                  }}
+                />
               </div>
 
               <button
@@ -927,21 +851,14 @@ const Slide07JurusCilukba: Page = () => {
                 position: 'relative',
                 overflow: 'hidden',
                 padding: 0,
+                background: CPJ.white,
               }}
             >
-              <ParkBackdropSvg width="100%" height="100%" />
-              <div
-                style={{
-                  position: 'absolute',
-                  left: '50%',
-                  bottom: 24,
-                  transform: `translateX(-50%) ${phase === 'show' ? 'scale(1.08) translateY(-10px)' : 'scale(1)'}`,
-                  opacity: phase === 'hide' ? 0.14 : 1,
-                  transition: 'all 280ms cubic-bezier(0.22, 1, 0.36, 1)',
-                }}
-              >
-                <WhiteRabbitSvg size={200} ghosted={phase === 'hide'} />
-              </div>
+              <img
+                src={phase === 'hide' ? imgStageRabbitHide : imgStageRabbitShow}
+                alt={phase === 'hide' ? 'Kelinci bersembunyi' : 'Kelinci di taman'}
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              />
               {phase === 'show' && (
                 <div
                   style={{
@@ -1011,14 +928,8 @@ const Slide08TipsSulap: Page = () => (
             </span>
           </div>
 
-          <div style={{ padding: 20, borderRadius: 22, background: CPJ.white, border: `3px solid ${CPJ.charcoal}`, ...row, justifyContent: 'center' }}>
-            <ScratchJrBlock kind="start-tap" scale={0.9} />
-            <div style={{ marginLeft: -10 }}>
-              <ScratchJrBlock kind="hide" scale={0.9} />
-            </div>
-            <div style={{ marginLeft: -10 }}>
-              <ScratchJrBlock kind="show" scale={0.9} />
-            </div>
+          <div style={{ padding: 20, borderRadius: 22, background: CPJ.white, border: `3px solid ${CPJ.charcoal}`, ...centerCol }}>
+            <img src={imgCodeCilukba} alt="Kode Sentuh Karakter, Sembunyi, lalu Muncul" style={{ width: '100%', maxHeight: 170, objectFit: 'contain' }} />
           </div>
 
           <div style={{ padding: '16px 20px', borderRadius: 18, background: CPJ.white, border: `2.5px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 23, fontWeight: 700, textAlign: 'center' }}>
@@ -1044,14 +955,8 @@ const Slide08TipsSulap: Page = () => (
             </span>
           </div>
 
-          <div style={{ padding: 20, borderRadius: 22, background: CPJ.white, border: `3px solid ${CPJ.charcoal}`, ...row, justifyContent: 'center', gap: 16 }}>
-            <div style={{ ...row }}>
-              <ScratchJrBlock kind="start-flag" scale={0.9} />
-              <div style={{ marginLeft: -10 }}>
-                <ScratchJrBlock kind="hide" scale={0.9} />
-              </div>
-            </div>
-            <WhiteRabbitSvg size={95} ghosted />
+          <div style={{ padding: 20, borderRadius: 22, background: CPJ.white, border: `3px solid ${CPJ.charcoal}`, ...centerCol }}>
+            <img src={imgCodeHideOnly} alt="Kode Sentuh Karakter lalu Sembunyi saja" style={{ width: '100%', maxHeight: 170, objectFit: 'contain' }} />
           </div>
 
           <div style={{ padding: '16px 20px', borderRadius: 18, background: CPJ.white, border: `2.5px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 23, fontWeight: 700, textAlign: 'center' }}>
@@ -1106,21 +1011,14 @@ const Slide09MisiPraktik: Page = () => {
               position: 'relative',
               overflow: 'hidden',
               padding: 0,
+              background: CPJ.white,
             }}
           >
-            <ParkBackdropSvg width="100%" height="100%" />
-            <div
-              style={{
-                position: 'absolute',
-                left: '50%',
-                bottom: 36,
-                opacity: practicePhase === 'hiding' ? 0.14 : 1,
-                transform: `translateX(-50%) ${practicePhase === 'cilukba' ? 'scale(1.08) translateY(-14px)' : 'scale(1)'}`,
-                transition: 'all 260ms cubic-bezier(0.22, 1, 0.36, 1)',
-              }}
-            >
-              <WhiteRabbitSvg size={235} ghosted={practicePhase === 'hiding'} />
-            </div>
+            <img
+              src={practicePhase === 'hiding' ? imgStageRabbitHide : imgStageRabbitShow}
+              alt={practicePhase === 'hiding' ? 'Kelinci menghilang' : 'Kelinci di taman'}
+              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+            />
             <div
               style={{
                 position: 'absolute',
@@ -1142,17 +1040,11 @@ const Slide09MisiPraktik: Page = () => {
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
             <div style={{ padding: '16px 22px', borderRadius: 18, background: '#EFF6FF', border: `2.5px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 25, fontWeight: 700, textAlign: 'center' }}>
-              Kode Kelinci Putih:
+              Kode Kelinci:
             </div>
 
-            <div style={{ padding: '26px 16px', borderRadius: 22, background: '#F8FAFC', border: `3px solid ${CPJ.charcoal}`, ...row, justifyContent: 'center' }}>
-              <ScratchJrBlock kind="start-tap" scale={1.1} activeGlow={practicePhase === 'ready'} />
-              <div style={{ marginLeft: -12 }}>
-                <ScratchJrBlock kind="hide" scale={1.1} activeGlow={practicePhase === 'hiding'} />
-              </div>
-              <div style={{ marginLeft: -12 }}>
-                <ScratchJrBlock kind="show" scale={1.1} activeGlow={practicePhase === 'cilukba'} />
-              </div>
+            <div style={{ padding: '20px 16px', borderRadius: 22, background: CPJ.white, border: `3px solid ${CPJ.charcoal}`, ...centerCol }}>
+              <img src={imgCodeCilukba} alt="Kode Sentuh Karakter, Sembunyi, dan Muncul" style={{ width: '100%', maxHeight: 150, objectFit: 'contain' }} />
             </div>
 
             <button
@@ -1195,8 +1087,6 @@ const Slide09MisiPraktik: Page = () => {
 // SLIDE 10 — Lencana Juara Pertemuan 16
 // ============================================================================
 const Slide10Lencana: Page = () => {
-  const live = useIsActivePage();
-
   return (
     <StandardSlide
       theme="celebrate"
@@ -1211,45 +1101,15 @@ const Slide10Lencana: Page = () => {
             width: '100%',
             height: '100%',
             ...centerCol,
-            justifyContent: 'space-around',
+            justifyContent: 'center',
             textAlign: 'center',
           }}
         >
-          <div style={{ ...row, gap: 36, alignItems: 'center' }}>
-            <div style={{ animation: live ? 'cpj-hop 2.4s ease-in-out infinite' : undefined }}>
-              <svg width={260} height={260} viewBox="0 0 240 240" fill="none">
-                <path d="M84 152 L66 222 L98 202 L114 224 L118 160 Z" fill={CPJ.lavender} stroke={CPJ.charcoal} strokeWidth={4} strokeLinejoin="round" />
-                <path d="M156 152 L174 222 L142 202 L126 224 L122 160 Z" fill={CPJ.coral} stroke={CPJ.charcoal} strokeWidth={4} strokeLinejoin="round" />
-                <circle cx="120" cy="108" r="82" fill={CPJ.sunny} stroke={CPJ.charcoal} strokeWidth={5} />
-                <circle cx="120" cy="108" r="68" fill="#FEF9C3" stroke={CPJ.charcoal} strokeWidth={3.5} />
-                <ellipse cx="101" cy="64" rx="10" ry="24" transform="rotate(-14 101 64)" fill={CPJ.white} stroke={CPJ.charcoal} strokeWidth={3.4} />
-                <ellipse cx="139" cy="64" rx="10" ry="24" transform="rotate(14 139 64)" fill={CPJ.white} stroke={CPJ.charcoal} strokeWidth={3.4} />
-                <ellipse cx="101" cy="65" rx="4.5" ry="14" transform="rotate(-14 101 65)" fill="#FBCFE8" />
-                <ellipse cx="139" cy="65" rx="4.5" ry="14" transform="rotate(14 139 65)" fill="#FBCFE8" />
-                <path d="M88 122 L95 72 H145 L152 122 Z" fill={CPJ.charcoal} stroke={CPJ.charcoal} strokeWidth={3} strokeLinejoin="round" />
-                <rect x="91" y="109" width="58" height="11" rx="3" fill={CPJ.lavender} stroke={CPJ.charcoal} strokeWidth={2.2} />
-                <ellipse cx="120" cy="123" rx="50" ry="11" fill={CPJ.charcoal} />
-                <path d="M120 77 L124 88 L135 90 L126 97 L129 108 L120 101 L111 108 L114 97 L105 90 L116 88 Z" fill={CPJ.sunny} stroke={CPJ.white} strokeWidth={1.8} strokeLinejoin="round" />
-              </svg>
-            </div>
-            <TicCatSvg size={220} waving />
-          </div>
-
-          <div
-            style={{
-              padding: '16px 38px',
-              borderRadius: 99,
-              background: CPJ.sunnyBright,
-              border: `3.5px solid ${CPJ.charcoal}`,
-              boxShadow: CPJ.softShadow,
-              fontFamily: 'var(--osd-font-display)',
-              fontSize: 34,
-              fontWeight: 700,
-              color: CPJ.charcoal,
-            }}
-          >
-            Lencana Pesulap Petak Umpet
-          </div>
+          <img
+            src={imgBikoVictoryBadge}
+            alt="Biko merayakan kemenangan dengan lencana"
+            style={{ height: 480, objectFit: 'contain' }}
+          />
         </div>
       }
       descTitle="Kamu Hebat!"
@@ -1262,8 +1122,7 @@ const Slide10Lencana: Page = () => {
         </>,
         <>Siap petualangan baru!</>,
       ]}
-      mascot="jump"
-      mascotAlt="Biko melompat gembira"
+      mascot={null}
     />
   );
 };
@@ -1274,10 +1133,6 @@ const Slide10Lencana: Page = () => {
 export const notes: (string | undefined)[] = [
   `Selamat datang di Pertemuan 16 — Cilukba Kelinci Ajaib! 🐰
 Hari ini kita akan bermain petak umpet interaktif di ScratchJr: kalau kelinci kita diklik, kelincinya bersembunyi lalu muncul lagi!`,
-
-  `Dua misi seru hari ini:
-1. Mengenal blok pemicu Kuning baru: Sentuh Karakter (Start on Tap).
-2. Menggabungkan blok Ungu Sembunyi (Hide) dan Muncul (Show) untuk main cilukba!`,
 
   `Blok Kuning Baru — Sentuh Karakter (Start on Tap):
 Berbeda dengan Bendera Hijau, kode di belakang blok ini baru berjalan ketika anak-anak menyentuh/mengklik langsung badan Kelincinya di panggung!`,
@@ -1312,7 +1167,6 @@ export const meta: SlideMeta = {
 
 export default [
   Slide01Cover,
-  Slide02Misi,
   Slide03SentuhKarakter,
   Slide04BlokSembunyi,
   Slide05BlokMuncul,
