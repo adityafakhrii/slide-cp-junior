@@ -18,6 +18,8 @@ import imgCityCarsStage2 from '../../Gambar/pekan 14/Screenshot 2026-12-14 11253
 import imgFullBlueCar from '../../Gambar/pekan 14/Screenshot 2026-12-14 113231.png';
 import imgFullDisconnected from '../../Gambar/pekan 14/Screenshot 2026-12-14 113446.png';
 import imgBlueCarDisconnected from '../../Gambar/pekan 14/Screenshot 2026-12-14 113502.png';
+import imgBlueCarCode8 from '../../Gambar/pekan 14/Screenshot 2026-12-14 113835.png';
+import imgCharPanelCars from '../../Gambar/pekan 14/Screenshot 2026-12-14 114731.png';
 import imgCarRed from '../../assets/scratchjr/car-red.png';
 import imgCarBlue from '../../assets/scratchjr/car-blue.png';
 import imgBikoVictoryBadge from '../../assets/biko/biko-victory-badge.png';
@@ -336,12 +338,13 @@ const Slide03SiapkanMobil: Page = () => {
         </>
       }
       visual={
-        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'center', gap: 18 }}>
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'center', gap: 16 }}>
           <div style={{ width: '100%', flex: 1, ...centerCol }}>
             <img
-              src={hasBlueCar ? imgCityCarsStage2 : imgCityCarsStage1}
-              alt={hasBlueCar ? 'Dua mobil siap di panggung Jalan Raya' : 'Mobil di panggung Jalan Raya'}
-              style={{ width: '100%', maxHeight: 450, objectFit: 'contain', borderRadius: 22 }}
+              src={hasBlueCar ? imgCityCarsStage1 : imgCityCarsStage2}
+              alt="Dua mobil berjejer rapi di panggung Jalan Raya"
+              onClick={() => setHasBlueCar((v) => !v)}
+              style={{ width: '100%', maxHeight: 370, objectFit: 'contain', borderRadius: 22, cursor: 'pointer' }}
             />
           </div>
 
@@ -350,21 +353,18 @@ const Slide03SiapkanMobil: Page = () => {
             className="cpj-card-btn"
             onClick={() => setHasBlueCar((v) => !v)}
             style={{
-              padding: '12px 28px',
-              borderRadius: 18,
-              background: hasBlueCar ? CPJ.teal : CPJ.sky,
-              color: CPJ.white,
-              border: `2.5px solid ${CPJ.charcoal}`,
-              boxShadow: `0 4px 0 ${CPJ.charcoal}`,
-              fontFamily: 'var(--osd-font-display)',
-              fontSize: 22,
-              fontWeight: 700,
-              ...row,
-              gap: 10,
+              border: 'none',
+              background: 'transparent',
+              padding: 0,
+              ...centerCol,
+              gap: 8,
             }}
           >
-            {hasBlueCar ? <IconCheck size={24} /> : <IconPlusCircle size={24} />}
-            <span>{hasBlueCar ? '2 Mobil Siap! (Klik untuk Ganti Pilihan)' : 'Pilih Karakter Mobil Kedua!'}</span>
+            <img
+              src={imgCharPanelCars}
+              alt="Panel pilih karakter Mobil Merah, Mobil Biru, dan tombol Plus"
+              style={{ height: 220, width: 'auto', objectFit: 'contain', borderRadius: 16 }}
+            />
           </button>
         </div>
       }
@@ -762,11 +762,11 @@ const Slide07AngkaBalapan: Page = () => {
               }}
             >
               <span style={{ padding: '6px 20px', borderRadius: 99, background: CPJ.sky, color: CPJ.white, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
-                MOBIL BIRU (5 Langkah)
+                MOBIL BIRU (8 Langkah)
               </span>
               <img
-                src={imgBlueCarCode}
-                alt="Kode Mobil Biru angka langkah lebih kecil"
+                src={imgBlueCarCode8}
+                alt="Kode Mobil Biru angka langkah 8"
                 style={{ width: '100%', height: 190, objectFit: 'contain', borderRadius: 16 }}
               />
               <div style={{ width: '100%', height: 66, borderRadius: 16, background: '#334155', position: 'relative', overflow: 'hidden' }}>
@@ -788,8 +788,8 @@ const Slide07AngkaBalapan: Page = () => {
               color: picked === 'red' ? '#047857' : picked === 'blue' ? '#B91C1C' : CPJ.charcoal,
             }}
           >
-            {picked === 'red' && 'Benar! Angka 10 lebih besar dari 5, jadi Mobil Merah melaju paling jauh!'}
-            {picked === 'blue' && 'Ups! Angka 5 lebih kecil dari 10. Coba pilih Mobil Merah!'}
+            {picked === 'red' && 'Benar! Angka 10 lebih besar dari 8, jadi Mobil Merah melaju paling jauh!'}
+            {picked === 'blue' && 'Ups! Angka 8 lebih kecil dari 10. Coba pilih Mobil Merah!'}
             {!picked && 'Kuis: Klik kartu mobil yang melaju paling jauh!'}
           </div>
         </div>
@@ -800,7 +800,7 @@ const Slide07AngkaBalapan: Page = () => {
           Angka <InlineHighlight color={CPJ.coralLight}>besar (10)</InlineHighlight> = lebih jauh
         </>,
         <>
-          Angka <InlineHighlight color={CPJ.skyLight}>kecil (5)</InlineHighlight> = lebih dekat
+          Angka <InlineHighlight color={CPJ.skyLight}>kecil (8)</InlineHighlight> = lebih dekat
         </>,
       ]}
       mascot={picked === 'red' ? 'thumbs-up' : 'point-left'}
