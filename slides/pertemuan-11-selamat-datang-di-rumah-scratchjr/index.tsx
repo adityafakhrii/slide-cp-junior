@@ -1619,8 +1619,7 @@ const Slide10Lencana: Page = () => {
         </>,
         <>Siap belajar lagi!</>,
       ]}
-      mascot="jump"
-      mascotAlt="Biko melompat gembira"
+      mascot={null}
     />
   );
 };

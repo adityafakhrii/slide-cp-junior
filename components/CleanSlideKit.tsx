@@ -536,7 +536,7 @@ export const StandardSlide = ({
   descTitle: ReactNode;
   bullets: ReactNode[];
   bulletColor?: string;
-  mascot?: BikoPose;
+  mascot?: BikoPose | null;
   mascotAlt?: string;
 }) => {
   const t = SLIDE_THEMES[theme];
@@ -589,7 +589,7 @@ export const StandardSlide = ({
         <BulletList items={bullets} bulletColor={bulletColor ?? t.bulletColor} fontSize={27} gap={16} />
       </WhiteBox>
 
-      <BikoCorner pose={mascot} alt={mascotAlt} width={355} right={72} bottom={18} />
+      {mascot && <BikoCorner pose={mascot} alt={mascotAlt} width={355} right={72} bottom={18} />}
     </CleanCanvas>
   );
 };
@@ -606,7 +606,7 @@ export const CoverSlide = ({
   subtitle: ReactNode;
   previews?: { label: string; visual: ReactNode; borderColor?: string }[];
   heroVisual: ReactNode;
-  mascot?: BikoPose;
+  mascot?: BikoPose | null;
 }) => (
   <CleanCanvas theme="cover">
     <div
