@@ -1,21 +1,27 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import type { Page, SlideMeta } from '@open-slide/core';
-import { useIsActivePage } from '@open-slide/core';
 import {
   CleanCanvas,
-  CoverSlide,
   StandardSlide,
-  SlideHeading,
   Highlight,
   InlineHighlight,
-  WhiteBox,
-  BulletList,
   BikoCorner,
   CLEAN_DESIGN,
   CLEAN_TRANSITION,
   CPJ,
   abs,
 } from '../../components/CleanSlideKit';
+import imgCoverGirlBedroom from '../../Gambar/pekan 17/Screenshot 2026-12-14 162314.png';
+import imgGreenPaletteBar from '../../Gambar/pekan 17/Screenshot 2026-12-14 162345.png';
+import imgSoundTray from '../../Gambar/pekan 17/Screenshot 2026-12-14 162359.png';
+import imgBlockPop from '../../Gambar/pekan 17/Screenshot 2026-12-14 162521.png';
+import imgBlockMic from '../../Gambar/pekan 17/Screenshot 2026-12-14 162529.png';
+import imgRecordIdle from '../../Gambar/pekan 17/Screenshot 2026-12-14 162538.png';
+import imgRecordActive from '../../Gambar/pekan 17/Screenshot 2026-12-14 162551.png';
+import imgRecordDone from '../../Gambar/pekan 17/Screenshot 2026-12-14 162604.png';
+import imgCodeFlagPop from '../../Gambar/pekan 17/Screenshot 2026-12-14 162800.png';
+import imgCodeFlagMic from '../../Gambar/pekan 17/Screenshot 2026-12-14 162821.png';
+import imgBikoVictoryBadge from '../../assets/biko/biko-victory-badge.png';
 
 export const design = CLEAN_DESIGN;
 export const transition = CLEAN_TRANSITION;
@@ -261,185 +267,90 @@ const ScratchJrBlock = ({
   );
 };
 
+/** Play a cheerful voice greeting (SpeechSynthesis with Web Audio chime fallback) */
+function playVoiceSample(text = 'Halo! Aku siap merekam suara!') {
+  if (typeof window === 'undefined') return;
+  try {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'id-ID';
+      utter.rate = 1.02;
+      utter.pitch = 1.15;
+      window.speechSynthesis.speak(utter);
+      return;
+    }
+  } catch {
+    // Fallback below
+  }
+  playPopChime();
+}
+
 // ============================================================================
 // SLIDE 01 — Sampul Pertemuan
 // ============================================================================
 const Slide01Cover: Page = () => (
-  <CoverSlide
-    title={
-      <>
-        Sulap
-        <br />
-        <Highlight color={CPJ.sunnyBright}>Suara Ajaib!</Highlight>
-      </>
-    }
-    subtitle='Efek Bunyi "Pop!" & Rekam Suaraku Sendiri'
-    previews={[
-      {
-        label: 'Bunyi Pop',
-        borderColor: CPJ.teal,
-        visual: <ScratchJrBlock kind="sound-pop" scale={0.72} />,
-      },
-      {
-        label: 'Mikrofon',
-        borderColor: CPJ.coral,
-        visual: <ScratchJrBlock kind="sound-mic-btn" scale={0.72} />,
-      },
-      {
-        label: 'Suara 1',
-        borderColor: CPJ.sunny,
-        visual: <ScratchJrBlock kind="sound-rec-1" scale={0.72} />,
-      },
-    ]}
-    heroVisual={
-      <div style={{ width: '100%', height: '100%', ...centerCol, gap: 22 }}>
-        <div
+  <CleanCanvas theme="cover">
+    <div
+      style={{
+        ...abs(96, 86, 1728, 900),
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 28,
+      }}
+    >
+      <h1
+        style={{
+          margin: 0,
+          textAlign: 'center',
+          fontFamily: 'var(--osd-font-display)',
+          fontSize: 72,
+          fontWeight: 800,
+          lineHeight: 1.12,
+          letterSpacing: '-0.025em',
+          color: CPJ.charcoal,
+          textShadow: '0 4px 0 rgba(255,255,255,0.9)',
+        }}
+      >
+        Sulap{' '}
+        <span
           style={{
-            width: 500,
-            height: 360,
-            borderRadius: 28,
-            border: `3.5px solid ${CPJ.charcoal}`,
-            position: 'relative',
-            overflow: 'hidden',
+            display: 'inline-block',
+            background: CPJ.sunnyBright,
+            padding: '2px 24px 10px',
+            borderRadius: 22,
+            border: `4.5px solid ${CPJ.charcoal}`,
+            boxShadow: '0 8px 0 rgba(30,30,44,0.16)',
           }}
         >
-          <ParkPlaygroundSvg width="100%" height="100%" />
-          <div style={{ position: 'absolute', left: '50%', bottom: 20, transform: 'translateX(-50%)' }}>
-            <TicCatSvg size={200} waving />
-          </div>
-          <div style={{ position: 'absolute', left: 56, top: 44 }}>
-            <IconSpeaker size={52} />
-          </div>
-          <div style={{ position: 'absolute', right: 56, top: 44 }}>
-            <IconMic size={52} />
-          </div>
-        </div>
+          Suara Ajaib!
+        </span>
+      </h1>
 
-        <div style={{ ...row, gap: 0 }}>
-          <ScratchJrBlock kind="start-tap" scale={0.82} />
-          <div style={{ marginLeft: -10 }}>
-            <ScratchJrBlock kind="sound-rec-1" scale={0.82} />
-          </div>
-          <div style={{ marginLeft: -10 }}>
-            <ScratchJrBlock kind="sound-pop" scale={0.82} />
-          </div>
-        </div>
-      </div>
-    }
-    mascot="wave"
-  />
+      <img
+        src={imgCoverGirlBedroom}
+        alt="Karakter di kamar tidur ScratchJr"
+        draggable={false}
+        style={{
+          width: 980,
+          height: 590,
+          objectFit: 'contain',
+          borderRadius: 24,
+          filter: 'drop-shadow(0 14px 28px rgba(30,30,44,0.14))',
+          display: 'block',
+        }}
+      />
+    </div>
+    <BikoCorner pose="wave" />
+  </CleanCanvas>
 );
-
-// ============================================================================
-// SLIDE 02 — Misi Hari Ini
-// ============================================================================
-const Slide02Misi: Page = () => {
-  const live = useIsActivePage();
-  const [selected, setSelected] = useState<number>(0);
-
-  return (
-    <StandardSlide
-      theme="skyMint"
-      title={
-        <>
-          Apa <Highlight color={CPJ.tealLight}>Misi Kita</Highlight> Hari Ini?
-        </>
-      }
-      visual={
-        <div style={{ width: '100%', height: '100%', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32 }}>
-          <button
-            type="button"
-            className="cpj-card-btn"
-            onClick={() => setSelected(0)}
-            style={{
-              borderRadius: 28,
-              background: '#ECFDF5',
-              border: `3.5px solid ${selected === 0 ? CPJ.teal : CPJ.charcoal}`,
-              boxShadow: selected === 0 ? `0 0 0 6px ${CPJ.sunny}` : CPJ.softShadow,
-              padding: '32px 24px',
-              ...centerCol,
-              justifyContent: 'space-between',
-              textAlign: 'center',
-            }}
-          >
-            <span style={{ padding: '6px 22px', borderRadius: 99, background: CPJ.teal, color: CPJ.white, fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700 }}>
-              MISI 1
-            </span>
-            <ScratchJrBlock kind="sound-pop" scale={1.35} />
-            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700, color: CPJ.charcoal }}>
-              Pasang Bunyi &ldquo;Pop!&rdquo;
-            </div>
-          </button>
-
-          <button
-            type="button"
-            className="cpj-card-btn"
-            onClick={() => setSelected(1)}
-            style={{
-              borderRadius: 28,
-              background: '#FEF2F2',
-              border: `3.5px solid ${selected === 1 ? CPJ.coral : CPJ.charcoal}`,
-              boxShadow: selected === 1 ? `0 0 0 6px ${CPJ.sunny}` : CPJ.softShadow,
-              padding: '32px 24px',
-              ...centerCol,
-              justifyContent: 'space-between',
-              textAlign: 'center',
-            }}
-          >
-            <span style={{ padding: '6px 22px', borderRadius: 99, background: CPJ.coral, color: CPJ.white, fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700 }}>
-              MISI 2
-            </span>
-            <div style={{ ...centerCol, gap: 12 }}>
-              <IconMic size={92} />
-              <div style={{ ...row, gap: 8 }}>
-                {[18, 30, 22, 36, 20].map((barH, idx) => (
-                  <span
-                    key={idx}
-                    style={{
-                      width: 8,
-                      height: barH,
-                      borderRadius: 99,
-                      background: idx % 2 === 0 ? CPJ.coral : CPJ.sunny,
-                      border: `1.8px solid ${CPJ.charcoal}`,
-                      animation: live ? `cpj17-wavebar ${0.9 + idx * 0.14}s ease-in-out infinite` : undefined,
-                    }}
-                  />
-                ))}
-              </div>
-            </div>
-            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700, color: CPJ.charcoal }}>
-              Rekam Suaraku!
-            </div>
-          </button>
-        </div>
-      }
-      descTitle="Misi Hari Ini:"
-      bullets={[
-        <>
-          Pasang efek <InlineHighlight color={CPJ.tealLight}>bunyi Pop</InlineHighlight>
-        </>,
-        <>
-          <InlineHighlight color={CPJ.coralLight}>Rekam suara</InlineHighlight> sendiri
-        </>,
-      ]}
-      mascot="point-left"
-      mascotAlt="Biko menunjuk misi hari ini"
-    />
-  );
-};
 
 // ============================================================================
 // SLIDE 03 — Kenalan Sama Blok Hijau Suara!
 // ============================================================================
 const Slide03BlokHijau: Page = () => {
-  const dots = [
-    { name: 'Trigger', color: CPJ.sunny },
-    { name: 'Motion', color: CPJ.sky },
-    { name: 'Looks', color: CPJ.lavender },
-    { name: 'Sound', color: CPJ.teal },
-    { name: 'End', color: CPJ.coral },
-  ];
-
   return (
     <StandardSlide
       theme="sunnySky"
@@ -452,34 +363,14 @@ const Slide03BlokHijau: Page = () => {
         <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 24 }}>
           <div
             style={{
-              padding: '20px 28px',
+              padding: '16px 24px',
               borderRadius: 24,
-              background: '#F8FAFC',
+              background: CPJ.white,
               border: `3px solid ${CPJ.charcoal}`,
-              ...row,
-              justifyContent: 'space-around',
+              ...centerCol,
             }}
           >
-            {dots.map((d) => {
-              const isGreen = d.name === 'Sound';
-              return (
-                <div
-                  key={d.name}
-                  style={{
-                    width: isGreen ? 80 : 54,
-                    height: isGreen ? 80 : 54,
-                    borderRadius: 99,
-                    background: d.color,
-                    border: `3px solid ${CPJ.charcoal}`,
-                    boxShadow: isGreen ? `0 0 0 7px ${CPJ.sunny}` : 'none',
-                    opacity: isGreen ? 1 : 0.55,
-                    ...centerCol,
-                  }}
-                >
-                  {isGreen && <IconSpeaker size={42} />}
-                </div>
-              );
-            })}
+            <img src={imgGreenPaletteBar} alt="Kategori Blok Hijau Suara di ScratchJr" style={{ width: '100%', maxHeight: 130, objectFit: 'contain' }} />
           </div>
 
           <div
@@ -489,19 +380,14 @@ const Slide03BlokHijau: Page = () => {
               background: '#ECFDF5',
               border: `3.5px solid ${CPJ.teal}`,
               padding: 28,
-              display: 'grid',
-              gridTemplateColumns: '1fr 1fr',
-              gap: 28,
-              alignItems: 'center',
+              ...centerCol,
+              gap: 20,
             }}
           >
-            <div style={{ ...centerCol, gap: 14 }}>
-              <ScratchJrBlock kind="sound-pop" scale={1.45} />
-              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700 }}>Bunyi &ldquo;Pop!&rdquo;</span>
-            </div>
-            <div style={{ ...centerCol, gap: 14 }}>
-              <ScratchJrBlock kind="sound-mic-btn" scale={1.45} />
-              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700 }}>Rekam Suara</span>
+            <img src={imgSoundTray} alt="Rak balok suara Pop dan Rekam Suara" style={{ width: '100%', maxHeight: 190, objectFit: 'contain', borderRadius: 16 }} />
+            <div style={{ ...row, gap: 48 }}>
+              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700, color: CPJ.charcoal }}>Bunyi &ldquo;Pop!&rdquo;</span>
+              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700, color: CPJ.charcoal }}>Rekam Suara</span>
             </div>
           </div>
         </div>
@@ -523,7 +409,6 @@ const Slide03BlokHijau: Page = () => {
 // SLIDE 04 — Blok Hijau #1: Efek Bunyi "Pop!"
 // ============================================================================
 const Slide04EfekPop: Page = () => {
-  const live = useIsActivePage();
   const [poppedTimes, setPoppedTimes] = useState(0);
 
   const handlePop = () => {
@@ -548,7 +433,15 @@ const Slide04EfekPop: Page = () => {
               className="cpj-card-btn"
               style={{ background: 'transparent', border: 'none', padding: 0 }}
             >
-              <ScratchJrBlock kind="sound-pop" scale={1.45} activeGlow={poppedTimes > 0} />
+              <img
+                src={imgBlockPop}
+                alt="Blok Efek Bunyi Pop"
+                style={{
+                  height: 115,
+                  objectFit: 'contain',
+                  filter: poppedTimes > 0 ? `drop-shadow(0 0 10px ${CPJ.teal})` : undefined,
+                }}
+              />
             </button>
             <div style={{ padding: '16px 26px', borderRadius: 22, background: '#ECFDF5', border: `3px solid ${CPJ.teal}` }}>
               <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700 }}>Bunyi Gelembung</div>
@@ -567,26 +460,10 @@ const Slide04EfekPop: Page = () => {
               position: 'relative',
               overflow: 'hidden',
               padding: 0,
+              background: CPJ.white,
             }}
           >
-            <ParkPlaygroundSvg width="100%" height="100%" />
-            <div style={{ position: 'absolute', left: 90, top: 44 }}>
-              <IconBubble size={56} />
-            </div>
-            <div style={{ position: 'absolute', right: 90, top: 36 }}>
-              <IconBubble size={62} />
-            </div>
-            <div
-              style={{
-                position: 'absolute',
-                left: '50%',
-                bottom: 18,
-                transform: 'translateX(-50%)',
-                animation: live ? 'cpj-hop 2s ease-in-out infinite' : undefined,
-              }}
-            >
-              <TicCatSvg size={195} waving />
-            </div>
+            <img src={imgCoverGirlBedroom} alt="Karakter memainkan bunyi Pop" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             {poppedTimes > 0 && (
               <div
                 style={{
@@ -645,7 +522,12 @@ const Slide04EfekPop: Page = () => {
 // SLIDE 05 — Blok Hijau #2: Merekam Suaraku Sendiri!
 // ============================================================================
 const Slide05RekamSuara: Page = () => {
-  const live = useIsActivePage();
+  const [playedCount, setPlayedCount] = useState(0);
+
+  const handleVoice = () => {
+    playVoiceSample('Halo! Aku siap merekam suaraku di ScratchJr!');
+    setPlayedCount((c) => c + 1);
+  };
 
   return (
     <StandardSlide
@@ -656,9 +538,16 @@ const Slide05RekamSuara: Page = () => {
         </>
       }
       visual={
-        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 24 }}>
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 20 }}>
           <div style={{ ...row, justifyContent: 'center', gap: 28 }}>
-            <ScratchJrBlock kind="sound-mic-btn" scale={1.5} />
+            <button
+              type="button"
+              onClick={handleVoice}
+              className="cpj-card-btn"
+              style={{ background: 'transparent', border: 'none', padding: 0 }}
+            >
+              <img src={imgBlockMic} alt="Blok Mikrofon Rekam Suara" style={{ height: 115, objectFit: 'contain', borderRadius: 16 }} />
+            </button>
             <div style={{ padding: '18px 28px', borderRadius: 22, background: '#ECFDF5', border: `3px solid ${CPJ.teal}` }}>
               <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700 }}>Mikrofon Hijau</div>
               <div style={{ fontSize: 22, fontWeight: 700, color: CPJ.muted }}>Klik untuk mulai rekam!</div>
@@ -669,42 +558,35 @@ const Slide05RekamSuara: Page = () => {
             style={{
               flex: 1,
               borderRadius: 26,
-              background: 'linear-gradient(135deg, #EFF6FF 0%, #FEF9C3 100%)',
+              background: CPJ.white,
               border: `3.5px solid ${CPJ.charcoal}`,
               ...centerCol,
-              gap: 24,
-              padding: 28,
+              gap: 16,
+              padding: 20,
+              overflow: 'hidden',
             }}
           >
-            <div style={{ ...row, gap: 14, height: 120, alignItems: 'center' }}>
-              {[42, 82, 108, 66, 98, 52, 86, 62].map((h, i) => (
-                <span
-                  key={i}
-                  style={{
-                    width: 16,
-                    height: h,
-                    borderRadius: 99,
-                    background: [CPJ.teal, CPJ.sunny, CPJ.coral, CPJ.sky, CPJ.lavender, CPJ.teal, CPJ.sunny, CPJ.sky][i],
-                    border: `2.5px solid ${CPJ.charcoal}`,
-                    animation: live ? `cpj17-wavebar ${0.75 + i * 0.11}s ease-in-out infinite` : undefined,
-                  }}
-                />
-              ))}
-            </div>
-            <div
-              style={{
-                padding: '10px 28px',
-                borderRadius: 99,
-                background: CPJ.white,
-                border: `2.5px solid ${CPJ.charcoal}`,
-                fontFamily: 'var(--osd-font-display)',
-                fontSize: 26,
-                fontWeight: 700,
-              }}
-            >
-              Suaramu masuk ke Kucing Tic!
-            </div>
+            <img src={imgCodeFlagMic} alt="Kode Bendera Hijau dan Suara Rekam 1" style={{ width: '100%', maxHeight: 220, objectFit: 'contain' }} />
           </div>
+
+          <button
+            type="button"
+            onClick={handleVoice}
+            className="cpj-card-btn"
+            style={{
+              padding: '14px 28px',
+              borderRadius: 18,
+              background: CPJ.coral,
+              color: CPJ.white,
+              border: `3px solid ${CPJ.charcoal}`,
+              boxShadow: `0 4px 0 ${CPJ.charcoal}`,
+              fontFamily: 'var(--osd-font-display)',
+              fontSize: 24,
+              fontWeight: 700,
+            }}
+          >
+            {playedCount > 0 ? `Suara Diputar! (${playedCount}) — Klik Lagi` : 'Dengar Contoh Suara Rekaman!'}
+          </button>
         </div>
       }
       descTitle="Rekam Suara"
@@ -762,7 +644,7 @@ const Slide06AyoTebak: Page = () => {
               <span style={{ padding: '6px 22px', borderRadius: 99, background: '#FEF9C3', border: `2px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
                 PILIHAN A
               </span>
-              <ScratchJrBlock kind="sound-pop" scale={1.45} />
+              <img src={imgBlockPop} alt="Blok Bunyi Pop" style={{ height: 150, objectFit: 'contain' }} />
               <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700 }}>Bunyi Pop</span>
             </button>
 
@@ -783,7 +665,7 @@ const Slide06AyoTebak: Page = () => {
               <span style={{ padding: '6px 22px', borderRadius: 99, background: '#ECFDF5', border: `2px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
                 PILIHAN B
               </span>
-              <ScratchJrBlock kind="sound-mic-btn" scale={1.45} />
+              <img src={imgBlockMic} alt="Blok Rekam Suara" style={{ height: 150, objectFit: 'contain', borderRadius: 16 }} />
               <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700 }}>Rekam Suara</span>
             </button>
           </div>
@@ -830,7 +712,6 @@ const Slide06AyoTebak: Page = () => {
 // SLIDE 07 — Jurus Rekam Suara: 3 Tombol Ajaib!
 // ============================================================================
 const Slide07JurusMikrofon: Page = () => {
-  const live = useIsActivePage();
   const [recStep, setRecStep] = useState<1 | 2 | 3>(1);
 
   return (
@@ -911,105 +792,32 @@ const Slide07JurusMikrofon: Page = () => {
               gap: 24,
             }}
           >
-            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 24 }}>
-              <div
-                style={{
-                  width: '100%',
-                  height: 110,
-                  borderRadius: 20,
-                  background: CPJ.white,
-                  border: `3px solid ${CPJ.charcoal}`,
-                  ...row,
-                  justifyContent: 'center',
-                  gap: 10,
-                }}
-              >
-                {[24, 52, 68, 40, 62, 34, 68, 48, 28].map((h, i) => (
-                  <span
-                    key={i}
-                    style={{
-                      width: 12,
-                      height: h,
-                      borderRadius: 99,
-                      background: recStep === 1 ? CPJ.coral : recStep === 2 ? CPJ.sunny : CPJ.teal,
-                      border: `2px solid ${CPJ.charcoal}`,
-                      animation: live && recStep !== 3 ? `cpj17-wavebar ${0.7 + i * 0.08}s ease-in-out infinite` : undefined,
-                    }}
-                  />
-                ))}
-              </div>
-
-              <div style={{ ...row, gap: 18 }}>
-                <button
-                  type="button"
-                  onClick={() => setRecStep(1)}
-                  className="cpj-card-btn"
-                  style={{
-                    width: 86,
-                    height: 86,
-                    borderRadius: 99,
-                    background: CPJ.white,
-                    border: `4px solid ${recStep === 1 ? CPJ.coral : CPJ.charcoal}`,
-                    boxShadow: `0 4px 0 ${CPJ.charcoal}`,
-                    ...centerCol,
-                  }}
-                >
-                  <span style={{ width: 42, height: 42, borderRadius: 99, background: CPJ.coral, border: `2.5px solid ${CPJ.charcoal}` }} />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setRecStep(2)}
-                  className="cpj-card-btn"
-                  style={{
-                    width: 86,
-                    height: 86,
-                    borderRadius: 22,
-                    background: CPJ.white,
-                    border: `4px solid ${recStep === 2 ? CPJ.sunny : CPJ.charcoal}`,
-                    boxShadow: `0 4px 0 ${CPJ.charcoal}`,
-                    ...centerCol,
-                  }}
-                >
-                  <IconPlay size={42} />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setRecStep(3)}
-                  className="cpj-card-btn"
-                  style={{
-                    width: 86,
-                    height: 86,
-                    borderRadius: 22,
-                    background: '#ECFDF5',
-                    border: `4px solid ${recStep === 3 ? CPJ.teal : CPJ.charcoal}`,
-                    boxShadow: `0 4px 0 ${CPJ.charcoal}`,
-                    ...centerCol,
-                  }}
-                >
-                  <IconCheck size={44} />
-                </button>
-              </div>
+            <div style={{ flex: 1, height: '100%', ...centerCol }}>
+              <img
+                src={recStep === 1 ? imgRecordActive : recStep === 2 ? imgRecordIdle : imgRecordDone}
+                alt={recStep === 1 ? 'Sedang merekam suara' : recStep === 2 ? 'Jendela rekam suara siap putar' : 'Simpan rekaman dengan centang'}
+                style={{ maxHeight: 280, maxWidth: '100%', objectFit: 'contain', borderRadius: 18, border: `3px solid ${CPJ.charcoal}` }}
+              />
             </div>
 
             <IconArrowRight size={40} />
 
             <div
               style={{
-                width: 280,
+                width: 320,
                 height: 260,
                 borderRadius: 24,
                 background: CPJ.white,
                 border: `3.5px solid ${CPJ.teal}`,
                 ...centerCol,
-                gap: 14,
+                gap: 12,
+                padding: 16,
               }}
             >
               <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, color: '#047857' }}>
                 Balok Baru!
               </span>
-              <ScratchJrBlock kind="sound-rec-1" scale={1.3} activeGlow={recStep === 3} />
+              <img src={imgCodeFlagMic} alt="Balok Suara 1 terpasang" style={{ width: '100%', maxHeight: 150, objectFit: 'contain' }} />
               <span style={{ fontSize: 20, fontWeight: 700, color: CPJ.muted }}>Suara 1</span>
             </div>
           </div>
@@ -1064,13 +872,8 @@ const Slide08TipsSuara: Page = () => (
             </span>
           </div>
 
-          <div style={{ padding: 24, borderRadius: 22, background: CPJ.white, border: `3px solid ${CPJ.charcoal}`, ...centerCol, gap: 16 }}>
-            <IconMic size={82} />
-            <div style={{ ...row, gap: 10, height: 60, alignItems: 'center' }}>
-              {[28, 48, 38, 54, 32].map((h, i) => (
-                <span key={i} style={{ width: 12, height: h, borderRadius: 99, background: CPJ.teal, border: `2px solid ${CPJ.charcoal}` }} />
-              ))}
-            </div>
+          <div style={{ padding: 16, borderRadius: 22, background: CPJ.white, border: `3px solid ${CPJ.charcoal}`, ...centerCol }}>
+            <img src={imgRecordActive} alt="Rekaman suara jelas dengan indikator hijau" style={{ maxHeight: 220, maxWidth: '100%', objectFit: 'contain', borderRadius: 14 }} />
           </div>
 
           <div style={{ padding: '16px 20px', borderRadius: 18, background: CPJ.white, border: `2.5px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 23, fontWeight: 700, textAlign: 'center' }}>
@@ -1096,9 +899,8 @@ const Slide08TipsSuara: Page = () => (
             </span>
           </div>
 
-          <div style={{ padding: 24, borderRadius: 22, background: CPJ.white, border: `3px solid ${CPJ.charcoal}`, ...centerCol, gap: 16 }}>
-            <IconSpeaker size={92} />
-            <IconCross size={52} />
+          <div style={{ padding: 16, borderRadius: 22, background: CPJ.white, border: `3px solid ${CPJ.charcoal}`, ...centerCol }}>
+            <img src={imgRecordIdle} alt="Rekaman suara diam atau tidak jelas" style={{ maxHeight: 220, maxWidth: '100%', objectFit: 'contain', borderRadius: 14 }} />
           </div>
 
           <div style={{ padding: '16px 20px', borderRadius: 18, background: CPJ.white, border: `2.5px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 23, fontWeight: 700, textAlign: 'center' }}>
@@ -1132,6 +934,7 @@ const Slide09MisiPraktik: Page = () => {
       return () => clearTimeout(t);
     }
     if (runStep === 'voice') {
+      playVoiceSample('Halo, aku siap bermain!');
       const t = setTimeout(() => {
         playPopChime();
         setRunStep('pop');
@@ -1165,32 +968,10 @@ const Slide09MisiPraktik: Page = () => {
               position: 'relative',
               overflow: 'hidden',
               padding: 0,
+              background: CPJ.white,
             }}
           >
-            <ParkPlaygroundSvg width="100%" height="100%" />
-
-            {runStep === 'pop' && (
-              <>
-                <div style={{ position: 'absolute', left: 50, top: 65 }}>
-                  <IconBubble size={58} />
-                </div>
-                <div style={{ position: 'absolute', right: 50, top: 55 }}>
-                  <IconBubble size={48} />
-                </div>
-              </>
-            )}
-
-            <div
-              style={{
-                position: 'absolute',
-                left: '50%',
-                bottom: 24,
-                transform: `translateX(-50%) ${runStep === 'pop' ? 'translateY(-14px) scale(1.06)' : ''}`,
-                transition: 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)',
-              }}
-            >
-              <TicCatSvg size={220} waving />
-            </div>
+            <img src={imgCoverGirlBedroom} alt="Karakter berbicara di kamar tidur" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
 
             <div
               style={{
@@ -1208,23 +989,18 @@ const Slide09MisiPraktik: Page = () => {
                 whiteSpace: 'nowrap',
               }}
             >
-              {runStep === 'voice' ? 'Halo, namaku Tic!' : runStep === 'pop' ? 'Pop!' : 'Klik Kucing Tic!'}
+              {runStep === 'voice' ? 'Halo, aku siap!' : runStep === 'pop' ? 'Pop!' : 'Klik Karakter!'}
             </div>
           </button>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
-            <div style={{ padding: '16px 22px', borderRadius: 18, background: '#ECFDF5', border: `2.5px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 25, fontWeight: 700, textAlign: 'center' }}>
-              Kode Kucing Tic:
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+            <div style={{ padding: '14px 20px', borderRadius: 18, background: '#ECFDF5', border: `2.5px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700, textAlign: 'center' }}>
+              Kode Suara Karakter:
             </div>
 
-            <div style={{ padding: '26px 16px', borderRadius: 22, background: '#F8FAFC', border: `3px solid ${CPJ.charcoal}`, ...row, justifyContent: 'center' }}>
-              <ScratchJrBlock kind="start-tap" scale={1.1} activeGlow={runStep === 'tap'} />
-              <div style={{ marginLeft: -12 }}>
-                <ScratchJrBlock kind="sound-rec-1" scale={1.1} activeGlow={runStep === 'voice'} />
-              </div>
-              <div style={{ marginLeft: -12 }}>
-                <ScratchJrBlock kind="sound-pop" scale={1.1} activeGlow={runStep === 'pop'} />
-              </div>
+            <div style={{ padding: '14px 16px', borderRadius: 22, background: CPJ.white, border: `3px solid ${CPJ.charcoal}`, ...centerCol, gap: 12 }}>
+              <img src={imgCodeFlagMic} alt="Kode Suara Rekaman" style={{ width: '100%', maxHeight: 110, objectFit: 'contain' }} />
+              <img src={imgCodeFlagPop} alt="Kode Bunyi Pop" style={{ width: '100%', maxHeight: 110, objectFit: 'contain' }} />
             </div>
 
             <button
@@ -1232,7 +1008,7 @@ const Slide09MisiPraktik: Page = () => {
               onClick={() => setRunStep('tap')}
               className="cpj-card-btn"
               style={{
-                padding: '18px 24px',
+                padding: '16px 24px',
                 borderRadius: 20,
                 background: CPJ.sunnyBright,
                 border: `3px solid ${CPJ.charcoal}`,
@@ -1242,7 +1018,7 @@ const Slide09MisiPraktik: Page = () => {
                 fontWeight: 700,
               }}
             >
-              Klik Kucing Tic Sekarang!
+              Coba Putar Suara Sekarang!
             </button>
           </div>
         </div>
@@ -1269,8 +1045,6 @@ const Slide09MisiPraktik: Page = () => {
 // SLIDE 10 — Lencana Juara Pertemuan 17
 // ============================================================================
 const Slide10Lencana: Page = () => {
-  const live = useIsActivePage();
-
   return (
     <StandardSlide
       theme="celebrate"
@@ -1285,46 +1059,15 @@ const Slide10Lencana: Page = () => {
             width: '100%',
             height: '100%',
             ...centerCol,
-            justifyContent: 'space-around',
+            justifyContent: 'center',
             textAlign: 'center',
           }}
         >
-          <div style={{ ...row, gap: 36, alignItems: 'center' }}>
-            <div style={{ animation: live ? 'cpj-hop 2.4s ease-in-out infinite' : undefined }}>
-              <svg width={260} height={260} viewBox="0 0 240 240" fill="none">
-                <path d="M84 152 L66 222 L98 202 L114 224 L118 160 Z" fill={CPJ.teal} stroke={CPJ.charcoal} strokeWidth={4} strokeLinejoin="round" />
-                <path d="M156 152 L174 222 L142 202 L126 224 L122 160 Z" fill={CPJ.coral} stroke={CPJ.charcoal} strokeWidth={4} strokeLinejoin="round" />
-                <circle cx="120" cy="108" r="82" fill={CPJ.sunny} stroke={CPJ.charcoal} strokeWidth={5} />
-                <circle cx="120" cy="108" r="68" fill="#FEF9C3" stroke={CPJ.charcoal} strokeWidth={3.5} />
-                <rect x="104" y="62" width="32" height="52" rx="16" fill={CPJ.teal} stroke={CPJ.charcoal} strokeWidth={4} />
-                <path d="M90 100 C90 124, 150 124, 150 100" fill="none" stroke={CPJ.charcoal} strokeWidth={4.5} strokeLinecap="round" />
-                <line x1="120" y1="118" x2="120" y2="142" stroke={CPJ.charcoal} strokeWidth={4.5} strokeLinecap="round" />
-                <line x1="100" y1="142" x2="140" y2="142" stroke={CPJ.charcoal} strokeWidth={4.5} strokeLinecap="round" />
-                <path d="M120 74 L123 82 L132 84 L125 89 L127 97 L120 92 L113 97 L115 89 L108 84 L117 82 Z" fill={CPJ.sunny} stroke={CPJ.charcoal} strokeWidth={2} strokeLinejoin="round" />
-                <path d="M72 92 V70 L84 67 V87" fill="none" stroke={CPJ.charcoal} strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" />
-                <circle cx="69" cy="94" r="5.5" fill={CPJ.coral} stroke={CPJ.charcoal} strokeWidth={2.4} />
-                <path d="M164 96 V74 L176 71 V91" fill="none" stroke={CPJ.charcoal} strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" />
-                <circle cx="161" cy="98" r="5.5" fill={CPJ.lavender} stroke={CPJ.charcoal} strokeWidth={2.4} />
-              </svg>
-            </div>
-            <TicCatSvg size={220} waving />
-          </div>
-
-          <div
-            style={{
-              padding: '16px 38px',
-              borderRadius: 99,
-              background: CPJ.sunnyBright,
-              border: `3.5px solid ${CPJ.charcoal}`,
-              boxShadow: CPJ.softShadow,
-              fontFamily: 'var(--osd-font-display)',
-              fontSize: 34,
-              fontWeight: 700,
-              color: CPJ.charcoal,
-            }}
-          >
-            Lencana Pesulap Suara Ajaib
-          </div>
+          <img
+            src={imgBikoVictoryBadge}
+            alt="Biko merayakan kemenangan dengan lencana"
+            style={{ height: 480, objectFit: 'contain' }}
+          />
         </div>
       }
       descTitle="Kamu Hebat!"
@@ -1337,8 +1080,7 @@ const Slide10Lencana: Page = () => {
         </>,
         <>Siap belajar lagi!</>,
       ]}
-      mascot="jump"
-      mascotAlt="Biko melompat gembira"
+      mascot={null}
     />
   );
 };
@@ -1349,10 +1091,6 @@ const Slide10Lencana: Page = () => {
 export const notes: (string | undefined)[] = [
   `Selamat datang di Pertemuan 17 — Sulap Suara Ajaib! 🎙️
 Hari ini kita akan membuat Kucing Tic bersuara dengan blok Hijau "Pop!" dan rekaman suara anak-anak sendiri!`,
-
-  `Dua misi seru hari ini:
-1. Memasang blok efek bunyi "Pop!".
-2. Merekam suara sendiri agar Kucing Tic bisa menyapa dan berbicara!`,
 
   `Kenalan sama Blok Hijau (Sound):
 Ajak anak-anak mencari lingkaran kategori berwarna Hijau bergambar Speaker di palet ScratchJr.`,
@@ -1387,7 +1125,6 @@ export const meta: SlideMeta = {
 
 export default [
   Slide01Cover,
-  Slide02Misi,
   Slide03BlokHijau,
   Slide04EfekPop,
   Slide05RekamSuara,
