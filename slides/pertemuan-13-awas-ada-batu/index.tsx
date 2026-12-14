@@ -1219,9 +1219,6 @@ Bergambar panah melengkung naik-turun. Bikin karakter melompat ke atas lalu turu
   `Blok Biru Baru #2 — Blok Berputar (Turn):
 Ada Putar Kanan dan Putar Kiri. Kalau diisi angka 12, Kucing Tic akan berputar satu lingkaran penuh dengan gembira!`,
 
-  `Jurus Kombinasi melewati rintangan:
-1. Jalan mendekati batu (Maju 2). 2. Lompat melewati atas batu (Lompat 4). 3. Berputar merayakan keberhasilan (Berputar 12)!`,
-
   `Permainan Cepat! Kucing Tic berdiri tepat di depan batu besar:
 Blok mana yang harus dipilih setelah Bendera Hijau — Pilihan A (Blok Lompat) atau Pilihan B (Blok Berputar)?`,
 
@@ -1248,7 +1245,6 @@ export default [
   Slide01Cover,
   Slide03BlokLompat,
   Slide04BlokBerputar,
-  Slide05JurusKombinasi,
   Slide06AyoTebak,
   Slide07TinggiLompatan,
   Slide08TipsAksi,
