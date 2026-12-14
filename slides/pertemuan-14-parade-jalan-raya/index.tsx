@@ -5,16 +5,22 @@ import {
   StandardSlide,
   Highlight,
   InlineHighlight,
-  WhiteBox,
   BikoCorner,
   CLEAN_DESIGN,
   CLEAN_TRANSITION,
   CPJ,
   abs,
 } from '../../components/CleanSlideKit';
-import imgP14RedCar from '../../Gambar/pekan 14/P-14_00.png';
-import imgP14BlueCar from '../../Gambar/pekan 14/P-14_01.png';
-import imgAnakJuara from '../../Gambar/download (89).jpg';
+import imgCityCarsStage1 from '../../Gambar/pekan 14/Screenshot 2026-12-14 112125.png';
+import imgRedCarCode from '../../Gambar/pekan 14/Screenshot 2026-12-14 112347.png';
+import imgBlueCarCode from '../../Gambar/pekan 14/Screenshot 2026-12-14 112400.png';
+import imgCityCarsStage2 from '../../Gambar/pekan 14/Screenshot 2026-12-14 112533.png';
+import imgFullBlueCar from '../../Gambar/pekan 14/Screenshot 2026-12-14 113231.png';
+import imgFullDisconnected from '../../Gambar/pekan 14/Screenshot 2026-12-14 113446.png';
+import imgBlueCarDisconnected from '../../Gambar/pekan 14/Screenshot 2026-12-14 113502.png';
+import imgCarRed from '../../assets/scratchjr/car-red.png';
+import imgCarBlue from '../../assets/scratchjr/car-blue.png';
+import imgBikoVictoryBadge from '../../assets/biko/biko-victory-badge.png';
 
 export const design = CLEAN_DESIGN;
 export const transition = CLEAN_TRANSITION;
@@ -260,33 +266,34 @@ const Slide01Cover: Page = () => (
   <CleanCanvas theme="cover">
     <div
       style={{
-        ...abs(96, 112, 720, 860),
+        ...abs(96, 86, 1728, 900),
         display: 'flex',
         flexDirection: 'column',
+        alignItems: 'center',
         justifyContent: 'center',
+        gap: 28,
       }}
     >
       <h1
         style={{
           margin: 0,
+          textAlign: 'center',
           fontFamily: 'var(--osd-font-display)',
-          fontSize: 94,
+          fontSize: 72,
           fontWeight: 800,
-          lineHeight: 1.06,
+          lineHeight: 1.12,
           letterSpacing: '-0.025em',
           color: CPJ.charcoal,
           textShadow: '0 4px 0 rgba(255,255,255,0.9)',
         }}
       >
-        Parade
-        <br />
+        Parade{' '}
         <span
           style={{
             display: 'inline-block',
-            marginTop: 10,
             background: CPJ.sunnyBright,
-            padding: '4px 28px 12px',
-            borderRadius: 24,
+            padding: '2px 24px 10px',
+            borderRadius: 22,
             border: `4.5px solid ${CPJ.charcoal}`,
             boxShadow: '0 8px 0 rgba(30,30,44,0.16)',
           }}
@@ -294,122 +301,25 @@ const Slide01Cover: Page = () => (
           Jalan Raya!
         </span>
       </h1>
-    </div>
 
-    <WhiteBox
-      left={846}
-      top={156}
-      width={615}
-      height={750}
-      padding={26}
-      borderColor={CPJ.sunny}
-      style={{ borderRadius: 44, ...centerCol }}
-    >
       <img
-        src={imgP14RedCar}
-        alt="Tampilan layar ScratchJr dengan dua mobil balap"
+        src={imgCityCarsStage1}
+        alt="Dua mobil di panggung jalan raya ScratchJr"
         draggable={false}
         style={{
-          width: '100%',
-          height: '100%',
+          width: 980,
+          height: 590,
           objectFit: 'contain',
           borderRadius: 24,
+          filter: 'drop-shadow(0 14px 28px rgba(30,30,44,0.14))',
           display: 'block',
         }}
       />
-    </WhiteBox>
+    </div>
 
-    <BikoCorner pose="wave" alt="Biko menyapa" width={390} right={52} bottom={20} />
+    <BikoCorner pose="wave" alt="Biko menyapa" width={295} right={34} bottom={16} />
   </CleanCanvas>
 );
-
-// ============================================================================
-// SLIDE 02 — Misi Hari Ini
-// ============================================================================
-const Slide02Misi: Page = () => {
-  const [selected, setSelected] = useState<number>(0);
-
-  return (
-    <StandardSlide
-      theme="skyMint"
-      title={
-        <>
-          Apa <Highlight color={CPJ.skyLight}>Misi Kita</Highlight> Hari Ini?
-        </>
-      }
-      visual={
-        <div style={{ width: '100%', height: '100%', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32 }}>
-          <button
-            type="button"
-            className="cpj-card-btn"
-            onClick={() => setSelected(0)}
-            style={{
-              borderRadius: 28,
-              background: '#EFF6FF',
-              border: `3.5px solid ${selected === 0 ? CPJ.sky : CPJ.charcoal}`,
-              boxShadow: selected === 0 ? `0 0 0 6px ${CPJ.sunny}` : CPJ.softShadow,
-              padding: '32px 24px',
-              ...centerCol,
-              justifyContent: 'space-between',
-              textAlign: 'center',
-            }}
-          >
-            <span style={{ padding: '6px 22px', borderRadius: 99, background: CPJ.sky, color: CPJ.white, fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700 }}>
-              MISI 1
-            </span>
-            <img
-              src={imgP14RedCar}
-              alt="Dua mobil di panggung ScratchJr"
-              style={{ width: '94%', height: 225, objectFit: 'contain', borderRadius: 20 }}
-            />
-            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700, color: CPJ.charcoal }}>
-              Tambah 2 Mobil Balap
-            </div>
-          </button>
-
-          <button
-            type="button"
-            className="cpj-card-btn"
-            onClick={() => setSelected(1)}
-            style={{
-              borderRadius: 28,
-              background: '#ECFDF5',
-              border: `3.5px solid ${selected === 1 ? CPJ.teal : CPJ.charcoal}`,
-              boxShadow: selected === 1 ? `0 0 0 6px ${CPJ.sunny}` : CPJ.softShadow,
-              padding: '32px 24px',
-              ...centerCol,
-              justifyContent: 'space-between',
-              textAlign: 'center',
-            }}
-          >
-            <span style={{ padding: '6px 22px', borderRadius: 99, background: CPJ.teal, color: CPJ.white, fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700 }}>
-              MISI 2
-            </span>
-            <img
-              src={imgP14BlueCar}
-              alt="Mobil kedua dengan Bendera Hijau di ScratchJr"
-              style={{ width: '94%', height: 225, objectFit: 'contain', borderRadius: 20 }}
-            />
-            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700, color: CPJ.charcoal }}>
-              Melaju Serempak!
-            </div>
-          </button>
-        </div>
-      }
-      descTitle="Misi Hari Ini:"
-      bullets={[
-        <>
-          Pasang <InlineHighlight color={CPJ.skyLight}>2 mobil</InlineHighlight> di jalan
-        </>,
-        <>
-          Gerakkan <InlineHighlight color={CPJ.tealLight}>serempak</InlineHighlight>
-        </>,
-      ]}
-      mascot="point-left"
-      mascotAlt="Biko menunjuk misi hari ini"
-    />
-  );
-};
 
 // ============================================================================
 // SLIDE 03 — Langkah #1: Siapkan Jalan Raya & 2 Mobil
@@ -429,9 +339,9 @@ const Slide03SiapkanMobil: Page = () => {
         <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'center', gap: 18 }}>
           <div style={{ width: '100%', flex: 1, ...centerCol }}>
             <img
-              src={hasBlueCar ? imgP14BlueCar : imgP14RedCar}
-              alt={hasBlueCar ? 'Dua mobil siap di panggung ScratchJr' : 'Mobil pertama di panggung ScratchJr'}
-              style={{ width: '100%', maxHeight: 440, objectFit: 'contain', borderRadius: 22 }}
+              src={hasBlueCar ? imgCityCarsStage2 : imgCityCarsStage1}
+              alt={hasBlueCar ? 'Dua mobil siap di panggung Jalan Raya' : 'Mobil di panggung Jalan Raya'}
+              style={{ width: '100%', maxHeight: 450, objectFit: 'contain', borderRadius: 22 }}
             />
           </div>
 
@@ -507,8 +417,8 @@ const Slide04KodeSendiri: Page = () => {
             }}
           >
             <img
-              src={imgP14RedCar}
-              alt="Ruang kode milik Mobil Merah di ScratchJr"
+              src={imgRedCarCode}
+              alt="Blok kode milik Mobil Merah di ScratchJr"
               style={{ width: '100%', height: 280, objectFit: 'contain', borderRadius: 18 }}
             />
             <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700, color: CPJ.charcoal }}>
@@ -534,8 +444,8 @@ const Slide04KodeSendiri: Page = () => {
             }}
           >
             <img
-              src={imgP14BlueCar}
-              alt="Ruang kode milik Mobil Biru di ScratchJr"
+              src={imgBlueCarCode}
+              alt="Blok kode milik Mobil Biru di ScratchJr"
               style={{ width: '100%', height: 280, objectFit: 'contain', borderRadius: 18 }}
             />
             <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700, color: CPJ.charcoal }}>
@@ -579,9 +489,9 @@ const Slide05JurusSerempak: Page = () => {
           <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, alignItems: 'center' }}>
             <div style={{ ...centerCol, gap: 10 }}>
               <img
-                src={imgP14RedCar}
+                src={imgRedCarCode}
                 alt="Mobil Merah dengan Bendera Hijau"
-                style={{ width: '100%', maxHeight: 240, objectFit: 'contain', borderRadius: 18 }}
+                style={{ width: '100%', maxHeight: 220, objectFit: 'contain', borderRadius: 18 }}
               />
               <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, color: CPJ.coral }}>
                 Kode Mobil Merah
@@ -589,9 +499,9 @@ const Slide05JurusSerempak: Page = () => {
             </div>
             <div style={{ ...centerCol, gap: 10 }}>
               <img
-                src={imgP14BlueCar}
+                src={imgBlueCarCode}
                 alt="Mobil Biru dengan Bendera Hijau"
-                style={{ width: '100%', maxHeight: 240, objectFit: 'contain', borderRadius: 18 }}
+                style={{ width: '100%', maxHeight: 220, objectFit: 'contain', borderRadius: 18 }}
               />
               <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, color: CPJ.sky }}>
                 Kode Mobil Biru
@@ -599,13 +509,18 @@ const Slide05JurusSerempak: Page = () => {
             </div>
           </div>
 
-          <div style={{ height: 140, borderRadius: 22, background: '#F8FAFC', border: `3px solid ${CPJ.charcoal}`, position: 'relative', overflow: 'hidden' }}>
-            <div style={{ position: 'absolute', left: launched ? 760 : 40, top: 10, transition: 'left 550ms cubic-bezier(0.22, 1, 0.36, 1)' }}>
-              <RaceCarSvg variant="red" size={84} />
-            </div>
-            <div style={{ position: 'absolute', left: launched ? 760 : 40, top: 64, transition: 'left 550ms cubic-bezier(0.22, 1, 0.36, 1)' }}>
-              <RaceCarSvg variant="blue" size={84} />
-            </div>
+          <div style={{ height: 145, borderRadius: 22, background: '#334155', border: `3px solid ${CPJ.charcoal}`, position: 'relative', overflow: 'hidden' }}>
+            <div style={{ position: 'absolute', left: 0, right: 0, top: '50%', borderTop: '4px dashed #FACC15' }} />
+            <img
+              src={imgCarRed}
+              alt="Mobil Merah ScratchJr"
+              style={{ position: 'absolute', left: launched ? 760 : 40, top: 14, height: 54, width: 'auto', objectFit: 'contain', transition: 'left 550ms cubic-bezier(0.22, 1, 0.36, 1)' }}
+            />
+            <img
+              src={imgCarBlue}
+              alt="Mobil Biru ScratchJr"
+              style={{ position: 'absolute', left: launched ? 760 : 40, top: 76, height: 54, width: 'auto', objectFit: 'contain', transition: 'left 550ms cubic-bezier(0.22, 1, 0.36, 1)' }}
+            />
           </div>
 
           <button
@@ -667,22 +582,22 @@ const Slide06AyoTebak: Page = () => {
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 22, alignItems: 'center' }}>
             <div style={{ ...centerCol, gap: 6 }}>
               <img
-                src={imgP14RedCar}
-                alt="Mobil Merah sudah punya Bendera Hijau"
+                src={imgRedCarCode}
+                alt="Mobil Merah kodenya menyambung"
                 style={{ width: '100%', maxHeight: 155, objectFit: 'contain', borderRadius: 16 }}
               />
               <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 19, fontWeight: 700, color: '#047857' }}>
-                Mobil Merah: Sudah Ada Bendera Hijau!
+                Mobil Merah: Kodenya Menyambung!
               </span>
             </div>
             <div style={{ ...centerCol, gap: 6 }}>
               <img
-                src={imgP14BlueCar}
-                alt="Periksa kode Mobil Biru"
+                src={imgBlueCarDisconnected}
+                alt="Mobil Biru kodenya terpisah"
                 style={{ width: '100%', maxHeight: 155, objectFit: 'contain', borderRadius: 16 }}
               />
               <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 19, fontWeight: 700, color: '#B91C1C' }}>
-                Mobil Biru: Apa yang kurang di depan?
+                Mobil Biru: Kenapa diam saja?
               </span>
             </div>
           </div>
@@ -706,11 +621,11 @@ const Slide06AyoTebak: Page = () => {
                 PILIHAN A
               </span>
               <img
-                src={imgP14BlueCar}
-                alt="Bendera Hijau pada Mobil Biru"
+                src={imgBlueCarDisconnected}
+                alt="Kode Mobil Biru tidak menyambung atau terpisah"
                 style={{ width: '90%', height: 135, objectFit: 'contain', borderRadius: 14 }}
               />
-              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700 }}>Kurang Bendera Hijau</span>
+              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700 }}>Kodenya Terpisah!</span>
             </button>
 
             <button
@@ -736,11 +651,11 @@ const Slide06AyoTebak: Page = () => {
                 PILIHAN B
               </span>
               <img
-                src={imgP14RedCar}
-                alt="Blok gerakan biru ScratchJr"
+                src={imgRedCarCode}
+                alt="Kode lengkap Mobil Merah"
                 style={{ width: '90%', height: 135, objectFit: 'contain', borderRadius: 14 }}
               />
-              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700 }}>Kurang Blok Lompat</span>
+              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700 }}>Kurang Blok Lompat</span>
             </button>
           </div>
 
@@ -759,9 +674,9 @@ const Slide06AyoTebak: Page = () => {
             {choice === 'A' && <IconCheck size={28} />}
             <span>
               {choice === 'A'
-                ? 'Hebat! Mobil Biru belum punya Bendera Hijau di depan kodenya!'
+                ? 'Hebat! Kode Mobil Biru tidak menyambung (terpisah), jadi mobilnya diam!'
                 : choice === 'B'
-                  ? 'Di jalan lurus tidak butuh lompat. Cek blok paling depan!'
+                  ? 'Bukan kurang lompat. Lihat jarak di antara dua blok Mobil Biru!'
                   : 'Pilih jawaban A atau B untuk menolong Mobil Biru!'}
             </span>
           </div>
@@ -784,7 +699,7 @@ const Slide06AyoTebak: Page = () => {
 // SLIDE 07 — Seru-Seruan Balapan: Atur Angka Langkah!
 // ============================================================================
 const Slide07AngkaBalapan: Page = () => {
-  const [raced, setRaced] = useState(true);
+  const [picked, setPicked] = useState<'red' | 'blue' | null>(null);
 
   return (
     <StandardSlide
@@ -796,88 +711,100 @@ const Slide07AngkaBalapan: Page = () => {
       }
       visual={
         <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 18 }}>
-          <div style={{ flex: 1, borderRadius: 24, border: `3.5px solid ${CPJ.charcoal}`, position: 'relative', overflow: 'hidden' }}>
-            <CityHighwaySvg width="100%" height="100%" />
-
-            <div style={{ position: 'absolute', left: raced ? 720 : 80, top: 240, transition: 'left 650ms cubic-bezier(0.22, 1, 0.36, 1)' }}>
-              <RaceCarSvg variant="red" size={160} />
-            </div>
-
-            <div style={{ position: 'absolute', left: raced ? 460 : 80, top: 350, transition: 'left 650ms cubic-bezier(0.22, 1, 0.36, 1)' }}>
-              <RaceCarSvg variant="blue" size={160} />
-            </div>
-
-            {raced && (
-              <div
-                style={{
-                  position: 'absolute',
-                  right: 20,
-                  top: 18,
-                  padding: '8px 18px',
-                  borderRadius: 99,
-                  background: CPJ.sunnyBright,
-                  border: `3px solid ${CPJ.charcoal}`,
-                  fontFamily: 'var(--osd-font-display)',
-                  fontSize: 20,
-                  fontWeight: 700,
-                  ...row,
-                  gap: 8,
-                }}
-              >
-                <IconTrophy size={24} />
-                <span>Mobil Merah di Depan!</span>
-              </div>
-            )}
-          </div>
-
-          <div style={{ ...row, justifyContent: 'space-between', gap: 18, alignItems: 'center' }}>
-            <img
-              src={imgP14RedCar}
-              alt="Mobil Merah dengan angka langkah besar"
-              style={{ height: 110, width: 220, objectFit: 'contain', borderRadius: 14 }}
-            />
-            <img
-              src={imgP14BlueCar}
-              alt="Mobil Biru dengan angka langkah lebih kecil"
-              style={{ height: 110, width: 220, objectFit: 'contain', borderRadius: 14 }}
-            />
+          <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 26 }}>
             <button
               type="button"
               className="cpj-card-btn"
-              onClick={() => setRaced((r) => !r)}
+              onClick={() => setPicked('red')}
               style={{
-                flex: 1,
-                padding: '16px 24px',
-                borderRadius: 18,
-                background: CPJ.teal,
-                color: CPJ.white,
-                border: `3px solid ${CPJ.charcoal}`,
-                boxShadow: `0 4px 0 ${CPJ.charcoal}`,
-                fontFamily: 'var(--osd-font-display)',
-                fontSize: 22,
-                fontWeight: 700,
-                ...row,
-                justifyContent: 'center',
-                gap: 8,
+                borderRadius: 28,
+                background: picked === 'red' ? '#ECFDF5' : '#FEF2F2',
+                border: `4px solid ${picked === 'red' ? CPJ.teal : CPJ.coral}`,
+                boxShadow: picked === 'red' ? `0 0 0 6px ${CPJ.sunny}` : `0 6px 0 ${CPJ.coral}`,
+                padding: 22,
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                alignItems: 'center',
               }}
             >
-              <IconFlag size={24} />
-              <span>{raced ? 'Kembali ke Start' : 'Mulai Balapan!'}</span>
+              <span style={{ padding: '6px 20px', borderRadius: 99, background: CPJ.coral, color: CPJ.white, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
+                MOBIL MERAH (10 Langkah)
+              </span>
+              <img
+                src={imgRedCarCode}
+                alt="Kode Mobil Merah angka langkah 10"
+                style={{ width: '100%', height: 190, objectFit: 'contain', borderRadius: 16 }}
+              />
+              <div style={{ width: '100%', height: 66, borderRadius: 16, background: '#334155', position: 'relative', overflow: 'hidden' }}>
+                <img
+                  src={imgCarRed}
+                  alt="Mobil Merah melaju jauh"
+                  style={{ position: 'absolute', left: picked ? 330 : 22, top: 8, height: 48, width: 'auto', transition: 'left 600ms cubic-bezier(0.22, 1, 0.36, 1)' }}
+                />
+              </div>
             </button>
+
+            <button
+              type="button"
+              className="cpj-card-btn"
+              onClick={() => setPicked('blue')}
+              style={{
+                borderRadius: 28,
+                background: picked === 'blue' ? '#FEF2F2' : '#EFF6FF',
+                border: `4px solid ${picked === 'blue' ? CPJ.coral : CPJ.sky}`,
+                boxShadow: picked === 'blue' ? `0 0 0 6px ${CPJ.coral}` : `0 6px 0 ${CPJ.sky}`,
+                padding: 22,
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+              }}
+            >
+              <span style={{ padding: '6px 20px', borderRadius: 99, background: CPJ.sky, color: CPJ.white, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
+                MOBIL BIRU (5 Langkah)
+              </span>
+              <img
+                src={imgBlueCarCode}
+                alt="Kode Mobil Biru angka langkah lebih kecil"
+                style={{ width: '100%', height: 190, objectFit: 'contain', borderRadius: 16 }}
+              />
+              <div style={{ width: '100%', height: 66, borderRadius: 16, background: '#334155', position: 'relative', overflow: 'hidden' }}>
+                <img
+                  src={imgCarBlue}
+                  alt="Mobil Biru melaju lebih dekat"
+                  style={{ position: 'absolute', left: picked ? 175 : 22, top: 8, height: 48, width: 'auto', transition: 'left 600ms cubic-bezier(0.22, 1, 0.36, 1)' }}
+                />
+              </div>
+            </button>
+          </div>
+
+          <div
+            style={{
+              textAlign: 'center',
+              fontFamily: 'var(--osd-font-display)',
+              fontSize: 26,
+              fontWeight: 700,
+              color: picked === 'red' ? '#047857' : picked === 'blue' ? '#B91C1C' : CPJ.charcoal,
+            }}
+          >
+            {picked === 'red' && 'Benar! Angka 10 lebih besar dari 5, jadi Mobil Merah melaju paling jauh!'}
+            {picked === 'blue' && 'Ups! Angka 5 lebih kecil dari 10. Coba pilih Mobil Merah!'}
+            {!picked && 'Kuis: Klik kartu mobil yang melaju paling jauh!'}
           </div>
         </div>
       }
       descTitle="Angka Balapan:"
       bullets={[
         <>
-          Merah (<InlineHighlight color={CPJ.coralLight}>8</InlineHighlight>) lebih jauh
+          Angka <InlineHighlight color={CPJ.coralLight}>besar (10)</InlineHighlight> = lebih jauh
         </>,
         <>
-          Biru (<InlineHighlight color={CPJ.skyLight}>5</InlineHighlight>) lebih santai
+          Angka <InlineHighlight color={CPJ.skyLight}>kecil (5)</InlineHighlight> = lebih dekat
         </>,
       ]}
-      mascot="point-left"
-      mascotAlt="Biko menunjuk lintasan balapan"
+      mascot={picked === 'red' ? 'thumbs-up' : 'point-left'}
+      mascotAlt="Biko menunjuk perbedaan angka langkah"
     />
   );
 };
@@ -915,8 +842,8 @@ const Slide08TipsParade: Page = () => (
 
           <div style={{ ...centerCol }}>
             <img
-              src={imgP14RedCar}
-              alt="Kedua mobil punya Bendera Hijau dan siap melaju serempak"
+              src={imgFullBlueCar}
+              alt="Kode tersambung rapat ke Bendera Hijau"
               style={{ width: '96%', height: 270, objectFit: 'contain', borderRadius: 18 }}
             />
           </div>
@@ -930,7 +857,7 @@ const Slide08TipsParade: Page = () => (
               color: '#065F46',
             }}
           >
-            Pasang Bendera Hijau di Kedua Mobil!
+            Tempel Rapat ke Bendera Hijau!
           </div>
         </div>
 
@@ -954,8 +881,8 @@ const Slide08TipsParade: Page = () => (
 
           <div style={{ ...centerCol }}>
             <img
-              src={imgP14BlueCar}
-              alt="Pastikan Mobil Biru juga punya Bendera Hijau"
+              src={imgFullDisconnected}
+              alt="Kode terpisah tidak tersambung ke Bendera Hijau"
               style={{ width: '96%', height: 270, objectFit: 'contain', borderRadius: 18 }}
             />
           </div>
@@ -969,7 +896,7 @@ const Slide08TipsParade: Page = () => (
               color: '#991B1B',
             }}
           >
-            Lupa Bendera Hijau di Mobil Kedua!
+            Kode Terpisah Bikin Mobil Diam!
           </div>
         </div>
       </div>
@@ -1100,25 +1027,14 @@ const Slide10Lencana: Page = () => {
             gap: 20,
           }}
         >
-          <div style={{ ...row, gap: 36, alignItems: 'center', justifyContent: 'center', width: '100%' }}>
+          <div style={{ ...centerCol, width: '100%' }}>
             <img
-              src={imgAnakJuara}
-              alt="Anak hebat berhasil menyelesaikan misi ScratchJr"
+              src={imgBikoVictoryBadge}
+              alt="Biko memakai lencana kemenangan dengan pose tangan mengangkat ke atas"
               style={{
-                width: 360,
-                height: 360,
-                objectFit: 'cover',
-                borderRadius: 28,
-              }}
-            />
-            <img
-              src={imgP14RedCar}
-              alt="Layar ScratchJr dua mobil balap"
-              style={{
-                width: 480,
-                height: 360,
+                width: 440,
+                height: 460,
                 objectFit: 'contain',
-                borderRadius: 24,
               }}
             />
           </div>
@@ -1145,8 +1061,7 @@ const Slide10Lencana: Page = () => {
         </>,
         <>Siap misi berikutnya!</>,
       ]}
-      mascot="jump"
-      mascotAlt="Biko melompat gembira"
+      mascot={null}
     />
   );
 };
@@ -1157,10 +1072,6 @@ const Slide10Lencana: Page = () => {
 export const notes: (string | undefined)[] = [
   `Selamat datang di Pertemuan 14 — Parade Jalan Raya!
 Hari ini kita akan menggelar balapan seru di jalan raya ScratchJr dengan menggerakkan DUA mobil secara bersamaan memakai Bendera Hijau!`,
-
-  `Dua misi seru kita hari ini:
-1. Menambahkan 2 karakter Mobil di panggung Jalan Raya.
-2. Menggerakkan Mobil Merah dan Mobil Biru melaju serempak bersama-sama!`,
 
   `Langkah #1 — Siapkan Jalan Raya & 2 Mobil:
 Pilih latar Jalan Raya (City) lalu klik tombol Plus (+) di sebelah kiri untuk menambahkan Mobil Merah dan Mobil Biru.`,
@@ -1181,9 +1092,6 @@ Coba atur angka langkah yang berbeda! Mobil Merah dengan angka 8 melaju lebih ja
 BOLEH memasang Bendera Hijau di kedua mobil dan menyusun rapi di Garis Start.
 JANGAN lupa Bendera Hijau di mobil kedua atau menumpuk mobil di satu titik yang sama!`,
 
-  `Waktunya praktik balapan dua mobil di laptop atau tablet:
-1. Pasang latar Jalan Raya & 2 Mobil. 2. Pasang Bendera Hijau + Maju di tiap mobil. 3. Klik Bendera Hijau dan lihat balapannya!`,
-
   `Hore! Selamat untuk semua Sutradara Parade Jalan Raya!
 Kalian berhasil menggerakkan 2 karakter serempak dan meraih Lencana Sutradara Parade Jalan Raya!`,
 ];
@@ -1195,13 +1103,11 @@ export const meta: SlideMeta = {
 
 export default [
   Slide01Cover,
-  Slide02Misi,
   Slide03SiapkanMobil,
   Slide04KodeSendiri,
   Slide05JurusSerempak,
   Slide06AyoTebak,
   Slide07AngkaBalapan,
   Slide08TipsParade,
-  Slide09MisiPraktik,
   Slide10Lencana,
 ] satisfies Page[];
