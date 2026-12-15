@@ -1,21 +1,25 @@
 import { useState, type CSSProperties } from 'react';
 import type { Page, SlideMeta } from '@open-slide/core';
-import { useIsActivePage } from '@open-slide/core';
 import {
   CleanCanvas,
-  CoverSlide,
   StandardSlide,
-  SlideHeading,
   Highlight,
   InlineHighlight,
-  WhiteBox,
-  BulletList,
   BikoCorner,
   CLEAN_DESIGN,
   CLEAN_TRANSITION,
   CPJ,
   abs,
 } from '../../components/CleanSlideKit';
+import imgPaintbrushBtn from '../../Gambar/pekan 19/P-19_00.png';
+import imgPaintSketchFull from '../../Gambar/pekan 19/Screenshot 2026-12-15 110127.png';
+import imgShapesBar from '../../Gambar/pekan 19/Screenshot 2026-12-15 110148.png';
+import imgThicknessBar from '../../Gambar/pekan 19/Screenshot 2026-12-15 110154.png';
+import imgRightToolsMove from '../../Gambar/pekan 19/Screenshot 2026-12-15 110203.png';
+import imgFillActiveBtn from '../../Gambar/pekan 19/Screenshot 2026-12-15 110225.png';
+import imgMonsterColored from '../../Gambar/pekan 19/Screenshot 2026-12-15 110337.png';
+import imgPaintColoredFull from '../../Gambar/pekan 19/Screenshot 2026-12-15 110351.png';
+import imgBikoPaintbrushBadge from '../../assets/biko/biko-paintbrush-badge.png';
 
 export const design = CLEAN_DESIGN;
 export const transition = CLEAN_TRANSITION;
@@ -212,142 +216,63 @@ const TicCatSvg = ({ size = 140, waving = false }: { size?: number; waving?: boo
 // ============================================================================
 // SLIDE 01 — Sampul Pertemuan
 // ============================================================================
-const Slide01Cover: Page = () => {
-  const live = useIsActivePage();
-
-  return (
-    <CoverSlide
-      title={
-        <>
-          Studio
-          <br />
-          <Highlight color={CPJ.sunnyBright}>Pelukis Cilik!</Highlight>
-        </>
-      }
-      subtitle="Menggambar Monster Lucu & Mewarnai Rumah Impian"
-      previews={[
-        {
-          label: 'Monster',
-          borderColor: CPJ.lavender,
-          visual: <CuteMonsterSvg size={84} bodyColor={CPJ.lavender} />,
-        },
-        {
-          label: 'Kuas Cat',
-          borderColor: CPJ.sunny,
-          visual: <IconPaintbrush size={66} />,
-        },
-        {
-          label: 'Ember Cat',
-          borderColor: CPJ.sky,
-          visual: <IconPaintBucket size={66} />,
-        },
-      ]}
-      heroVisual={
-        <div
+const Slide01Cover: Page = () => (
+  <CleanCanvas theme="cover">
+    <div
+      style={{
+        ...abs(96, 86, 1728, 900),
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 28,
+      }}
+    >
+      <h1
+        style={{
+          margin: 0,
+          textAlign: 'center',
+          fontFamily: 'var(--osd-font-display)',
+          fontSize: 72,
+          fontWeight: 800,
+          lineHeight: 1.12,
+          letterSpacing: '-0.025em',
+          color: CPJ.charcoal,
+          textShadow: '0 4px 0 rgba(255,255,255,0.9)',
+        }}
+      >
+        Studio{' '}
+        <span
           style={{
-            width: 500,
-            height: 440,
-            borderRadius: 28,
-            border: `3.5px solid ${CPJ.charcoal}`,
-            position: 'relative',
-            overflow: 'hidden',
+            display: 'inline-block',
+            background: CPJ.sunnyBright,
+            padding: '2px 24px 10px',
+            borderRadius: 22,
+            border: `4.5px solid ${CPJ.charcoal}`,
+            boxShadow: '0 8px 0 rgba(30,30,44,0.16)',
           }}
         >
-          <DreamHouseBackdropSvg width="100%" height="100%" />
-          <div style={{ position: 'absolute', left: 36, bottom: 16, animation: live ? 'cpj-hop 2.4s ease-in-out infinite' : undefined }}>
-            <CuteMonsterSvg size={185} bodyColor={CPJ.lavender} />
-          </div>
-        </div>
-      }
-      mascot="wave"
-    />
-  );
-};
+          Pelukis Cilik!
+        </span>
+      </h1>
 
-// ============================================================================
-// SLIDE 02 — Misi Hari Ini
-// ============================================================================
-const Slide02Misi: Page = () => {
-  const [selected, setSelected] = useState<number>(0);
-
-  return (
-    <StandardSlide
-      theme="skyMint"
-      title={
-        <>
-          Apa <Highlight color={CPJ.skyLight}>Misi Kita</Highlight> Hari Ini?
-        </>
-      }
-      visual={
-        <div style={{ width: '100%', height: '100%', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32 }}>
-          <button
-            type="button"
-            className="cpj-card-btn"
-            onClick={() => setSelected(0)}
-            style={{
-              borderRadius: 28,
-              background: '#EFF6FF',
-              border: `3.5px solid ${selected === 0 ? CPJ.sky : CPJ.charcoal}`,
-              boxShadow: selected === 0 ? `0 0 0 6px ${CPJ.sunny}` : CPJ.softShadow,
-              padding: '32px 24px',
-              ...centerCol,
-              justifyContent: 'space-between',
-              textAlign: 'center',
-            }}
-          >
-            <span style={{ padding: '6px 22px', borderRadius: 99, background: CPJ.sky, color: CPJ.white, fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700 }}>
-              MISI 1
-            </span>
-            <div style={{ ...row, gap: 12 }}>
-              <CuteMonsterSvg size={145} bodyColor={CPJ.lavender} />
-              <IconPaintbrush size={56} />
-            </div>
-            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700, color: CPJ.charcoal }}>
-              Gambar Monster Lucu
-            </div>
-          </button>
-
-          <button
-            type="button"
-            className="cpj-card-btn"
-            onClick={() => setSelected(1)}
-            style={{
-              borderRadius: 28,
-              background: '#ECFDF5',
-              border: `3.5px solid ${selected === 1 ? CPJ.teal : CPJ.charcoal}`,
-              boxShadow: selected === 1 ? `0 0 0 6px ${CPJ.sunny}` : CPJ.softShadow,
-              padding: '32px 24px',
-              ...centerCol,
-              justifyContent: 'space-between',
-              textAlign: 'center',
-            }}
-          >
-            <span style={{ padding: '6px 22px', borderRadius: 99, background: CPJ.teal, color: CPJ.white, fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700 }}>
-              MISI 2
-            </span>
-            <div style={{ width: 280, height: 175, borderRadius: 20, border: `3px solid ${CPJ.charcoal}`, overflow: 'hidden' }}>
-              <DreamHouseBackdropSvg width="100%" height="100%" />
-            </div>
-            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700, color: CPJ.charcoal }}>
-              Warnai Rumah Impian!
-            </div>
-          </button>
-        </div>
-      }
-      descTitle="Misi Hari Ini:"
-      bullets={[
-        <>
-          Gambar <InlineHighlight color={CPJ.lavenderLight}>Monster</InlineHighlight> sendiri
-        </>,
-        <>
-          Warnai <InlineHighlight color={CPJ.tealLight}>Rumah Impian</InlineHighlight>
-        </>,
-      ]}
-      mascot="point-left"
-      mascotAlt="Biko menunjuk misi hari ini"
-    />
-  );
-};
+      <img
+        src={imgPaintColoredFull}
+        alt="Paint Editor ScratchJr menggambar Monster"
+        draggable={false}
+        style={{
+          width: 980,
+          height: 590,
+          objectFit: 'contain',
+          borderRadius: 24,
+          filter: 'drop-shadow(0 14px 28px rgba(30,30,44,0.14))',
+          display: 'block',
+        }}
+      />
+    </div>
+    <BikoCorner pose="wave" />
+  </CleanCanvas>
+);
 
 // ============================================================================
 // SLIDE 03 — Kenalan Sama Paint Editor!
@@ -368,32 +293,17 @@ const Slide03PaintEditor: Page = () => (
             borderRadius: 26,
             background: '#F8FAFC',
             border: `3px solid ${CPJ.charcoal}`,
-            padding: 32,
+            padding: 24,
             ...row,
             justifyContent: 'space-around',
+            gap: 20,
           }}
         >
-          <div style={{ width: 175, height: 175, borderRadius: 24, background: CPJ.white, border: `3px dashed ${CPJ.muted}`, ...centerCol, gap: 10 }}>
-            <IconPlusCircle size={56} />
-            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, color: CPJ.muted }}>Slot Kosong</span>
-          </div>
+          <img src={imgPaintbrushBtn} alt="Klik ikon Kuas Cat pada karakter" style={{ height: 270, objectFit: 'contain', borderRadius: 18, border: `2.5px solid ${CPJ.charcoal}` }} />
 
           <IconArrowRight size={48} />
 
-          <div
-            style={{
-              width: 195,
-              height: 195,
-              borderRadius: 28,
-              background: CPJ.sunnyBright,
-              border: `4px solid ${CPJ.charcoal}`,
-              ...centerCol,
-              gap: 10,
-            }}
-          >
-            <IconPaintbrush size={84} />
-            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700 }}>KUAS CAT!</span>
-          </div>
+          <img src={imgPaintSketchFull} alt="Tampilan Paint Editor ScratchJr" style={{ height: 270, objectFit: 'contain', borderRadius: 18, border: `2.5px solid ${CPJ.charcoal}` }} />
         </div>
 
         <div
@@ -442,49 +352,42 @@ const Slide04JurusMonster: Page = () => {
       }
       visual={
         <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 20 }}>
-          <div style={{ flex: 1, display: 'flex', gap: 24 }}>
+          <div style={{ flex: 1, display: 'flex', gap: 20 }}>
             <div
               style={{
-                width: 120,
+                width: 150,
                 borderRadius: 22,
                 background: '#F8FAFC',
                 border: `3px solid ${CPJ.charcoal}`,
-                padding: '18px 0',
+                padding: 12,
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
                 justifyContent: 'space-around',
+                gap: 8,
               }}
             >
-              <div style={{ width: 70, height: 70, borderRadius: 16, background: CPJ.white, border: `2.5px solid ${CPJ.charcoal}`, ...centerCol }}>
-                <IconPencil size={36} />
-              </div>
-              <div style={{ width: 70, height: 70, borderRadius: 16, background: '#FEF9C3', border: `3px solid ${CPJ.sunny}`, ...centerCol }}>
-                <div style={{ width: 34, height: 34, borderRadius: 99, border: `4px solid ${CPJ.charcoal}` }} />
-              </div>
-              <div style={{ width: 70, height: 70, borderRadius: 16, background: CPJ.white, border: `2.5px solid ${CPJ.charcoal}`, ...centerCol }}>
-                <div style={{ width: 32, height: 32, borderRadius: 5, border: `4px solid ${CPJ.charcoal}` }} />
-              </div>
-              <div style={{ width: 70, height: 70, borderRadius: 16, background: CPJ.white, border: `2.5px solid ${CPJ.charcoal}`, ...centerCol }}>
-                <svg width={34} height={34} viewBox="0 0 36 36">
-                  <polygon points="18,5 32,31 4,31" fill="none" stroke={CPJ.charcoal} strokeWidth={3.5} strokeLinejoin="round" />
-                </svg>
-              </div>
+              <img src={imgShapesBar} alt="Alat bentuk Paint Editor" style={{ width: '100%', maxHeight: 165, objectFit: 'contain' }} />
+              <img src={imgThicknessBar} alt="Pilihan ketebalan garis" style={{ width: '100%', maxHeight: 165, objectFit: 'contain' }} />
             </div>
 
             <div
               style={{
                 flex: 1,
                 borderRadius: 24,
-                backgroundColor: CPJ.white,
-                backgroundImage: 'radial-gradient(#CBD5E1 1.5px, transparent 1.5px)',
-                backgroundSize: '24px 24px',
+                background: CPJ.white,
                 border: `3.5px solid ${CPJ.charcoal}`,
                 ...centerCol,
-                gap: 18,
+                gap: 12,
+                padding: 16,
+                overflow: 'hidden',
               }}
             >
-              <CuteMonsterSvg size={320} bodyColor={CPJ.lavender} sketchOnly={sketchMode} />
+              <img
+                src={sketchMode ? imgPaintSketchFull : imgMonsterColored}
+                alt={sketchMode ? 'Sketsa bentuk Monster' : 'Monster setelah diwarnai'}
+                style={{ width: '100%', maxHeight: 300, objectFit: 'contain', borderRadius: 14 }}
+              />
               <div
                 style={{
                   padding: '8px 22px',
@@ -496,7 +399,7 @@ const Slide04JurusMonster: Page = () => {
                   fontWeight: 700,
                 }}
               >
-                {sketchMode ? 'Sketsa Bentuk Monster' : 'Monster Bermata Tiga!'}
+                {sketchMode ? 'Sketsa Bentuk Monster' : 'Monster Setelah Diwarnai!'}
               </div>
             </div>
           </div>
@@ -540,15 +443,6 @@ const Slide04JurusMonster: Page = () => {
 // SLIDE 05 — Jurus Lukis #2: Warnai dengan Ember Cat!
 // ============================================================================
 const Slide05EmberCat: Page = () => {
-  const paletteColors = [
-    { name: 'Ungu', hex: CPJ.lavender },
-    { name: 'Kuning', hex: CPJ.sunny },
-    { name: 'Biru', hex: CPJ.sky },
-    { name: 'Hijau', hex: CPJ.teal },
-    { name: 'Coral', hex: CPJ.coral },
-  ];
-  const [selectedColor, setSelectedColor] = useState(CPJ.lavender);
-
   return (
     <StandardSlide
       theme="lavenderPeach"
@@ -563,57 +457,20 @@ const Slide05EmberCat: Page = () => {
             style={{
               flex: 1,
               borderRadius: 24,
-              backgroundColor: CPJ.white,
-              backgroundImage: 'radial-gradient(#E2E8F0 1.5px, transparent 1.5px)',
-              backgroundSize: '22px 22px',
+              background: CPJ.white,
               border: `3.5px solid ${CPJ.charcoal}`,
               ...row,
               justifyContent: 'space-around',
-              padding: '0 24px',
+              padding: 20,
+              gap: 20,
             }}
           >
             <div style={{ ...centerCol, gap: 12 }}>
-              <div style={{ width: 125, height: 125, borderRadius: 26, background: '#EFF6FF', border: `3px solid ${CPJ.charcoal}`, ...centerCol }}>
-                <IconPaintBucket size={74} />
-              </div>
+              <img src={imgFillActiveBtn} alt="Ikon Ember Cat aktif" style={{ width: 130, height: 130, objectFit: 'contain', borderRadius: 20 }} />
               <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 25, fontWeight: 700 }}>Ember Cat</span>
             </div>
 
-            <CuteMonsterSvg size={295} bodyColor={selectedColor} />
-          </div>
-
-          <div
-            style={{
-              padding: '16px 24px',
-              borderRadius: 22,
-              background: '#F8FAFC',
-              border: `3px solid ${CPJ.charcoal}`,
-              ...row,
-              justifyContent: 'space-around',
-            }}
-          >
-            {paletteColors.map((col) => {
-              const active = selectedColor === col.hex;
-              return (
-                <button
-                  key={col.name}
-                  type="button"
-                  onClick={() => setSelectedColor(col.hex)}
-                  className="cpj-card-btn"
-                  style={{
-                    width: 78,
-                    height: 78,
-                    borderRadius: 99,
-                    background: col.hex,
-                    border: `${active ? 5 : 3}px solid ${CPJ.charcoal}`,
-                    boxShadow: active ? `0 0 0 5px ${CPJ.sunny}` : `0 4px 0 ${CPJ.charcoal}`,
-                    ...centerCol,
-                  }}
-                >
-                  {active && <IconCheck size={32} />}
-                </button>
-              );
-            })}
+            <img src={imgPaintColoredFull} alt="Mewarnai Monster dengan palet warna" style={{ height: 390, maxWidth: '75%', objectFit: 'contain', borderRadius: 16 }} />
           </div>
         </div>
       }
@@ -667,7 +524,7 @@ const Slide06AyoTebak: Page = () => {
               <span style={{ padding: '6px 22px', borderRadius: 99, background: '#EFF6FF', border: `2px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
                 PILIHAN A
               </span>
-              <IconPaintBucket size={120} />
+              <img src={imgFillActiveBtn} alt="Ember Cat" style={{ height: 140, objectFit: 'contain', borderRadius: 18 }} />
               <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700 }}>Ember Cat</span>
             </button>
 
@@ -693,8 +550,8 @@ const Slide06AyoTebak: Page = () => {
               <span style={{ padding: '6px 22px', borderRadius: 99, background: '#FEF2F2', border: `2px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
                 PILIHAN B
               </span>
-              <IconScissors size={120} />
-              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700 }}>Gunting</span>
+              <img src={imgRightToolsMove} alt="Alat Geser dan Putar" style={{ height: 140, objectFit: 'contain' }} />
+              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700 }}>Geser &amp; Putar</span>
             </button>
           </div>
 
@@ -717,7 +574,7 @@ const Slide06AyoTebak: Page = () => {
               {picked === 'A'
                 ? 'Benar! Ember Cat mewarnai gambar dengan cepat!'
                 : picked === 'B'
-                  ? 'Ups! Gunting untuk menghapus bagian gambar. Coba pilih A!'
+                  ? 'Ups! Itu tombol untuk Geser & Putar. Coba pilih A!'
                   : 'Tunjuk alat yang benar di layarmu ya!'}
             </span>
           </div>
@@ -762,27 +619,22 @@ const Slide07RumahImpian: Page = () => (
         </div>
 
         <div style={{ flex: 1, display: 'flex', gap: 18, alignItems: 'center' }}>
-          <div style={{ flex: 1, height: '100%', borderRadius: 22, background: '#EFF6FF', border: `3px solid ${CPJ.charcoal}`, ...centerCol, gap: 14 }}>
-            <div style={{ ...row, gap: 12 }}>
-              <IconLandscape size={64} />
-              <IconPaintbrush size={60} />
-            </div>
+          <div style={{ flex: 1, height: '100%', borderRadius: 22, background: '#EFF6FF', border: `3px solid ${CPJ.charcoal}`, padding: 12, ...centerCol, gap: 12 }}>
+            <img src={imgPaintbrushBtn} alt="Klik Kuas Cat" style={{ maxHeight: 200, maxWidth: '100%', objectFit: 'contain', borderRadius: 12 }} />
             <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>Buka Kanvas</span>
           </div>
 
           <IconArrowRight size={32} />
 
           <div style={{ flex: 1.3, height: '100%', borderRadius: 22, background: CPJ.white, border: `3px solid ${CPJ.charcoal}`, padding: 14, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'center' }}>
-            <div style={{ width: '100%', flex: 1, borderRadius: 16, border: `2.5px solid ${CPJ.charcoal}`, overflow: 'hidden', position: 'relative' }}>
-              <DreamHouseBackdropSvg width="100%" height="100%" />
-            </div>
-            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, marginTop: 10 }}>Warnai Cantik!</span>
+            <img src={imgPaintColoredFull} alt="Gambar dan warnai di Paint Editor" style={{ width: '100%', maxHeight: 225, objectFit: 'contain', borderRadius: 14 }} />
+            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, marginTop: 8 }}>Warnai Cantik!</span>
           </div>
 
           <IconArrowRight size={32} />
 
-          <div style={{ flex: 1, height: '100%', borderRadius: 22, background: '#ECFDF5', border: `3px solid ${CPJ.teal}`, ...centerCol, gap: 14 }}>
-            <IconCheck size={74} />
+          <div style={{ flex: 1, height: '100%', borderRadius: 22, background: '#ECFDF5', border: `3px solid ${CPJ.teal}`, padding: 12, ...centerCol, gap: 12 }}>
+            <img src={imgMonsterColored} alt="Hasil karakter siap dipakai" style={{ maxHeight: 200, maxWidth: '100%', objectFit: 'contain', borderRadius: 12 }} />
             <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>Siap Dipakai!</span>
           </div>
         </div>
@@ -826,11 +678,8 @@ const Slide08TipsPelukis: Page = () => (
             </span>
           </div>
 
-          <div style={{ height: 260, borderRadius: 22, border: `3px solid ${CPJ.charcoal}`, overflow: 'hidden', position: 'relative' }}>
-            <DreamHouseBackdropSvg width="100%" height="100%" />
-            <div style={{ position: 'absolute', left: 32, bottom: 8 }}>
-              <CuteMonsterSvg size={120} bodyColor={CPJ.lavender} />
-            </div>
+          <div style={{ height: 260, borderRadius: 22, border: `3px solid ${CPJ.charcoal}`, overflow: 'hidden', background: CPJ.white, ...centerCol }}>
+            <img src={imgPaintColoredFull} alt="Gambar monster sudah diwarnai rapi" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
           </div>
 
           <div style={{ padding: '16px 20px', borderRadius: 18, background: CPJ.white, border: `2.5px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 23, fontWeight: 700, textAlign: 'center' }}>
@@ -842,15 +691,12 @@ const Slide08TipsPelukis: Page = () => (
           <div style={{ ...row, gap: 12 }}>
             <IconCross size={34} />
             <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700, color: '#991B1B' }}>
-              JANGAN (TERHAPUS!)
+              JANGAN (LUPA SIMPAN!)
             </span>
           </div>
 
-          <div style={{ height: 260, borderRadius: 22, background: CPJ.white, border: `3px dashed ${CPJ.coral}`, ...centerCol, gap: 14 }}>
-            <IconCross size={72} />
-            <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700, color: '#991B1B' }}>
-              Gambar Terhapus!
-            </span>
+          <div style={{ height: 260, borderRadius: 22, background: CPJ.white, border: `3px dashed ${CPJ.coral}`, overflow: 'hidden', ...centerCol }}>
+            <img src={imgPaintSketchFull} alt="Gambar belum disimpan" style={{ width: '100%', height: '100%', objectFit: 'contain', opacity: 0.75 }} />
           </div>
 
           <div style={{ padding: '16px 20px', borderRadius: 18, background: CPJ.white, border: `2.5px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 23, fontWeight: 700, textAlign: 'center' }}>
@@ -900,19 +746,14 @@ const Slide09MisiPraktik: Page = () => {
               position: 'relative',
               overflow: 'hidden',
               padding: 0,
+              background: CPJ.white,
             }}
           >
-            <DreamHouseBackdropSvg width="100%" height="100%" />
-            <div
-              style={{
-                position: 'absolute',
-                left: 140,
-                bottom: jumping ? 95 : 22,
-                transition: 'bottom 240ms cubic-bezier(0.22, 1, 0.36, 1)',
-              }}
-            >
-              <CuteMonsterSvg size={220} bodyColor={CPJ.lavender} />
-            </div>
+            <img
+              src={jumping ? imgPaintColoredFull : imgPaintSketchFull}
+              alt={jumping ? 'Monster sudah diwarnai di Paint Editor' : 'Sketsa Monster di Paint Editor'}
+              style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+            />
           </button>
 
           <button
@@ -935,7 +776,7 @@ const Slide09MisiPraktik: Page = () => {
             }}
           >
             <IconFlag size={26} />
-            <span>{jumping ? 'Turunkan Monster!' : 'Lompatkan Monstermu!'}</span>
+            <span>{jumping ? 'Lihat Sketsa Awal!' : 'Warnai Monstermu!'}</span>
           </button>
         </div>
       }
@@ -959,8 +800,6 @@ const Slide09MisiPraktik: Page = () => {
 // SLIDE 10 — Lencana Juara Pertemuan 19
 // ============================================================================
 const Slide10Lencana: Page = () => {
-  const live = useIsActivePage();
-
   return (
     <StandardSlide
       theme="celebrate"
@@ -975,52 +814,15 @@ const Slide10Lencana: Page = () => {
             width: '100%',
             height: '100%',
             ...centerCol,
-            justifyContent: 'space-around',
+            justifyContent: 'center',
             textAlign: 'center',
           }}
         >
-          <div style={{ ...row, gap: 36, alignItems: 'center' }}>
-            <div style={{ animation: live ? 'cpj-hop 2.4s ease-in-out infinite' : undefined }}>
-              <svg width={260} height={260} viewBox="0 0 240 240" fill="none">
-                <path d="M84 152 L66 222 L98 202 L114 224 L118 160 Z" fill={CPJ.sky} stroke={CPJ.charcoal} strokeWidth={4} strokeLinejoin="round" />
-                <path d="M156 152 L174 222 L142 202 L126 224 L122 160 Z" fill={CPJ.lavender} stroke={CPJ.charcoal} strokeWidth={4} strokeLinejoin="round" />
-                <circle cx="120" cy="108" r="82" fill={CPJ.sunny} stroke={CPJ.charcoal} strokeWidth={5} />
-                <circle cx="120" cy="108" r="68" fill="#FEF9C3" stroke={CPJ.charcoal} strokeWidth={3.5} />
-                <path
-                  d="M120 62 C86 62, 62 84, 62 110 C62 134, 84 152, 114 152 C126 152, 130 144, 128 136 C126 128, 134 124, 144 128 C160 134, 178 122, 178 104 C178 78, 152 62, 120 62 Z"
-                  fill={CPJ.white}
-                  stroke={CPJ.charcoal}
-                  strokeWidth={3.8}
-                />
-                <circle cx="88" cy="96" r="8" fill={CPJ.coral} stroke={CPJ.charcoal} strokeWidth={2.2} />
-                <circle cx="108" cy="80" r="8" fill={CPJ.sky} stroke={CPJ.charcoal} strokeWidth={2.2} />
-                <circle cx="136" cy="82" r="8" fill={CPJ.teal} stroke={CPJ.charcoal} strokeWidth={2.2} />
-                <circle cx="154" cy="102" r="8" fill={CPJ.lavender} stroke={CPJ.charcoal} strokeWidth={2.2} />
-                <circle cx="100" cy="122" r="14" fill={CPJ.lavender} stroke={CPJ.charcoal} strokeWidth={2.8} />
-                <circle cx="96" cy="120" r="2.2" fill={CPJ.white} />
-                <circle cx="104" cy="120" r="2.2" fill={CPJ.white} />
-                <path d="M95 127 Q100 131 105 127" stroke={CPJ.white} strokeWidth={2} strokeLinecap="round" fill="none" />
-                <path d="M136 144 L176 74 L184 80 L146 148 Z" fill={CPJ.orange} stroke={CPJ.charcoal} strokeWidth={3} strokeLinejoin="round" />
-              </svg>
-            </div>
-            <TicCatSvg size={220} waving />
-          </div>
-
-          <div
-            style={{
-              padding: '16px 38px',
-              borderRadius: 99,
-              background: CPJ.sunnyBright,
-              border: `3.5px solid ${CPJ.charcoal}`,
-              boxShadow: CPJ.softShadow,
-              fontFamily: 'var(--osd-font-display)',
-              fontSize: 34,
-              fontWeight: 700,
-              color: CPJ.charcoal,
-            }}
-          >
-            Lencana Seniman Paint Editor
-          </div>
+          <img
+            src={imgBikoPaintbrushBadge}
+            alt="Biko memegang kuas cat merayakan kemenangan"
+            style={{ height: 480, objectFit: 'contain' }}
+          />
         </div>
       }
       descTitle="Kamu Hebat!"
@@ -1033,8 +835,7 @@ const Slide10Lencana: Page = () => {
         </>,
         <>Siap petualangan baru!</>,
       ]}
-      mascot="jump"
-      mascotAlt="Biko melompat gembira"
+      mascot={null}
     />
   );
 };
@@ -1045,10 +846,6 @@ const Slide10Lencana: Page = () => {
 export const notes: (string | undefined)[] = [
   `Selamat datang di Pertemuan 19 — Studio Pelukis Cilik! 🎨
 Hari ini anak-anak akan menjadi seniman cilik di Paint Editor ScratchJr untuk menggambar Monster Lucu dan mewarnai Rumah Impian!`,
-
-  `Dua misi seru hari ini:
-1. Menggambar karakter Monster Lucu buatan sendiri.
-2. Mewarnai latar Rumah Impian di Paint Editor!`,
 
   `Kenalan sama Paint Editor:
 Ajak anak-anak mengetuk ikon Kuas Cat di sebelah slot karakter atau latar kosong untuk masuk ke studio gambar!`,
@@ -1083,7 +880,6 @@ export const meta: SlideMeta = {
 
 export default [
   Slide01Cover,
-  Slide02Misi,
   Slide03PaintEditor,
   Slide04JurusMonster,
   Slide05EmberCat,
