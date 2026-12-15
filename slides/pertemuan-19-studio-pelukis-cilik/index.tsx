@@ -11,7 +11,6 @@ import {
   CPJ,
   abs,
 } from '../../components/CleanSlideKit';
-import imgPaintbrushBtn from '../../Gambar/pekan 19/P-19_00.png';
 import imgPaintSketchFull from '../../Gambar/pekan 19/Screenshot 2026-12-15 110127.png';
 import imgShapesBar from '../../Gambar/pekan 19/Screenshot 2026-12-15 110148.png';
 import imgThicknessBar from '../../Gambar/pekan 19/Screenshot 2026-12-15 110154.png';
@@ -19,6 +18,12 @@ import imgRightToolsMove from '../../Gambar/pekan 19/Screenshot 2026-12-15 11020
 import imgFillActiveBtn from '../../Gambar/pekan 19/Screenshot 2026-12-15 110225.png';
 import imgMonsterColored from '../../Gambar/pekan 19/Screenshot 2026-12-15 110337.png';
 import imgPaintColoredFull from '../../Gambar/pekan 19/Screenshot 2026-12-15 110351.png';
+import imgMonsterBrushBtn from '../../Gambar/pekan 19/Screenshot 2026-12-15 112224.png';
+import imgColorPaletteBar from '../../Gambar/pekan 19/Screenshot 2026-12-15 112252.png';
+import imgHouseBrushBtn from '../../Gambar/pekan 19/Screenshot 2026-12-15 113232.png';
+import imgHouseColored from '../../Gambar/pekan 19/Screenshot 2026-12-15 113254.png';
+import imgHouseEditorFull from '../../Gambar/pekan 19/Screenshot 2026-12-15 113303.png';
+import imgHouseSketch from '../../Gambar/pekan 19/Screenshot 2026-12-15 113404.png';
 import imgBikoPaintbrushBadge from '../../assets/biko/biko-paintbrush-badge.png';
 
 export const design = CLEAN_DESIGN;
@@ -299,7 +304,7 @@ const Slide03PaintEditor: Page = () => (
             gap: 20,
           }}
         >
-          <img src={imgPaintbrushBtn} alt="Klik ikon Kuas Cat pada karakter" style={{ height: 270, objectFit: 'contain', borderRadius: 18, border: `2.5px solid ${CPJ.charcoal}` }} />
+          <img src={imgMonsterBrushBtn} alt="Klik ikon Kuas Cat pada karakter Monster" style={{ height: 270, objectFit: 'contain', borderRadius: 18, border: `2.5px solid ${CPJ.charcoal}` }} />
 
           <IconArrowRight size={48} />
 
@@ -452,7 +457,7 @@ const Slide05EmberCat: Page = () => {
         </>
       }
       visual={
-        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 20 }}>
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 18 }}>
           <div
             style={{
               flex: 1,
@@ -470,7 +475,19 @@ const Slide05EmberCat: Page = () => {
               <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 25, fontWeight: 700 }}>Ember Cat</span>
             </div>
 
-            <img src={imgPaintColoredFull} alt="Mewarnai Monster dengan palet warna" style={{ height: 390, maxWidth: '75%', objectFit: 'contain', borderRadius: 16 }} />
+            <img src={imgMonsterColored} alt="Monster berwarna cerah" style={{ height: 290, objectFit: 'contain', borderRadius: 16 }} />
+          </div>
+
+          <div
+            style={{
+              padding: '12px 18px',
+              borderRadius: 22,
+              background: CPJ.white,
+              border: `3px solid ${CPJ.charcoal}`,
+              ...centerCol,
+            }}
+          >
+            <img src={imgColorPaletteBar} alt="Palet warna ScratchJr" style={{ width: '100%', maxHeight: 110, objectFit: 'contain' }} />
           </div>
         </div>
       }
@@ -620,21 +637,21 @@ const Slide07RumahImpian: Page = () => (
 
         <div style={{ flex: 1, display: 'flex', gap: 18, alignItems: 'center' }}>
           <div style={{ flex: 1, height: '100%', borderRadius: 22, background: '#EFF6FF', border: `3px solid ${CPJ.charcoal}`, padding: 12, ...centerCol, gap: 12 }}>
-            <img src={imgPaintbrushBtn} alt="Klik Kuas Cat" style={{ maxHeight: 200, maxWidth: '100%', objectFit: 'contain', borderRadius: 12 }} />
+            <img src={imgHouseBrushBtn} alt="Klik Kuas Cat pada Rumah" style={{ maxHeight: 200, maxWidth: '100%', objectFit: 'contain', borderRadius: 12 }} />
             <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>Buka Kanvas</span>
           </div>
 
           <IconArrowRight size={32} />
 
           <div style={{ flex: 1.3, height: '100%', borderRadius: 22, background: CPJ.white, border: `3px solid ${CPJ.charcoal}`, padding: 14, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'center' }}>
-            <img src={imgPaintColoredFull} alt="Gambar dan warnai di Paint Editor" style={{ width: '100%', maxHeight: 225, objectFit: 'contain', borderRadius: 14 }} />
+            <img src={imgHouseEditorFull} alt="Mewarnai Rumah Impian di Paint Editor" style={{ width: '100%', maxHeight: 225, objectFit: 'contain', borderRadius: 14 }} />
             <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, marginTop: 8 }}>Warnai Cantik!</span>
           </div>
 
           <IconArrowRight size={32} />
 
           <div style={{ flex: 1, height: '100%', borderRadius: 22, background: '#ECFDF5', border: `3px solid ${CPJ.teal}`, padding: 12, ...centerCol, gap: 12 }}>
-            <img src={imgMonsterColored} alt="Hasil karakter siap dipakai" style={{ maxHeight: 200, maxWidth: '100%', objectFit: 'contain', borderRadius: 12 }} />
+            <img src={imgHouseColored} alt="Rumah Impian selesai diwarnai" style={{ maxHeight: 200, maxWidth: '100%', objectFit: 'contain', borderRadius: 12 }} />
             <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>Siap Dipakai!</span>
           </div>
         </div>
@@ -679,7 +696,7 @@ const Slide08TipsPelukis: Page = () => (
           </div>
 
           <div style={{ height: 260, borderRadius: 22, border: `3px solid ${CPJ.charcoal}`, overflow: 'hidden', background: CPJ.white, ...centerCol }}>
-            <img src={imgPaintColoredFull} alt="Gambar monster sudah diwarnai rapi" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+            <img src={imgHouseColored} alt="Rumah Impian sudah diwarnai rapi" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
           </div>
 
           <div style={{ padding: '16px 20px', borderRadius: 18, background: CPJ.white, border: `2.5px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 23, fontWeight: 700, textAlign: 'center' }}>
@@ -696,7 +713,7 @@ const Slide08TipsPelukis: Page = () => (
           </div>
 
           <div style={{ height: 260, borderRadius: 22, background: CPJ.white, border: `3px dashed ${CPJ.coral}`, overflow: 'hidden', ...centerCol }}>
-            <img src={imgPaintSketchFull} alt="Gambar belum disimpan" style={{ width: '100%', height: '100%', objectFit: 'contain', opacity: 0.75 }} />
+            <img src={imgHouseSketch} alt="Rumah Impian belum selesai diwarnai" style={{ width: '100%', height: '100%', objectFit: 'contain', opacity: 0.78 }} />
           </div>
 
           <div style={{ padding: '16px 20px', borderRadius: 18, background: CPJ.white, border: `2.5px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 23, fontWeight: 700, textAlign: 'center' }}>
