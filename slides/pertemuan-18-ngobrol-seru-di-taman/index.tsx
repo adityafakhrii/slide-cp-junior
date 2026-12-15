@@ -22,6 +22,7 @@ import imgCatOrangeBar from '../../Gambar/pekan 18/Screenshot 2026-12-15 101840.
 import imgCodeBoyHi from '../../Gambar/pekan 18/Screenshot 2026-12-15 102313.png';
 import imgCodeBoyMorning from '../../Gambar/pekan 18/Screenshot 2026-12-15 103221.png';
 import imgCodeGirlWaitMorning from '../../Gambar/pekan 18/Screenshot 2026-12-15 103245.png';
+import imgStageBoyLetsGo from '../../Gambar/pekan 18/Screenshot 2026-12-15 103949.png';
 import imgBikoVictoryBadge from '../../assets/biko/biko-victory-badge.png';
 
 export const design = CLEAN_DESIGN;
@@ -899,15 +900,19 @@ const Slide08TipsCerita: Page = () => (
 // SLIDE 09 — Misi Praktik: Ngobrol Seru di Taman!
 // ============================================================================
 const Slide09MisiPraktik: Page = () => {
-  const [step, setStep] = useState<'idle' | 'tic' | 'rabbit'>('idle');
+  const [step, setStep] = useState<'idle' | 'girl1' | 'girl2' | 'boy'>('idle');
 
   useEffect(() => {
     if (step === 'idle') return;
-    if (step === 'tic') {
-      const t = setTimeout(() => setStep('rabbit'), 1200);
+    if (step === 'girl1') {
+      const t = setTimeout(() => setStep('girl2'), 1200);
       return () => clearTimeout(t);
     }
-    if (step === 'rabbit') {
+    if (step === 'girl2') {
+      const t = setTimeout(() => setStep('boy'), 1200);
+      return () => clearTimeout(t);
+    }
+    if (step === 'boy') {
       const t = setTimeout(() => setStep('idle'), 1500);
       return () => clearTimeout(t);
     }
@@ -923,11 +928,27 @@ const Slide09MisiPraktik: Page = () => {
       }
       visual={
         <div style={{ width: '100%', height: '100%', display: 'grid', gridTemplateColumns: '1.15fr 1fr', gap: 24, alignItems: 'center' }}>
-          <div style={{ height: '100%', borderRadius: 24, border: `3.5px solid ${CPJ.charcoal}`, position: 'relative', overflow: 'hidden', background: CPJ.white }}>
+          <div style={{ height: '100%', borderRadius: 24, border: `3.5px solid ${CPJ.charcoal}`, position: 'relative', overflow: 'hidden', background: CPJ.white, ...centerCol }}>
             <img
-              src={step === 'tic' ? imgStageGirlMorning : step === 'rabbit' ? imgStageGirlPlay : imgCoverStageBoth}
-              alt={step === 'tic' ? 'Sapaan pagi' : step === 'rabbit' ? 'Ajakan bermain' : 'Dua sahabat di taman'}
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              src={
+                step === 'girl1'
+                  ? imgStageGirlMorning
+                  : step === 'girl2'
+                    ? imgStageGirlPlay
+                    : step === 'boy'
+                      ? imgStageBoyLetsGo
+                      : imgCoverStageBoth
+              }
+              alt={
+                step === 'girl1'
+                  ? 'Anak perempuan menyapa Hii, Good Morning!'
+                  : step === 'girl2'
+                    ? 'Anak perempuan mengajak Lets play with me'
+                    : step === 'boy'
+                      ? 'Anak laki-laki membalas Lets go!'
+                      : 'Dua sahabat di taman'
+              }
+              style={{ width: '100%', height: '100%', objectFit: 'contain' }}
             />
           </div>
 
@@ -937,12 +958,12 @@ const Slide09MisiPraktik: Page = () => {
                 padding: '12px 16px',
                 borderRadius: 20,
                 background: CPJ.white,
-                border: `3.5px solid ${step === 'tic' ? CPJ.teal : CPJ.charcoal}`,
-                boxShadow: step === 'tic' ? `0 0 0 4px ${CPJ.sunny}` : undefined,
+                border: `3.5px solid ${step === 'girl1' || step === 'girl2' ? CPJ.teal : CPJ.charcoal}`,
+                boxShadow: step === 'girl1' || step === 'girl2' ? `0 0 0 4px ${CPJ.sunny}` : undefined,
                 ...centerCol,
               }}
             >
-              <img src={imgCodeBoyMorning} alt="Kode Anak Laki-laki menyapa duluan" style={{ width: '100%', maxHeight: 115, objectFit: 'contain' }} />
+              <img src={imgCodeGirlPlay} alt="Kode Anak Perempuan" style={{ width: '100%', maxHeight: 115, objectFit: 'contain' }} />
             </div>
 
             <div
@@ -950,17 +971,17 @@ const Slide09MisiPraktik: Page = () => {
                 padding: '12px 16px',
                 borderRadius: 20,
                 background: CPJ.white,
-                border: `3.5px solid ${step === 'rabbit' ? CPJ.teal : CPJ.charcoal}`,
-                boxShadow: step === 'rabbit' ? `0 0 0 4px ${CPJ.sunny}` : undefined,
+                border: `3.5px solid ${step === 'boy' ? CPJ.teal : CPJ.charcoal}`,
+                boxShadow: step === 'boy' ? `0 0 0 4px ${CPJ.sunny}` : undefined,
                 ...centerCol,
               }}
             >
-              <img src={imgCodeGirlWaitMorning} alt="Kode Anak Perempuan menunggu lalu menjawab" style={{ width: '100%', maxHeight: 115, objectFit: 'contain' }} />
+              <img src={imgCodeBoyHi} alt="Kode Anak Laki-laki" style={{ width: '100%', maxHeight: 115, objectFit: 'contain' }} />
             </div>
 
             <button
               type="button"
-              onClick={() => setStep('tic')}
+              onClick={() => setStep('girl1')}
               className="cpj-card-btn"
               style={{
                 padding: '16px 24px',
