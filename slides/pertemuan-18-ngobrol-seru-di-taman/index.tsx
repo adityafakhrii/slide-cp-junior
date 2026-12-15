@@ -20,6 +20,8 @@ import imgCodeGirlPlay from '../../Gambar/pekan 18/Screenshot 2026-12-15 101633.
 import imgStageGirlPlay from '../../Gambar/pekan 18/Screenshot 2026-12-15 101649.png';
 import imgCatOrangeBar from '../../Gambar/pekan 18/Screenshot 2026-12-15 101840.png';
 import imgCodeBoyHi from '../../Gambar/pekan 18/Screenshot 2026-12-15 102313.png';
+import imgCodeBoyMorning from '../../Gambar/pekan 18/Screenshot 2026-12-15 103221.png';
+import imgCodeGirlWaitMorning from '../../Gambar/pekan 18/Screenshot 2026-12-15 103245.png';
 import imgBikoVictoryBadge from '../../assets/biko/biko-victory-badge.png';
 
 export const design = CLEAN_DESIGN;
@@ -767,12 +769,12 @@ const Slide07ResepDialog: Page = () => (
           }}
         >
           <div style={{ minWidth: 230 }}>
-            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700 }}>1. Anak Perempuan</div>
-            <div style={{ fontSize: 21, fontWeight: 700, color: CPJ.muted }}>Sapa, tunggu 15, ajak main!</div>
+            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700 }}>1. Anak Laki-laki</div>
+            <div style={{ fontSize: 21, fontWeight: 700, color: CPJ.muted }}>Menyapa duluan!</div>
           </div>
 
           <div style={{ flex: 1, background: CPJ.white, borderRadius: 18, padding: '10px 14px', border: `2.5px solid ${CPJ.charcoal}`, ...centerCol }}>
-            <img src={imgCodeGirlPlay} alt="Kode Anak Perempuan menyapa dan mengajak bermain" style={{ width: '100%', maxHeight: 130, objectFit: 'contain' }} />
+            <img src={imgCodeBoyMorning} alt="Kode Anak Laki-laki menyapa Hi, Good Morning!" style={{ width: '100%', maxHeight: 130, objectFit: 'contain' }} />
           </div>
         </div>
 
@@ -789,12 +791,12 @@ const Slide07ResepDialog: Page = () => (
           }}
         >
           <div style={{ minWidth: 230 }}>
-            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700 }}>2. Anak Laki-laki</div>
-            <div style={{ fontSize: 21, fontWeight: 700, color: CPJ.muted }}>Membalas sapaan!</div>
+            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700 }}>2. Anak Perempuan</div>
+            <div style={{ fontSize: 21, fontWeight: 700, color: CPJ.muted }}>Tunggu 20, lalu menjawab!</div>
           </div>
 
           <div style={{ flex: 1, background: CPJ.white, borderRadius: 18, padding: '10px 14px', border: `2.5px solid ${CPJ.charcoal}`, ...centerCol }}>
-            <img src={imgCodeBoyHi} alt="Kode Anak Laki-laki membalas sapaan" style={{ width: '100%', maxHeight: 130, objectFit: 'contain' }} />
+            <img src={imgCodeGirlWaitMorning} alt="Kode Anak Perempuan menunggu 20 lalu menjawab Hii, Good Morning!" style={{ width: '100%', maxHeight: 130, objectFit: 'contain' }} />
           </div>
         </div>
       </div>
@@ -802,10 +804,10 @@ const Slide07ResepDialog: Page = () => (
     descTitle="Resep Dialog:"
     bullets={[
       <>
-        Anak PR: <InlineHighlight color={CPJ.lavenderLight}>Say</InlineHighlight> + <InlineHighlight color={CPJ.orangeLight}>Wait 15</InlineHighlight>
+        Anak LK: <InlineHighlight color={CPJ.lavenderLight}>Say</InlineHighlight> langsung
       </>,
       <>
-        Anak LK: <InlineHighlight color={CPJ.tealLight}>Balas sapaan</InlineHighlight>
+        Anak PR: <InlineHighlight color={CPJ.orangeLight}>Wait 20</InlineHighlight> + Say
       </>,
     ]}
     mascot="point-left"
@@ -940,7 +942,7 @@ const Slide09MisiPraktik: Page = () => {
                 ...centerCol,
               }}
             >
-              <img src={imgCodeGirlPlay} alt="Kode Anak Perempuan" style={{ width: '100%', maxHeight: 115, objectFit: 'contain' }} />
+              <img src={imgCodeBoyMorning} alt="Kode Anak Laki-laki menyapa duluan" style={{ width: '100%', maxHeight: 115, objectFit: 'contain' }} />
             </div>
 
             <div
@@ -953,7 +955,7 @@ const Slide09MisiPraktik: Page = () => {
                 ...centerCol,
               }}
             >
-              <img src={imgCodeBoyHi} alt="Kode Anak Laki-laki" style={{ width: '100%', maxHeight: 115, objectFit: 'contain' }} />
+              <img src={imgCodeGirlWaitMorning} alt="Kode Anak Perempuan menunggu lalu menjawab" style={{ width: '100%', maxHeight: 115, objectFit: 'contain' }} />
             </div>
 
             <button
