@@ -1,21 +1,25 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import type { Page, SlideMeta } from '@open-slide/core';
-import { useIsActivePage } from '@open-slide/core';
 import {
   CleanCanvas,
-  CoverSlide,
   StandardSlide,
-  SlideHeading,
   Highlight,
   InlineHighlight,
-  WhiteBox,
-  BulletList,
   BikoCorner,
   CLEAN_DESIGN,
   CLEAN_TRANSITION,
   CPJ,
   abs,
 } from '../../components/CleanSlideKit';
+import imgPage1Panel from '../../Gambar/pekan 20/Screenshot 2026-12-15 114309.png';
+import imgStageHome from '../../Gambar/pekan 20/Screenshot 2026-12-15 114319.png';
+import imgPage1And2Panel from '../../Gambar/pekan 20/Screenshot 2026-12-15 114404.png';
+import imgStageLibrary from '../../Gambar/pekan 20/Screenshot 2026-12-15 114412.png';
+import imgBlockGoPage2 from '../../Gambar/pekan 20/Screenshot 2026-12-15 114442.png';
+import imgBlockGoPage1 from '../../Gambar/pekan 20/Screenshot 2026-12-15 114452.png';
+import imgCodeGoPage2 from '../../Gambar/pekan 20/Screenshot 2026-12-15 114702.png';
+import imgCodeGoPage1 from '../../Gambar/pekan 20/Screenshot 2026-12-15 114713.png';
+import imgBikoVictoryBadge from '../../assets/biko/biko-victory-badge.png';
 
 export const design = CLEAN_DESIGN;
 export const transition = CLEAN_TRANSITION;
@@ -386,163 +390,67 @@ const ScratchJrBlock = ({
 // SLIDE 01 — Sampul Pertemuan (Cover)
 // ============================================================================
 const Slide01Cover: Page = () => (
-  <CoverSlide
-    title={
-      <>
-        Pindah
-        <br />
-        <Highlight>Panggung Petualangan!</Highlight>
-      </>
-    }
-    subtitle="Perjalanan Kucing Tic dari Rumah ke Sekolah Antar-Halaman!"
-    previews={[
-      {
-        label: 'Halaman 1',
-        borderColor: CPJ.sky,
-        visual: <IconHouseMini size={56} />,
-      },
-      {
-        label: 'Blok Merah',
-        borderColor: CPJ.coral,
-        visual: <ScratchJrBlock kind="go-page-2" scale={0.62} />,
-      },
-      {
-        label: 'Halaman 2',
-        borderColor: CPJ.teal,
-        visual: <IconSchoolMini size={56} />,
-      },
-    ]}
-    heroVisual={
-      <div style={{ width: '100%', height: '100%', ...centerCol, gap: 22 }}>
-        <div style={{ ...row, gap: 18, width: '100%', justifyContent: 'center' }}>
-          <div style={{ width: 225, height: 175, borderRadius: 18, border: `3px solid ${CPJ.charcoal}`, position: 'relative', overflow: 'hidden' }}>
-            <HomeStageBackdropSvg />
-            <div style={{ position: 'absolute', left: 10, top: 10, padding: '4px 12px', borderRadius: 99, background: CPJ.white, border: `2px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 16, fontWeight: 700 }}>
-              Hal. 1: Rumah
-            </div>
-            <div style={{ position: 'absolute', right: 8, bottom: 6 }}>
-              <TicCatSvg size={82} />
-            </div>
-          </div>
-
-          <IconArrowRight size={36} />
-
-          <div style={{ width: 225, height: 175, borderRadius: 18, border: `3px solid ${CPJ.charcoal}`, position: 'relative', overflow: 'hidden' }}>
-            <SchoolStageBackdropSvg />
-            <div style={{ position: 'absolute', left: 10, top: 10, padding: '4px 12px', borderRadius: 99, background: CPJ.sunny, border: `2px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 16, fontWeight: 700 }}>
-              Hal. 2: Sekolah
-            </div>
-            <div style={{ position: 'absolute', left: 16, bottom: 6 }}>
-              <TicCatSvg size={82} waving />
-            </div>
-          </div>
-        </div>
-
-        <div style={{ padding: '18px 28px', borderRadius: 24, background: CPJ.coralLight, border: `3px solid ${CPJ.coral}`, ...row, gap: 14 }}>
-          <ScratchJrBlock kind="start-flag" scale={0.78} />
-          <div style={{ marginLeft: -14 }}>
-            <ScratchJrBlock kind="move-right" num={6} scale={0.78} />
-          </div>
-          <div style={{ marginLeft: -14 }}>
-            <ScratchJrBlock kind="go-page-2" scale={0.78} activeGlow />
-          </div>
-        </div>
-      </div>
-    }
-    mascot="wave"
-  />
-);
-
-// ============================================================================
-// SLIDE 02 — Misi Hari Ini
-// ============================================================================
-const Slide02Misi: Page = () => (
-  <StandardSlide
-    theme="skyMint"
-    title={
-      <>
-        Apa Misi Kita <Highlight>Hari Ini?</Highlight>
-      </>
-    }
-    visual={
-      <div style={{ width: '100%', height: '100%', display: 'flex', gap: 28, alignItems: 'stretch' }}>
-        <div
+  <CleanCanvas theme="cover">
+    <div
+      style={{
+        ...abs(96, 86, 1728, 900),
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 28,
+      }}
+    >
+      <h1
+        style={{
+          margin: 0,
+          textAlign: 'center',
+          fontFamily: 'var(--osd-font-display)',
+          fontSize: 72,
+          fontWeight: 800,
+          lineHeight: 1.12,
+          letterSpacing: '-0.025em',
+          color: CPJ.charcoal,
+          textShadow: '0 4px 0 rgba(255,255,255,0.9)',
+        }}
+      >
+        Pindah{' '}
+        <span
           style={{
-            flex: 1,
-            borderRadius: 24,
-            background: CPJ.skyLight,
-            border: `3.5px solid ${CPJ.sky}`,
-            padding: 28,
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            textAlign: 'center',
+            display: 'inline-block',
+            background: CPJ.sunnyBright,
+            padding: '2px 24px 10px',
+            borderRadius: 22,
+            border: `4.5px solid ${CPJ.charcoal}`,
+            boxShadow: '0 8px 0 rgba(30,30,44,0.16)',
           }}
         >
-          <div style={{ padding: '8px 24px', borderRadius: 99, background: CPJ.sky, color: CPJ.white, border: `2.5px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700 }}>
-            MISI 1
-          </div>
+          Panggung Petualangan!
+        </span>
+      </h1>
 
-          <div style={{ ...row, gap: 18 }}>
-            <div style={{ width: 155, height: 185, borderRadius: 22, background: CPJ.white, border: `3px solid ${CPJ.charcoal}`, ...centerCol, gap: 8 }}>
-              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700, color: '#1D4ED8' }}>1</span>
-              <IconHouseMini size={66} />
-              <span style={{ fontSize: 20, fontWeight: 800 }}>Rumah</span>
-            </div>
-            <div style={{ width: 155, height: 185, borderRadius: 22, background: CPJ.white, border: `3px solid ${CPJ.charcoal}`, ...centerCol, gap: 8 }}>
-              <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700, color: '#047857' }}>2</span>
-              <IconSchoolMini size={66} />
-              <span style={{ fontSize: 20, fontWeight: 800 }}>Sekolah</span>
-            </div>
-          </div>
-
-          <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 34, fontWeight: 700, color: CPJ.charcoal, lineHeight: 1.25 }}>
-            Tambah <InlineHighlight color={CPJ.white}>Halaman Baru</InlineHighlight>
-          </div>
-        </div>
-
-        <div
-          style={{
-            flex: 1,
-            borderRadius: 24,
-            background: CPJ.coralLight,
-            border: `3.5px solid ${CPJ.coral}`,
-            padding: 28,
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            textAlign: 'center',
-          }}
-        >
-          <div style={{ padding: '8px 24px', borderRadius: 99, background: CPJ.coral, color: CPJ.white, border: `2.5px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700 }}>
-            MISI 2
-          </div>
-
-          <div style={{ width: 250, height: 195, borderRadius: 28, background: CPJ.white, border: `3px solid ${CPJ.charcoal}`, ...centerCol }}>
-            <ScratchJrBlock kind="go-page-2" scale={1.3} activeGlow />
-          </div>
-
-          <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 34, fontWeight: 700, color: CPJ.charcoal, lineHeight: 1.25 }}>
-            Pindah ke <InlineHighlight color={CPJ.sunnyLight}>Sekolah!</InlineHighlight>
-          </div>
-        </div>
-      </div>
-    }
-    descTitle="Misi Pindah Panggung"
-    bullets={['Tambah Halaman 2 Sekolah', 'Pakai Blok Merah pindah', 'Jalan dari Rumah ke Sekolah']}
-    bulletColor={CPJ.sky}
-    mascot="point-left"
-  />
+      <img
+        src={imgStageHome}
+        alt="Karakter di panggung Halaman 1 Rumah ScratchJr"
+        draggable={false}
+        style={{
+          width: 980,
+          height: 590,
+          objectFit: 'contain',
+          borderRadius: 24,
+          filter: 'drop-shadow(0 14px 28px rgba(30,30,44,0.14))',
+          display: 'block',
+        }}
+      />
+    </div>
+    <BikoCorner pose="wave" />
+  </CleanCanvas>
 );
 
 // ============================================================================
 // SLIDE 03 — Langkah #1: Tambah Halaman Baru!
 // ============================================================================
 const Slide03HalamanBaru: Page = () => {
-  const live = useIsActivePage();
-
   return (
     <StandardSlide
       theme="sunnySky"
@@ -553,16 +461,9 @@ const Slide03HalamanBaru: Page = () => {
       }
       visual={
         <div style={{ width: '100%', height: '100%', display: 'flex', gap: 32, alignItems: 'center' }}>
-          {/* Simulated Stage Preview on Left */}
           <div style={{ flex: 1, height: '100%', display: 'flex', flexDirection: 'column', gap: 18, justifyContent: 'center' }}>
-            <div style={{ width: '100%', height: 390, borderRadius: 24, border: `3.5px solid ${CPJ.charcoal}`, position: 'relative', overflow: 'hidden' }}>
-              <HomeStageBackdropSvg />
-              <div style={{ position: 'absolute', left: 18, top: 18, padding: '6px 16px', borderRadius: 99, background: CPJ.white, border: `2.5px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
-                Panggung Aktif: Rumah
-              </div>
-              <div style={{ position: 'absolute', left: 190, bottom: 16 }}>
-                <TicCatSvg size={150} waving />
-              </div>
+            <div style={{ width: '100%', height: 390, borderRadius: 24, border: `3.5px solid ${CPJ.charcoal}`, overflow: 'hidden', background: CPJ.white }}>
+              <img src={imgStageHome} alt="Panggung Aktif Halaman 1 Rumah" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             </div>
 
             <div style={{ padding: '16px 24px', borderRadius: 20, background: CPJ.sunnyLight, border: `3px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 26, fontWeight: 700, textAlign: 'center', color: CPJ.charcoal }}>
@@ -570,7 +471,6 @@ const Slide03HalamanBaru: Page = () => {
             </div>
           </div>
 
-          {/* Right Page Sidebar Mockup */}
           <div
             style={{
               width: 340,
@@ -578,45 +478,16 @@ const Slide03HalamanBaru: Page = () => {
               borderRadius: 26,
               background: '#FFFDF7',
               border: `3.5px solid ${CPJ.charcoal}`,
-              padding: 22,
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'space-around',
+              padding: 18,
+              ...centerCol,
             }}
           >
-            <div style={{ width: 250, height: 155, borderRadius: 18, border: `3.5px solid ${CPJ.sky}`, overflow: 'hidden', position: 'relative' }}>
-              <HomeStageBackdropSvg />
-              <div style={{ position: 'absolute', left: 10, top: 10, padding: '3px 12px', borderRadius: 99, background: CPJ.white, border: `2px solid ${CPJ.charcoal}`, fontSize: 17, fontWeight: 800 }}>
-                1: Rumah
-              </div>
-            </div>
-
-            <div
-              style={{
-                width: 96,
-                height: 96,
-                borderRadius: 99,
-                background: CPJ.sunny,
-                border: `4px solid ${CPJ.charcoal}`,
-                ...centerCol,
-                animation: live ? 'cpj20-pulse 1.8s ease-in-out infinite' : undefined,
-              }}
-            >
-              <IconPlusCircle size={58} />
-            </div>
-
-            <div style={{ width: 250, height: 155, borderRadius: 18, border: `3.5px solid ${CPJ.teal}`, overflow: 'hidden', position: 'relative' }}>
-              <SchoolStageBackdropSvg />
-              <div style={{ position: 'absolute', left: 10, top: 10, padding: '3px 12px', borderRadius: 99, background: CPJ.sunny, border: `2px solid ${CPJ.charcoal}`, fontSize: 17, fontWeight: 800 }}>
-                2: Sekolah
-              </div>
-            </div>
+            <img src={imgPage1And2Panel} alt="Panel Halaman 1, Halaman 2, dan tombol Plus" style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: 14 }} />
           </div>
         </div>
       }
       descTitle="Cara Tambah Halaman"
-      bullets={['Klik tombol Plus di kanan', 'Halaman 1 latar Rumah', 'Halaman 2 latar Sekolah']}
+      bullets={['Klik tombol Plus di kanan', 'Halaman 1 latar Rumah', 'Halaman 2 latar Perpustakaan']}
       bulletColor={CPJ.sunny}
       mascot="point-left"
     />
@@ -659,17 +530,16 @@ const Slide04BlokMerah: Page = () => {
             </div>
           </div>
 
-          {/* Big Block Showcase */}
           <div style={{ flex: 1, borderRadius: 26, background: '#FFFDF7', border: `3px solid ${CPJ.charcoal}`, ...row, justifyContent: 'space-around', padding: '0 36px' }}>
             <div style={{ ...centerCol, gap: 16 }}>
-              <ScratchJrBlock kind="go-page-2" scale={1.9} activeGlow />
+              <img src={imgBlockGoPage2} alt="Blok Merah Pindah Halaman 2" style={{ height: 180, objectFit: 'contain' }} />
               <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700, color: '#991B1B' }}>
                 Blok Pindah Halaman 2
               </span>
             </div>
 
-            <div style={{ width: 320, height: 260, borderRadius: 22, border: `3px solid ${CPJ.charcoal}`, overflow: 'hidden', position: 'relative' }}>
-              <SchoolStageBackdropSvg />
+            <div style={{ width: 340, height: 260, borderRadius: 22, border: `3px solid ${CPJ.charcoal}`, overflow: 'hidden', position: 'relative', background: CPJ.white }}>
+              <img src={imgStageLibrary} alt="Tujuan Halaman 2 Perpustakaan" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               <div style={{ position: 'absolute', left: 16, top: 16, padding: '6px 16px', borderRadius: 99, background: CPJ.sunny, border: `2.5px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 20, fontWeight: 700 }}>
                 Tujuan: Halaman 2
               </div>
@@ -700,7 +570,7 @@ const Slide05JurusPindah: Page = () => (
       <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 24 }}>
         <div style={{ display: 'flex', gap: 20 }}>
           {[
-            { num: '1', bg: CPJ.skyLight, badge: CPJ.sky, text: 'Buat Hal. 2 Sekolah' },
+            { num: '1', bg: CPJ.skyLight, badge: CPJ.sky, text: 'Buat Hal. 2 Perpustakaan' },
             { num: '2', bg: CPJ.sunnyLight, badge: CPJ.sunny, text: 'Kembali ke Hal. 1' },
             { num: '3', bg: CPJ.coralLight, badge: CPJ.coral, text: 'Pasang Blok Halaman 2' },
           ].map((item) => (
@@ -715,23 +585,15 @@ const Slide05JurusPindah: Page = () => (
           ))}
         </div>
 
-        <div style={{ flex: 1, borderRadius: 26, background: CPJ.skyLight, border: `3px solid ${CPJ.charcoal}`, padding: '24px 30px', ...centerCol, gap: 26 }}>
+        <div style={{ flex: 1, borderRadius: 26, background: CPJ.white, border: `3px solid ${CPJ.charcoal}`, padding: '20px 30px', ...centerCol, gap: 18 }}>
           <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 28, fontWeight: 700, color: CPJ.charcoal }}>
             Rangkaian Kode di Halaman 1 (Rumah):
           </div>
 
-          <div style={{ ...row, alignItems: 'flex-start', justifyContent: 'center' }}>
-            <ScratchJrBlock kind="start-flag" scale={1.5} />
-            <div style={{ marginLeft: -22 }}>
-              <ScratchJrBlock kind="move-right" num={6} scale={1.5} />
-            </div>
-            <div style={{ marginLeft: -22 }}>
-              <ScratchJrBlock kind="go-page-2" scale={1.5} activeGlow />
-            </div>
-          </div>
+          <img src={imgCodeGoPage2} alt="Rangkaian kode Bendera, Jalan Kiri 10, dan Pindah Halaman 2" style={{ width: '100%', maxHeight: 180, objectFit: 'contain' }} />
 
-          <div style={{ padding: '12px 26px', borderRadius: 99, background: CPJ.white, border: `2.5px solid ${CPJ.teal}`, fontFamily: 'var(--osd-font-display)', fontSize: 23, fontWeight: 700, color: '#065F46' }}>
-            Jalan 6 langkah, lalu panggung langsung pindah ke Sekolah!
+          <div style={{ padding: '12px 26px', borderRadius: 99, background: CPJ.tealLight, border: `2.5px solid ${CPJ.teal}`, fontFamily: 'var(--osd-font-display)', fontSize: 23, fontWeight: 700, color: '#065F46' }}>
+            Jalan 10 langkah, lalu panggung langsung pindah ke Halaman 2!
           </div>
         </div>
       </div>
@@ -790,7 +652,7 @@ const Slide06AyoTebak: Page = () => {
                 PILIHAN A
               </div>
               <div style={{ marginTop: 18 }}>
-                <ScratchJrBlock kind="go-page-2" scale={1.35} />
+                <img src={imgBlockGoPage2} alt="Blok Pindah Halaman 2" style={{ height: 140, objectFit: 'contain' }} />
               </div>
               <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700, color: CPJ.charcoal }}>
                 Pindah Halaman 2
@@ -824,15 +686,15 @@ const Slide06AyoTebak: Page = () => {
                 PILIHAN B
               </div>
               <div style={{ marginTop: 18 }}>
-                <ScratchJrBlock kind="end-plain" scale={1.35} />
+                <img src={imgBlockGoPage1} alt="Blok Pindah Halaman 1" style={{ height: 140, objectFit: 'contain' }} />
               </div>
               <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700, color: CPJ.charcoal }}>
-                Blok Selesai
+                Pindah Halaman 1
               </div>
               {picked === 'B' && (
                 <div style={{ ...row, gap: 8, padding: '8px 18px', borderRadius: 99, background: CPJ.coral, color: CPJ.white, border: `2.5px solid ${CPJ.charcoal}`, fontSize: 19, fontWeight: 800 }}>
                   <IconCross size={22} />
-                  <span>Blok ini cuma berhenti!</span>
+                  <span>Ini kembali ke Halaman 1!</span>
                 </div>
               )}
             </button>
@@ -851,46 +713,33 @@ const Slide06AyoTebak: Page = () => {
 // SLIDE 07 — Lanjutkan Cerita di Halaman 2!
 // ============================================================================
 const Slide07CeritaSekolah: Page = () => {
-  const live = useIsActivePage();
-
   return (
     <StandardSlide
       theme="skySunny"
       title={
         <>
-          Sampai di <Highlight>Sekolah!</Highlight>
+          Sampai di <Highlight>Halaman 2!</Highlight>
         </>
       }
       visual={
-        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 22 }}>
-          <div style={{ width: '100%', height: 395, borderRadius: 24, border: `3.5px solid ${CPJ.charcoal}`, position: 'relative', overflow: 'hidden' }}>
-            <SchoolStageBackdropSvg />
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 18 }}>
+          <div style={{ width: '100%', height: 370, borderRadius: 24, border: `3.5px solid ${CPJ.charcoal}`, position: 'relative', overflow: 'hidden', background: CPJ.white }}>
+            <img src={imgStageLibrary} alt="Halaman 2 Perpustakaan" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             <div style={{ position: 'absolute', left: 20, top: 18, padding: '6px 18px', borderRadius: 99, background: CPJ.sunny, border: `2.5px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700 }}>
-              HALAMAN 2: SEKOLAH
-            </div>
-            <div style={{ position: 'absolute', left: 320, bottom: 18, animation: live ? 'cpj-hop 2.2s ease-in-out infinite' : undefined }}>
-              <TicCatSvg size={160} waving sayCaption="Hore, sampai sekolah!" />
+              HALAMAN 2: PERPUSTAKAAN
             </div>
           </div>
 
-          <div style={{ flex: 1, borderRadius: 24, background: CPJ.skyLight, border: `3px solid ${CPJ.charcoal}`, padding: '16px 28px', ...centerCol, gap: 10 }}>
+          <div style={{ flex: 1, borderRadius: 24, background: CPJ.white, border: `3px solid ${CPJ.charcoal}`, padding: '12px 24px', ...centerCol, gap: 8 }}>
             <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 22, fontWeight: 700, color: CPJ.charcoal }}>
               Rangkaian Kode di Halaman 2:
             </div>
-            <div style={{ ...row, alignItems: 'flex-start' }}>
-              <ScratchJrBlock kind="start-flag" scale={1.15} />
-              <div style={{ marginLeft: -14 }}>
-                <ScratchJrBlock kind="move-right" num={3} scale={1.15} />
-              </div>
-              <div style={{ marginLeft: -14 }}>
-                <ScratchJrBlock kind="say" sayText="Sampai!" scale={1.15} />
-              </div>
-            </div>
+            <img src={imgCodeGoPage1} alt="Kode di Halaman 2 untuk kembali ke Halaman 1" style={{ width: '100%', maxHeight: 115, objectFit: 'contain' }} />
           </div>
         </div>
       }
-      descTitle="Cerita di Sekolah"
-      bullets={['Pasang Bendera Hijau lagi', 'Jalan masuk ke sekolah', 'Ucapkan Hore sampai sekolah']}
+      descTitle="Cerita Halaman 2"
+      bullets={['Pasang Bendera Hijau lagi', 'Jalan di Halaman 2', 'Bisa kembali ke Hal. 1']}
       bulletColor={CPJ.teal}
       mascot="thumbs-up"
     />
@@ -921,20 +770,10 @@ const Slide08TipsPindah: Page = () => (
             Buat Halaman 2 dulu, lalu jalankan dari Halaman 1!
           </div>
 
-          <div style={{ borderRadius: 20, background: CPJ.white, border: `3px solid ${CPJ.charcoal}`, padding: 16, ...row, justifyContent: 'space-around' }}>
-            <div style={{ width: 145, height: 110, borderRadius: 14, border: `2.5px solid ${CPJ.charcoal}`, overflow: 'hidden', position: 'relative' }}>
-              <HomeStageBackdropSvg />
-              <div style={{ position: 'absolute', right: 8, bottom: 2 }}>
-                <TicCatSvg size={58} />
-              </div>
-            </div>
+          <div style={{ borderRadius: 20, background: CPJ.white, border: `3px solid ${CPJ.charcoal}`, padding: 14, ...row, justifyContent: 'space-around', gap: 10 }}>
+            <img src={imgStageHome} alt="Halaman 1 Rumah" style={{ width: 150, height: 115, objectFit: 'cover', borderRadius: 12, border: `2.5px solid ${CPJ.charcoal}` }} />
             <IconArrowRight size={32} />
-            <div style={{ width: 145, height: 110, borderRadius: 14, border: `2.5px solid ${CPJ.charcoal}`, overflow: 'hidden', position: 'relative' }}>
-              <SchoolStageBackdropSvg />
-              <div style={{ position: 'absolute', left: 10, bottom: 2 }}>
-                <TicCatSvg size={58} waving />
-              </div>
-            </div>
+            <img src={imgStageLibrary} alt="Halaman 2 Perpustakaan" style={{ width: 150, height: 115, objectFit: 'cover', borderRadius: 12, border: `2.5px solid ${CPJ.charcoal}` }} />
           </div>
         </div>
 
@@ -949,10 +788,10 @@ const Slide08TipsPindah: Page = () => (
             Mencari blok pindah sebelum Halaman 2 dibuat!
           </div>
 
-          <div style={{ borderRadius: 20, background: CPJ.white, border: `3px dashed ${CPJ.coral}`, padding: 22, textAlign: 'center', ...centerCol, gap: 10 }}>
-            <IconCross size={48} />
-            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 24, fontWeight: 700, color: '#991B1B' }}>
-              Cuma ada 1 halaman? Blok merah halaman belum muncul!
+          <div style={{ borderRadius: 20, background: CPJ.white, border: `3px dashed ${CPJ.coral}`, padding: 14, ...row, justifyContent: 'center', gap: 14 }}>
+            <img src={imgPage1Panel} alt="Hanya ada 1 halaman" style={{ height: 125, objectFit: 'contain', borderRadius: 10 }} />
+            <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 21, fontWeight: 700, color: '#991B1B', textAlign: 'left' }}>
+              Cuma 1 halaman? Blok Hal. 2 belum muncul!
             </div>
           </div>
         </div>
@@ -1001,59 +840,36 @@ const Slide09MisiPraktik: Page = () => {
                 height: 360,
                 borderRadius: 24,
                 border: `4px solid ${journeyPhase === 'page1' ? CPJ.sunny : CPJ.charcoal}`,
+                boxShadow: journeyPhase === 'page1' ? `0 0 0 5px ${CPJ.sunny}` : undefined,
                 position: 'relative',
                 overflow: 'hidden',
+                background: CPJ.white,
               }}
             >
-              <HomeStageBackdropSvg />
+              <img src={imgStageHome} alt="Halaman 1 Rumah" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               <div style={{ position: 'absolute', left: 16, top: 16, padding: '6px 16px', borderRadius: 99, background: CPJ.white, border: `2.5px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 20, fontWeight: 700 }}>
                 Halaman 1: Rumah
-              </div>
-              <div
-                style={{
-                  position: 'absolute',
-                  left: journeyPhase === 'page1' ? 235 : 40,
-                  bottom: 16,
-                  opacity: journeyPhase === 'page2' ? 0.25 : 1,
-                  transition: 'left 900ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease',
-                }}
-              >
-                <TicCatSvg size={135} sayCaption={journeyPhase === 'page1' ? 'Berangkat!' : undefined} />
               </div>
             </div>
 
             <IconArrowRight size={44} />
 
-            {/* Page 2 Sekolah */}
+            {/* Page 2 Perpustakaan */}
             <div
               style={{
                 flex: 1,
                 height: 360,
                 borderRadius: 24,
                 border: `4px solid ${journeyPhase === 'page2' ? CPJ.teal : CPJ.charcoal}`,
+                boxShadow: journeyPhase === 'page2' ? `0 0 0 5px ${CPJ.teal}` : undefined,
                 position: 'relative',
                 overflow: 'hidden',
+                background: CPJ.white,
               }}
             >
-              <SchoolStageBackdropSvg />
+              <img src={imgStageLibrary} alt="Halaman 2 Perpustakaan" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               <div style={{ position: 'absolute', left: 16, top: 16, padding: '6px 16px', borderRadius: 99, background: CPJ.sunny, border: `2.5px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 20, fontWeight: 700 }}>
-                Halaman 2: Sekolah
-              </div>
-              <div
-                style={{
-                  position: 'absolute',
-                  left: 145,
-                  bottom: 16,
-                  opacity: journeyPhase === 'page1' ? 0.25 : 1,
-                  transform: journeyPhase === 'page2' ? 'translateY(-10px) scale(1.06)' : undefined,
-                  transition: 'all 280ms cubic-bezier(0.22, 1, 0.36, 1)',
-                }}
-              >
-                <TicCatSvg
-                  size={135}
-                  waving={journeyPhase === 'page2'}
-                  sayCaption={journeyPhase === 'page2' ? 'Hore, sampai!' : undefined}
-                />
+                Halaman 2: Perpustakaan
               </div>
             </div>
           </div>
@@ -1094,8 +910,6 @@ const Slide09MisiPraktik: Page = () => {
 // SLIDE 10 — Lencana Juara Pertemuan 20
 // ============================================================================
 const Slide10Lencana: Page = () => {
-  const live = useIsActivePage();
-
   return (
     <StandardSlide
       theme="celebrate"
@@ -1105,47 +919,18 @@ const Slide10Lencana: Page = () => {
         </>
       }
       visual={
-        <div style={{ width: '100%', height: '100%', ...centerCol, gap: 26, textAlign: 'center' }}>
-          <div style={{ animation: live ? 'cpj-hop 2.4s ease-in-out infinite' : undefined }}>
-            <svg width={270} height={270} viewBox="0 0 240 240" fill="none">
-              <path d="M84 152 L66 222 L98 202 L114 224 L118 160 Z" fill={CPJ.sky} stroke={CPJ.charcoal} strokeWidth={4} strokeLinejoin="round" />
-              <path d="M156 152 L174 222 L142 202 L126 224 L122 160 Z" fill={CPJ.coral} stroke={CPJ.charcoal} strokeWidth={4} strokeLinejoin="round" />
-              <circle cx="120" cy="108" r="82" fill={CPJ.sunny} stroke={CPJ.charcoal} strokeWidth={5} />
-              <circle cx="120" cy="108" r="68" fill={CPJ.sunnyLight} stroke={CPJ.charcoal} strokeWidth={3.5} />
-              <rect x="64" y="80" width="44" height="58" rx="8" fill={CPJ.white} stroke={CPJ.charcoal} strokeWidth={3.2} />
-              <text x="86" y="102" textAnchor="middle" fill={CPJ.sky} fontSize="18" fontWeight="800" fontFamily="Fredoka, sans-serif">
-                1
-              </text>
-              <path d="M74 122 L86 112 L98 122 V132 H74 Z" fill={CPJ.coral} stroke={CPJ.charcoal} strokeWidth={2} />
-              <path d="M111 109 H125 M120 103 L127 109 L120 115" stroke={CPJ.charcoal} strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" />
-              <rect x="132" y="80" width="44" height="58" rx="8" fill={CPJ.white} stroke={CPJ.charcoal} strokeWidth={3.2} />
-              <text x="154" y="102" textAnchor="middle" fill={CPJ.teal} fontSize="18" fontWeight="800" fontFamily="Fredoka, sans-serif">
-                2
-              </text>
-              <path d="M140 124 L154 113 L168 124 V132 H140 Z" fill={CPJ.sky} stroke={CPJ.charcoal} strokeWidth={2} />
-              <path
-                d="M120 50 L124 60 L135 62 L127 69 L129 80 L120 74 L111 80 L113 69 L105 62 L116 60 Z"
-                fill={CPJ.teal}
-                stroke={CPJ.charcoal}
-                strokeWidth={2}
-                strokeLinejoin="round"
-              />
-            </svg>
-          </div>
-
-          <div style={{ padding: '14px 36px', borderRadius: 99, background: CPJ.sunny, border: `3.5px solid ${CPJ.charcoal}`, fontFamily: 'var(--osd-font-display)', fontSize: 34, fontWeight: 700, color: CPJ.charcoal }}>
-            Lencana Penjelajah Antar-Halaman
-          </div>
-
-          <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 30, fontWeight: 700, lineHeight: 1.35, color: CPJ.charcoal }}>
-            Kamu jago pindah panggung <InlineHighlight color={CPJ.tealLight}>Multi-Halaman di ScratchJr!</InlineHighlight>
-          </div>
+        <div style={{ width: '100%', height: '100%', ...centerCol, justifyContent: 'center', textAlign: 'center' }}>
+          <img
+            src={imgBikoVictoryBadge}
+            alt="Biko merayakan kemenangan dengan lencana"
+            style={{ height: 480, objectFit: 'contain' }}
+          />
         </div>
       }
       descTitle="Misi Selesai!"
-      bullets={['Bisa tambah Halaman 2', 'Jago pakai Blok Merah', 'Cerita Rumah ke Sekolah sukses']}
+      bullets={['Bisa tambah Halaman 2', 'Jago pakai Blok Merah', 'Cerita Multi-Halaman sukses']}
       bulletColor={CPJ.sunny}
-      mascot="jump"
+      mascot={null}
     />
   );
 };
@@ -1155,11 +940,7 @@ const Slide10Lencana: Page = () => {
 // ============================================================================
 export const notes: (string | undefined)[] = [
   `Selamat datang di Pertemuan 20 — Pindah Panggung Petualangan! 🏫
-Hari ini kita akan membuat cerita perjalanan Kucing Tic dari Halaman 1 (Rumah) pindah otomatis ke Halaman 2 (Sekolah)!`,
-
-  `Dua misi seru hari ini:
-1. Menambahkan Halaman Baru (Halaman 2) di ScratchJr.
-2. Memindahkan karakter Kucing Tic dari Rumah ke Sekolah memakai Blok Merah!`,
+Hari ini kita akan membuat cerita perjalanan dari Halaman 1 (Rumah) pindah otomatis ke Halaman 2 (Perpustakaan)!`,
 
   `Langkah #1 — Tambah Halaman Baru:
 Ajak anak-anak mencari panel halaman di sisi kanan layar ScratchJr, lalu tekan tombol Plus (+) untuk membuat Halaman 2 berlatar Sekolah!`,
@@ -1194,7 +975,6 @@ export const meta: SlideMeta = {
 
 export default [
   Slide01Cover,
-  Slide02Misi,
   Slide03HalamanBaru,
   Slide04BlokMerah,
   Slide05JurusPindah,
